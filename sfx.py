@@ -263,6 +263,43 @@ def footsteps(count=10, step_sec=0.34, amp=0.22, sr=44100, rng=None):
     return _fade(out, 0.01, 0.12, sr)
 
 
+def boing_soft(amp=0.20, sr=44100):
+    """ぽよん♪とやさしく弾む音（ジャンプ・ずっこけ・つるっとすべる場面用）。"""
+    dur = 0.38
+    t = _t(dur, sr)
+    f = 240.0 + 280.0 * (1.0 - np.exp(-t * 14.0)) + 45.0 * np.sin(2 * np.pi * 16.0 * t) * np.exp(-t * 6.0)
+    env = np.exp(-t * 6.2) * np.minimum(1.0, t / 0.008)
+    y = np.sin(2 * np.pi * np.cumsum(f) / sr) + 0.18 * np.sin(4 * np.pi * np.cumsum(f) / sr) * np.exp(-t * 10)
+    return _fade(amp * env * y, 0.005, 0.05, sr)
+
+
+def drip_slow(f0=480.0, amp=0.20, sr=44100):
+    """とろ〜り落ちるしずく「ぽたっ」（油・井戸の水滴用）。"""
+    dur = 0.18
+    t = _t(dur, sr)
+    f = f0 * (1.0 + 1.45 * (t / dur) ** 0.8)
+    env = np.exp(-t * 20.0) * np.minimum(1.0, t / 0.006)
+    return _fade(amp * np.sin(2 * np.pi * np.cumsum(f) / sr) * env, 0.004, 0.03, sr)
+
+
+def whoosh_soft(dur=0.65, amp=0.16, sr=44100, rng=None):
+    """ふわっ・しゅっ と広がるやさしい風きり音（ズームアウト・光・かけっこ用）。"""
+    rng = rng or np.random.default_rng(61)
+    t = _t(dur, sr)
+    raw = rng.standard_normal(len(t))
+    air = _bandpass(raw, 300, 1800, sr)
+    air /= np.abs(air).max() + 1e-9
+    env = np.sin(np.pi * t / dur) ** 1.5
+    return _fade(amp * env * air, 0.04, 0.10, sr)
+
+
+def count_pip(step=0, amp=0.19, sr=44100):
+    """数をかぞえたりハートやドングリがぽんぽん増えるときの木琴ピッ。"""
+    scale = [65, 67, 69, 72, 74, 77, 79, 81, 84]
+    m = scale[step % len(scale)]
+    return marimba(hz(m), 0.24, amp, sr)
+
+
 # ---------- オープニング サウンドロゴ（いいまわし図鑑 オリジナル） ----------
 
 def opening_logo(add_fn, sr=44100, rng=None):
@@ -300,6 +337,10 @@ CATALOG = {
     'wind_gust': 'やさしい風音「びゅ〜っ」',
     'waves_rough': 'ゆれる波音「ざざ〜ん」',
     'footsteps': 'とことこ歩く足音',
+    'boing_soft': 'ぽよん♪と弾む・すべる音',
+    'drip_slow': 'とろ〜り落ちるしずく「ぽたっ」',
+    'whoosh_soft': 'ふわっと広がるズーム・風きり音',
+    'count_pip': '数え・積み上げの木琴ピッ',
     'opening_logo': 'いいまわし図鑑 サウンドロゴ',
 }
 
