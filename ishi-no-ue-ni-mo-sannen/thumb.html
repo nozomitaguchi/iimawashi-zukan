@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<title>サムネイル｜石の上にも三年｜いいまわし図鑑</title>
+<style>
+  html, body { margin: 0; padding: 0; background: #fffaf0; }
+  body { width: 1920px; height: 1080px; overflow: hidden; position: relative;
+         font-family: "Noto Sans CJK JP", "IPAGothic", sans-serif; }
+  #stage { position: absolute; inset: 0; width: 1920px; height: 1080px; }
+  #cap { position: absolute; left: 0; right: 0; bottom: 46px; display: flex; justify-content: center; pointer-events: none; }
+</style>
+</head>
+<body>
+<svg id="measure" width="0" height="0" style="position:absolute;visibility:hidden" xmlns="http://www.w3.org/2000/svg"></svg>
+<svg id="stage" viewBox="0 0 1920 1080" xmlns="http://www.w3.org/2000/svg"></svg>
+<div id="cap"><span></span></div>
+<script src="timeline.js"></script>
+<script src="scenes.js"></script>
+<script src="characters.js"></script>
+<script>
+function drawThumb() {
+  let o = DEFS;
+  o += `<rect width="1920" height="1080" fill="${C.paper}"/>`;
+  // 右側背景：ほんのりあたたかいゴールドクリーム
+  o += `<polygon points="1080,0 1920,0 1920,1080 860,1080" fill="${C.goldSoft}"/>`;
+  o += `<line x1="1080" y1="0" x2="860" y2="1080" stroke="${C.paper}" stroke-width="14"/>`;
+
+  // 右上モチーフ：つめたい青い石 → ぽかぽかオレンジの石＋温度計＋ハート
+  o += `<g transform="translate(1485 375)">
+    <!-- あたたかいオーラ -->
+    <circle cx="98" cy="14" r="150" fill="#ffb84d" opacity="0.34" filter="url(#glow)"/>
+    <!-- 左：つめたい青い石 -->
+    <g transform="translate(-165 42) scale(1.06)">
+      <path d="M -88 32 C -90 -4 -66 -28 -28 -30 C 12 -32 42 -6 42 32 C 42 48 16 54 -24 54 C -64 54 -86 48 -88 32 Z" fill="#88adc9" stroke="#4a3529" stroke-width="4.5"/>
+      <path d="M -68 10 C -62 -10 -40 -22 -14 -22 C 12 -22 26 -8 28 8 C 8 -2 -40 -2 -68 10 Z" fill="#b7d2e6" opacity="0.72"/>
+      <circle cx="-40" cy="18" r="4" fill="#4a3529"/><circle cx="-4" cy="18" r="4" fill="#4a3529"/>
+      <path d="M -28 28 Q -22 24 -16 28" fill="none" stroke="#4a3529" stroke-width="3.2" stroke-linecap="round"/>
+      <path d="M -84 -36 L -66 -36 M -75 -45 L -75 -27" stroke="#5fa6d1" stroke-width="4.5" stroke-linecap="round"/>
+    </g>
+    <!-- まんなか：ぽかぽか変化の矢印 -->
+    <path d="M -78 36 Q -32 -12 16 24" fill="none" stroke="${C.redUi}" stroke-width="13" stroke-linecap="round"/>
+    <path d="M -6 8 L 22 28 L -10 42" fill="none" stroke="${C.redUi}" stroke-width="13" stroke-linecap="round" stroke-linejoin="round"/>
+    <!-- 右：ぽかぽか光るオレンジの石 -->
+    <g transform="translate(122 38) scale(1.12)">
+      <path d="M -92 36 C -96 -6 -66 -34 -12 -38 C 44 -42 90 -12 90 34 C 90 52 60 58 0 58 C -60 58 -88 52 -92 36 Z" fill="#f29540" stroke="#4a3529" stroke-width="4.5"/>
+      <path d="M -68 14 C -64 -12 -38 -26 4 -28 C 38 -30 62 -14 66 6 C 40 -6 -32 -8 -68 14 Z" fill="#ffd073" opacity="0.78"/>
+      <path d="M -30 18 Q -20 8 -10 18 M 10 18 Q 20 8 30 18" fill="none" stroke="#4a3529" stroke-width="4" stroke-linecap="round"/>
+      <ellipse cx="-42" cy="26" rx="9" ry="5.5" fill="#f06f65" opacity="0.75"/>
+      <ellipse cx="42" cy="26" rx="9" ry="5.5" fill="#f06f65" opacity="0.75"/>
+      <path d="M -12 27 Q 0 38 12 27" fill="none" stroke="#4a3529" stroke-width="4" stroke-linecap="round"/>
+      <!-- 湯気 -->
+      <path d="M -46 -56 Q -56 -72 -46 -88 M 0 -64 Q 10 -80 0 -96 M 48 -54 Q 38 -70 48 -86" fill="none" stroke="#f08243" stroke-width="6" stroke-linecap="round"/>
+    </g>
+    <!-- 温度計 -->
+    <g transform="translate(295 22) scale(0.92)">
+      ${thermometerSvg(0, 0, 0.92)}
+    </g>
+    <!-- ハート -->
+    ${heartSvg(55, -104, 1.45, '#ee6c6c', 1)}
+    ${heartSvg(205, -118, 1.18, '#f29f4b', 1)}
+  </g>`;
+
+  // 見出し（ふりがな付きで6歳にもやさしい）
+  const T = (y, inner, size) => `<text x="52" y="${y}" font-size="${size}" font-weight="900" letter-spacing="0.01em" fill="${C.ink}" stroke="#fffaf0" stroke-width="26" stroke-linejoin="round" paint-order="stroke" dominant-baseline="middle">${inner}</text>`;
+  o += `<text x="122" y="258" font-size="48" font-weight="900" letter-spacing="0.12em" fill="${C.accent}">いしのうえにもさんねん</text>`;
+  o += T(388, `<tspan fill="${C.accent}">「石の上にも三年」</tspan>`, 118);
+  o += T(612, `ほんとうに<tspan fill="${C.redUi}">3ねん</tspan>`, 134);
+  o += T(770, `いしに すわるの？`, 122);
+
+  // キャラクター（うさぎのみみ＆しばいぬのまめ）
+  o += `<g transform="translate(1365 1090) scale(0.90)">${shiba(0.5, { pose: 'cheer', eyes: 'smile', mouth: 'open' })}</g>`;
+  o += `<g transform="translate(1690 1090) scale(0.96)">${rabbit(0.3, { pose: 'point', eyes: 'wide', mouth: 'open', look: [-6, -8] })}</g>`;
+  o += g(bubble(174, 138, '？', { size: 92 }), { x: 1775, y: 155 });
+
+  // バッジ
+  o += g(badge('いいまわし図鑑', { fill: C.accent, size: 54, pad: 50 }), { x: 300, y: 955 });
+  document.getElementById('stage').innerHTML = o;
+  document.getElementById('cap').style.display = 'none';
+}
+</script>
+</body>
+</html>
