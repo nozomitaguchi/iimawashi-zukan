@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<title>サムネイル｜二兎を追う者は一兎をも得ず｜いいまわし図鑑</title>
+<style>
+  html, body { margin: 0; padding: 0; background: #fffaf0; }
+  body { width: 1920px; height: 1080px; overflow: hidden; position: relative;
+         font-family: "Noto Sans CJK JP", "IPAGothic", sans-serif; }
+  #stage { position: absolute; inset: 0; width: 1920px; height: 1080px; }
+  #cap { position: absolute; left: 0; right: 0; bottom: 46px; display: flex; justify-content: center; pointer-events: none; }
+</style>
+</head>
+<body>
+<svg id="measure" width="0" height="0" style="position:absolute;visibility:hidden" xmlns="http://www.w3.org/2000/svg"></svg>
+<svg id="stage" viewBox="0 0 1920 1080" xmlns="http://www.w3.org/2000/svg"></svg>
+<div id="cap"><span></span></div>
+<script src="timeline.js"></script>
+<script src="scenes.js"></script>
+<script src="characters.js"></script>
+<script>
+function drawThumb() {
+  let o = DEFS;
+  // 背景（左：あたたかい紙色、右：のはらグリーン）
+  o += `<rect width="1920" height="1080" fill="${C.paper}"/>`;
+  o += `<polygon points="1080,0 1920,0 1920,1080 860,1080" fill="${C.accentSoft}"/>`;
+  o += `<line x1="1080" y1="0" x2="860" y2="1080" stroke="${C.paper}" stroke-width="14"/>`;
+
+  // 右上：反対方向にぴょんぴょん逃げる2ひきのうさぎ＋赤青の分岐矢印モチーフ
+  o += `<ellipse cx="1445" cy="405" rx="340" ry="150" fill="#e8f4df" stroke="#fffaf0" stroke-width="10"/>`;
+  o += arrow(1415, 370, 1255, 322, { color: C.redUi, width: 18, head: 32 });
+  o += arrow(1475, 370, 1635, 418, { color: C.blueUi, width: 18, head: 32 });
+  o += `<circle cx="1445" cy="370" r="22" fill="${C.gold}" stroke="#fff" stroke-width="6"/>`;
+  o += wildBunnySvg(1188, 290, 0.25, { dir: -1, s: 1.52, hopping: true, fur: '#e6c596' });
+  o += wildBunnySvg(1708, 446, 0.9, { dir: 1, s: 1.52, hopping: true, fur: '#d8cbb8', shade: '#c0b09a' });
+  o += g(badge('← 50%', { fill: C.redUi, size: 34, pad: 24 }), { x: 1275, y: 455 });
+  o += g(badge('50% →', { fill: C.blueUi, size: 34, pad: 24 }), { x: 1540, y: 290 });
+
+  // 左：大きな見出し（ふりがな付きで6歳にもやさしい）
+  const T = (y, inner, size) => `<text x="64" y="${y}" font-size="${size}" font-weight="900" letter-spacing="0.02em" fill="${C.ink}" stroke="#fffaf0" stroke-width="26" stroke-linejoin="round" paint-order="stroke" dominant-baseline="middle">${inner}</text>`;
+  o += `<text x="148" y="218" font-size="46" font-weight="900" letter-spacing="0.12em" fill="${C.accent}">にとをおうものは いっとをもえず</text>`;
+  o += T(345, `<tspan fill="${C.accent}">「二兎を追う者は</tspan>`, 122);
+  o += T(498, `<tspan fill="${C.accent}">　一兎をも得ず」</tspan>`, 122);
+  o += T(688, `どうして <tspan fill="${C.redUi}">1ぴきも</tspan>`, 116);
+  o += T(812, `つかまらないの？`, 112);
+
+  // キャラクター（うさぎのみみ＆しばいぬのまめ）と吹き出し
+  o += `<g transform="translate(1375 1085) scale(0.90)">${shiba(0.5, { pose: 'cheer', eyes: 'wide', mouth: 'open' })}</g>`;
+  o += `<g transform="translate(1690 1085) scale(0.98)">${rabbit(0.3, { pose: 'point', eyes: 'wide', mouth: 'open', look: [-6, -8] })}</g>`;
+  o += g(bubble(168, 134, '？', { size: 90 }), { x: 1790, y: 152 });
+
+  // チャンネルバッジ
+  o += g(badge('いいまわし図鑑', { fill: C.accent, size: 52, pad: 48 }), { x: 295, y: 960 });
+  document.getElementById('stage').innerHTML = o;
+  document.getElementById('cap').style.display = 'none';
+}
+</script>
+</body>
+</html>
