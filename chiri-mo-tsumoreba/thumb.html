@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<title>サムネイル｜塵も積もれば山となる｜いいまわし図鑑</title>
+<style>
+  html, body { margin: 0; padding: 0; background: #fffaf0; }
+  body { width: 1920px; height: 1080px; overflow: hidden; position: relative;
+         font-family: "Noto Sans CJK JP", "IPAGothic", sans-serif; }
+  #stage { position: absolute; inset: 0; width: 1920px; height: 1080px; }
+  #cap { position: absolute; left: 0; right: 0; bottom: 46px; display: flex; justify-content: center; pointer-events: none; }
+</style>
+</head>
+<body>
+<svg id="measure" width="0" height="0" style="position:absolute;visibility:hidden" xmlns="http://www.w3.org/2000/svg"></svg>
+<svg id="stage" viewBox="0 0 1920 1080" xmlns="http://www.w3.org/2000/svg"></svg>
+<div id="cap"><span></span></div>
+<script src="timeline.js"></script>
+<script src="scenes.js"></script>
+<script src="characters.js"></script>
+<script>
+function drawThumb() {
+  let o = DEFS;
+  o += `<rect width="1920" height="1080" fill="${C.paper}"/>`;
+  // 右側：あたたかい和モダン斜め背景（みどり系＋ゴールドの光）
+  o += `<polygon points="1085,0 1920,0 1920,1080 865,1080" fill="${C.accentSoft}"/>`;
+  o += `<line x1="1085" y1="0" x2="865" y2="1080" stroke="${C.paper}" stroke-width="14"/>`;
+
+  // 右上：ちいさなキラキラのツブ → どーんと大きなカラフル山モチーフ！
+  o += `<g transform="translate(1155 385)">
+    <circle cx="-18" cy="18" r="14" fill="${C.gold}" stroke="#fffaf0" stroke-width="4"/>
+    <circle cx="24" cy="-6" r="12" fill="${C.redUi}" stroke="#fffaf0" stroke-width="4"/>
+    <circle cx="8" cy="40" r="11" fill="${C.blueUi}" stroke="#fffaf0" stroke-width="4"/>
+    <circle cx="-30" cy="-20" r="9" fill="${C.accent}" stroke="#fffaf0" stroke-width="3"/>
+    ${sparkle4(-44, 6, 1.0, C.gold, 1)}
+  </g>`;
+  // きらきら成長のカーブ矢印
+  o += arrow(1208, 382, 1345, 315, { color: C.gold, width: 16, head: 34, curve: -36 });
+  // 大きくてカラフルな山！
+  o += `<g transform="translate(1545 365) scale(1.72)">
+    <circle cx="62" cy="-60" r="24" fill="${C.gold}" opacity="0.92"/>
+    <path d="M -112 68 L -34 -56 Q 0 -78 34 -56 L 112 68 Z" fill="${C.accent}" stroke="#1f6650" stroke-width="5" stroke-linejoin="round"/>
+    <path d="M -112 68 L -54 -14 Q -32 -30 -10 -12 L 26 68 Z" fill="#3aa180" opacity="0.58"/>
+    <path d="M -32 -52 Q 0 -76 32 -52 L 46 -26 L 22 -36 L 4 -18 L -14 -36 L -32 -22 L -46 -28 Z" fill="#fffaf0"/>
+    <rect x="-56" y="28" width="24" height="16" rx="5" fill="${C.gold}" stroke="#fffaf0" stroke-width="2"/>
+    <rect x="-24" y="14" width="24" height="16" rx="5" fill="${C.redUi}" stroke="#fffaf0" stroke-width="2"/>
+    <rect x="10" y="30" width="24" height="16" rx="5" fill="${C.blueUi}" stroke="#fffaf0" stroke-width="2"/>
+    <rect x="42" y="18" width="24" height="16" rx="5" fill="${C.gold}" stroke="#fffaf0" stroke-width="2"/>
+    <circle cx="-4" cy="46" r="10" fill="#ef8f57" stroke="#fffaf0" stroke-width="2"/>
+    <circle cx="34" cy="48" r="9" fill="#f0bf4c" stroke="#fffaf0" stroke-width="2"/>
+    <line x1="0" y1="-70" x2="0" y2="-108" stroke="#5c3a1e" stroke-width="5" stroke-linecap="round"/>
+    <path d="M 0 -108 L 38 -96 L 0 -84 Z" fill="${C.redUi}"/>
+  </g>`;
+  o += sparkle4(1395, 195, 1.35, C.gold, 1);
+  o += sparkle4(1745, 225, 1.15, C.redUi, 1);
+
+  // 見出し（ふりがな付きで6歳にもパッと読める！）
+  const T = (y, inner, size) => `<text x="64" y="${y}" font-size="${size}" font-weight="900" letter-spacing="0.02em" fill="${C.ink}" stroke="#fffaf0" stroke-width="26" stroke-linejoin="round" paint-order="stroke" dominant-baseline="middle">${inner}</text>`;
+  o += `<text x="112" y="218" font-size="46" font-weight="900" letter-spacing="0.12em" fill="${C.accent}">ちりも つもれば やまとなる</text>`;
+  o += T(345, `<tspan fill="${C.accent}">「塵も積もれば</tspan>`, 128);
+  o += T(495, `<tspan fill="${C.accent}">　山となる」</tspan>`, 128);
+  o += T(690, `ちいさなツブで<tspan fill="${C.redUi}">山になる</tspan>？`, 104);
+
+  // みみ＆まめ（右下に元気いっぱい！）
+  o += `<g transform="translate(1360 1090) scale(0.90)">${shiba(0.5, { pose: 'cheer', eyes: 'smile', mouth: 'open' })}</g>`;
+  o += `<g transform="translate(1685 1090) scale(0.96)">${rabbit(0.3, { pose: 'point', eyes: 'wide', mouth: 'open', look: [-6, -8] })}</g>`;
+  o += g(bubble(168, 134, '？', { size: 92, fill: C.goldSoft, color: C.redUi }), { x: 1805, y: 495 });
+
+  // いいまわし図鑑バッジ
+  o += g(badge('いいまわし図鑑', { fill: C.accent, size: 54, pad: 50 }), { x: 300, y: 945 });
+  document.getElementById('stage').innerHTML = o;
+  document.getElementById('cap').style.display = 'none';
+}
+</script>
+</body>
+</html>
