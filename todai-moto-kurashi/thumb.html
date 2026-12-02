@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<title>サムネイル｜灯台下暗し｜いいまわし図鑑</title>
+<style>
+  html, body { margin: 0; padding: 0; background: #fffaf0; }
+  body { width: 1920px; height: 1080px; overflow: hidden; position: relative;
+         font-family: "Noto Sans CJK JP", "IPAGothic", sans-serif; }
+  #stage { position: absolute; inset: 0; width: 1920px; height: 1080px; }
+  #cap { position: absolute; left: 0; right: 0; bottom: 46px; display: flex; justify-content: center; pointer-events: none; }
+</style>
+</head>
+<body>
+<svg id="measure" width="0" height="0" style="position:absolute;visibility:hidden" xmlns="http://www.w3.org/2000/svg"></svg>
+<svg id="stage" viewBox="0 0 1920 1080" xmlns="http://www.w3.org/2000/svg"></svg>
+<div id="cap"><span></span></div>
+<script src="timeline.js"></script>
+<script src="scenes.js"></script>
+<script src="characters.js"></script>
+<script>
+function drawThumb() {
+  let o = DEFS;
+  o += `<rect width="1920" height="1080" fill="${C.paper}"/>`;
+  // 右側：夜のあたたかい藍背景＋光と影のコントラスト
+  o += `<polygon points="1095,0 1920,0 1920,1080 885,1080" fill="#1c273b"/>`;
+  o += `<line x1="1095" y1="0" x2="885" y2="1080" stroke="${C.paper}" stroke-width="14"/>`;
+
+  // 右側モチーフ：光る伝統的な「灯台（燭台）」と真下の暗い三角形の影
+  const lx = 1435, ly = 188;
+  o += `<circle cx="${lx}" cy="${ly}" r="245" fill="#ffd866" opacity="0.22" filter="url(#glow)"/>`;
+  // 左右に広がる黄金色の光
+  o += `<polygon points="${lx},${ly} 1270,580 1015,580 1120,105" fill="#ffd866" opacity="0.34"/>`;
+  o += `<polygon points="${lx},${ly} 1600,580 1920,580 1920,120" fill="#ffd866" opacity="0.34"/>`;
+  // 真下の暗い影
+  o += `<polygon points="1370,305 1500,305 1600,580 1270,580" fill="#080c16" opacity="0.86"/>`;
+  o += `<line x1="${lx}" y1="${ly}" x2="1270" y2="580" stroke="#ffd866" stroke-width="6" stroke-dasharray="14 10" opacity="0.9"/>`;
+  o += `<line x1="${lx}" y1="${ly}" x2="1600" y2="580" stroke="#ffd866" stroke-width="6" stroke-dasharray="14 10" opacity="0.9"/>`;
+  // 燭台アイコン（大きめ）
+  o += iconOilLampStand(lx, 375, 0.3, 2.75, true);
+  // 真下バッジ（みみの耳と完全にかぶらない位置）
+  o += g(badge('ましたは まっくら！', { fill: C.redUi, color: '#fff', size: 32, pad: 24 }), { x: lx, y: 582 });
+
+  // 見出し（ふりがな付きで6歳にもやさしい）
+  const T = (y, inner, size) => `<text x="64" y="${y}" font-size="${size}" font-weight="900" letter-spacing="0.02em" fill="${C.ink}" stroke="#fffaf0" stroke-width="26" stroke-linejoin="round" paint-order="stroke" dominant-baseline="middle">${inner}</text>`;
+  o += `<text x="150" y="218" font-size="50" font-weight="900" letter-spacing="0.14em" fill="${C.accent}">とうだいもとくらし</text>`;
+  o += T(358, `<tspan fill="${C.accent}">「灯台下暗し」</tspan>`, 154);
+  o += T(565, `<tspan fill="${C.blueUi}">海のとうだい</tspan>じゃ`, 118);
+  o += T(715, `<tspan fill="${C.redUi}">ない</tspan>ってホント？`, 124);
+
+  // 新キャラクター（うさぎのみみ＆しばいぬのまめ）と？吹き出し
+  o += `<g transform="translate(1310 1085) scale(0.86)">${shiba(0.5, { pose: 'cheer', eyes: 'wide', mouth: 'open' })}</g>`;
+  o += `<g transform="translate(1725 1095) scale(0.92)">${rabbit(0.3, { pose: 'point', eyes: 'wide', mouth: 'open', look: [-6, -8] })}</g>`;
+  o += g(bubble(175, 140, '？', { size: 92, tail: 'left', fill: C.goldSoft, color: C.redUi }), { x: 1765, y: 195 });
+
+  // 左下バッジ
+  o += g(badge('いいまわし図鑑', { fill: C.accent, size: 54, pad: 50 }), { x: 300, y: 950 });
+  document.getElementById('stage').innerHTML = o;
+  document.getElementById('cap').style.display = 'none';
+}
+</script>
+</body>
+</html>
