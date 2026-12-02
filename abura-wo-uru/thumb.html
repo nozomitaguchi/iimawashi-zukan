@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<title>サムネイル｜油を売る｜いいまわし図鑑</title>
+<style>
+  html, body { margin: 0; padding: 0; background: #fffaf0; }
+  body { width: 1920px; height: 1080px; overflow: hidden; position: relative;
+         font-family: "Noto Sans CJK JP", "IPAGothic", sans-serif; }
+  #stage { position: absolute; inset: 0; width: 1920px; height: 1080px; }
+  #cap { position: absolute; left: 0; right: 0; bottom: 46px; display: flex; justify-content: center; pointer-events: none; }
+</style>
+</head>
+<body>
+<svg id="measure" width="0" height="0" style="position:absolute;visibility:hidden" xmlns="http://www.w3.org/2000/svg"></svg>
+<svg id="stage" viewBox="0 0 1920 1080" xmlns="http://www.w3.org/2000/svg"></svg>
+<div id="cap"><span></span></div>
+<script src="timeline.js"></script>
+<script src="scenes.js"></script>
+<script src="characters.js"></script>
+<script>
+function drawThumb() {
+  let o = DEFS;
+  o += `<rect width="1920" height="1080" fill="${C.paper}"/>`;
+  // 右側：あたたかい山吹ソフトの斜め背景
+  o += `<polygon points="1090,0 1920,0 1920,1080 870,1080" fill="${C.goldSoft}"/>`;
+  o += `<line x1="1090" y1="0" x2="870" y2="1080" stroke="${C.paper}" stroke-width="14"/>`;
+  // 右上モチーフ：とろ〜り垂れる黄金のひしゃく＆おわん＋おしゃべり吹き出し
+  o += `<g transform="translate(1365 320) scale(2.35)" opacity="0.96">${iconPourChat(0, 0, 0.35, 1)}</g>`;
+  // 見出し（ふりがな付きで6歳にもやさしい）
+  const T = (y, inner, size) => `<text x="64" y="${y}" font-size="${size}" font-weight="900" letter-spacing="0.02em" fill="${C.ink}" stroke="#fffaf0" stroke-width="26" stroke-linejoin="round" paint-order="stroke" dominant-baseline="middle">${inner}</text>`;
+  o += `<text x="205" y="245" font-size="54" font-weight="900" letter-spacing="0.16em" fill="${C.accent}">あぶらをうる</text>`;
+  o += T(390, `<tspan fill="${C.accent}">「油を売る」</tspan>`, 168);
+  o += T(640, `どうして<tspan fill="${C.redUi}">サボる</tspan>こと？`, 122);
+  // キャラクター（しばいぬのまめ＆うさぎのみみ）と吹き出し
+  o += `<g transform="translate(1345 1085) scale(0.92)">${shiba(0.5, { pose: 'cheer', eyes: 'smile', mouth: 'open' })}</g>`;
+  o += `<g transform="translate(1690 1085) scale(0.98)">${rabbit(0.3, { pose: 'point', eyes: 'wide', mouth: 'open', look: [-6, -8] })}</g>`;
+  o += g(bubble(190, 150, '？', { size: 100 }), { x: 1765, y: 235 });
+  // バッジ
+  o += g(badge('いいまわし図鑑', { fill: C.accent, size: 54, pad: 50 }), { x: 300, y: 950 });
+  document.getElementById('stage').innerHTML = o;
+  document.getElementById('cap').style.display = 'none';
+}
+</script>
+</body>
+</html>
