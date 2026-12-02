@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<title>サムネイル｜漁夫の利｜いいまわし図鑑</title>
+<style>
+  html, body { margin: 0; padding: 0; background: #fffaf0; }
+  body { width: 1920px; height: 1080px; overflow: hidden; position: relative;
+         font-family: "Noto Sans CJK JP", "IPAGothic", sans-serif; }
+  #stage { position: absolute; inset: 0; width: 1920px; height: 1080px; }
+  #cap { position: absolute; left: 0; right: 0; bottom: 46px; display: flex; justify-content: center; pointer-events: none; }
+</style>
+</head>
+<body>
+<svg id="measure" width="0" height="0" style="position:absolute;visibility:hidden" xmlns="http://www.w3.org/2000/svg"></svg>
+<svg id="stage" viewBox="0 0 1920 1080" xmlns="http://www.w3.org/2000/svg"></svg>
+<div id="cap"><span></span></div>
+<script src="timeline.js"></script>
+<script src="scenes.js"></script>
+<script src="characters.js"></script>
+<script>
+function drawThumb() {
+  let o = DEFS;
+  o += `<rect width="1920" height="1080" fill="${C.paper}"/>`;
+  o += `<polygon points="1080,0 1920,0 1920,1080 860,1080" fill="${C.blueSoft}"/>`;
+  o += `<line x1="1080" y1="0" x2="860" y2="1080" stroke="${C.paper}" stroke-width="14"/>`;
+
+  // 右上：シギ・ハマグリ・にこにこ漁師の三者関係モチーフ
+  o += `<circle cx="1450" cy="365" r="245" fill="#fffaf0" opacity="0.72" stroke="${C.line}" stroke-width="6"/>`;
+  // 三角関係の矢印
+  o += arrow(1365, 290, 1515, 290, { color: C.redUi, width: 10, head: 22 });
+  o += arrow(1515, 316, 1365, 316, { color: C.blueUi, width: 10, head: 22 });
+  o += arrow(1310, 365, 1385, 445, { color: C.gold, width: 10, head: 22 });
+  o += arrow(1585, 365, 1510, 445, { color: C.gold, width: 10, head: 22 });
+  // シギ（左上）・ハマグリ（右上）・にこにこ漁師（下中央）
+  o += snipeSvg(1285, 280, { s: 0.92, dir: 1, tug: 0.6, t: 0.4 });
+  o += clamSvg(1595, 295, { s: 1.08, dir: 1, open: 0.2, tug: 0.5, t: 0.4 });
+  o += fishermanSvg(1468, 488, 0.3, { s: 1.05, dir: 1, basketFull: 1 });
+
+  // 見出し（ふりがな付きで6歳にもやさしい）
+  const T = (y, inner, size) => `<text x="64" y="${y}" font-size="${size}" font-weight="900" letter-spacing="0.02em" fill="${C.ink}" stroke="#fffaf0" stroke-width="26" stroke-linejoin="round" paint-order="stroke" dominant-baseline="middle">${inner}</text>`;
+  o += `<text x="192" y="248" font-size="56" font-weight="900" letter-spacing="0.18em" fill="${C.accent}">ぎょふの り</text>`;
+  o += T(390, `<tspan fill="${C.accent}">「漁夫の利」</tspan>`, 168);
+  o += T(615, `けんかしたら`, 122);
+  o += T(758, `<tspan fill="${C.redUi}">だれが とく</tspan>する？`, 122);
+
+  // キャラクター（しばいぬのまめ＆うさぎのみみ）と吹き出し
+  o += `<g transform="translate(1325 1088) scale(0.86)">${shiba(0.5, { pose: 'cheer', eyes: 'smile', mouth: 'open' })}</g>`;
+  o += `<g transform="translate(1685 1088) scale(0.95)">${rabbit(0.3, { pose: 'point', eyes: 'wide', mouth: 'open', look: [-6, -8] })}</g>`;
+  o += g(bubble(180, 145, '？', { size: 96 }), { x: 1775, y: 200 });
+
+  // バッジ
+  o += g(badge('いいまわし図鑑', { fill: C.accent, size: 54, pad: 50 }), { x: 300, y: 950 });
+  document.getElementById('stage').innerHTML = o;
+  document.getElementById('cap').style.display = 'none';
+}
+</script>
+</body>
+</html>

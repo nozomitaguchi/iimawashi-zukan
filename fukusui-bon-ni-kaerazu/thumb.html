@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<title>サムネイル｜覆水盆に返らず｜いいまわし図鑑</title>
+<style>
+  html, body { margin: 0; padding: 0; background: #fffaf0; }
+  body { width: 1920px; height: 1080px; overflow: hidden; position: relative;
+         font-family: "Noto Sans CJK JP", "IPAGothic", sans-serif; }
+  #stage { position: absolute; inset: 0; width: 1920px; height: 1080px; }
+  #cap { position: absolute; left: 0; right: 0; bottom: 46px; display: flex; justify-content: center; pointer-events: none; }
+</style>
+</head>
+<body>
+<svg id="measure" width="0" height="0" style="position:absolute;visibility:hidden" xmlns="http://www.w3.org/2000/svg"></svg>
+<svg id="stage" viewBox="0 0 1920 1080" xmlns="http://www.w3.org/2000/svg"></svg>
+<div id="cap"><span></span></div>
+<script src="timeline.js"></script>
+<script src="scenes.js"></script>
+<script src="characters.js"></script>
+<script>
+function drawThumb() {
+  let o = DEFS;
+  o += `<rect width="1920" height="1080" fill="${C.paper}"/>`;
+  o += `<polygon points="1085,0 1920,0 1920,1080 865,1080" fill="${C.blueSoft}"/>`;
+  o += `<line x1="1085" y1="0" x2="865" y2="1080" stroke="${C.paper}" stroke-width="14"/>`;
+
+  // 右側：おぼん＆こぼれた水しぶき＋×つきもどる矢印モチーフ
+  o += splashedTrayIcon(1420, 390, 0.35, 1.95);
+  // 曲線のもどる点線矢印＋赤×
+  o += `<path d="M 1590 365 C 1610 190 1350 135 1275 260" fill="none" stroke="${C.redUi}" stroke-width="13" stroke-dasharray="22 18" stroke-linecap="round"/>`;
+  o += `<path d="M 1265 218 L 1270 266 L 1318 252" fill="none" stroke="${C.redUi}" stroke-width="13" stroke-linecap="round" stroke-linejoin="round"/>`;
+  o += `<g transform="translate(1455 200)">
+    <circle cx="0" cy="0" r="52" fill="${C.redUi}" stroke="#fffaf0" stroke-width="8" filter="url(#shadow)"/>
+    <path d="M -22 -22 L 22 22 M 22 -22 L -22 22" stroke="#fff" stroke-width="13" stroke-linecap="round"/>
+  </g>`;
+
+  // 見出し（ふりがな付きで6歳にもやさしい）
+  const T = (y, inner, size) => `<text x="58" y="${y}" font-size="${size}" font-weight="900" letter-spacing="0.01em" fill="${C.ink}" stroke="#fffaf0" stroke-width="26" stroke-linejoin="round" paint-order="stroke" dominant-baseline="middle">${inner}</text>`;
+  o += `<text x="128" y="252" font-size="48" font-weight="900" letter-spacing="0.10em" fill="${C.accent}">ふくすいぼんにかえらず</text>`;
+  o += T(392, `<tspan fill="${C.accent}">「覆水盆に返らず」</tspan>`, 122);
+  o += T(620, `こぼれた<tspan fill="${C.blueUi}">みず</tspan>は`, 132);
+  o += T(778, `<tspan fill="${C.redUi}">どうして</tspan>もどらない？`, 114);
+
+  // キャラクター（しばいぬのまめ＆うさぎのみみ）
+  o += `<g transform="translate(1375 1088) scale(0.90)">${shiba(0.5, { pose: 'shrug', eyes: 'wide', mouth: 'open' })}</g>`;
+  o += `<g transform="translate(1690 1088) scale(0.96)">${rabbit(0.3, { pose: 'point', eyes: 'wide', mouth: 'open', look: [-6, -8] })}</g>`;
+  o += g(bubble(185, 145, '？', { size: 96 }), { x: 1760, y: 240 });
+
+  // バッジ
+  o += g(badge('いいまわし図鑑', { fill: C.accent, size: 54, pad: 50 }), { x: 300, y: 952 });
+  document.getElementById('stage').innerHTML = o;
+  document.getElementById('cap').style.display = 'none';
+}
+</script>
+</body>
+</html>
