@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<title>サムネイル｜急がば回れ｜いいまわし図鑑</title>
+<style>
+  html, body { margin: 0; padding: 0; background: #fffaf0; }
+  body { width: 1920px; height: 1080px; overflow: hidden; position: relative;
+         font-family: "Noto Sans CJK JP", "IPAGothic", sans-serif; }
+  #stage { position: absolute; inset: 0; width: 1920px; height: 1080px; }
+  #cap { position: absolute; left: 0; right: 0; bottom: 46px; display: flex; justify-content: center; pointer-events: none; }
+</style>
+</head>
+<body>
+<svg id="measure" width="0" height="0" style="position:absolute;visibility:hidden" xmlns="http://www.w3.org/2000/svg"></svg>
+<svg id="stage" viewBox="0 0 1920 1080" xmlns="http://www.w3.org/2000/svg"></svg>
+<div id="cap"><span></span></div>
+<script src="timeline.js"></script>
+<script src="scenes.js"></script>
+<script src="characters.js"></script>
+<script>
+function drawThumb() {
+  let o = DEFS;
+  o += `<rect width="1920" height="1080" fill="${C.paper}"/>`;
+  o += `<polygon points="1080,0 1920,0 1920,1080 860,1080" fill="${C.blueSoft}"/>`;
+  o += `<line x1="1080" y1="0" x2="860" y2="1080" stroke="${C.paper}" stroke-width="14"/>`;
+  // 右側：琵琶湖＆2ルートモチーフ
+  o += `<g transform="translate(1435 335) scale(2.35)" opacity="0.95">
+    <path d="M 10 -62 C 42 -60 60 -26 42 4 C 28 24 22 44 10 62 C -4 68 -24 58 -24 36 C -24 14 -44 -2 -34 -30 C -26 -54 -8 -64 10 -62 Z" fill="#7fc4e8" stroke="${C.blueUi}" stroke-width="4.5"/>
+  </g>`;
+  o += routeLine([[1555, 315], [1345, 345]], 1, { color: C.redUi, width: 12, dashed: '18 14', dot: false });
+  o += routeLine([[1555, 315], [1545, 455], [1445, 520], [1330, 455], [1345, 345]], 1, { color: C.accent, width: 12, dashed: '18 14', dot: false });
+  o += boatSvg(1450, 322, { rot: -8, s: 1.05 });
+  // 見出し2行
+  const T = (y, inner, size) => `<text x="64" y="${y}" font-size="${size}" font-weight="900" letter-spacing="0.02em" fill="${C.ink}" stroke="#fffaf0" stroke-width="26" stroke-linejoin="round" paint-order="stroke" dominant-baseline="middle">${inner}</text>`;
+  o += T(390, `<tspan fill="${C.accent}">「急がば回れ」</tspan>`, 164);
+  o += T(645, `もともと<tspan fill="${C.redUi}">何を</tspan>回る？`, 144);
+  // キャラクターと吹き出し
+  o += `<g transform="translate(1635 1075) scale(0.95)">${sister(0.3, { pose: 'point', eyes: 'wide', mouth: 'open', look: [-6, -8] })}</g>`;
+  o += g(bubble(190, 150, '？', { size: 100 }), { x: 1765, y: 270 });
+  // バッジ
+  o += g(badge('いいまわし図鑑', { fill: C.accent, size: 54, pad: 50 }), { x: 300, y: 950 });
+  document.getElementById('stage').innerHTML = o;
+  document.getElementById('cap').style.display = 'none';
+}
+</script>
+</body>
+</html>
