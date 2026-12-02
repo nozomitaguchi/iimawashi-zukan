@@ -1,4 +1,5 @@
 // いいまわし図鑑 第1話：「急がば回れ」は、もともと何を回ること？
+// 6歳のお子さまにもわかりやすく、親も「へえ！」と楽しめる絵本＋コード図解版
 // 1. かならず cue(k) / cueE(k) に合わせて絵を動かす。
 // 2. 大事な図解・文字・キャラは y 840 より上に置く（下は字幕エリア）。
 
@@ -23,7 +24,7 @@ function iconBiwa(cx, cy, t, s = 1) {
   </g>`;
 }
 
-// お城とお堀アイコン（クイズ3番用）
+// お城アイコン（クイズ3番用）
 function iconCastle(cx, cy, s = 1) {
   return `<g transform="translate(${cx} ${cy}) scale(${s})">
     <ellipse cx="0" cy="50" rx="88" ry="18" fill="#8cc8e6"/>
@@ -123,7 +124,7 @@ function biwaMap(t, { stormy = 0, boatProg = 1, walkProg = 1, showLabels = 1 } =
   out += `<g transform="translate(245 295)">
     <path d="M -115 58 L -38 -62 Q -28 -74 -16 -62 L 42 58 Z" fill="${mix('#679b6f', '#4b6b62', stormy)}"/>
     <path d="M -30 58 L 32 -44 Q 42 -54 52 -44 L 118 58 Z" fill="${mix('#4e825a', '#3d5852', stormy)}"/>
-    ${rubyText(0, 92, '比叡山', 'ひえいざん', { size: 32, rubySize: 18, fill: C.ink })}
+    ${rubyText(0, 92, '比叡山', 'ひえいざん', { size: 32, rubySize: 20, fill: C.ink })}
   </g>`;
   // 瀬田の長橋（南）
   out += `<g transform="translate(605 718)">
@@ -131,23 +132,23 @@ function biwaMap(t, { stormy = 0, boatProg = 1, walkProg = 1, showLabels = 1 } =
     <line x1="-54" y1="12" x2="-54" y2="26" stroke="#6e471b" stroke-width="6"/>
     <line x1="0" y1="12" x2="0" y2="26" stroke="#6e471b" stroke-width="6"/>
     <line x1="54" y1="12" x2="54" y2="26" stroke="#6e471b" stroke-width="6"/>
-    <rect x="-112" y="34" width="224" height="58" rx="16" fill="rgba(255,250,240,0.92)"/>
-    ${rubyText(0, 72, '瀬田の長橋', 'せたのながはし', { size: 28, rubySize: 16, fill: C.accent })}
+    <rect x="-126" y="32" width="252" height="62" rx="16" fill="rgba(255,250,240,0.94)"/>
+    ${rubyText(0, 72, '瀬田の長橋', 'せたのながはし', { size: 28, rubySize: 18, fill: C.accent })}
   </g>`;
   // 2つのルート線
   if (boatProg > 0) out += routeLine(ROUTE_BOAT, boatProg, { color: C.redUi, width: 10, dashed: '16 14', dot: false });
   if (walkProg > 0) out += routeLine(ROUTE_WALK, walkProg, { color: C.accent, width: 10, dashed: '16 14', dot: false });
   // 各地点ピン
   if (showLabels > 0) {
-    const pin = (x, y, name, ruby, sub, col, align = 'middle', ox = 0, oy = -36) =>
+    const pin = (x, y, name, ruby, sub, col, ox = 0, oy = -36) =>
       `<g opacity="${showLabels}">
         <circle cx="${x}" cy="${y}" r="14" fill="#fff" stroke="${col}" stroke-width="6"/>
-        ${rubyText(x + ox, y + oy, name, ruby, { size: 32, rubySize: 18, fill: C.ink })}
-        ${sub ? text(x + ox, y + oy + 32, sub, { size: 22, w: 700, fill: col }) : ''}
+        ${rubyText(x + ox, y + oy, name, ruby, { size: 32, rubySize: 20, fill: C.ink })}
+        ${sub ? text(x + ox, y + oy + 34, sub, { size: 22, w: 700, fill: col }) : ''}
       </g>`;
-    out += pin(925, 465, '草津', 'くさつ', 'スタート', C.ink, 'middle', 76, -12);
-    out += pin(815, 455, '矢橋', 'やばせ', '船のりば', C.redUi, 'middle', 20, -68);
-    out += pin(470, 505, '大津', 'おおつ', 'ゴール', C.blueUi, 'middle', -100, -10);
+    out += pin(925, 465, '草津', 'くさつ', 'スタート', C.ink, 78, -12);
+    out += pin(815, 455, '矢橋', 'やばせ', 'ふねのりば', C.redUi, 20, -68);
+    out += pin(470, 505, '大津', 'おおつ', 'ゴール', C.blueUi, -100, -10);
   }
   // 晴れアイコン or 比叡おろし風ライン
   if (stormy < 0.5) {
@@ -169,7 +170,7 @@ function biwaMap(t, { stormy = 0, boatProg = 1, walkProg = 1, showLabels = 1 } =
         <path d="M -95 0 L 45 0 C 74 0 74 -34 48 -34 C 30 -34 24 -18 36 -10" fill="none" stroke="#fff" stroke-width="9" stroke-linecap="round"/>
       </g>`;
     }
-    out += g(badge('比叡おろし！', { fill: C.blueUi, size: 30, pad: 24 }), { x: 425, y: 235, o: stormy });
+    out += g(badge('ひえいおろし！', { fill: C.blueUi, size: 30, pad: 24 }), { x: 435, y: 235, o: stormy });
   }
   out += `</g></g>`;
   return out;
@@ -180,15 +181,16 @@ SCENES.push({
   id: 'hook',
   draw(t) {
     let out = `<rect width="1920" height="1080" fill="${C.paper}"/>` + topBadge();
-    out += pop(card(1320, 310, { stroke: C.accentSoft, sw: 6 }) +
-      g(badge('きょうのことわざ', { fill: C.gold, color: C.ink, size: 32, pad: 28 }), { x: 0, y: -110 }) +
-      rubyText(0, 12, '「急がば回れ」', 'いそがばまわれ', { size: 96, rubySize: 30, fill: C.accent }) +
-      text(0, 108, 'もともと「何を」回ることだったの？', { size: 42, w: 900, fill: C.redUi }),
+    out += pop(card(1340, 320, { stroke: C.accentSoft, sw: 6 }) +
+      g(badge('きょうの ことわざ', { fill: C.gold, color: C.ink, size: 32, pad: 28 }), { x: 0, y: -115 }) +
+      rubyText(0, 14, '「急がば回れ」', 'いそがばまわれ', { size: 96, rubySize: 34, fill: C.accent }) +
+      text(0, 112, 'もともと「なにを」まわる おはなし？', { size: 42, w: 900, fill: C.redUi }),
       t, cue(0), 960, 355);
-    out += kidShow('S', t, 360, 825, { s: 0.54, start: cue(1), n: 0, bubble: false });
-    out += talkBubble('S', 730, 665, 422, 650, 44);
+    // うさぎのみみが登場して質問！
+    out += kidShow('S', t, 360, 835, { s: 0.56, start: cue(1), n: 0, bubble: false });
+    out += talkBubble('S', 735, 665, 425, 665, 44);
     out += pop(g(bubble(130, 110, '？', { size: 70, tail: 'left', fill: C.goldSoft, color: C.redUi }), { r: Math.sin(t * 3) * 6 }),
-      t, cue(1) + 0.3, 1520, 295);
+      t, cue(1) + 0.3, 1530, 290);
     return out;
   },
 });
@@ -198,28 +200,28 @@ SCENES.push({
   id: 'guess',
   draw(t) {
     let out = `<rect width="1920" height="1080" fill="${C.paper}"/>` + topBadge();
-    out += pop(badge('3たくクイズ：もともと回っていたのは？', { fill: C.accent, size: 44, pad: 40 }), t, 0.2, 960, 160);
+    out += pop(badge('3たくクイズ：もともと まわっていたのは？', { fill: C.accent, size: 42, pad: 38 }), t, 0.2, 960, 160);
     const cur = curLine();
     const cards = [
-      ['1', '大きな山', 'ふじさん', iconFuji(0, -30, 1.0)],
-      ['2', '大きな湖', 'びわこ', iconBiwa(0, -30, t, 1.05)],
-      ['3', '大きなお城のほり', 'おしろのほり', iconCastle(0, -30, 0.96)],
+      ['1', 'おおきな やま', 'ふじさん', iconFuji(0, -34, 1.0)],
+      ['2', 'おおきな みずうみ', 'びわこ', iconBiwa(0, -34, t, 1.05)],
+      ['3', 'おおきな おしろ', 'おしろの まわり', iconCastle(0, -34, 0.96)],
     ];
     cards.forEach(([num, label, sub, ic], i) => {
       const active = cur === i + 1;
       const cx = 390 + i * 570, cy = 475;
-      const inner = card(490, 410, { fill: active ? '#fffdf5' : '#fff', stroke: active ? C.redUi : C.line, sw: active ? 9 : 4 }) +
-        `<circle cx="-185" cy="-145" r="38" fill="${active ? C.redUi : C.accent}"/>` +
-        text(-185, -143, num, { size: 44, w: 900, fill: '#fff' }) +
+      const inner = card(500, 415, { fill: active ? '#fffdf5' : '#fff', stroke: active ? C.redUi : C.line, sw: active ? 9 : 4 }) +
+        `<circle cx="-188" cy="-148" r="38" fill="${active ? C.redUi : C.accent}"/>` +
+        text(-188, -146, num, { size: 44, w: 900, fill: '#fff' }) +
         ic +
-        text(0, 105, label, { size: 44, w: 900, fill: C.ink }) +
-        text(0, 156, sub, { size: 28, w: 700, fill: C.muted });
+        text(0, 102, label, { size: 42, w: 900, fill: C.ink }) +
+        text(0, 156, sub, { size: 30, w: 700, fill: C.muted });
       out += pop(inner, t, cue(i + 1) - 0.15, cx, cy);
     });
     const cd = prog(t, cueE(3), 3.4);
     if (cd > 0 && cd < 1) {
       out += countdownBar(960, 750, 960, 24, 1 - cd, { color: C.gold });
-      out += text(960, 792, 'どれかな？ かんがえてみよう！', { size: 30, w: 700, fill: C.muted });
+      out += text(960, 794, 'どれかな？ いっしょに かんがえてみよう！', { size: 32, w: 700, fill: C.muted });
     }
     return out;
   },
@@ -234,24 +236,24 @@ SCENES.push({
     const wProg = eo(prog(t, cue(3), 2.2));
     out += biwaMap(t, { stormy: 0, boatProg: bProg, walkProg: wProg, showLabels: prog(t, cue(0), 0.6) });
 
-    // 右側：2ルートの比較カード
-    out += pop(badge('むかしの琵琶湖（滋賀県）', { fill: C.blueUi, size: 36, pad: 30 }), t, cue(0), 1500, 210);
+    // 右側：2ルートの比較カード（6歳にも親にもわかりやすい表記）
+    out += pop(badge('むかしの びわこ（しがけん）', { fill: C.blueUi, size: 34, pad: 28 }), t, cue(0), 1500, 210);
     out += pop(compareCard(650, 248, {
-      tag: '近道：矢橋の渡し船', tagColor: C.redUi, title: '湖をまっすぐ 約5km', sub: '船で横切る短いルート', border: C.redSoft,
+      tag: 'ちかみち：やばせの ふね', tagColor: C.redUi, title: 'みずうみを まっすぐ！', sub: 'やく5キロ・ふねで わたる みち', border: C.redSoft,
     }), t, cue(2), 1500, 412);
     out += pop(compareCard(650, 248, {
-      tag: '回り道：瀬田の長橋', tagColor: C.accent, title: '南をぐるっと 約10km', sub: '橋を歩いて渡るルート', border: C.accentSoft,
+      tag: 'まわりみち：せたの ながはし', tagColor: C.accent, title: 'はしを ぐるっと あるく！', sub: 'やく10キロ・ながいけど あんぜん', border: C.accentSoft,
     }), t, cue(3), 1500, 692);
     return out;
   },
 });
 
-// ---------- 4. じっけん① 晴れ・無風 ----------
+// ---------- 4. きょうそう① はれの日 ----------
 SCENES.push({
   id: 'sim_calm',
   draw(t) {
     let out = `<rect width="1920" height="1080" fill="${C.paper}"/>` + topBadge();
-    const race = prog(t, cue(1), 3.6);
+    const race = prog(t, cue(1), 3.4);
     const bp = eo(clamp(race * 1.15));
     const wp = clamp(race * 0.56);
     out += biwaMap(t, { stormy: 0, boatProg: 1, walkProg: 1, showLabels: 1 });
@@ -261,30 +263,30 @@ SCENES.push({
     const wPos = pathPos(ROUTE_WALK, wp);
     out += boatSvg(bPos.x, bPos.y - 10, { rot: Math.sin(t * 3) * 3, s: 0.92 });
     out += travelerSvg(wPos.x, wPos.y - 8, t, { dir: wPos.dir, walking: race > 0 && race < 1, s: 0.95 });
-    // 船がゴール旗
-    if (bp > 0.95) out += goalFlag(465, 470, '船がゴール！', C.redUi, prog(t, cue(1) + 3.0, 0.5));
+    if (bp > 0.95) out += goalFlag(465, 470, 'ふねが ゴール！', C.redUi, prog(t, cue(1) + 2.9, 0.5));
 
     // 右パネル
-    out += pop(badge('じっけん① 晴れ・風おだやか', { fill: C.gold, color: C.ink, size: 34, pad: 28 }), t, 0.2, 1500, 195);
+    out += pop(badge('きょうそう① はれ・かぜ やさしい', { fill: C.gold, color: C.ink, size: 32, pad: 26 }), t, 0.2, 1500, 195);
     out += pop(card(650, 220, { stroke: C.redSoft, sw: 6 }) +
-      text(0, -56, 'おだやかな日は…', { size: 34, w: 700, fill: C.muted }) +
-      text(0, 8, '船が スイスイ先着！', { size: 48, w: 900, fill: C.redUi }) +
-      text(0, 68, '距離が半分だから 圧倒的に早い', { size: 28, w: 700, fill: C.ink }),
+      text(0, -56, 'おだやかな ひは…', { size: 34, w: 700, fill: C.muted }) +
+      text(0, 8, 'ふねが スイスイ ゴール！', { size: 44, w: 900, fill: C.redUi }) +
+      text(0, 68, 'まっすぐだから とっても はやい', { size: 30, w: 700, fill: C.ink }),
       t, cue(1) + 0.8, 1500, 365);
-    out += kidShow('B', t, 1715, 825, { s: 0.52, start: cue(1) + 0.3, n: 0, bubble: false });
-    out += talkBubble('B', 1390, 675, 1660, 685, 38);
+    // しばいぬのまめが登場！
+    out += kidShow('B', t, 1710, 835, { s: 0.56, start: cue(1) + 0.3, n: 0, bubble: false });
+    out += talkBubble('B', 1375, 675, 1655, 685, 38);
     return out;
   },
 });
 
-// ---------- 5. じっけん② 比叡おろし！ ----------
+// ---------- 5. きょうそう② ひえいおろし！ ----------
 SCENES.push({
   id: 'sim_wind',
   draw(t) {
     let out = `<rect width="1920" height="1080" fill="${C.paper}"/>` + topBadge();
-    const storm = eio(prog(t, cue(0) + 0.5, 1.4));
-    const boatMove = prog(t, cue(1), 2.2);
-    const walkMove = prog(t, cue(1), 6.2);
+    const storm = eio(prog(t, cue(0) + 0.4, 1.4));
+    const boatMove = prog(t, cue(1), 2.1);
+    const walkMove = prog(t, cue(1), 6.0);
     out += biwaMap(t, { stormy: storm, boatProg: 1, walkProg: 1, showLabels: 1 });
 
     // 渡し船：途中で強風に阻まれて足止め＆ぐらぐら揺れる
@@ -293,53 +295,58 @@ SCENES.push({
     const shake = storm * Math.sin(t * 14) * 18;
     const bobY = storm * Math.sin(t * 10) * 8;
     out += boatSvg(bPos.x, bPos.y - 10 + bobY, { rot: shake, s: 0.92 });
-    if (boatMove > 0.75) {
-      out += pop(badge('欠航・おくれ！', { fill: C.redUi, size: 24, pad: 18 }), t, cue(1) + 1.6, 742, 348);
+    if (boatMove > 0.72) {
+      out += pop(badge('すすまないよ〜！', { fill: C.redUi, size: 24, pad: 18 }), t, cue(1) + 1.5, 742, 348);
     }
 
     // 旅人：橋をトコトコ止まらず進んで大津へゴール！
     const wPos = pathPos(ROUTE_WALK, eo(walkMove));
     out += travelerSvg(wPos.x, wPos.y - 8, t, { dir: wPos.dir, walking: walkMove > 0 && walkMove < 0.99, s: 0.95 });
-    if (walkMove > 0.92) out += goalFlag(435, 470, '回り道がゴール！', C.accent, prog(t, cue(2) + 1.2, 0.5));
+    if (walkMove > 0.92) out += goalFlag(425, 465, 'はしが ゴール！', C.accent, prog(t, cue(2) + 1.2, 0.5));
 
     // 右パネル
-    out += pop(badge('じっけん② 比叡おろしが吹いた日', { fill: C.blueUi, size: 32, pad: 26 }), t, 0.2, 1500, 195);
+    out += pop(badge('きょうそう② つよいかぜの ひ', { fill: C.blueUi, size: 32, pad: 26 }), t, 0.2, 1500, 195);
     out += pop(card(650, 224, { stroke: C.accentSoft, sw: 6 }) +
-      text(0, -60, '急な強風で 船がストップ！', { size: 34, w: 900, fill: C.redUi }) +
-      text(0, 6, '橋を歩く旅人が 逆転ゴール', { size: 40, w: 900, fill: C.accent }) +
-      text(0, 70, '止まらない道が、けっきょく早い', { size: 28, w: 700, fill: C.ink }),
+      text(0, -60, 'つよい かぜで ふねが ストップ！', { size: 34, w: 900, fill: C.redUi }) +
+      text(0, 6, 'はしを あるく ひとが ぎゃくてん！', { size: 38, w: 900, fill: C.accent }) +
+      text(0, 70, 'とまらない みちが、けっきょく はやい', { size: 28, w: 700, fill: C.ink }),
       t, cue(2), 1500, 365);
-    out += kidShow('S', t, 1715, 825, { s: 0.50, start: cue(2) + 0.2, n: 0, bubble: false });
-    out += talkBubble('S', 1405, 650, 1660, 650, 38);
+    // うさぎのみみが登場！
+    out += kidShow('S', t, 1715, 835, { s: 0.54, start: cue(2) + 0.2, n: 0, bubble: false });
+    out += talkBubble('S', 1390, 650, 1660, 660, 38);
     return out;
   },
 });
 
-// ---------- 6. 語源の歌とゲージ比較 ----------
+// ---------- 6. むかしの歌とくらべゲージ（親も「へえ」＆はかせ登場） ----------
 SCENES.push({
   id: 'origin',
   draw(t) {
     let out = `<rect width="1920" height="1080" fill="${C.paper}"/>` + topBadge();
-    out += pop(badge('ことばのルーツ（室町時代）', { fill: C.ochre, size: 40, pad: 36 }), t, 0.2, 960, 155);
+    out += pop(badge('ことばの ひみつ（むろまちじだい・やく500ねんまえ）', { fill: C.ochre, size: 34, pad: 32 }), t, 0.2, 960, 155);
 
-    // 左：和紙風カードに宗長の歌（ふりがな付き）
-    const poem = card(830, 520, { fill: '#fdf6e4', stroke: C.ochreSoft, sw: 8 }) +
-      g(badge('連歌師・宗長（そうちょう）の歌', { fill: C.ochre, size: 28, pad: 24 }), { x: 0, y: -195 }) +
-      rubyText(0, -78, 'もののふの　矢橋の船は　速けれど', 'もののふの　やばせのふねは　はやけれど', { size: 42, rubySize: 20, fill: C.ink }) +
-      rubyText(0, 48, '急がば回れ　瀬田の長橋', 'いそがばまわれ　せたのながはし', { size: 52, rubySize: 22, fill: C.accent }) +
-      text(0, 168, '「速い船より、急ぐときこそ橋を回ろう」', { size: 30, w: 700, fill: C.muted });
-    out += pop(poem, t, cue(0), 530, 510);
+    // 左：和紙風カードに宗長の歌（大きなふりがな＋やさしい訳）
+    const poem = card(830, 500, { fill: '#fdf6e4', stroke: C.ochreSoft, sw: 8 }) +
+      g(badge('うたを よんだ 宗長（そうちょう）さん', { fill: C.ochre, size: 26, pad: 22 }), { x: 0, y: -188 }) +
+      rubyText(0, -66, 'もののふの　矢橋の船は　速けれど', 'もののふの　やばせのふねは　はやけれど', { size: 42, rubySize: 20, fill: C.ink }) +
+      rubyText(0, 62, '急がば回れ　瀬田の長橋', 'いそがばまわれ　せたのながはし', { size: 52, rubySize: 22, fill: C.accent }) +
+      text(0, 172, '「はやい ふねより、あんぜんな はしを まわろう」', { size: 30, w: 700, fill: C.muted });
+    out += pop(poem, t, cue(0), 525, 485);
 
-    // 右：近道 vs 回り道 ゲージ比較
-    const gProg = eo(prog(t, cue(2), 1.6));
-    const rightCard = card(760, 520, { stroke: C.accentSoft, sw: 6 }) +
-      text(0, -195, '近道 vs 回り道 くらべてみると', { size: 36, w: 900, fill: C.ink }) +
-      gaugeCompare(-320, -110, 640, [
-        { label: '近道（渡し船）：晴れの速さ', value: 0.95, color: C.gold, note: 'とても速い' },
-        { label: '近道（渡し船）：止まるリスク', value: 0.85, color: C.redUi, note: '強風で欠航' },
-        { label: '回り道（長橋）：確実さ', value: 0.96, color: C.accent, note: 'いつでも着く！' },
-      ], gProg, { rowH: 108, barH: 26 });
-    out += pop(rightCard, t, cue(2) - 0.2, 1410, 510);
+    // 右：ちかみち vs まわりみち ゲージ比較（少し上に寄せて、下にふくろうのはかせが立つ余白を確保）
+    const gProg = eo(prog(t, cue(3), 1.6));
+    const rightCard = card(760, 415, { stroke: C.accentSoft, sw: 6 }) +
+      text(0, -158, 'ちかみち と まわりみち くらべてみよう', { size: 34, w: 900, fill: C.ink }) +
+      gaugeCompare(-325, -88, 650, [
+        { label: 'ふね：はれの はやさ', value: 0.95, color: C.gold, note: 'とても はやい' },
+        { label: 'ふね：かぜで とまる', value: 0.85, color: C.redUi, note: 'あぶない！' },
+        { label: 'はし：あんぜんさ', value: 0.96, color: C.accent, note: 'かならず つく！' },
+      ], gProg, { rowH: 92, barH: 24 });
+    out += pop(rightCard, t, cue(2) - 0.1, 1410, 440);
+
+    // ふくろうのはかせ登場！
+    out += kidShow('K', t, 1730, 845, { s: 0.62, start: cue(1) + 0.8, n: 0, bubble: false });
+    out += talkBubble('K', 1350, 745, 1665, 728, 38);
     return out;
   },
 });
@@ -351,43 +358,46 @@ SCENES.push({
     let out = `<rect width="1920" height="1080" fill="${C.paper}"/>` + topBadge();
     const aO = 1 - prog(t, cue(1) - 0.5, 0.45);
     if (aO > 0) {
-      let a = pop(card(1260, 180) +
-        `<circle cx="-540" cy="0" r="52" fill="${C.accent}"/>` +
-        text(-540, 3, '2', { size: 58, w: 900, fill: '#fff' }) +
-        iconBiwa(-390, 0, t, 0.72) +
-        text(-295, 2, '大きな湖（琵琶湖）', { size: 64, w: 900, anchor: 'start' }),
+      let a = pop(card(1280, 185) +
+        `<circle cx="-548" cy="0" r="52" fill="${C.accent}"/>` +
+        text(-548, 3, '2', { size: 58, w: 900, fill: '#fff' }) +
+        iconBiwa(-395, 0, t, 0.72) +
+        text(-295, 2, 'おおきな みずうみ（びわこ）', { size: 58, w: 900, anchor: 'start' }),
         t, 0.2, 960, 360);
-      const ring = prog(t, 0.8, 0.5);
+      const ring = prog(t, 0.7, 0.5);
       a += g(`<circle r="66" fill="none" stroke="${C.redUi}" stroke-width="10"/>` +
         text(0, -125, 'せいかい！', { size: 54, w: 900, fill: C.redUi }),
-        { x: 420, y: 360, o: ring, s: Math.max(back(ring), 0.001) });
-      a += chipsRow([['琵琶湖をぐるっと回る', C.blueUi], ['あぶない近道より確実さ', C.accent], ['あわてないほうが早い', C.gold]], t, 960, 620, { start: 1.5, step: 0.55 });
+        { x: 412, y: 360, o: ring, s: Math.max(back(ring), 0.001) });
+      a += chipsRow([['びわこを ぐるっと まわる', C.blueUi], ['あんぜんな みちが はやい', C.accent], ['あわてないのが コツ', C.gold]], t, 960, 620, { start: 1.4, step: 0.55 });
       out += g(a, { o: aO });
     }
     const bO = prog(t, cue(1) - 0.25, 0.45);
     if (bO > 0) {
-      let b = pop(badge('きょうのチャレンジ！', { fill: C.gold, color: C.ink, size: 46, pad: 40 }), t, cue(1), 960, 165);
-      // チャレンジカード1：靴ひも
-      const shoeIc = `<g transform="translate(0 -50)">
+      let b = pop(badge('きょうの チャレンジ！', { fill: C.gold, color: C.ink, size: 46, pad: 40 }), t, cue(1), 960, 165);
+      // チャレンジカード1：くつをはきなおす
+      const shoeIc = `<g transform="translate(0 -54)">
         <path d="M -78 24 Q -68 -18 -20 -14 L 58 4 Q 82 14 78 34 L -78 34 Z" fill="${C.blueUi}"/>
         <path d="M -20 -14 Q -42 -42 -14 -40 Q 2 -38 -4 -14 Q 18 -42 36 -32 Q 46 -22 10 -6" fill="none" stroke="${C.gold}" stroke-width="8" stroke-linecap="round"/>
       </g>`;
       b += pop(card(640, 330, { stroke: C.blueSoft, sw: 6 }) + shoeIc +
-        text(0, 44, '① ほどけた靴ひもを結び直す', { size: 38, w: 900, fill: C.ink }) +
-        text(0, 102, '転んでケガするより、結局はやい！', { size: 28, w: 700, fill: C.muted }),
+        text(0, 44, '① くつを きちんと はきなおす', { size: 36, w: 900, fill: C.ink }) +
+        text(0, 102, 'あわてて ころぶより はやいよ！', { size: 28, w: 700, fill: C.muted }),
         t, cue(2), 590, 425);
-      // チャレンジカード2：テストの見直し
-      const testIc = `<g transform="translate(0 -50)">
-        <rect x="-48" y="-44" width="96" height="92" rx="12" fill="#fff" stroke="${C.accent}" stroke-width="6"/>
-        <path d="M -26 -14 H 26 M -26 6 H 26 M -26 26 H 8" stroke="${C.muted}" stroke-width="6" stroke-linecap="round"/>
-        <circle cx="30" cy="24" r="24" fill="none" stroke="${C.redUi}" stroke-width="7"/>
+      // チャレンジカード2：おでかけのじゅんび（かわいいリュック）
+      const bagIc = `<g transform="translate(0 -52)">
+        <path d="M -22 -44 Q 0 -64 22 -44" fill="none" stroke="${C.ochre}" stroke-width="9" stroke-linecap="round"/>
+        <rect x="-48" y="-36" width="96" height="84" rx="26" fill="${C.accent}" stroke="#4a3529" stroke-width="5"/>
+        <rect x="-32" y="2" width="64" height="34" rx="12" fill="${C.goldSoft}" stroke="#4a3529" stroke-width="4"/>
+        <line x1="-22" y1="14" x2="22" y2="14" stroke="${C.ochre}" stroke-width="5" stroke-linecap="round"/>
+        <circle cx="0" cy="-16" r="10" fill="${C.gold}"/>
       </g>`;
-      b += pop(card(640, 330, { stroke: C.accentSoft, sw: 6 }) + testIc +
-        text(0, 44, '② テストの見直しをする', { size: 38, w: 900, fill: C.ink }) +
-        text(0, 102, 'うっかりミスを防いで しっかり得点！', { size: 28, w: 700, fill: C.muted }),
+      b += pop(card(640, 330, { stroke: C.accentSoft, sw: 6 }) + bagIc +
+        text(0, 44, '② おでかけの じゅんびを おちついて', { size: 34, w: 900, fill: C.ink }) +
+        text(0, 102, 'わすれものを ふせいで スムーズ！', { size: 28, w: 700, fill: C.muted }),
         t, cue(2) + 1.2, 1310, 425);
-      b += kidShow('B', t, 1720, 830, { s: 0.50, start: cue(2) + 0.4, n: 0, bubble: false });
-      b += talkBubble('B', 1320, 705, 1665, 695, 40);
+      // しばいぬのまめが登場！
+      b += kidShow('B', t, 1715, 835, { s: 0.55, start: cue(2) + 0.4, n: 0, bubble: false });
+      b += talkBubble('B', 1315, 710, 1660, 700, 38);
       out += g(b, { o: bO });
     }
     return out;
@@ -400,16 +410,19 @@ SCENES.push({
   draw(t) {
     const D = sceneDur(NOW.i);
     let out = `<rect width="1920" height="1080" fill="${C.accent}"/>`;
-    out += pop(text(0, 0, 'いいまわし図鑑', { size: 120, w: 900, fill: '#fff' }), t, 0.3, 960, 355);
-    out += g(badge(EPISODE_NO + ' ｜ 急がば回れ', { fill: C.gold, color: C.ink, size: 34, pad: 32 }), { x: 960, y: 458, o: prog(t, 0.7, 0.4) });
-    out += g(text(0, 0, '知ってるつもりの ことばを、目で見て くわしく。', { size: 44, w: 700, fill: '#e8f5ef' }), { x: 960, y: 550, o: prog(t, 0.9, 0.5) });
-    out += g(text(0, 0, '参考資料・出典は 概要欄にまとめています', { size: 34, w: 700, fill: '#cce7dc' }), { x: 960, y: 685, o: prog(t, 1.6, 0.5) });
+    out += pop(
+      text(320, -82, 'ず か ん', { size: 30, w: 900, fill: '#cce7dc', ls: 0.16 }) +
+      text(0, 0, 'いいまわし図鑑', { size: 118, w: 900, fill: '#fff' }),
+      t, 0.3, 960, 355);
+    out += g(badge(EPISODE_NO + ' ｜ いそがばまわれ', { fill: C.gold, color: C.ink, size: 34, pad: 32 }), { x: 960, y: 458, o: prog(t, 0.7, 0.4) });
+    out += g(text(0, 0, 'ことばの ふしぎ、いっしょに のぞこう！', { size: 44, w: 700, fill: '#e8f5ef' }), { x: 960, y: 552, o: prog(t, 0.9, 0.5) });
+    out += g(text(0, 0, 'さんこうしりょう・しゅってんは がいようらんに まとめています', { size: 30, w: 700, fill: '#cce7dc' }), { x: 960, y: 685, o: prog(t, 1.6, 0.5) });
     const [kL, kR] = END_SWAP ? ['B', 'S'] : ['S', 'B'];
-    out += kidShow(kL, t, 150, 1060, { s: 0.52, start: 0.8, n: 0, bubble: false });
-    out += kidShow(kR, t, 310, 1060, { s: 0.52, start: 1.0, n: 1, bubble: false });
-    out += pop(chameleon(NOW.t, { holdLens: true }), t, 1.2, 1660, 1040, { s: 0.7 });
-    const headTop = w => 1060 - KID_HEAD[w][0] * 0.52, face = w => 1060 - KID_HEAD[w][2] * 0.52;
-    out += talkBubble(kL, 185, headTop(kL) - 140, 165, headTop(kL) - 12) + talkBubble(kR, 575, face(kR), 372, face(kR));
+    out += kidShow(kL, t, 175, 1060, { s: 0.56, start: 0.8, n: 0, bubble: false });
+    out += kidShow(kR, t, 365, 1060, { s: 0.56, start: 1.0, n: 1, bubble: false });
+    out += pop(owl(NOW.t, { holdBook: true }), t, 1.2, 1650, 1045, { s: 0.78 });
+    const headTop = w => 1060 - KID_HEAD[w][0] * 0.56, face = w => 1060 - KID_HEAD[w][2] * 0.56;
+    out += talkBubble(kL, 210, headTop(kL) - 110, 185, headTop(kL) - 8) + talkBubble(kR, 635, face(kR), 430, face(kR));
     out += `<rect width="1920" height="1080" fill="#000" opacity="${prog(t, D - 1.0, 1.0)}"/>`;
     return out;
   },

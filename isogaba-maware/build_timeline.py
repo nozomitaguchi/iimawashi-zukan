@@ -22,22 +22,22 @@ def dur(f, text=''):
 def wrap(s, n=27):
     if len(s) <= n:
         return s
-    cs = [i for i, ch in enumerate(s) if ch == '、']
+    cs = [i for i, ch in enumerate(s) if ch in '、！ ']
     if not cs:
         return s
     i = min(cs, key=lambda i: abs(i - len(s) / 2))
-    return s[:i + 1] + '\n' + s[i + 1:]
+    return s[:i + 1].rstrip() + '\n' + s[i + 1:].lstrip()
 
 
-BUB = 1.6  # 吹き出しを出しておく秒数（声はなし）
+BUB = 1.7  # 吹き出しを出しておく秒数（声はなし）
 SCN = [
     ('opening',  dict(fixed=4.5)),
     ('hook',     dict(lead=0.7, rows=[('N', 0, 0), ('N', 1, 0.55), ('S', 'なにを まわるの？', 0.3), ('N', 2, 0.25)], tail=1.2)),
-    ('guess',    dict(lead=0.5, rows=[('N', 3, 0), ('N', 4, 0.5), ('N', 5, 0.45), ('N', 6, 0.45), ('N', 7, 3.6)], tail=0.6)),
+    ('guess',    dict(lead=0.6, rows=[('N', 3, 0), ('N', 4, 0.5), ('N', 5, 0.45), ('N', 6, 0.45), ('N', 7, 3.6)], tail=0.6)),
     ('map',      dict(lead=0.5, rows=[('N', 8, 0), ('N', 9, 0.5), ('N', 10, 0.55), ('N', 11, 0.55)], tail=1.1)),
-    ('sim_calm', dict(lead=0.5, rows=[('N', 12, 0), ('N', 13, 0.5), ('B', 'ふねが ぜんぜん はやい！', 0.3), ('N', 14, 0.3)], tail=0.9)),
-    ('sim_wind', dict(lead=0.5, rows=[('N', 15, 0), ('N', 16, 0.55), ('N', 17, 0.55), ('S', 'まわりみちが さきだ！', 0.3)], tail=1.1)),
-    ('origin',   dict(lead=0.5, rows=[('N', 18, 0), ('N', 19, 0.5), ('N', 20, 0.6)], tail=1.2)),
+    ('sim_calm', dict(lead=0.5, rows=[('N', 12, 0), ('N', 13, 0.5), ('B', 'ふねのほうが はやいよ！', 0.3), ('N', 14, 0.3)], tail=0.9)),
+    ('sim_wind', dict(lead=0.5, rows=[('N', 15, 0), ('N', 16, 0.55), ('N', 17, 0.55), ('S', 'まわりみちが かった！', 0.3)], tail=1.1)),
+    ('origin',   dict(lead=0.5, rows=[('N', 18, 0), ('N', 19, 0.5), ('K', 'あんぜんが いちばんじゃ', 0.35), ('N', 20, 0.3)], tail=1.2)),
     ('answer',   dict(lead=0.5, rows=[('N', 21, 0), ('N', 22, 1.0), ('N', 23, 0.55), ('B', 'あわてないほうが はやいね！', 0.25), ('N', 24, 0.3)], tail=1.2)),
     ('end',      dict(lead=2.0, rows=[('S', 'またね！', 0), ('B', 'またねー！', -0.7)], tail=2.8)),
 ]

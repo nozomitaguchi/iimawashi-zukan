@@ -26,19 +26,21 @@
 // 各動画に合わせて drawThumb() を書きかえて brand/thumb.jpg (1280x720) を撮る
 function drawThumb() {
   let o = DEFS;
-  // 背景（左：誤解・疑問の淡い暖色、右：図解・発見の淡い藍色）
+  // 背景（左：あたたかい紙色、右：図解・発見のアクセント色）
   o += `<rect width="1920" height="1080" fill="${C.paper}"/>`;
   o += `<polygon points="1140,0 1920,0 1920,1080 880,1080" fill="${C.accentSoft}"/>`;
   o += `<line x1="1140" y1="0" x2="880" y2="1080" stroke="${C.paper}" stroke-width="14"/>`;
   // 右側にその回を象徴する図解モチーフを置く（例：ループ矢印）
-  o += loopArrow(1340, 440, 230, 175, { color: C.accent, width: 16, o: 0.35 });
-  // 大きな見出し（2行）
+  o += loopArrow(1340, 410, 220, 165, { color: C.accent, width: 16, o: 0.35 });
+  // 大きな見出し（ふりがな＋2行）
   const T = (y, inner, size) => `<text x="76" y="${y}" font-size="${size}" font-weight="900" letter-spacing="0.02em" fill="${C.ink}" stroke="#fffaf0" stroke-width="26" stroke-linejoin="round" paint-order="stroke" dominant-baseline="middle">${inner}</text>`;
-  o += T(390, `<tspan fill="${C.redUi}">「急がば回れ」</tspan>`, 168);
-  o += T(640, `どうして <tspan fill="${C.accent}">遠回り</tspan>？`, 164);
-  // キャラクターと吹き出し
-  o += `<g transform="translate(1600 1075) scale(0.96)">${sister(0.3, { pose: 'point', eyes: 'wide', mouth: 'open', look: [4, -10] })}</g>`;
-  o += g(bubble(190, 150, '？', { size: 100 }), { x: 1750, y: 280 });
+  o += `<text x="175" y="255" font-size="52" font-weight="900" letter-spacing="0.16em" fill="${C.redUi}">いそがばまわれ</text>`;
+  o += T(395, `<tspan fill="${C.redUi}">「急がば回れ」</tspan>`, 164);
+  o += T(645, `どうして <tspan fill="${C.accent}">とおまわり</tspan>？`, 136);
+  // 新キャラクター（うさぎのみみ＆しばいぬのまめ）と吹き出し
+  o += `<g transform="translate(1375 1085) scale(0.90)">${shiba(0.5, { pose: 'cheer', eyes: 'smile', mouth: 'open' })}</g>`;
+  o += `<g transform="translate(1690 1085) scale(0.98)">${rabbit(0.3, { pose: 'point', eyes: 'wide', mouth: 'open', look: [-6, -8] })}</g>`;
+  o += g(bubble(190, 150, '？', { size: 100 }), { x: 1755, y: 245 });
   // チャンネルバッジ
   o += g(badge('いいまわし図鑑', { fill: C.accent, size: 54, pad: 50 }), { x: 300, y: 950 });
   document.getElementById('stage').innerHTML = o;

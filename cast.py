@@ -2,7 +2,7 @@
   python3 cast.py <slug> [吹き出しの数（おわりの場面をのぞく。ふつう3）]
 
 - 正解の番号：いままでの動画で多い番号・直前の動画と同じ番号は出にくくして、ランダムに選ぶ。
-- 吹き出し：おねえちゃん（S）と おとうと（B）が同じくらい（差は1まで）、カメレオン（K）は0〜1回。だれが先かもランダム。
+- 吹き出し：うさぎのみみ（S）と しばいぬのまめ（B）が同じくらい（差は1まで）、ふくろうのはかせ（K）は0〜1回。だれが先かもランダム。
   おわりの場面の「またね」2つ（S と B）はべつ。どちらの子が左に立つかは helpers.js の END_SWAP が決める。
 - slug から決まる乱数なので、同じ slug なら何度実行しても同じ結果になる。
 """
@@ -23,7 +23,7 @@ for s in order:
     L = json.loads(p.read_text())['lines']
     ans = None
     for l in L:
-        m = re.search(r'正解は\s*([1-3１-３①②③])', l['text']) if l['who'] == 'N' else None
+        m = re.search(r'(?:正解|せいかい)は\s*([1-3１-３①②③])', l['text']) if l['who'] == 'N' else None
         if m:
             ans = '123'['1１①2２②3３③'.index(m.group(1)) // 3]
     bub = ''.join(l['who'] for l in L if l['who'] in 'SBK')
@@ -41,7 +41,7 @@ other = 'B' if first == 'S' else 'S'
 seq = [first if i % 2 == 0 else other for i in range(rest)]
 if nk:
     seq.insert(rng.randrange(1, len(seq) + 1), 'K')
-names = {'S': 'おねえちゃん', 'B': 'おとうと', 'K': 'カメレオン'}
+names = {'S': 'うさぎのみみ', 'B': 'しばいぬのまめ', 'K': 'ふくろうのはかせ'}
 
 print('いままでの動画（正解の番号・吹き出しの順）：')
 if past:

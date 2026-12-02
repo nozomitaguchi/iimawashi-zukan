@@ -1,8 +1,12 @@
-"""ナレーション・BGM・効果音を timeline.js に合わせて混ぜて mix.wav を作る。"""
-import json, re, wave, pathlib
+"""ナレーション・BGM・絵本風効果音を timeline.js に合わせて混ぜて mix.wav を作る。"""
+import json, re, sys, wave, pathlib
 import numpy as np
 
 here = pathlib.Path(__file__).parent
+sys.path.insert(0, str(here.parent))
+import bgm
+import sfx as sfxlib
+
 TL = json.loads(re.sub(r'^window.TL = |;\s*$', '', open(here / 'timeline.js').read()))
 SR = 44100
 TOTAL = TL['total']
@@ -34,50 +38,29 @@ for sid, (st, s) in SC.items():
             speech[max(0, i - int(0.15 * SR)):j + int(0.25 * SR)] = 1
             continue
         y = readwav(f)
-        gain = 1.0
         i = int((st + l['start']) * SR)
         j = min(N, i + len(y))
-        voice[i:j] += gain * y[:j - i]
+        voice[i:j] += y[:j - i]
         a0 = max(0, i - int(0.15 * SR))
         speech[a0:j + int(0.25 * SR)] = 1
 
 
-# ---- BGM と効果音の道具 ----
-def note_hz(m):
-    return 440 * 2 ** ((m - 69) / 12)
-
-
-def pluck(f, dur, amp, bright=0.35):
-    t = np.arange(int(dur * SR)) / SR
-    env = np.exp(-t * 3.2) * np.minimum(1, t / 0.004)
-    y = (np.sin(2 * np.pi * f * t)
-         + bright * np.sin(2 * np.pi * 2 * f * t) * np.exp(-t * 6)
-         + 0.12 * np.sin(2 * np.pi * 3 * f * t) * np.exp(-t * 9))
-    return amp * env * y
-
-
 def add(buf, start, y):
-    i = int(start * SR)
+    i = int(round(start * SR))
     j = min(N, i + len(y))
-    if 0 <= i < N:
+    if 0 <= i < N and j > i:
         buf[i:j] += y[:j - i]
 
 
 mus = np.zeros(N)
-sfx = np.zeros(N)
+sfx_buf = np.zeros(N)
+amb_buf = np.zeros(N)  # 風・水・足音などの情景音（ナレーション中はやさしく下げる）
 IDENT = TL['scenes'][0]['dur']
 
 # BGM：動画ごとに変える（bgm.py の PRESETS から選ぶ。SEED でメロディが変わる）
-import sys
-sys.path.insert(0, str(here.parent))
-import bgm
 BGM_PRESET, BGM_SEED = 'marimba', 2548
-rng = np.random.default_rng(BGM_SEED)  # 効果音のノイズ用
+rng = np.random.default_rng(BGM_SEED)
 mus += bgm.render(BGM_PRESET, BGM_SEED, N, SR, IDENT, TOTAL)
-
-env = np.ones(N)
-# ナレーション中は BGM を下げる
-duck = 1 - 0.6 * speech
 
 
 def smooth(x, sec):
@@ -89,63 +72,22 @@ def smooth(x, sec):
     return (c[hi] - c[lo]) / np.maximum(hi - lo, 1)
 
 
-gainb = smooth(env * duck, 0.35)
+# ナレーション中は BGM と環境音をやさしく下げる
+gain_bgm = smooth(1.0 - 0.62 * speech, 0.35)
+gain_amb = smooth(1.0 - 0.40 * speech, 0.25)
 fade = np.ones(N)
 fl = int(3 * SR)
 end_i = int(TOTAL * SR)
 fade[end_i - fl:end_i] = np.linspace(1, 0, fl)
 fade[end_i:] = 0
-mus *= gainb * fade
+mus *= gain_bgm * fade
 
+# サウンドロゴ（いいまわし図鑑 オリジナル：絵本ひらき＋木琴＋すず）
+sfxlib.opening_logo(lambda t0, y: add(sfx_buf, t0, y), SR, rng)
 
-def chime(f=1568, amp=0.18):
-    y = pluck(f, 1.5, amp, 0.6)
-    z = pluck(f * 1.5, 1.2, amp * 0.5, 0.3)
-    y[:len(z)] += z
-    return y
-
-
-def tick():
-    return pluck(1200, 0.25, 0.16, 0.2)
-
-
-def popfx():
-    t = np.arange(int(0.12 * SR)) / SR
-    f = 500 + 2200 * t / 0.12
-    return 0.16 * np.sin(2 * np.pi * np.cumsum(f) / SR) * np.exp(-t * 25)
-
-
-def mallet(f, dur, amp):
-    t = np.arange(int(dur * SR)) / SR
-    env = np.exp(-t * 5.5) * np.minimum(1, t / 0.002)
-    return amp * env * (
-        np.sin(2 * np.pi * f * t)
-        + 0.5 * np.sin(2 * np.pi * 4 * f * t) * np.exp(-t * 30)
-        + 0.25 * np.sin(2 * np.pi * 2.01 * f * t)
-    )
-
-
-def swell(dur=2.5, amp=0.10):
-    y = np.zeros(int(dur * SR))
-    for m in (60, 64, 67, 71):
-        t = np.arange(len(y)) / SR
-        e = np.sin(np.pi * t / dur) ** 2
-        y += amp * 0.25 * e * np.sin(2 * np.pi * note_hz(m) * t)
-    return y
-
-
-# サウンドロゴ（い・い・ま・わ・し → 図鑑）
-for k, m in enumerate([67, 69, 72, 74, 76]):
-    add(sfx, 0.5 + 0.15 * k, mallet(note_hz(m), 0.6, 0.22))
-for m, a in [(48, 0.22), (60, 0.16), (72, 0.14), (76, 0.12), (79, 0.12), (84, 0.10)]:
-    add(sfx, 1.35, pluck(note_hz(m), 2.6, a, 0.5))
-add(sfx, 1.35, chime(2093, 0.12))
-add(sfx, 1.5, chime(2637, 0.09))
-add(sfx, 1.65, chime(3136, 0.07))
-
-# 場面の切りかえの軽い合図
+# 場面の切りかえ：絵本をめくるやさしい音
 for sid in list(SC)[2:]:
-    add(sfx, SC[sid][0] + 0.05, pluck(1046.5, 1.0, 0.07, 0.6))
+    add(sfx_buf, SC[sid][0] + 0.04, sfxlib.page_turn(0.14, SR, rng))
 
 
 def cue(sid, k, off=0.0):
@@ -159,53 +101,67 @@ def cueE(sid, k, off=0.0):
     return st + s['lines'][k]['end'] + off
 
 
-# ---- 場面ごとの効果音 ----
+# ---- 場面ごとの絵本風効果音（第1話：急がば回れ） ----
 if 'hook' in SC and len(SC['hook'][1]['lines']) >= 4:
-    add(sfx, cueE('hook', 3, 0.3), chime(1568, 0.14))
-    add(sfx, cueE('hook', 3, 0.45), chime(2093, 0.10))
+    add(sfx_buf, cue('hook', 0, 0.0), sfxlib.pop_soft(520, 0.18, SR))
+    add(sfx_buf, cueE('hook', 3, 0.2), sfxlib.sparkle(0.15, SR))
+
 if 'guess' in SC and len(SC['guess'][1]['lines']) >= 5:
+    add(sfx_buf, SC['guess'][0] + 0.15, sfxlib.quiz_start(0.20, SR))
     for k in range(1, 4):
-        add(sfx, cue('guess', k, -0.15), popfx())
+        add(sfx_buf, cue('guess', k, -0.15), sfxlib.pop_soft(520 + k * 55, 0.20, SR))
     for k in range(3):
-        add(sfx, cueE('guess', 3, 0.3 + k), tick())
-    add(sfx, cueE('guess', 3, 3.3), chime(1760, 0.12))
+        add(sfx_buf, cueE('guess', 3, 0.35 + k * 0.95), sfxlib.quiz_tick(k, 0.19, SR))
+    add(sfx_buf, cueE('guess', 3, 3.2), sfxlib.quiz_done(0.18, SR))
+
 if 'map' in SC:
-    add(sfx, cue('map', 2, 0.0), popfx())
-    add(sfx, cue('map', 3, 0.0), popfx())
+    add(sfx_buf, cue('map', 2, 0.0), sfxlib.pop_soft(560, 0.19, SR))
+    add(amb_buf, cue('map', 2, 0.15), sfxlib.water_ripple(2.2, 0.14, SR, rng))
+    add(sfx_buf, cue('map', 3, 0.0), sfxlib.pop_soft(640, 0.19, SR))
+
 if 'sim_calm' in SC:
-    add(sfx, cue('sim_calm', 1, 3.0), chime(1568, 0.12))
+    # 晴れの日：ちゃぷちゃぷ水音で船がスイスイ進んでゴール！
+    add(amb_buf, cue('sim_calm', 1, 0.0), sfxlib.water_ripple(3.5, 0.18, SR, rng))
+    add(sfx_buf, cue('sim_calm', 1, 2.9), sfxlib.sparkle(0.18, SR))
+
 if 'sim_wind' in SC:
-    add(sfx, cue('sim_wind', 0, 0.5), swell(2.2, 0.10))
-    add(sfx, cue('sim_wind', 1, 1.6), popfx())
-    add(sfx, cue('sim_wind', 2, 1.2), chime(1760, 0.14))
+    # 比叡おろし：びゅ〜っとやさしい風音＋ざざ〜ん波音＋おっとっと＋橋のとことこ足音
+    add(amb_buf, cue('sim_wind', 0, 0.4), sfxlib.wind_gust(4.2, 0.24, SR, rng))
+    add(amb_buf, cue('sim_wind', 1, 0.0), sfxlib.waves_rough(3.2, 0.18, SR, rng))
+    add(sfx_buf, cue('sim_wind', 1, 1.5), sfxlib.uhoh_wobble(0.20, SR))
+    add(amb_buf, cue('sim_wind', 2, -0.4), sfxlib.footsteps(9, 0.34, 0.22, SR, rng))
+    add(sfx_buf, cue('sim_wind', 2, 2.2), sfxlib.sparkle(0.18, SR))
+
 if 'origin' in SC:
-    add(sfx, cue('origin', 1, 0.0), chime(1318.5, 0.10))
-    add(sfx, cue('origin', 2, 0.0), popfx())
-if 'answer' in SC and len(SC['answer'][1]['lines']) >= 1:
-    add(sfx, cue('answer', 0, 0.8), chime(1568, 0.14))
-    add(sfx, cue('answer', 0, 0.95), chime(1976, 0.12))
-    add(sfx, cue('answer', 0, 1.1), chime(2349, 0.10))
+    add(sfx_buf, cue('origin', 1, 0.0), sfxlib.sparkle(0.14, SR))
+    if len(SC['origin'][1]['lines']) >= 4:
+        add(sfx_buf, cue('origin', 3, 0.0), sfxlib.pop_soft(600, 0.18, SR))
+
+if 'answer' in SC and len(SC['answer'][1]['lines']) >= 3:
+    add(sfx_buf, cue('answer', 0, 0.7), sfxlib.correct_fanfare(0.24, SR))
+    add(sfx_buf, cue('answer', 2, 0.0), sfxlib.pop_soft(560, 0.18, SR))
+    add(sfx_buf, cue('answer', 2, 1.2), sfxlib.pop_soft(650, 0.18, SR))
+
 if 'end' in SC:
-    add(sfx, cue('end', -1, -6.0), chime(1046.5, 0.12))
-    add(sfx, cue('end', -1, -5.8), chime(1568, 0.10))
+    add(sfx_buf, cue('end', -1, -5.5), sfxlib.bell(sfxlib.hz(72), 1.5, 0.14, SR))
+    add(sfx_buf, cue('end', -1, -5.3), sfxlib.bell(sfxlib.hz(79), 1.6, 0.12, SR))
 
-
-# 吹き出しが出るときの「ポン」
-def blip(f0=880):
-    t = np.arange(int(0.18 * SR)) / SR
-    f = f0 * (1 + 0.6 * np.exp(-t * 30))
-    return 0.22 * np.sin(2 * np.pi * np.cumsum(f) / SR) * np.exp(-t * 18) * np.minimum(1, t / 0.003)
-
-
+# キャラクター吹き出し音（みみ＝ぴょん♪、まめ＝ぽんっ、はかせ＝ほっほー♪）
 for sid, (st, s_) in SC.items():
     for l in s_['lines']:
         if l['who'] != 'N':
-            add(sfx, st + l['start'], blip({'S': 988, 'B': 784, 'K': 660}[l['who']]))
+            add(sfx_buf, st + l['start'], sfxlib.char_blip(l['who'], 0.22, SR))
 
-bed = np.tanh((mus * 0.9 + sfx * 0.8) * 1.1) / np.tanh(1.1)
-bed = bed / (np.abs(bed).max() + 1e-9) * 0.22
-vox = voice / (np.abs(voice).max() + 1e-9) * 0.8
-mixd = (bed + vox)[:end_i]
+# BGM・効果音・環境音をそれぞれ聴きやすく整えてから混ぜる
+mus_out = mus / (np.abs(mus).max() + 1e-9) * 0.15 if np.abs(mus).max() > 1e-6 else mus
+amb_out = amb_buf * gain_amb * fade
+amb_out = np.tanh(amb_out * 1.1) / np.tanh(1.1) * 0.65
+sfx_out = np.tanh(sfx_buf * 1.15) / np.tanh(1.15) * fade
+if np.abs(sfx_out).max() > 0.30:
+    sfx_out = sfx_out / np.abs(sfx_out).max() * 0.30
+
+vox = voice / (np.abs(voice).max() + 1e-9) * 0.80 if np.abs(voice).max() > 1e-6 else voice
+mixd = (mus_out + amb_out + sfx_out + vox)[:end_i]
 mixd = mixd / max(1.0, np.abs(mixd).max() / 0.95)
 st2 = np.stack([mixd, mixd], 1)
 with wave.open(str(here / 'mix.wav'), 'wb') as w:
