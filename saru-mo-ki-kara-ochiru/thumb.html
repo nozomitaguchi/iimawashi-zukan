@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<title>サムネイル｜猿も木から落ちる｜いいまわし図鑑</title>
+<style>
+  html, body { margin: 0; padding: 0; background: #fffaf0; }
+  body { width: 1920px; height: 1080px; overflow: hidden; position: relative;
+         font-family: "Noto Sans CJK JP", "IPAGothic", sans-serif; }
+  #stage { position: absolute; inset: 0; width: 1920px; height: 1080px; }
+  #cap { position: absolute; left: 0; right: 0; bottom: 46px; display: flex; justify-content: center; pointer-events: none; }
+</style>
+</head>
+<body>
+<svg id="measure" width="0" height="0" style="position:absolute;visibility:hidden" xmlns="http://www.w3.org/2000/svg"></svg>
+<svg id="stage" viewBox="0 0 1920 1080" xmlns="http://www.w3.org/2000/svg"></svg>
+<div id="cap"><span></span></div>
+<script src="timeline.js"></script>
+<script src="scenes.js"></script>
+<script src="characters.js"></script>
+<script>
+function drawThumb() {
+  let o = DEFS;
+  o += `<rect width="1920" height="1080" fill="${C.paper}"/>`;
+  o += `<polygon points="1095,0 1920,0 1920,1080 875,1080" fill="${C.accentSoft}"/>`;
+  o += `<line x1="1095" y1="0" x2="875" y2="1080" stroke="${C.paper}" stroke-width="14"/>`;
+
+  // 右側：木の枝からつるっとすべるかわいいおさるさん＋葉っぱ＆ちょうちょモチーフ
+  o += `<g transform="translate(0 0)">
+    <!-- 木の枝と葉っぱ -->
+    <path d="M 1925 275 Q 1630 250 1235 305" fill="none" stroke="#8b5a2b" stroke-width="34" stroke-linecap="round"/>
+    <path d="M 1315 292 Q 1275 228 1225 252 Q 1265 308 1315 292 Z" fill="#5cb874" stroke="#2e6b42" stroke-width="5"/>
+    <path d="M 1595 262 Q 1635 202 1690 226 Q 1652 282 1595 262 Z" fill="#4da167" stroke="#2e6b42" stroke-width="5"/>
+    <!-- 舞う葉っぱ -->
+    <ellipse cx="1310" cy="430" rx="22" ry="11" transform="rotate(-28 1310 430)" fill="#78cc88" stroke="#2e6b42" stroke-width="3.5"/>
+    <ellipse cx="1555" cy="455" rx="20" ry="10" transform="rotate(24 1555 455)" fill="#5cb874" stroke="#2e6b42" stroke-width="3.5"/>
+    <!-- ちょうちょ -->
+    <path d="M 1640 160 Q 1720 130 1765 180" fill="none" stroke="${C.gold}" stroke-width="6" stroke-dasharray="10 12" opacity="0.85"/>
+    ${butterflySvg(1775, 195, 0.1, 1.85)}
+    <!-- びっくりおさるさん -->
+    ${monkeySvg(1445, 395, { s: 1.95, rot: 20, mood: 'surprise', armPose: 'flail', tailWag: 0.4 })}
+    <!-- ビックリマーク！ -->
+    <g transform="translate(1640 375) rotate(16)">
+      <rect x="-15" y="-56" width="30" height="72" rx="15" fill="${C.redUi}" stroke="#fffaf0" stroke-width="8" paint-order="stroke"/>
+      <circle cx="0" cy="36" r="16" fill="${C.redUi}" stroke="#fffaf0" stroke-width="8" paint-order="stroke"/>
+    </g>
+  </g>`;
+
+  // 見出し（ふりがな付きで6歳にもやさしい）
+  const T = (y, inner, size) => `<text x="58" y="${y}" font-size="${size}" font-weight="900" letter-spacing="0.01em" fill="${C.ink}" stroke="#fffaf0" stroke-width="26" stroke-linejoin="round" paint-order="stroke" dominant-baseline="middle">${inner}</text>`;
+  o += `<text x="155" y="242" font-size="50" font-weight="900" letter-spacing="0.13em" fill="${C.accent}">さるもきからおちる</text>`;
+  o += T(390, `<tspan fill="${C.accent}">「猿も木から落ちる」</tspan>`, 126);
+  o += T(635, `ほんとうに<tspan fill="${C.redUi}">おちる</tspan>の？`, 128);
+
+  // 新キャラクター（うさぎのみみ＆しばいぬのまめ）と吹き出し
+  o += `<g transform="translate(1375 1085) scale(0.88)">${shiba(0.5, { pose: 'cheer', eyes: 'wide', mouth: 'open' })}</g>`;
+  o += `<g transform="translate(1690 1085) scale(0.96)">${rabbit(0.3, { pose: 'point', eyes: 'wide', mouth: 'open', look: [-6, -8] })}</g>`;
+  o += g(bubble(180, 145, '？', { size: 96, tail: 'right', fill: '#fff', color: C.redUi }), { x: 1215, y: 145 });
+
+  // バッジ
+  o += g(badge('いいまわし図鑑', { fill: C.accent, size: 54, pad: 50 }), { x: 300, y: 950 });
+  document.getElementById('stage').innerHTML = o;
+  document.getElementById('cap').style.display = 'none';
+}
+</script>
+</body>
+</html>
