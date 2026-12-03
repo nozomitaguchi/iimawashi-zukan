@@ -468,7 +468,7 @@ SCENES.push({
   draw(t) {
     let out = `<rect width="1920" height="1080" fill="${C.paper}"/>` + topBadge();
     const qCard = card(1280, 345, { stroke: C.line, sw: 4 }) +
-      g(badge('きょうの ことば', { fill: C.gold, color: C.ink, size: 30, pad: 28 }), { x: 0, y: -130 }) +
+      g(badge('きょうの ことば', { fill: C.ochre, color: '#fff', size: 30, pad: 28 }), { x: 0, y: -130 }) +
       text(-75, -4, 'さ よ う な ら', { size: 78, w: 900, fill: C.accent }) +
       text(-75, 92, '「なら……」って とちゅうで とまっている みたい？', { size: 34, w: 700, fill: C.redUi });
     out += pop(qCard, t, 0.3, 960, 390);
@@ -626,7 +626,7 @@ SCENES.push({
     }
     const bO = prog(t, cue(1) - 0.25, 0.45);
     if (bO > 0) {
-      let b = pop(badge('きょうの チャレンジ！', { fill: C.gold, color: C.ink, size: 46, pad: 40 }), t, cue(1), 960, 148);
+      let b = pop(badge('きょうの チャレンジ！', { fill: C.ochre, color: '#fff', size: 46, pad: 40 }), t, cue(1), 960, 148);
       b += g(text(0, 0, 'わかれる とき、えがおで てを ふってみよう！', { size: 34, w: 700, fill: C.muted }),
         { x: 960, y: 230, o: prog(t, cue(1) + 0.35, 0.4) });
       b += pop(card(650, 355, { stroke: C.goldSoft, sw: 6 }) +
@@ -657,7 +657,7 @@ SCENES.push({
       text(393, -76, 'ず か ん', { size: 28, w: 900, fill: '#cce7dc', ls: 0.16 }) +
       text(0, 0, 'みぢかなことば図鑑', { size: 108, w: 900, fill: '#fff' }),
       t, 0.3, 960, 355);
-    out += g(badge(EPISODE_NO + ' ｜ さようならのひみつ', { fill: C.gold, color: C.ink, size: 34, pad: 32 }), { x: 960, y: 458, o: prog(t, 0.7, 0.4) });
+    out += g(badge('さようならのひみつ', { fill: '#fffaf0', color: C.accent, size: 34, pad: 32 }), { x: 960, y: 458, o: prog(t, 0.7, 0.4) });
     out += g(text(0, 0, 'ことばの ふしぎ、いっしょに のぞこう！', { size: 44, w: 700, fill: '#e8f5ef' }), { x: 960, y: 552, o: prog(t, 0.9, 0.5) });
     out += g(text(0, 0, 'さんこうしりょう・しゅってんは がいようらんに まとめています', { size: 30, w: 700, fill: '#cce7dc' }), { x: 960, y: 685, o: prog(t, 1.6, 0.5) });
     const [kL, kR] = END_SWAP ? ['B', 'S'] : ['S', 'B'];

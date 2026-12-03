@@ -505,7 +505,7 @@ SCENES.push({
   draw(t) {
     let out = `<rect width="1920" height="1080" fill="${C.paper}"/>` + topBadge();
     const qCard = card(1280, 330, { stroke: C.line, sw: 4 }) +
-      g(badge('きょうの ことわざ', { fill: C.gold, color: C.ink, size: 30, pad: 28 }), { x: 0, y: -124 }) +
+      g(badge('きょうの ことわざ', { fill: C.ochre, color: '#fff', size: 30, pad: 28 }), { x: 0, y: -124 }) +
       rubyText(0, 4, '「笑う門には福来る」', 'わらう かど には ふく きたる', { size: 78, rubySize: 26, fill: C.accent, rubyFill: C.muted }) +
       text(0, 100, 'でてくる「かど」って、おへやの すみっこ の こと？', { size: 36, w: 700, fill: C.redUi });
     out += pop(qCard, t, 0.3, 960, 390);
@@ -610,7 +610,7 @@ SCENES.push({
   id: 'ripple',
   draw(t) {
     let out = `<rect width="1920" height="1080" fill="${C.paper}"/>` + topBadge();
-    out += pop(badge('えがおの なみが ぽわ〜んと ひろがるよ！', { fill: C.gold, color: C.ink, size: 36, pad: 36 }), t, 0.2, 960, 140);
+    out += pop(badge('えがおの なみが ぽわ〜んと ひろがるよ！', { fill: C.ochre, color: '#fff', size: 36, pad: 36 }), t, 0.2, 960, 140);
 
     const pWave1 = prog(t, cue(1), 1.8);
     const pWave2 = prog(t, cue(2), 1.6);
@@ -677,7 +677,7 @@ SCENES.push({
     out += pop(leftCard, t, 0.4, 540, 455);
 
     const rightCard = card(730, 445, { stroke: C.goldSoft, sw: 6 }) +
-      g(badge('えがお と からだの げんき', { fill: C.gold, color: C.ink, size: 28, pad: 24 }), { x: 0, y: -155 }) +
+      g(badge('えがお と からだの げんき', { fill: C.ochre, color: '#fff', size: 28, pad: 24 }), { x: 0, y: -155 }) +
       smileFace(0, -34, { r: 64, happy: true }) +
       text(0, 92, 'わらうと からだも げんきに！', { size: 34, w: 900, fill: C.redUi }) +
       text(0, 152, 'きもちが ほぐれて、げんきを まもる パワーUP', { size: 25, w: 700, fill: C.muted });
@@ -711,7 +711,7 @@ SCENES.push({
     }
     const bO = prog(t, cue(1) - 0.25, 0.45);
     if (bO > 0) {
-      let b = pop(badge('きょうの チャレンジ！', { fill: C.gold, color: C.ink, size: 46, pad: 40 }), t, cue(1), 960, 148);
+      let b = pop(badge('きょうの チャレンジ！', { fill: C.ochre, color: '#fff', size: 46, pad: 40 }), t, cue(1), 960, 148);
       b += g(text(0, 0, 'まいにちの なかで、えがおの なみを ひろげて みよう！', { size: 36, w: 700, fill: C.muted }),
         { x: 960, y: 230, o: prog(t, cue(1) + 0.35, 0.4) });
       b += pop(card(640, 355, { stroke: C.blueSoft, sw: 6 }) +
@@ -743,7 +743,7 @@ SCENES.push({
       text(393, -76, 'ず か ん', { size: 28, w: 900, fill: '#cce7dc', ls: 0.16 }) +
       text(0, 0, 'みぢかなことば図鑑', { size: 108, w: 900, fill: '#fff' }),
       t, 0.3, 960, 355);
-    out += g(badge(EPISODE_NO + ' ｜ わらうかどにはふくきたる', { fill: C.gold, color: C.ink, size: 34, pad: 32 }), { x: 960, y: 458, o: prog(t, 0.7, 0.4) });
+    out += g(badge('わらうかどにはふくきたる', { fill: '#fffaf0', color: C.accent, size: 34, pad: 32 }), { x: 960, y: 458, o: prog(t, 0.7, 0.4) });
     out += g(text(0, 0, 'ことばの ふしぎ、いっしょに のぞこう！', { size: 44, w: 700, fill: '#e8f5ef' }), { x: 960, y: 552, o: prog(t, 0.9, 0.5) });
     out += g(text(0, 0, 'さんこうしりょう・しゅってんは がいようらんに まとめています', { size: 30, w: 700, fill: '#cce7dc' }), { x: 960, y: 685, o: prog(t, 1.6, 0.5) });
     const [kL, kR] = END_SWAP ? ['B', 'S'] : ['S', 'B'];

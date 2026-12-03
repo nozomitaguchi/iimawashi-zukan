@@ -163,9 +163,9 @@ function challengeQuizIcon(cx, cy, t, s = 1) {
   return `<g transform="translate(${cx} ${cy}) scale(${s})">
     <!-- 子どもの吹き出し（？クイズ） -->
     <g transform="translate(-72 ${(-14 + bob).toFixed(1)})">
-      <rect x="-66" y="-40" width="132" height="74" rx="32" fill="${C.gold}" stroke="#4a3529" stroke-width="4.5"/>
-      <path d="M -18 30 L -36 50 L 6 30 Z" fill="${C.gold}" stroke="#4a3529" stroke-width="4" stroke-linejoin="round"/>
-      ${text(0, -1, 'クイズ？', { size: 27, w: 900, fill: C.ink })}
+      <rect x="-66" y="-40" width="132" height="74" rx="32" fill="${C.ochre}" stroke="#4a3529" stroke-width="4.5"/>
+      <path d="M -18 30 L -36 50 L 6 30 Z" fill="${C.ochre}" stroke="#4a3529" stroke-width="4" stroke-linejoin="round"/>
+      ${text(0, -1, 'クイズ？', { size: 27, w: 900, fill: '#fff' })}
     </g>
     <!-- おうちのひとの吹き出し（へえ！） -->
     <g transform="translate(72 ${(14 - bob).toFixed(1)})">
@@ -204,7 +204,7 @@ SCENES.push({
     let out = `<rect width="1920" height="1080" fill="${C.paper}"/>` + topBadge();
     out += pop(
       card(1380, 355, { stroke: C.accentSoft, sw: 6 }) +
-      g(badge('きょうの ことば', { fill: C.gold, color: C.ink, size: 32, pad: 28 }), { x: 0, y: -138 }) +
+      g(badge('きょうの ことば', { fill: C.ochre, color: '#fff', size: 32, pad: 28 }), { x: 0, y: -138 }) +
       heartArrowIcon(-495, 8, t, 0.96) +
       rubyText(20, 14, '「確信犯」', 'かくしんはん', { size: 102, rubySize: 34, fill: C.accent }) +
       text(0, 124, '「わるいと わかって やる ひと」じゃないって ほんとう？', { size: 38, w: 900, fill: C.redUi }),
@@ -234,7 +234,7 @@ SCENES.push({
       ['2', 'ぜったいに つかまらない', 'ように かくれる ひと',
         iconHidingBush(0, -42, t, 0.96)],
       ['3', 'じぶんでは「ただしい！」と', 'しんじて やる ひと',
-        faceEarnest(-38, -48, t, 0.88) + heartArrowIcon(96, -54, t, 0.62) + g(badge('ただしい！', { fill: C.gold, color: C.ink, size: 20, pad: 14 }), { x: 96, y: 12 })],
+        faceEarnest(-38, -48, t, 0.88) + heartArrowIcon(96, -54, t, 0.62) + g(badge('ただしい！', { fill: C.ochre, color: '#fff', size: 20, pad: 14 }), { x: 96, y: 12 })],
     ];
     cards.forEach(([num, line1, line2, ic], i) => {
       const active = cur === i + 1;
@@ -317,7 +317,7 @@ SCENES.push({
   id: 'mind_arrow',
   draw(t) {
     let out = `<rect width="1920" height="1080" fill="${C.paper}"/>` + topBadge();
-    out += pop(badge('こころの やじるし ずかい！', { fill: C.gold, color: C.ink, size: 38, pad: 34 }), t, 0.2, 960, 138);
+    out += pop(badge('こころの やじるし ずかい！', { fill: C.ochre, color: '#fff', size: 38, pad: 34 }), t, 0.2, 960, 138);
 
     // 左カード：× よくある ごかい ＝ わざと
     const leftArrP = eo(prog(t, cue(1) + 0.55, 1.1));
@@ -470,7 +470,7 @@ SCENES.push({
     }
     const bO = prog(t, cue(1) - 0.25, 0.45);
     if (bO > 0) {
-      let b = pop(badge('きょうの チャレンジ！', { fill: C.gold, color: C.ink, size: 46, pad: 40 }), t, cue(1), 960, 152);
+      let b = pop(badge('きょうの チャレンジ！', { fill: C.ochre, color: '#fff', size: 46, pad: 40 }), t, cue(1), 960, 152);
       // チャレンジ①：おうちのひとにクイズを出そう！
       const cp0 = '「', cp1 = '確信犯', cp2 = 'って ほんとうは どんな いみ？」';
       const cw0 = tw(cp0, 26, 700, 0.04), cw1 = tw(cp1, 29, 900, 0.04), cw2 = tw(cp2, 25, 700, 0.04);
@@ -514,7 +514,7 @@ SCENES.push({
       text(0, 0, 'みぢかなことば図鑑', { size: 108, w: 900, fill: '#fff' }),
       t, 0.3, 960, 355
     );
-    out += g(badge(EPISODE_NO + ' ｜ かくしんはん', { fill: C.gold, color: C.ink, size: 34, pad: 32 }), { x: 960, y: 458, o: prog(t, 0.7, 0.4) });
+    out += g(badge('かくしんはん', { fill: '#fffaf0', color: C.accent, size: 34, pad: 32 }), { x: 960, y: 458, o: prog(t, 0.7, 0.4) });
     out += g(text(0, 0, 'ことばの ふしぎ、いっしょに のぞこう！', { size: 44, w: 700, fill: '#e8f5ef' }), { x: 960, y: 552, o: prog(t, 0.9, 0.5) });
     out += g(text(0, 0, 'さんこうしりょう・しゅってんは がいようらんに まとめています', { size: 30, w: 700, fill: '#cce7dc' }), { x: 960, y: 685, o: prog(t, 1.6, 0.5) });
     const [kL, kR] = END_SWAP ? ['B', 'S'] : ['S', 'B'];

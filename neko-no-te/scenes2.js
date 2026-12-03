@@ -343,7 +343,7 @@ function humanHandDemoSvg(cx, cy, t, { highlight = 0, grip = 0 } = {}) {
       ${crayonSvg(168, 22, { rot: 14, s: 0.72, col: C.blueUi })}
       <!-- ギュッ！アクション -->
       ${g(`<path d="M -78 -72 L -60 -58 M -90 -42 L -68 -40 M -82 -10 L -62 -20" stroke="${C.gold}" stroke-width="7" stroke-linecap="round"/>` +
-        badge('ギュッ！', { fill: C.gold, color: C.ink, size: 30, pad: 22 }), { x: -162, y: -42, o: k })}
+        badge('ギュッ！', { fill: C.ochre, color: '#fff', size: 30, pad: 22 }), { x: -162, y: -42, o: k })}
       ${g(badge('しっかり つかめる！', { fill: C.accent, size: 28, pad: 22 }), { x: 145, y: -90, o: k })}
     </g>`;
   }
@@ -440,7 +440,7 @@ SCENES.push({
     let out = `<rect width="1920" height="1080" fill="${C.paper}"/>` + topBadge();
     // メインのタイトルカード（大きめふりがな付き）
     out += pop(card(1260, 305, { stroke: C.accentSoft, sw: 6 }) +
-      g(badge('きょうの ことば', { fill: C.gold, color: C.ink, size: 30, pad: 26 }), { x: 0, y: -112 }) +
+      g(badge('きょうの ことば', { fill: C.ochre, color: '#fff', size: 30, pad: 26 }), { x: 0, y: -112 }) +
       rubyText(0, 24, '「猫の手も借りたい」', 'ねこのてもかりたい', { size: 86, rubySize: 32, fill: C.accent }) +
       text(0, 114, 'ほんとうに ネコが おてつだい できるのかな？', { size: 38, w: 900, fill: C.redUi }),
       t, cue(0), 920, 298);
@@ -652,7 +652,7 @@ SCENES.push({
     // Part B：きょうのチャレンジ！
     const bO = prog(t, cue(1) - 0.25, 0.45);
     if (bO > 0) {
-      let b = pop(badge('きょうの チャレンジ！', { fill: C.gold, color: C.ink, size: 46, pad: 40 }), t, cue(1), 960, 160);
+      let b = pop(badge('きょうの チャレンジ！', { fill: C.ochre, color: '#fff', size: 46, pad: 40 }), t, cue(1), 960, 160);
       // チャレンジ①：おやゆびを手のひらにかくす
       b += pop(card(740, 440, { stroke: C.blueSoft, sw: 7 }) +
         handTuckThumbSvg(18, -44, t, 1.18) +
@@ -681,7 +681,7 @@ SCENES.push({
       text(393, -76, 'ず か ん', { size: 28, w: 900, fill: '#cce7dc', ls: 0.16 }) +
       text(0, 0, 'みぢかなことば図鑑', { size: 108, w: 900, fill: '#fff' }),
       t, 0.3, 960, 345);
-    out += g(badge(EPISODE_NO + ' ｜ ねこのてもかりたい', { fill: C.gold, color: C.ink, size: 34, pad: 32 }), { x: 960, y: 448, o: prog(t, 0.7, 0.4) });
+    out += g(badge('ねこのてもかりたい', { fill: '#fffaf0', color: C.accent, size: 34, pad: 32 }), { x: 960, y: 448, o: prog(t, 0.7, 0.4) });
     out += g(text(0, 0, 'ことばの ふしぎ、いっしょに のぞこう！', { size: 44, w: 700, fill: '#e8f5ef' }), { x: 960, y: 542, o: prog(t, 0.9, 0.5) });
     out += g(text(0, 0, 'さんこうしりょう・しゅってんは がいようらんに まとめています', { size: 30, w: 700, fill: '#cce7dc' }), { x: 960, y: 668, o: prog(t, 1.5, 0.5) });
 

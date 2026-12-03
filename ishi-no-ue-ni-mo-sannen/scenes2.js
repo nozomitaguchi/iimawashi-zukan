@@ -279,7 +279,7 @@ SCENES.push({
   draw(t) {
     let out = `<rect width="1920" height="1080" fill="${C.paper}"/>` + topBadge();
     const mainCard = card(1420, 355, { stroke: C.accentSoft, sw: 6 }) +
-      g(badge('きょうの ことわざ', { fill: C.gold, color: C.ink, size: 30, pad: 26 }), { x: -175, y: -124 }) +
+      g(badge('きょうの ことわざ', { fill: C.ochre, color: '#fff', size: 30, pad: 26 }), { x: -175, y: -124 }) +
       rubyText(-175, 16, '「石の上にも三年」', 'いしのうえにもさんねん', { size: 86, rubySize: 30, fill: C.accent }) +
       text(-175, 118, 'ほんとうに 3ねんも いしに すわるのかな？', { size: 38, w: 900, fill: C.redUi }) +
       sittingKidOnStone(465, 58, t, { warmth: 0, s: 0.92, shiver: true, showSteam: false }) +
@@ -403,7 +403,7 @@ SCENES.push({
         const so = prog(t, cue(3) + 1.2, 0.45);
         graphInner += g(
           `<circle cx="340" cy="-76" r="24" fill="${C.gold}" opacity="0.4" filter="url(#soft)"/>` +
-          badge('ぽかぽか せいこう！', { fill: C.gold, color: C.ink, size: 24, pad: 18 }),
+          badge('ぽかぽか せいこう！', { fill: C.ochre, color: '#fff', size: 24, pad: 18 }),
           { x: 240, y: -124, o: so }
         );
       }
@@ -493,7 +493,7 @@ SCENES.push({
     }
     const bO = prog(t, cue(1) - 0.25, 0.45);
     if (bO > 0) {
-      let b = pop(badge('きょうの チャレンジ！', { fill: C.gold, color: C.ink, size: 46, pad: 40 }), t, cue(1), 960, 162);
+      let b = pop(badge('きょうの チャレンジ！', { fill: C.ochre, color: '#fff', size: 46, pad: 40 }), t, cue(1), 960, 162);
       // チャレンジカード1：じてんしゃ・なわとび
       b += pop(card(680, 336, { stroke: C.blueSoft, sw: 6 }) +
         iconJumpRope(0, -68, t, 1.0) +
@@ -525,7 +525,7 @@ SCENES.push({
       text(393, -76, 'ず か ん', { size: 28, w: 900, fill: '#cce7dc', ls: 0.16 }) +
       text(0, 0, 'みぢかなことば図鑑', { size: 108, w: 900, fill: '#fff' }),
       t, 0.3, 960, 355);
-    out += g(badge(EPISODE_NO + ' ｜ いしのうえにもさんねん', { fill: C.gold, color: C.ink, size: 34, pad: 32 }), { x: 960, y: 458, o: prog(t, 0.7, 0.4) });
+    out += g(badge('いしのうえにもさんねん', { fill: '#fffaf0', color: C.accent, size: 34, pad: 32 }), { x: 960, y: 458, o: prog(t, 0.7, 0.4) });
     out += g(text(0, 0, 'ことばの ふしぎ、いっしょに のぞこう！', { size: 44, w: 700, fill: '#e8f5ef' }), { x: 960, y: 552, o: prog(t, 0.9, 0.5) });
     out += g(text(0, 0, 'さんこうしりょう・しゅってんは がいようらんに まとめています', { size: 30, w: 700, fill: '#cce7dc' }), { x: 960, y: 685, o: prog(t, 1.6, 0.5) });
     const [kL, kR] = END_SWAP ? ['B', 'S'] : ['S', 'B'];

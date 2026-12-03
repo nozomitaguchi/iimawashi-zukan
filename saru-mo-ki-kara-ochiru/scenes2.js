@@ -273,7 +273,7 @@ SCENES.push({
     </g>`;
 
     out += pop(card(1380, 370, { stroke: C.accentSoft, sw: 6 }) +
-      g(badge('きょうの ことわざ', { fill: C.gold, color: C.ink, size: 32, pad: 28 }), { x: -120, y: -136 }) +
+      g(badge('きょうの ことわざ', { fill: C.ochre, color: '#fff', size: 32, pad: 28 }), { x: -120, y: -136 }) +
       rubyText(-120, 4, '「猿も木から落ちる」', 'さるもきからおちる', { size: 84, rubySize: 30, fill: C.accent }) +
       text(-40, 120, 'きのぼり めいじんの サルが、どうして おちちゃうの？', { size: 36, w: 900, fill: C.redUi }) +
       hookMonkey,
@@ -463,7 +463,7 @@ SCENES.push({
       forest += pop(badge('スイスイ！', { fill: C.accent, size: 28, pad: 22 }), t, cue(1) + 0.5, 240, 420);
     }
     if (phase2 && t < fallStart) {
-      forest += pop(badge('へっちゃらさ〜♪', { fill: C.gold, color: C.ink, size: 25, pad: 20 }), t, cue(2) + 0.3, 685, 222);
+      forest += pop(badge('へっちゃらさ〜♪', { fill: C.ochre, color: '#fff', size: 25, pad: 20 }), t, cue(2) + 0.3, 685, 222);
       forest += pop(badge('わーい ちょうちょ！', { fill: '#f28b66', color: '#fff', size: 24, pad: 18 }), t, cue(2) + 1.1, 895, 385);
     }
     if (t >= fallStart && t < landedStart) {
@@ -489,7 +489,7 @@ SCENES.push({
     out += forest;
 
     // ---- 右側パネル (center x = 1510) ----
-    out += pop(badge('きのぼり めいじん じっけん！', { fill: C.gold, color: C.ink, size: 32, pad: 26 }), t, 0.2, 1510, 195);
+    out += pop(badge('きのぼり めいじん じっけん！', { fill: C.ochre, color: '#fff', size: 32, pad: 26 }), t, 0.2, 1510, 195);
 
     // ゲージ付き情報カード (x=1510, y=395, 660 x 305)
     if (t < cue(5)) {
@@ -556,7 +556,7 @@ SCENES.push({
 
     // やさしい2つのメッセージ帯（はかせの吹き出し後 cue(4) で登場）
     const msgStrip = card(1340, 152, { fill: '#fffdf5', stroke: C.gold, sw: 6 }) +
-      g(badge('やさしい 2つの メッセージ', { fill: C.gold, color: C.ink, size: 24, pad: 20 }), { x: -465, y: -74 }) +
+      g(badge('やさしい 2つの メッセージ', { fill: C.ochre, color: '#fff', size: 24, pad: 20 }), { x: -465, y: -74 }) +
       text(0, -24, '① じょうずな ときほど ゆだん しない', { size: 36, w: 900, fill: C.redUi }) +
       text(0, 34, '② しっぱい しても だいじょうぶ！', { size: 36, w: 900, fill: C.accent });
     out += pop(msgStrip, t, cue(4), 810, 722);
@@ -595,7 +595,7 @@ SCENES.push({
     }
     const bO = prog(t, cue(1) - 0.25, 0.45);
     if (bO > 0) {
-      let b = pop(badge('きょうの チャレンジ！', { fill: C.gold, color: C.ink, size: 46, pad: 40 }), t, cue(1), 960, 148);
+      let b = pop(badge('きょうの チャレンジ！', { fill: C.ochre, color: '#fff', size: 46, pad: 40 }), t, cue(1), 960, 148);
       b += g(text(0, 0, 'まいにちの なかで、「さるも きから おちる」を おもいだしてみよう！', { size: 34, w: 700, fill: C.muted }),
         { x: 960, y: 230, o: prog(t, cue(1) + 0.35, 0.4) });
       // チャレンジカード1：とくいなことほど さいごまで しっかり みて やろう
@@ -631,7 +631,7 @@ SCENES.push({
       text(393, -76, 'ず か ん', { size: 28, w: 900, fill: '#cce7dc', ls: 0.16 }) +
       text(0, 0, 'みぢかなことば図鑑', { size: 108, w: 900, fill: '#fff' }),
       t, 0.3, 960, 355);
-    out += g(badge(EPISODE_NO + ' ｜ さるもきからおちる', { fill: C.gold, color: C.ink, size: 34, pad: 32 }), { x: 960, y: 458, o: prog(t, 0.7, 0.4) });
+    out += g(badge('さるもきからおちる', { fill: '#fffaf0', color: C.accent, size: 34, pad: 32 }), { x: 960, y: 458, o: prog(t, 0.7, 0.4) });
     out += g(text(0, 0, 'ことばの ふしぎ、いっしょに のぞこう！', { size: 44, w: 700, fill: '#e8f5ef' }), { x: 960, y: 552, o: prog(t, 0.9, 0.5) });
     out += g(text(0, 0, 'さんこうしりょう・しゅってんは がいようらんに まとめています', { size: 30, w: 700, fill: '#cce7dc' }), { x: 960, y: 685, o: prog(t, 1.6, 0.5) });
     const [kL, kR] = END_SWAP ? ['B', 'S'] : ['S', 'B'];

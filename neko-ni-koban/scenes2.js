@@ -351,7 +351,7 @@ SCENES.push({
   draw(t) {
     let out = `<rect width="1920" height="1080" fill="${C.paper}"/>` + topBadge();
     const heroCard = card(1380, 380, { stroke: C.goldSoft, sw: 8 }) +
-      g(badge('きょうの ことわざ', { fill: C.gold, color: C.ink, size: 32, pad: 28 }), { x: -200, y: -140 }) +
+      g(badge('きょうの ことわざ', { fill: C.ochre, color: '#fff', size: 32, pad: 28 }), { x: -200, y: -140 }) +
       rubyText(-200, -4, '「猫に小判」', 'ねこにこばん', { size: 96, rubySize: 34, fill: C.accent }) +
       // ネコがピカピカの小判をきょとん顔で見つめる
       catSvg(265, -2, t, { s: 1.08, mood: 'blank' }) +
@@ -467,7 +467,7 @@ SCENES.push({
     const arr3 = eo(prog(t, cue(4) + 0.4, 0.8));
     const g3 = eo(prog(t, cue(4) + 1.2, 0.9));
     const row2R = card(820, 224, { fill: '#fffdf7', stroke: C.goldSoft, sw: 6 }) +
-      g(badge('じっけん③ こばんは？', { fill: C.gold, color: C.ink, size: 21, pad: 15 }), { x: -270, y: -78 }) +
+      g(badge('じっけん③ こばんは？', { fill: C.ochre, color: '#fff', size: 21, pad: 15 }), { x: -270, y: -78 }) +
       kobanSvg(-298, 6, t, { s: 0.74, shine: 1 }) +
       text(-298, 82, 'キラキラの こばん', { size: 22, w: 900, fill: C.ink }) +
       arrow(-228, 6, -120, 6, { color: C.accent, width: 10, head: 22, progress: arr3 }) +
@@ -588,7 +588,7 @@ SCENES.push({
     }
     const bO = prog(t, cue(1) - 0.25, 0.45);
     if (bO > 0) {
-      let b = pop(badge('きょうの チャレンジ！', { fill: C.gold, color: C.ink, size: 46, pad: 40 }), t, cue(1), 960, 160);
+      let b = pop(badge('きょうの チャレンジ！', { fill: C.ochre, color: '#fff', size: 46, pad: 40 }), t, cue(1), 960, 160);
       // チャレンジカード1：すきなものを きいてみよう
       b += pop(card(740, 410, { stroke: C.blueSoft, sw: 6 }) +
         familySmileIcon(0, -82, 1.08) +
@@ -619,7 +619,7 @@ SCENES.push({
       text(393, -76, 'ず か ん', { size: 28, w: 900, fill: '#cce7dc', ls: 0.16 }) +
       text(0, 0, 'みぢかなことば図鑑', { size: 108, w: 900, fill: '#fff' }),
       t, 0.3, 960, 355);
-    out += g(badge(EPISODE_NO + ' ｜ ねこにこばん', { fill: C.gold, color: C.ink, size: 34, pad: 32 }), { x: 960, y: 458, o: prog(t, 0.7, 0.4) });
+    out += g(badge('ねこにこばん', { fill: '#fffaf0', color: C.accent, size: 34, pad: 32 }), { x: 960, y: 458, o: prog(t, 0.7, 0.4) });
     out += g(text(0, 0, 'ことばの ふしぎ、いっしょに のぞこう！', { size: 44, w: 700, fill: '#e8f5ef' }), { x: 960, y: 552, o: prog(t, 0.9, 0.5) });
     out += g(text(0, 0, 'さんこうしりょう・しゅってんは がいようらんに まとめています', { size: 30, w: 700, fill: '#cce7dc' }), { x: 960, y: 685, o: prog(t, 1.6, 0.5) });
     const [kL, kR] = END_SWAP ? ['B', 'S'] : ['S', 'B'];

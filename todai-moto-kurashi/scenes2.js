@@ -105,9 +105,9 @@ function glassesOnHeadSvg(cx, cy, t, s = 1) {
     </g>
     <!-- 「ここに あるよ！」キラキラ＆矢印 -->
     <g transform="translate(0 ${(-96 + qBob).toFixed(1)})">
-      <rect x="-88" y="-20" width="176" height="36" rx="18" fill="${C.gold}"/>
-      ${text(0, -1, 'ここに あるよ！', { size: 22, w: 900, fill: C.ink })}
-      <path d="M -8 15 L 8 15 L 0 26 Z" fill="${C.gold}"/>
+      <rect x="-88" y="-20" width="176" height="36" rx="18" fill="${C.ochre}"/>
+      ${text(0, -1, 'ここに あるよ！', { size: 22, w: 900, fill: '#fff' })}
+      <path d="M -8 15 L 8 15 L 0 26 Z" fill="${C.ochre}"/>
     </g>
     <!-- 手に持った虫めがね（キョロキョロ） -->
     <g transform="translate(${(105 + searchBob).toFixed(1)} ${(16 - searchBob * 0.5).toFixed(1)}) rotate(${(12 + searchBob * 1.5).toFixed(1)})">
@@ -179,7 +179,7 @@ SCENES.push({
   draw(t) {
     let out = `<rect width="1920" height="1080" fill="${C.paper}"/>` + topBadge();
     const cardInner = card(1420, 356, { stroke: C.accentSoft, sw: 6 }) +
-      g(badge('きょうの ことわざ', { fill: C.gold, color: C.ink, size: 32, pad: 28 }), { x: -120, y: -130 }) +
+      g(badge('きょうの ことわざ', { fill: C.ochre, color: '#fff', size: 32, pad: 28 }), { x: -120, y: -130 }) +
       rubyText(-120, 14, '「灯台下暗し」', 'とうだいもとくらし', { size: 92, rubySize: 32, fill: C.accent }) +
       text(-120, 118, 'うみの とうだい じゃないって ほんとう？', { size: 40, w: 900, fill: C.redUi }) +
       iconSeaLighthouse(505, 8, t, 1.18, true) +
@@ -345,7 +345,7 @@ SCENES.push({
 
     // 6) 図解ラベル（すべて重なりゼロで配置）
     out += topBadge(true);
-    out += pop(badge('むかしの おへやの「灯台（しょくだい）」', { fill: C.gold, color: C.ink, size: 32, pad: 28 }), t, cue(2), 960, 72);
+    out += pop(badge('むかしの おへやの「灯台（しょくだい）」', { fill: C.ochre, color: '#fff', size: 32, pad: 28 }), t, cue(2), 960, 72);
 
     // 左の光の説明
     if (lightK > 0.2) {
@@ -393,7 +393,7 @@ SCENES.push({
 
     // 右カード：おでこにメガネのギャグ図解！（みみの耳とかぶらないよう少し左・上に配置）
     const rightCard = card(660, 385, { fill: '#fffdf7', stroke: C.gold, sw: 6 }) +
-      g(badge('たとえば こんな とき！', { fill: C.gold, color: C.ink, size: 28, pad: 24 }), { x: 0, y: -152 }) +
+      g(badge('たとえば こんな とき！', { fill: C.ochre, color: '#fff', size: 28, pad: 24 }), { x: 0, y: -152 }) +
       glassesOnHeadSvg(0, 14, t, 0.92) +
       text(0, 152, 'おでこに メガネがあるのに さがしちゃう！', { size: 25, w: 900, fill: C.ink });
     out += pop(rightCard, t, cue(1) + 0.5, 1340, 400);
@@ -473,7 +473,7 @@ SCENES.push({
     }
     const bO = prog(t, cue(1) - 0.25, 0.45);
     if (bO > 0) {
-      let b = pop(badge('きょうの チャレンジ！', { fill: C.gold, color: C.ink, size: 46, pad: 40 }), t, cue(1), 960, 148);
+      let b = pop(badge('きょうの チャレンジ！', { fill: C.ochre, color: '#fff', size: 46, pad: 40 }), t, cue(1), 960, 148);
       b += g(text(0, 0, 'おうちで「とうだいもとくらし」を ためしてみよう！', { size: 36, w: 700, fill: C.muted }),
         { x: 960, y: 230, o: prog(t, cue(1) + 0.35, 0.4) });
       // チャレンジカード1：でんきスタンドの真下の影をみてみよう
@@ -509,7 +509,7 @@ SCENES.push({
       text(393, -76, 'ず か ん', { size: 28, w: 900, fill: '#cce7dc', ls: 0.16 }) +
       text(0, 0, 'みぢかなことば図鑑', { size: 108, w: 900, fill: '#fff' }),
       t, 0.3, 960, 355);
-    out += g(badge(EPISODE_NO + ' ｜ とうだいもとくらし', { fill: C.gold, color: C.ink, size: 34, pad: 32 }), { x: 960, y: 458, o: prog(t, 0.7, 0.4) });
+    out += g(badge('とうだいもとくらし', { fill: '#fffaf0', color: C.accent, size: 34, pad: 32 }), { x: 960, y: 458, o: prog(t, 0.7, 0.4) });
     out += g(text(0, 0, 'ことばの ふしぎ、いっしょに のぞこう！', { size: 44, w: 700, fill: '#e8f5ef' }), { x: 960, y: 552, o: prog(t, 0.9, 0.5) });
     out += g(text(0, 0, 'さんこうしりょう・しゅってんは がいようらんに まとめています', { size: 30, w: 700, fill: '#cce7dc' }), { x: 960, y: 685, o: prog(t, 1.6, 0.5) });
     const [kL, kR] = END_SWAP ? ['B', 'S'] : ['S', 'B'];

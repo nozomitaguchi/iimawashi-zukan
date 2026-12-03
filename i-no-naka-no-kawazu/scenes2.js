@@ -169,7 +169,7 @@ SCENES.push({
   draw(t) {
     let out = `<rect width="1920" height="1080" fill="${C.paper}"/>` + topBadge();
     out += pop(card(1260, 330, { stroke: C.accentSoft, sw: 6 }) +
-      g(badge('きょうの ことわざ', { fill: C.gold, color: C.ink, size: 32, pad: 28 }), { x: 0, y: -120 }) +
+      g(badge('きょうの ことわざ', { fill: C.ochre, color: '#fff', size: 32, pad: 28 }), { x: 0, y: -120 }) +
       rubyText(0, 14, '「井の中の蛙」', 'いのなかのかわず', { size: 94, rubySize: 32, fill: C.accent }) +
       text(0, 114, 'いどの そこの かえるには、そらが どう みえてる？', { size: 40, w: 900, fill: C.redUi }),
       t, cue(0), 960, 345);
@@ -283,9 +283,9 @@ SCENES.push({
     well += pop(
       `<line x1="-225" y1="30" x2="-122" y2="0" stroke="${C.gold}" stroke-width="5" stroke-dasharray="8 6"/>` +
       `<circle cx="-225" cy="30" r="8" fill="${C.gold}"/>` +
-      `<rect x="-124" y="-44" width="248" height="88" rx="22" fill="${C.gold}" stroke="#fffaf0" stroke-width="4"/>` +
-      text(0, -16, 'みえる はんい', { size: 24, w: 700, fill: C.ink }) +
-      text(0, 18, 'やく 25ど', { size: 32, w: 900, fill: C.ink }),
+      `<rect x="-124" y="-44" width="248" height="88" rx="22" fill="${C.ochre}" stroke="#fffaf0" stroke-width="4"/>` +
+      text(0, -16, 'みえる はんい', { size: 24, w: 700, fill: '#fff' }) +
+      text(0, 18, 'やく 25ど', { size: 32, w: 900, fill: '#fff' }),
       t, cue(3), 852, 438);
     well += `</g>`;
     out += well;
@@ -485,7 +485,7 @@ SCENES.push({
     }
     const bO = prog(t, cue(1) - 0.25, 0.45);
     if (bO > 0) {
-      let b = pop(badge('きょうの チャレンジ！', { fill: C.gold, color: C.ink, size: 46, pad: 40 }), t, cue(1), 960, 165);
+      let b = pop(badge('きょうの チャレンジ！', { fill: C.ochre, color: '#fff', size: 46, pad: 40 }), t, cue(1), 960, 165);
       // チャレンジ①：手で丸を作ってのぞく
       b += pop(card(730, 430, { stroke: C.blueSoft, sw: 6 }) +
         iconHandsTelescope(0, -68, t, 1.05) +
@@ -518,7 +518,7 @@ SCENES.push({
       text(393, -76, 'ず か ん', { size: 28, w: 900, fill: '#cce7dc', ls: 0.16 }) +
       text(0, 0, 'みぢかなことば図鑑', { size: 108, w: 900, fill: '#fff' }),
       t, 0.3, 960, 355);
-    out += g(badge(EPISODE_NO + ' ｜ いのなかのかわず', { fill: C.gold, color: C.ink, size: 34, pad: 32 }), { x: 960, y: 458, o: prog(t, 0.7, 0.4) });
+    out += g(badge('いのなかのかわず', { fill: '#fffaf0', color: C.accent, size: 34, pad: 32 }), { x: 960, y: 458, o: prog(t, 0.7, 0.4) });
     out += g(text(0, 0, 'ことばの ふしぎ、いっしょに のぞこう！', { size: 44, w: 700, fill: '#e8f5ef' }), { x: 960, y: 552, o: prog(t, 0.9, 0.5) });
     out += g(text(0, 0, 'さんこうしりょう・しゅってんは がいようらんに まとめています', { size: 30, w: 700, fill: '#cce7dc' }), { x: 960, y: 685, o: prog(t, 1.6, 0.5) });
     const [kL, kR] = END_SWAP ? ['B', 'S'] : ['S', 'B'];

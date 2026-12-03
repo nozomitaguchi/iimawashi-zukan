@@ -539,7 +539,7 @@ SCENES.push({
   draw(t) {
     let out = `<rect width="1920" height="1080" fill="${C.paper}"/>` + topBadge();
     const qCard = card(1280, 330, { stroke: C.line, sw: 4 }) +
-      g(badge('きょうの ことば', { fill: C.gold, color: C.ink, size: 30, pad: 28 }), { x: 0, y: -124 }) +
+      g(badge('きょうの ことば', { fill: C.ochre, color: '#fff', size: 30, pad: 28 }), { x: 0, y: -124 }) +
       text(-45, 0, 'どうして「おやつ」は 3じなの？', { size: 62, w: 900, fill: C.accent }) +
       text(-45, 96, '3じ なのに、どうして 8の「やつ」が つくんだろう？', { size: 34, w: 700, fill: C.redUi });
     out += pop(qCard, t, 0.3, 960, 390);
@@ -604,7 +604,7 @@ SCENES.push({
     // 右：おてらの鐘＆「八つ刻（やつどき）」カード
     const bellSwing = prog(t, cue(1), 0.5) > 0 ? Math.sin(t * 9) * 10 * (hi3 ? 1.4 : 0.6) : 0;
     let rightCard = card(730, 500, { stroke: C.line, sw: 4 }) +
-      g(badge('おてらの かね の かず！', { fill: C.gold, color: C.ink, size: 30, pad: 26 }), { x: 0, y: -178 }) +
+      g(badge('おてらの かね の かず！', { fill: C.ochre, color: '#fff', size: 30, pad: 26 }), { x: 0, y: -178 }) +
       bellTempleSvg(-210, -45, 1.25, bellSwing) +
       text(65, -75, 'おひる 12じ ＝ かね 9かい', { size: 28, w: 700, fill: C.muted }) +
       text(65, -28, '「ここのつ（九つ）」', { size: 30, w: 900, fill: C.ink }) +
@@ -683,7 +683,7 @@ SCENES.push({
     out += pop(badge('はかせの まめちしき（おうちのかたも「へえ！」）', { fill: C.ochre, size: 34, pad: 34 }), t, 0.2, 960, 145);
 
     const leftCard = card(730, 445, { stroke: C.goldSoft, sw: 6 }) +
-      g(badge('「お」＋「やつ」の しくみ', { fill: C.gold, color: C.ink, size: 28, pad: 24 }), { x: 0, y: -155 }) +
+      g(badge('「お」＋「やつ」の しくみ', { fill: C.ochre, color: '#fff', size: 28, pad: 24 }), { x: 0, y: -155 }) +
       `<rect x="-295" y="-85" width="230" height="100" rx="22" fill="${C.blueSoft}"/>` +
       text(-180, -48, 'お', { size: 46, w: 900, fill: C.blueUi }) +
       text(-180, -6, 'ていねいな「お」', { size: 22, w: 700, fill: C.muted }) +
@@ -730,7 +730,7 @@ SCENES.push({
     }
     const bO = prog(t, cue(1) - 0.25, 0.45);
     if (bO > 0) {
-      let b = pop(badge('きょうの チャレンジ！', { fill: C.gold, color: C.ink, size: 46, pad: 40 }), t, cue(1), 960, 148);
+      let b = pop(badge('きょうの チャレンジ！', { fill: C.ochre, color: '#fff', size: 46, pad: 40 }), t, cue(1), 960, 148);
       b += g(text(0, 0, '3じに とけいを みて、おうちの ひとに クイズを だしてみよう！', { size: 34, w: 700, fill: C.muted }),
         { x: 960, y: 230, o: prog(t, cue(1) + 0.35, 0.4) });
       b += pop(card(650, 355, { stroke: C.blueSoft, sw: 6 }) +
@@ -761,7 +761,7 @@ SCENES.push({
       text(393, -76, 'ず か ん', { size: 28, w: 900, fill: '#cce7dc', ls: 0.16 }) +
       text(0, 0, 'みぢかなことば図鑑', { size: 108, w: 900, fill: '#fff' }),
       t, 0.3, 960, 355);
-    out += g(badge(EPISODE_NO + ' ｜ おやつ', { fill: C.gold, color: C.ink, size: 34, pad: 32 }), { x: 960, y: 458, o: prog(t, 0.7, 0.4) });
+    out += g(badge('おやつ', { fill: '#fffaf0', color: C.accent, size: 34, pad: 32 }), { x: 960, y: 458, o: prog(t, 0.7, 0.4) });
     out += g(text(0, 0, 'ことばの ふしぎ、いっしょに のぞこう！', { size: 44, w: 700, fill: '#e8f5ef' }), { x: 960, y: 552, o: prog(t, 0.9, 0.5) });
     out += g(text(0, 0, 'さんこうしりょう・しゅってんは がいようらんに まとめています', { size: 30, w: 700, fill: '#cce7dc' }), { x: 960, y: 685, o: prog(t, 1.6, 0.5) });
     const [kL, kR] = END_SWAP ? ['B', 'S'] : ['S', 'B'];

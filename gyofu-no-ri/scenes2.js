@@ -216,7 +216,7 @@ SCENES.push({
     let out = `<rect width="1920" height="1080" fill="${C.paper}"/>` + topBadge();
     const bob = Math.sin(t * 3.2) * 5;
     out += pop(card(1380, 360, { stroke: C.accentSoft, sw: 6 }) +
-      g(badge('きょうの ことわざ', { fill: C.gold, color: C.ink, size: 32, pad: 28 }), { x: 0, y: -136 }) +
+      g(badge('きょうの ことわざ', { fill: C.ochre, color: '#fff', size: 32, pad: 28 }), { x: 0, y: -136 }) +
       rubyText(0, 8, '「漁夫の利」', 'ぎょふの り', { size: 96, rubySize: 34, fill: C.accent }) +
       // 左右にかわいいシギとハマグリ（砂浜ワンポイント付き）
       `<ellipse cx="-465" cy="64" rx="95" ry="18" fill="#f5e3ba"/>` +
@@ -314,7 +314,7 @@ SCENES.push({
       out += arrow(605, 488, 805, 488, { color: C.blueUi, width: 13, head: 28, progress: tugP, o: vecO });
       out += g(badge('はなさないぞ！', { fill: C.redUi, size: 26, pad: 20 }), { x: 420, y: 432, o: vecO });
       out += g(badge('あけないぞ！', { fill: C.blueUi, size: 26, pad: 20 }), { x: 745, y: 432, o: vecO });
-      out += g(badge('ちからが ぶつかって うごけない！', { fill: C.gold, color: C.ink, size: 28, pad: 22 }), { x: 585, y: 348, o: vecO });
+      out += g(badge('ちからが ぶつかって うごけない！', { fill: C.ochre, color: '#fff', size: 28, pad: 22 }), { x: 585, y: 348, o: vecO });
     }
 
     // 漁師のおじさん（右からトコトコ歩いてきて、ひょいっと2ひきともゲット！）
@@ -462,7 +462,7 @@ SCENES.push({
       // つよい別の国Cが得をする矢印
       arrow(28, -8, 152, -8, { color: C.gold, width: 10, head: 22, progress: cProg }) +
       miniCastle(235, -8, C.gold, 'べつの くに', 1.05) +
-      g(badge('とく されちゃう！', { fill: C.gold, color: C.ink, size: 22, pad: 14 }), { x: 235, y: -88, o: cProg }) +
+      g(badge('とく されちゃう！', { fill: C.ochre, color: '#fff', size: 22, pad: 14 }), { x: 235, y: -88, o: cProg }) +
       text(0, 128, 'くに どうしの けんかを とめる たとえ話 だったよ！', { size: 28, w: 900, fill: C.ink });
     out += pop(rightCard, t, cue(2) - 0.1, 1410, 412);
 
@@ -496,7 +496,7 @@ SCENES.push({
     }
     const bO = prog(t, cue(1) - 0.25, 0.45);
     if (bO > 0) {
-      let b = pop(badge('きょうの チャレンジ！', { fill: C.gold, color: C.ink, size: 46, pad: 40 }), t, cue(1), 960, 165);
+      let b = pop(badge('きょうの チャレンジ！', { fill: C.ochre, color: '#fff', size: 46, pad: 40 }), t, cue(1), 960, 165);
       // チャレンジカード1：じゅんばんこしよう（ボールをにこにこパス）
       const turnIc = `<g transform="translate(0 -52)">
         ${chibiKid(-125, -4, { shirt: C.blueUi, happy: true, s: 0.72 })}
@@ -542,7 +542,7 @@ SCENES.push({
       text(393, -76, 'ず か ん', { size: 28, w: 900, fill: '#cce7dc', ls: 0.16 }) +
       text(0, 0, 'みぢかなことば図鑑', { size: 108, w: 900, fill: '#fff' }),
       t, 0.3, 960, 355);
-    out += g(badge(EPISODE_NO + ' ｜ ぎょふのり', { fill: C.gold, color: C.ink, size: 34, pad: 32 }), { x: 960, y: 458, o: prog(t, 0.7, 0.4) });
+    out += g(badge('ぎょふのり', { fill: '#fffaf0', color: C.accent, size: 34, pad: 32 }), { x: 960, y: 458, o: prog(t, 0.7, 0.4) });
     out += g(text(0, 0, 'ことばの ふしぎ、いっしょに のぞこう！', { size: 44, w: 700, fill: '#e8f5ef' }), { x: 960, y: 552, o: prog(t, 0.9, 0.5) });
     out += g(text(0, 0, 'さんこうしりょう・しゅってんは がいようらんに まとめています', { size: 30, w: 700, fill: '#cce7dc' }), { x: 960, y: 685, o: prog(t, 1.6, 0.5) });
     const [kL, kR] = END_SWAP ? ['B', 'S'] : ['S', 'B'];

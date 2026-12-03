@@ -343,7 +343,7 @@ SCENES.push({
     let out = `<rect width="1920" height="1080" fill="${C.paper}"/>` + topBadge();
     out += pop(
       card(1380, 354, { stroke: C.accentSoft, sw: 6 }) +
-      g(badge('きょうの ことば', { fill: C.gold, color: C.ink, size: 32, pad: 28 }), { x: 0, y: -130 }) +
+      g(badge('きょうの ことば', { fill: C.ochre, color: '#fff', size: 32, pad: 28 }), { x: 0, y: -130 }) +
       oilBarrelAndLadle(-525, 16, t, 1.05) +
       rubyText(20, 22, '「油を売る」', 'あぶらをうる', { size: 96, rubySize: 34, fill: C.accent }) +
       text(20, 126, 'おしごとの はずなのに、どうして サボることに？', { size: 40, w: 900, fill: C.redUi }),
@@ -412,7 +412,7 @@ SCENES.push({
     // 右カード：むかしのあぶら（とろ〜り…ぽたっ…ゆっくり！）
     const oPour = prog(t, cue(4) + 0.15, 6.8);
     const rightCard = card(670, 475, { stroke: C.goldSoft, sw: 7 }) +
-      g(badge('むかしの あぶら', { fill: C.gold, color: C.ink, size: 34, pad: 30 }), { x: 0, y: -186 }) +
+      g(badge('むかしの あぶら', { fill: C.ochre, color: '#fff', size: 34, pad: 30 }), { x: 0, y: -186 }) +
       pourLabSvg(0, 16, t, 'oil', oPour) +
       (oPour > 0.15
         ? g(badge('ねばりけが つよくて ゆっくり！', { fill: C.ochre, size: 26, pad: 22 }), { x: 0, y: 186, o: prog(t, cue(4) + 0.8, 0.4) })
@@ -549,7 +549,7 @@ SCENES.push({
 
     const bO = prog(t, cue(1) - 0.25, 0.45);
     if (bO > 0) {
-      let b = pop(badge('きょうの チャレンジ！', { fill: C.gold, color: C.ink, size: 46, pad: 40 }), t, cue(1), 960, 148);
+      let b = pop(badge('きょうの チャレンジ！', { fill: C.ochre, color: '#fff', size: 46, pad: 40 }), t, cue(1), 960, 148);
       b += g(text(0, 0, 'おうちで「みず」と「はちみつ」の おちる はやさを くらべてみよう！', { size: 34, w: 700, fill: C.muted }),
         { x: 960, y: 230, o: prog(t, cue(1) + 0.35, 0.4) });
       // チャレンジカード1：スプーンにのせてみよう
@@ -587,7 +587,7 @@ SCENES.push({
       text(393, -76, 'ず か ん', { size: 28, w: 900, fill: '#cce7dc', ls: 0.16 }) +
       text(0, 0, 'みぢかなことば図鑑', { size: 108, w: 900, fill: '#fff' }),
       t, 0.3, 960, 355);
-    out += g(badge(EPISODE_NO + ' ｜ あぶらをうる', { fill: C.gold, color: C.ink, size: 34, pad: 32 }), { x: 960, y: 458, o: prog(t, 0.7, 0.4) });
+    out += g(badge('あぶらをうる', { fill: '#fffaf0', color: C.accent, size: 34, pad: 32 }), { x: 960, y: 458, o: prog(t, 0.7, 0.4) });
     out += g(text(0, 0, 'ことばの ふしぎ、いっしょに のぞこう！', { size: 44, w: 700, fill: '#e8f5ef' }), { x: 960, y: 552, o: prog(t, 0.9, 0.5) });
     out += g(text(0, 0, 'さんこうしりょう・しゅってんは がいようらんに まとめています', { size: 30, w: 700, fill: '#cce7dc' }), { x: 960, y: 685, o: prog(t, 1.6, 0.5) });
     const [kL, kR] = END_SWAP ? ['B', 'S'] : ['S', 'B'];

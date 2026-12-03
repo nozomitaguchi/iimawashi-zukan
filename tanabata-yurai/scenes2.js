@@ -77,7 +77,7 @@ SCENES.push({
     const kCard = back(clamp((t - 0.4) / 0.6));
     o += g(
       card(1160, 320, { fill: '#fff', stroke: C.line, sw: 4 }) +
-      g(badge('きょうの ことば', { fill: C.gold, size: 32, pad: 28 }), { x: 0, y: -120 }) +
+      g(badge('きょうの ことば', { fill: C.ochre, size: 32, pad: 28 }), { x: 0, y: -120 }) +
       text(-2, -44, 'た な ば た', { size: 28, w: 700, fill: C.muted, ls: 0.14 }) +
       text(0, 18, '七 夕', { size: 92, w: 900, fill: C.accent, ls: 0.18 }) +
       text(0, 108, 'どうして 7がつ7かを「たなばた」って よむの？', { size: 33, w: 700, fill: C.redUi }),
@@ -137,7 +137,7 @@ SCENES.push({
     const k1 = back(clamp((t - 0.45) / 0.55));
     if (k1 > 0.01) {
       const body = card(690, 380, { fill: C.goldSoft, stroke: C.gold, sw: 5 }) +
-        g(badge('にほん の おまつり「棚機」', { fill: C.gold, size: 30, pad: 24 }), { x: 0, y: -136 }) +
+        g(badge('にほん の おまつり「棚機」', { fill: C.ochre, size: 30, pad: 24 }), { x: 0, y: -136 }) +
         loomIcon(0, -22, 1.32) +
         text(0, 88, 'はたおりき で きものを おるよ', { size: 34, w: 900, fill: C.ink }) +
         text(0, 136, 'この どうぐを「たなばた」と よんでいたんだ', { size: 25, w: 700, fill: C.muted });
@@ -212,7 +212,7 @@ SCENES.push({
     const k2 = back(clamp((t - cue(1) + 0.15) / 0.55));
     if (k2 > 0.01) {
       const body = card(690, 400, { fill: '#fff', stroke: C.gold, sw: 5 }) +
-        g(badge('もともとの おねがいごと！', { fill: C.gold, size: 30, pad: 24 }), { x: 0, y: -145 }) +
+        g(badge('もともとの おねがいごと！', { fill: C.ochre, size: 30, pad: 24 }), { x: 0, y: -145 }) +
         origamiStarIcon(0, -24, 1.32) +
         text(0, 92, '「じょうずに なりますように！」', { size: 34, w: 900, fill: C.ink }) +
         text(0, 142, 'おりひめ みたいに わざが うまくなる おねがい！', { size: 24, w: 700, fill: C.muted });
@@ -251,7 +251,7 @@ SCENES.push({
     const o2 = clamp((t - t2) / 0.45);
     if (o2 > 0.01) {
       let p2 = '';
-      p2 += g(badge('きょうの チャレンジ！', { fill: C.gold, size: 42, pad: 36 }), { x: 960, y: 155 });
+      p2 += g(badge('きょうの チャレンジ！', { fill: C.ochre, size: 42, pad: 36 }), { x: 960, y: 155 });
       p2 += text(960, 226, 'おりひめ みたいに「じょうずに なりたいこと」を かいてみよう！', { size: 31, w: 700, fill: C.muted });
 
       const k1 = back(clamp((t - cue(1) + 0.1) / 0.5));
@@ -288,7 +288,7 @@ SCENES.push({
       text(393, -76, 'ず か ん', { size: 28, w: 900, fill: '#cce7dc', ls: 0.16 }) +
       text(0, 0, 'みぢかなことば図鑑', { size: 108, w: 900, fill: '#fff' }),
       t, 0.3, 960, 355);
-    out += g(badge(EPISODE_NO + ' ｜ ' + TOPIC, { fill: C.gold, color: C.ink, size: 34, pad: 32 }), { x: 960, y: 458, o: prog(t, 0.7, 0.4) });
+    out += g(badge(TOPIC, { fill: '#fffaf0', color: C.accent, size: 34, pad: 32 }), { x: 960, y: 458, o: prog(t, 0.7, 0.4) });
     out += g(text(0, 0, 'ことばの ふしぎ、いっしょに のぞこう！', { size: 44, w: 700, fill: '#e8f5ef' }), { x: 960, y: 552, o: prog(t, 0.9, 0.5) });
     out += g(text(0, 0, 'さんこうしりょう・しゅってんは がいようらんに まとめています', { size: 30, w: 700, fill: '#cce7dc' }), { x: 960, y: 685, o: prog(t, 1.6, 0.5) });
     const [kL, kR] = END_SWAP ? ['B', 'S'] : ['S', 'B'];

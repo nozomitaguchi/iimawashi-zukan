@@ -637,7 +637,7 @@ SCENES.push({
   draw(t) {
     let out = `<rect width="1920" height="1080" fill="${C.paper}"/>` + topBadge();
     const mainCard = card(1440, 390, { stroke: C.accentSoft, sw: 6 }) +
-      g(badge('きょうの ことわざ', { fill: C.gold, color: C.ink, size: 32, pad: 28 }), { x: 0, y: -140 }) +
+      g(badge('きょうの ことわざ', { fill: C.ochre, color: '#fff', size: 32, pad: 28 }), { x: 0, y: -140 }) +
       horseSvg(-510, 12, { s: 1.02, dir: 1, t, happy: true }) +
       grandpaSvg(520, 22, { s: 1.02, t, calm: true }) +
       rubyText(0, 6, '「塞翁が馬」', 'さいおうがうま', { size: 96, rubySize: 34, fill: C.accent }) +
@@ -761,7 +761,7 @@ SCENES.push({
         twinkleStar(0, -34, 13, C.gold, 0.9),
         t, cue(2) + 1.15, WAVE_P2[0], 338);
       // ラベル
-      out += pop(badge('② 2とうに なって もどった！', { fill: C.gold, color: C.ink, size: 24, pad: 18 }), t, cue(2) + 1.25, WAVE_P2[0], 250);
+      out += pop(badge('② 2とうに なって もどった！', { fill: C.ochre, color: '#fff', size: 24, pad: 18 }), t, cue(2) + 1.25, WAVE_P2[0], 250);
     }
 
     // ③ 谷（青）：あしを けがした！
@@ -797,9 +797,9 @@ SCENES.push({
       </g>`;
       out += pop(safeHome, t, cue(5) + 1.35, WAVE_P4[0], 344);
       // 2行コンパクトラベル（カード右端1510にきれいに収まる）
-      const lbl4 = `<rect x="-152" y="-34" width="304" height="68" rx="22" fill="${C.gold}"/>` +
-        text(0, -13, '④ たいへんな ことに', { size: 22, w: 900, fill: C.ink }) +
-        text(0, 15, 'まきこまれず ぶじ！', { size: 22, w: 900, fill: C.ink });
+      const lbl4 = `<rect x="-152" y="-34" width="304" height="68" rx="22" fill="${C.ochre}"/>` +
+        text(0, -13, '④ たいへんな ことに', { size: 22, w: 900, fill: '#fff' }) +
+        text(0, 15, 'まきこまれず ぶじ！', { size: 22, w: 900, fill: '#fff' });
       out += pop(lbl4, t, cue(5) + 1.45, WAVE_P4[0], 254);
     }
 
@@ -861,7 +861,7 @@ SCENES.push({
     // 中央：ぐんっと上向きに変わる矢印！
     const arrP = eo(prog(t, cue(1) + 1.5, 1.0));
     out += arrow(810, 495, 1105, 395, { color: C.gold, width: 15, head: 34, progress: arrP, curve: -42 });
-    out += pop(badge('ところが！ ↑', { fill: C.gold, color: C.ink, size: 30, pad: 22 }), t, cue(1) + 1.8, 955, 345);
+    out += pop(badge('ところが！ ↑', { fill: C.ochre, color: '#fff', size: 30, pad: 22 }), t, cue(1) + 1.8, 955, 345);
 
     // 右カード：おうちで すてきな こうさくが できた！（↑）
     const sp = 0.65 + 0.35 * Math.sin(t * 5);
@@ -882,7 +882,7 @@ SCENES.push({
       ${twinkleStar(118, -40, 12, C.redUi, sp)}
     </g>`;
     const rightCard = card(650, 405, { fill: '#fffcf2', stroke: C.goldSoft, sw: 7 }) +
-      g(badge('うれしい！ ↑', { fill: C.gold, color: C.ink, size: 30, pad: 24 }), { x: 0, y: -156 }) +
+      g(badge('うれしい！ ↑', { fill: C.ochre, color: '#fff', size: 30, pad: 24 }), { x: 0, y: -156 }) +
       craftIc +
       text(0, 98, 'おうちで すてきな', { size: 38, w: 900, fill: C.ink }) +
       text(0, 150, 'こうさくが できた！', { size: 38, w: 900, fill: C.redUi });
@@ -973,7 +973,7 @@ SCENES.push({
     }
     const bO = prog(t, cue(1) - 0.25, 0.45);
     if (bO > 0) {
-      let b = pop(badge('きょうの チャレンジ！', { fill: C.gold, color: C.ink, size: 46, pad: 40 }), t, cue(1), 960, 162);
+      let b = pop(badge('きょうの チャレンジ！', { fill: C.ochre, color: '#fff', size: 46, pad: 40 }), t, cue(1), 960, 162);
       // チャレンジカード1：雨のあとの虹アイコン
       b += pop(card(730, 415, { stroke: C.blueSoft, sw: 6 }) +
         iconRainbowAfterRain(0, -90, t, 1.0) +
@@ -1004,7 +1004,7 @@ SCENES.push({
       text(393, -76, 'ず か ん', { size: 28, w: 900, fill: '#cce7dc', ls: 0.16 }) +
       text(0, 0, 'みぢかなことば図鑑', { size: 108, w: 900, fill: '#fff' }),
       t, 0.3, 960, 355);
-    out += g(badge(EPISODE_NO + ' ｜ さいおうがうま', { fill: C.gold, color: C.ink, size: 34, pad: 32 }), { x: 960, y: 458, o: prog(t, 0.7, 0.4) });
+    out += g(badge('さいおうがうま', { fill: '#fffaf0', color: C.accent, size: 34, pad: 32 }), { x: 960, y: 458, o: prog(t, 0.7, 0.4) });
     out += g(text(0, 0, 'ことばの ふしぎ、いっしょに のぞこう！', { size: 44, w: 700, fill: '#e8f5ef' }), { x: 960, y: 552, o: prog(t, 0.9, 0.5) });
     out += g(text(0, 0, 'さんこうしりょう・しゅってんは がいようらんに まとめています', { size: 30, w: 700, fill: '#cce7dc' }), { x: 960, y: 685, o: prog(t, 1.6, 0.5) });
     const [kL, kR] = END_SWAP ? ['B', 'S'] : ['S', 'B'];

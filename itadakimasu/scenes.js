@@ -486,7 +486,7 @@ SCENES.push({
   draw(t) {
     let out = `<rect width="1920" height="1080" fill="${C.paper}"/>` + topBadge();
     const qCard = card(1280, 330, { stroke: C.line, sw: 4 }) +
-      g(badge('きょうの ことば', { fill: C.gold, color: C.ink, size: 30, pad: 28 }), { x: 0, y: -124 }) +
+      g(badge('きょうの ことば', { fill: C.ochre, color: '#fff', size: 30, pad: 28 }), { x: 0, y: -124 }) +
       text(-45, 0, '「いただきます」「ごちそうさま」', { size: 58, w: 900, fill: C.accent }) +
       text(-45, 96, '「ごちそう」の「ちそう」って、もともとなにをする こと？', { size: 32, w: 700, fill: C.redUi });
     out += pop(qCard, t, 0.3, 960, 390);
@@ -541,7 +541,7 @@ SCENES.push({
     // 左：頭の上（頂）にそっとささげる図解
     const liftY = lerp(30, -35, eo(prog(t, cue(1), 1.4)));
     let leftCard = card(760, 475, { stroke: C.accentSoft, sw: 6 }) +
-      g(badge('あたまの てっぺん「いただき（頂）」', { fill: C.gold, color: C.ink, size: 26, pad: 22 }), { x: 0, y: -175 }) +
+      g(badge('あたまの てっぺん「いただき（頂）」', { fill: C.ochre, color: '#fff', size: 26, pad: 22 }), { x: 0, y: -175 }) +
       `<circle cx="0" cy="85" r="56" fill="#ffe0cc" stroke="#4a3529" stroke-width="4.5"/>` +
       `<path d="M -20 78 Q -12 70 -4 78 M 4 78 Q 12 70 20 78" fill="none" stroke="#4a3529" stroke-width="4" stroke-linecap="round"/>` +
       `<path d="M -12 102 Q 0 114 12 102" fill="none" stroke="${C.redUi}" stroke-width="4" stroke-linecap="round"/>` +
@@ -678,7 +678,7 @@ SCENES.push({
     }
     const bO = prog(t, cue(1) - 0.25, 0.45);
     if (bO > 0) {
-      let b = pop(badge('きょうの チャレンジ！', { fill: C.gold, color: C.ink, size: 46, pad: 40 }), t, cue(1), 960, 148);
+      let b = pop(badge('きょうの チャレンジ！', { fill: C.ochre, color: '#fff', size: 46, pad: 40 }), t, cue(1), 960, 148);
       b += g(text(0, 0, 'きょうの ごはんから、ありがとうの きもちを こめて いってみよう！', { size: 34, w: 700, fill: C.muted }),
         { x: 960, y: 230, o: prog(t, cue(1) + 0.35, 0.4) });
       b += pop(card(640, 355, { stroke: C.accentSoft, sw: 6 }) +
@@ -709,7 +709,7 @@ SCENES.push({
       text(393, -76, 'ず か ん', { size: 28, w: 900, fill: '#cce7dc', ls: 0.16 }) +
       text(0, 0, 'みぢかなことば図鑑', { size: 108, w: 900, fill: '#fff' }),
       t, 0.3, 960, 355);
-    out += g(badge(EPISODE_NO + ' ｜ いただきます・ごちそうさま', { fill: C.gold, color: C.ink, size: 34, pad: 32 }), { x: 960, y: 458, o: prog(t, 0.7, 0.4) });
+    out += g(badge('いただきます・ごちそうさま', { fill: '#fffaf0', color: C.accent, size: 34, pad: 32 }), { x: 960, y: 458, o: prog(t, 0.7, 0.4) });
     out += g(text(0, 0, 'ことばの ふしぎ、いっしょに のぞこう！', { size: 44, w: 700, fill: '#e8f5ef' }), { x: 960, y: 552, o: prog(t, 0.9, 0.5) });
     out += g(text(0, 0, 'さんこうしりょう・しゅってんは がいようらんに まとめています', { size: 30, w: 700, fill: '#cce7dc' }), { x: 960, y: 685, o: prog(t, 1.6, 0.5) });
     const [kL, kR] = END_SWAP ? ['B', 'S'] : ['S', 'B'];

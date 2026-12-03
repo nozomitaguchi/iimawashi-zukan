@@ -487,7 +487,7 @@ SCENES.push({
     const kCard = back(clamp((t - 0.4) / 0.6));
     o += g(
       card(1140, 320, { fill: '#fff', stroke: C.line, sw: 4 }) +
-      g(badge('きょうの ことば', { fill: C.gold, size: 32, pad: 28 }), { x: 0, y: -120 }) +
+      g(badge('きょうの ことば', { fill: C.ochre, size: 32, pad: 28 }), { x: 0, y: -120 }) +
       text(-128, -42, 'ご', { size: 28, w: 700, fill: C.muted }) +
       text(-26, -42, 'めん', { size: 28, w: 700, fill: C.muted }) +
       text(-78, 18, '御免', { size: 84, w: 900, fill: C.accent, ls: 0.12 }) +
@@ -587,7 +587,7 @@ SCENES.push({
     const k1 = back(clamp((t - 0.45) / 0.55));
     if (k1 > 0.01) {
       const body = card(690, 380, { fill: '#fff', stroke: C.gold, sw: 5 }) +
-        g(badge('いえを たずねる とき', { fill: C.gold, size: 30, pad: 24 }), { x: 0, y: -136 }) +
+        g(badge('いえを たずねる とき', { fill: C.ochre, size: 30, pad: 24 }), { x: 0, y: -136 }) +
         slidingDoorIcon(0, -22, 1.22) +
         text(0, 88, '「はいっても ゆるしてね！」', { size: 34, w: 900, fill: C.ink }) +
         text(0, 136, 'おじゃまする ときの ていねいな あいさつ', { size: 25, w: 700, fill: C.muted });
@@ -629,7 +629,7 @@ SCENES.push({
     const k2 = back(clamp((t - cue(1) + 0.15) / 0.55));
     if (k2 > 0.01) {
       const body = card(690, 400, { fill: '#fff', stroke: C.gold, sw: 5 }) +
-        g(badge('「すみません」', { fill: C.gold, size: 32, pad: 26 }), { x: 0, y: -145 }) +
+        g(badge('「すみません」', { fill: C.ochre, size: 32, pad: 26 }), { x: 0, y: -145 }) +
         giftBowIcon(0, -22, 1.35) +
         text(0, 92, 'じぶんの「きが すまない」', { size: 35, w: 900, fill: C.ink }) +
         text(0, 142, 'あやまる とき ＆ おれい の ときにも つかえるよ！', { size: 24, w: 700, fill: C.muted });
@@ -668,7 +668,7 @@ SCENES.push({
     const o2 = clamp((t - t2) / 0.45);
     if (o2 > 0.01) {
       let p2 = '';
-      p2 += g(badge('きょうの チャレンジ！', { fill: C.gold, size: 42, pad: 36 }), { x: 960, y: 155 });
+      p2 += g(badge('きょうの チャレンジ！', { fill: C.ochre, size: 42, pad: 36 }), { x: 960, y: 155 });
       p2 += text(960, 226, 'まちがえちゃった とき、やさしく つたえあってみよう！', { size: 32, w: 700, fill: C.muted });
 
       const k1 = back(clamp((t - cue(1) + 0.1) / 0.5));
@@ -705,7 +705,7 @@ SCENES.push({
       text(393, -76, 'ず か ん', { size: 28, w: 900, fill: '#cce7dc', ls: 0.16 }) +
       text(0, 0, 'みぢかなことば図鑑', { size: 108, w: 900, fill: '#fff' }),
       t, 0.3, 960, 355);
-    out += g(badge(EPISODE_NO + ' ｜ ' + TOPIC, { fill: C.gold, color: C.ink, size: 34, pad: 32 }), { x: 960, y: 458, o: prog(t, 0.7, 0.4) });
+    out += g(badge(TOPIC, { fill: '#fffaf0', color: C.accent, size: 34, pad: 32 }), { x: 960, y: 458, o: prog(t, 0.7, 0.4) });
     out += g(text(0, 0, 'ことばの ふしぎ、いっしょに のぞこう！', { size: 44, w: 700, fill: '#e8f5ef' }), { x: 960, y: 552, o: prog(t, 0.9, 0.5) });
     out += g(text(0, 0, 'さんこうしりょう・しゅってんは がいようらんに まとめています', { size: 30, w: 700, fill: '#cce7dc' }), { x: 960, y: 685, o: prog(t, 1.6, 0.5) });
     const [kL, kR] = END_SWAP ? ['B', 'S'] : ['S', 'B'];

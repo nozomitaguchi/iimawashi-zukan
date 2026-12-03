@@ -218,7 +218,7 @@ SCENES.push({
     const bob = Math.sin(t * 2.6) * 7;
     const wag = Math.sin(t * 5.2) * 8;
     const hookCard = card(1420, 385, { stroke: C.accentSoft, sw: 6 }) +
-      g(badge('きょうの ことば', { fill: C.gold, color: C.ink, size: 32, pad: 28 }), { x: 0, y: -145 }) +
+      g(badge('きょうの ことば', { fill: C.ochre, color: '#fff', size: 32, pad: 28 }), { x: 0, y: -145 }) +
       rubyText(-205, 8, '「サバを読む」', 'さばをよむ', { size: 92, rubySize: 34, fill: C.accent }) +
       // めがねをかけて小さな本を読むおちゃめなサバ！
       mackerelSvg(410, -8 + bob, { s: 1.48, wag, glasses: true, book: true, freshness: 1 }) +
@@ -512,7 +512,7 @@ SCENES.push({
     }
     const bO = prog(t, cue(1) - 0.25, 0.45);
     if (bO > 0) {
-      let b = pop(badge('きょうの チャレンジ！', { fill: C.gold, color: C.ink, size: 46, pad: 40 }), t, cue(1), 960, 165);
+      let b = pop(badge('きょうの チャレンジ！', { fill: C.ochre, color: '#fff', size: 46, pad: 40 }), t, cue(1), 960, 165);
       // チャレンジカード1：ブロックやおはじきを3秒で数える
       b += pop(card(740, 445, { stroke: C.blueSoft, sw: 6 }) +
         blocksAndTimerSvg(0, -68, t) +
@@ -543,7 +543,7 @@ SCENES.push({
       text(393, -76, 'ず か ん', { size: 28, w: 900, fill: '#cce7dc', ls: 0.16 }) +
       text(0, 0, 'みぢかなことば図鑑', { size: 108, w: 900, fill: '#fff' }),
       t, 0.3, 960, 355);
-    out += g(badge(EPISODE_NO + ' ｜ サバをよむ', { fill: C.gold, color: C.ink, size: 34, pad: 32 }), { x: 960, y: 458, o: prog(t, 0.7, 0.4) });
+    out += g(badge('サバをよむ', { fill: '#fffaf0', color: C.accent, size: 34, pad: 32 }), { x: 960, y: 458, o: prog(t, 0.7, 0.4) });
     out += g(text(0, 0, 'ことばの ふしぎ、いっしょに のぞこう！', { size: 44, w: 700, fill: '#e8f5ef' }), { x: 960, y: 552, o: prog(t, 0.9, 0.5) });
     out += g(text(0, 0, 'さんこうしりょう・しゅってんは がいようらんに まとめています', { size: 30, w: 700, fill: '#cce7dc' }), { x: 960, y: 685, o: prog(t, 1.6, 0.5) });
     const [kL, kR] = END_SWAP ? ['B', 'S'] : ['S', 'B'];

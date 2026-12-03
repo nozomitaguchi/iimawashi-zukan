@@ -65,7 +65,7 @@ SCENES.push({
   draw(t) {
     let out = `<rect width="1920" height="1080" fill="${C.paper}"/>` + topBadge();
     const qCard = card(1280, 330, { stroke: C.line, sw: 4 }) +
-      g(badge('きょうの ことわざ', { fill: C.gold, color: C.ink, size: 30, pad: 28 }), { x: 0, y: -124 }) +
+      g(badge('きょうの ことわざ', { fill: C.ochre, color: '#fff', size: 30, pad: 28 }), { x: 0, y: -124 }) +
       rubyText(0, 4, '「七転び八起き」', 'ななころび やおき', { size: 84, rubySize: 28, fill: C.accent, rubyFill: C.muted }) +
       text(0, 100, '7かい ころんだのに、どうして 8かい おきられるの？', { size: 36, w: 700, fill: C.redUi });
     out += pop(qCard, t, 0.3, 960, 390);
@@ -220,7 +220,7 @@ SCENES.push({
 
     // 右：しくみ解説カード
     let rightCard = card(740, 470, { stroke: C.line, sw: 4 }) +
-      g(badge('おきあがる 3ステップ', { fill: C.gold, color: C.ink, size: 30, pad: 28 }), { x: 0, y: -168 });
+      g(badge('おきあがる 3ステップ', { fill: C.ochre, color: '#fff', size: 30, pad: 28 }), { x: 0, y: -168 });
     const steps = [
       { y: -68, col: C.redUi, bg: C.redSoft, title: '① おしりの下に「おもり」', desc: 'したの ほうが ずっしり おもいよ', st: cue(1) },
       { y: 46, col: C.blueUi, bg: C.blueSoft, title: '② ゴロンと たおれても…', desc: 'おもりが じゅうりょくで 下に ひっぱる！', st: cue(2) },
@@ -252,7 +252,7 @@ SCENES.push({
 
     // 左カード：7と8は「とても たくさん」の意味
     const leftCard = card(730, 445, { stroke: C.goldSoft, sw: 6 }) +
-      g(badge('むかしの かず の ひみつ', { fill: C.gold, color: C.ink, size: 28, pad: 24 }), { x: 0, y: -155 }) +
+      g(badge('むかしの かず の ひみつ', { fill: C.ochre, color: '#fff', size: 28, pad: 24 }), { x: 0, y: -155 }) +
       text(0, -68, '「七」や「八」＝ とても たくさん！', { size: 36, w: 900, fill: C.ochre }) +
       `<rect x="-295" y="-12" width="275" height="110" rx="20" fill="${C.blueSoft}"/>` +
       text(-158, 24, '七色のにじ', { size: 30, w: 900, fill: C.blueUi }) +
@@ -301,7 +301,7 @@ SCENES.push({
     }
     const bO = prog(t, cue(1) - 0.25, 0.45);
     if (bO > 0) {
-      let b = pop(badge('きょうの チャレンジ！', { fill: C.gold, color: C.ink, size: 46, pad: 40 }), t, cue(1), 960, 148);
+      let b = pop(badge('きょうの チャレンジ！', { fill: C.ochre, color: '#fff', size: 46, pad: 40 }), t, cue(1), 960, 148);
       b += g(text(0, 0, 'うまく いかなくても、にっこり もう1かい ちょうせんしよう！', { size: 34, w: 700, fill: C.muted }),
         { x: 960, y: 230, o: prog(t, cue(1) + 0.35, 0.4) });
       // チャレンジカード1
@@ -334,7 +334,7 @@ SCENES.push({
       text(393, -76, 'ず か ん', { size: 28, w: 900, fill: '#cce7dc', ls: 0.16 }) +
       text(0, 0, 'みぢかなことば図鑑', { size: 108, w: 900, fill: '#fff' }),
       t, 0.3, 960, 355);
-    out += g(badge(EPISODE_NO + ' ｜ ななころびやおき', { fill: C.gold, color: C.ink, size: 34, pad: 32 }), { x: 960, y: 458, o: prog(t, 0.7, 0.4) });
+    out += g(badge('ななころびやおき', { fill: '#fffaf0', color: C.accent, size: 34, pad: 32 }), { x: 960, y: 458, o: prog(t, 0.7, 0.4) });
     out += g(text(0, 0, 'ことばの ふしぎ、いっしょに のぞこう！', { size: 44, w: 700, fill: '#e8f5ef' }), { x: 960, y: 552, o: prog(t, 0.9, 0.5) });
     out += g(text(0, 0, 'さんこうしりょう・しゅってんは がいようらんに まとめています', { size: 30, w: 700, fill: '#cce7dc' }), { x: 960, y: 685, o: prog(t, 1.6, 0.5) });
     const [kL, kR] = END_SWAP ? ['B', 'S'] : ['S', 'B'];

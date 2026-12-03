@@ -245,7 +245,7 @@ SCENES.push({
     </g>`;
     out += pop(
       card(1360, 470, { stroke: C.accentSoft, sw: 6 }) +
-      g(badge('きょうの ことば', { fill: C.gold, color: C.ink, size: 30, pad: 26 }), { x: 0, y: -194 }) +
+      g(badge('きょうの ことば', { fill: C.ochre, color: '#fff', size: 30, pad: 26 }), { x: 0, y: -194 }) +
       rubyText(0, -60, '「気が置けない」', 'きがおけない', { size: 86, rubySize: 28, fill: C.accent }) +
       miniScene +
       text(0, 190, 'なかがいい いみ？ それとも こわい いみ？', { size: 40, w: 900, fill: C.redUi }),
@@ -333,7 +333,7 @@ SCENES.push({
     }
     const zeroMsgO = win(t, cue(3) + 0.7, cue(4) + 1.1, 0.35);
     if (zeroMsgO > 0.01) {
-      stage += g(badge('ふわっ… ゼロ！', { fill: C.gold, color: C.ink, size: 34, pad: 30 }), { x: 610, y: 336, o: zeroMsgO });
+      stage += g(badge('ふわっ… ゼロ！', { fill: C.ochre, color: '#fff', size: 34, pad: 30 }), { x: 610, y: 336, o: zeroMsgO });
     }
     const happyMsgO = prog(t, cue(4) + 0.8, 0.5);
     if (happyMsgO > 0.01) {
@@ -418,7 +418,7 @@ SCENES.push({
       rubyText(0, -98, '「気を置く」', 'きを おく', { size: 46, rubySize: 18, fill: C.blueUi }) +
       text(0, -38, '＝ えんりょ して カベを つくる こと', { size: 30, w: 900, fill: C.ink }) +
       arrow(0, -4, 0, 46, { color: C.ochre, width: 10, head: 22, progress: eo(prog(t, cue(0) + 0.6, 0.7)) }) +
-      g(badge('だから！', { fill: C.gold, color: C.ink, size: 24, pad: 18 }), { x: 112, y: 20 }) +
+      g(badge('だから！', { fill: C.ochre, color: '#fff', size: 24, pad: 18 }), { x: 112, y: 20 }) +
       `<rect x="-370" y="54" width="740" height="170" rx="22" fill="#fff" stroke="${hiLeft > 0.2 ? C.accent : C.accentSoft}" stroke-width="${hiLeft > 0.2 ? 7 : 5}"/>` +
       rubyText(0, 122, '「気が置けない」', 'きが おけない', { size: 48, rubySize: 19, fill: C.accent }) +
       text(0, 188, '＝ カベを おかなくて いい！（なかよし）', { size: 30, w: 900, fill: C.accent });
@@ -473,7 +473,7 @@ SCENES.push({
     }
     const bO = prog(t, cue(2) - 0.25, 0.45);
     if (bO > 0) {
-      let b = pop(badge('きょうの チャレンジ！', { fill: C.gold, color: C.ink, size: 46, pad: 40 }), t, cue(2), 960, 154);
+      let b = pop(badge('きょうの チャレンジ！', { fill: C.ochre, color: '#fff', size: 46, pad: 40 }), t, cue(2), 960, 154);
       // チャレンジカード1：ほっとするひとを思い浮かべよう
       b += pop(card(760, 330, { stroke: C.accentSoft, sw: 6 }) +
         iconCozyFriends(0, -58, t, 0.84) +
@@ -507,7 +507,7 @@ SCENES.push({
       text(393, -76, 'ず か ん', { size: 28, w: 900, fill: '#cce7dc', ls: 0.16 }) +
       text(0, 0, 'みぢかなことば図鑑', { size: 108, w: 900, fill: '#fff' }),
       t, 0.3, 960, 355);
-    out += g(badge(EPISODE_NO + ' ｜ きがおけない', { fill: C.gold, color: C.ink, size: 34, pad: 32 }), { x: 960, y: 458, o: prog(t, 0.7, 0.4) });
+    out += g(badge('きがおけない', { fill: '#fffaf0', color: C.accent, size: 34, pad: 32 }), { x: 960, y: 458, o: prog(t, 0.7, 0.4) });
     out += g(text(0, 0, 'ことばの ふしぎ、いっしょに のぞこう！', { size: 44, w: 700, fill: '#e8f5ef' }), { x: 960, y: 552, o: prog(t, 0.9, 0.5) });
     out += g(text(0, 0, 'さんこうしりょう・しゅってんは がいようらんに まとめています', { size: 30, w: 700, fill: '#cce7dc' }), { x: 960, y: 685, o: prog(t, 1.6, 0.5) });
     const [kL, kR] = END_SWAP ? ['B', 'S'] : ['S', 'B'];

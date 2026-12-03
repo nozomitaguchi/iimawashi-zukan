@@ -211,7 +211,7 @@ SCENES.push({
 
     out += pop(
       card(1420, 380, { stroke: C.accentSoft, sw: 6 }) +
-      g(badge('きょうの ことば', { fill: C.gold, color: C.ink, size: 32, pad: 28 }), { x: -165, y: -142 }) +
+      g(badge('きょうの ことば', { fill: C.ochre, color: '#fff', size: 32, pad: 28 }), { x: -165, y: -142 }) +
       rubyText(-165, 18, '「役不足」', 'やくぶそく', { size: 96, rubySize: 32, fill: C.accent }) +
       text(-165, 128, '「ちからが たりない」の ぎゃくって ほんとう？', { size: 38, w: 900, fill: C.redUi }) +
       miniScale,
@@ -289,7 +289,7 @@ SCENES.push({
       out += fovCone(540, 224, 90, 44, 465, { color: C.gold, o: 0.24 * p1, stroke: false });
       out += pop(performerKidSvg(0, 0, t, 1.05), t, cue(1), 540, 520);
       out += pop(
-        badge('うたも ダンスも じょうずな めいじん！', { fill: C.gold, color: C.ink, size: 30, pad: 24 }),
+        badge('うたも ダンスも じょうずな めいじん！', { fill: C.ochre, color: '#fff', size: 30, pad: 24 }),
         t, cue(1) + 0.35, 540, 305
       );
     }
@@ -370,8 +370,8 @@ SCENES.push({
 
     // 中央に「ぎゃく!」バッジ（両方がそろったら）
     out += pop(
-      `<circle r="44" fill="${C.gold}" stroke="#fff" stroke-width="6" filter="url(#shadow)"/>` +
-      text(0, 2, 'ぎゃく!', { size: 24, w: 900, fill: C.ink }),
+      `<circle r="44" fill="${C.ochre}" stroke="#fff" stroke-width="6" filter="url(#shadow)"/>` +
+      text(0, 2, 'ぎゃく!', { size: 24, w: 900, fill: '#fff' }),
       t, cue(2) + 0.6, 960, 442
     );
 
@@ -478,7 +478,7 @@ SCENES.push({
 
     const bO = prog(t, cue(1) - 0.25, 0.45);
     if (bO > 0) {
-      let b = pop(badge('きょうの チャレンジ！', { fill: C.gold, color: C.ink, size: 46, pad: 40 }), t, cue(1), 960, 148);
+      let b = pop(badge('きょうの チャレンジ！', { fill: C.ochre, color: '#fff', size: 46, pad: 40 }), t, cue(1), 960, 148);
       b += g(text(0, 0, 'まいにちの なかで、「やくぶそく」を つかってみよう！', { size: 34, w: 700, fill: C.muted }),
         { x: 960, y: 226, o: prog(t, cue(1) + 0.35, 0.4) });
 
@@ -536,7 +536,7 @@ SCENES.push({
       text(0, 0, 'みぢかなことば図鑑', { size: 108, w: 900, fill: '#fff' }),
       t, 0.3, 960, 355
     );
-    out += g(badge(EPISODE_NO + ' ｜ やくぶそく', { fill: C.gold, color: C.ink, size: 34, pad: 32 }), { x: 960, y: 458, o: prog(t, 0.7, 0.4) });
+    out += g(badge('やくぶそく', { fill: '#fffaf0', color: C.accent, size: 34, pad: 32 }), { x: 960, y: 458, o: prog(t, 0.7, 0.4) });
     out += g(text(0, 0, 'ことばの ふしぎ、いっしょに のぞこう！', { size: 44, w: 700, fill: '#e8f5ef' }), { x: 960, y: 552, o: prog(t, 0.9, 0.5) });
     out += g(text(0, 0, 'さんこうしりょう・しゅってんは がいようらんに まとめています', { size: 30, w: 700, fill: '#cce7dc' }), { x: 960, y: 685, o: prog(t, 1.6, 0.5) });
     const [kL, kR] = END_SWAP ? ['B', 'S'] : ['S', 'B'];

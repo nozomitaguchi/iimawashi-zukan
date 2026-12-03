@@ -191,7 +191,7 @@ function grandpaSvg(cx, cy, t, { s = 1, happy = true } = {}) {
 }
 
 // ドングリのお皿プレート（story場面用）
-function acornPlate(cx, cy, count, { label = '', badgeCol = C.gold, badgeText = '#fff', s = 1, glow = false } = {}) {
+function acornPlate(cx, cy, count, { label = '', badgeCol = C.ochre, badgeText = '#fff', s = 1, glow = false } = {}) {
   const positions = count === 3
     ? [[-46, 2], [0, -10], [46, 2]]
     : [[-60, 4], [-20, -10], [20, -10], [60, 4]];
@@ -234,7 +234,7 @@ SCENES.push({
   draw(t) {
     let out = `<rect width="1920" height="1080" fill="${C.paper}"/>` + topBadge();
     out += pop(card(1380, 336, { stroke: C.accentSoft, sw: 6 }) +
-      g(badge('きょうの こじせいご', { fill: C.gold, color: C.ink, size: 32, pad: 28 }), { x: 0, y: -124 }) +
+      g(badge('きょうの こじせいご', { fill: C.ochre, color: '#fff', size: 32, pad: 28 }), { x: 0, y: -124 }) +
       rubyText(0, 14, '「朝三暮四」', 'ちょうさんぼし', { size: 96, rubySize: 34, fill: C.accent }) +
       text(0, 114, 'むずかしい じ だけど、サルと ドングリの おはなし！', { size: 38, w: 900, fill: C.redUi }),
       t, cue(0), 960, 338);
@@ -286,10 +286,10 @@ SCENES.push({
     // 中央のドングリお皿：最初は「あさ 3こ・ゆうがた 4こ」→ cue(3)で「あさ 4こ・ゆうがた 3こ」へチェンジ！
     const swapped = t >= cue(3) + 0.9;
     if (!swapped) {
-      out += pop(acornPlate(0, 0, 3, { label: 'あさ 3こ', badgeCol: C.gold, badgeText: C.ink }), t, cue(1) + 0.1, 745, 455);
+      out += pop(acornPlate(0, 0, 3, { label: 'あさ 3こ', badgeCol: C.ochre, badgeText: '#fff' }), t, cue(1) + 0.1, 745, 455);
       out += pop(acornPlate(0, 0, 4, { label: 'ゆうがた 4こ', badgeCol: C.accent, badgeText: '#fff' }), t, cue(1) + 1.35, 1065, 455);
     } else {
-      out += pop(acornPlate(0, 0, 4, { label: 'あさ 4こ！', badgeCol: C.gold, badgeText: C.ink, glow: true }), t, cue(3) + 0.9, 745, 455);
+      out += pop(acornPlate(0, 0, 4, { label: 'あさ 4こ！', badgeCol: C.ochre, badgeText: '#fff', glow: true }), t, cue(3) + 0.9, 745, 455);
       out += pop(acornPlate(0, 0, 3, { label: 'ゆうがた 3こ', badgeCol: C.accent, badgeText: '#fff' }), t, cue(3) + 1.4, 1065, 455);
     }
 
@@ -324,7 +324,7 @@ SCENES.push({
     // 問題を読んでいるあいだ（選択肢が出るまで）：あさ4こ・ゆうがた3このお皿と「？」のサル
     const introO = win(t, 0.5, cue(1) - 0.25, 0.3);
     if (introO > 0) {
-      out += g(acornPlate(0, 0, 4, { label: 'あさ 4こ', badgeCol: C.gold, badgeText: C.ink, s: 1.3 }), { x: 600, y: 500, o: introO });
+      out += g(acornPlate(0, 0, 4, { label: 'あさ 4こ', badgeCol: C.ochre, badgeText: '#fff', s: 1.3 }), { x: 600, y: 500, o: introO });
       out += g(acornPlate(0, 0, 3, { label: 'ゆうがた 3こ', badgeCol: C.accent, badgeText: '#fff', s: 1.3 }), { x: 960, y: 500, o: introO });
       out += g(monkeySvg(0, 0, t, { s: 1.45, mood: 'normal', seed: 4 }) +
         text(100, -112, '？', { size: 120, w: 900, fill: C.redUi }), { x: 1360, y: 500, o: introO });
@@ -553,7 +553,7 @@ SCENES.push({
     }
     const bO = prog(t, cue(1) - 0.25, 0.45);
     if (bO > 0) {
-      let b = pop(badge('きょうの チャレンジ！', { fill: C.gold, color: C.ink, size: 46, pad: 40 }), t, cue(1), 960, 160);
+      let b = pop(badge('きょうの チャレンジ！', { fill: C.ochre, color: '#fff', size: 46, pad: 40 }), t, cue(1), 960, 160);
       // チャレンジカード1：おやつを「3こ と 4こ」に分けてみよう
       b += pop(card(690, 345, { stroke: C.goldSoft, sw: 6 }) +
         snackPlatePair(3, 4, { swapped: false }) +
@@ -585,7 +585,7 @@ SCENES.push({
       text(393, -76, 'ず か ん', { size: 28, w: 900, fill: '#cce7dc', ls: 0.16 }) +
       text(0, 0, 'みぢかなことば図鑑', { size: 108, w: 900, fill: '#fff' }),
       t, 0.3, 960, 355);
-    out += g(badge(EPISODE_NO + ' ｜ ちょうさんぼし', { fill: C.gold, color: C.ink, size: 34, pad: 32 }), { x: 960, y: 458, o: prog(t, 0.7, 0.4) });
+    out += g(badge('ちょうさんぼし', { fill: '#fffaf0', color: C.accent, size: 34, pad: 32 }), { x: 960, y: 458, o: prog(t, 0.7, 0.4) });
     out += g(text(0, 0, 'ことばの ふしぎ、いっしょに のぞこう！', { size: 44, w: 700, fill: '#e8f5ef' }), { x: 960, y: 552, o: prog(t, 0.9, 0.5) });
     out += g(text(0, 0, 'さんこうしりょう・しゅってんは がいようらんに まとめています', { size: 30, w: 700, fill: '#cce7dc' }), { x: 960, y: 685, o: prog(t, 1.6, 0.5) });
     const [kL, kR] = END_SWAP ? ['B', 'S'] : ['S', 'B'];

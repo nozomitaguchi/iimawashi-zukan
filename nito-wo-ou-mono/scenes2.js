@@ -300,7 +300,7 @@ SCENES.push({
     let out = `<rect width="1920" height="1080" fill="${C.paper}"/>` + topBadge();
     // メインのことわざカード
     out += pop(card(1360, 325, { stroke: C.accentSoft, sw: 6 }) +
-      g(badge('きょうの ことわざ', { fill: C.gold, color: C.ink, size: 32, pad: 28 }), { x: 0, y: -120 }) +
+      g(badge('きょうの ことわざ', { fill: C.ochre, color: '#fff', size: 32, pad: 28 }), { x: 0, y: -120 }) +
       rubyText(0, 12, '「二兎を追う者は一兎をも得ず」', 'にとをおうものは　いっとをもえず', { size: 68, rubySize: 28, fill: C.accent }) +
       text(0, 112, '2ひき いっしょに おいかけると、どうなっちゃう？', { size: 40, w: 900, fill: C.redUi }),
       t, cue(0), 960, 338);
@@ -469,7 +469,7 @@ SCENES.push({
     const arrowP = eo(prog(t, cue(1) - 0.15, 1.3));
     if (arrowP > 0) {
       out += arrow(575, 498, 332, 355, { color: C.accent, width: 16, head: 30, progress: arrowP });
-      out += pop(badge('ちから 100%！', { fill: C.gold, color: C.ink, size: 28, pad: 22 }), t, cue(1) + 0.15, 558, 392);
+      out += pop(badge('ちから 100%！', { fill: C.ochre, color: '#fff', size: 28, pad: 22 }), t, cue(1) + 0.15, 558, 392);
     }
 
     out += wildBunnySvg(ax, ay, t, { dir: -1, s: 1.04, hopPhase: 0, hopping: !caught && dash > 0, fur: '#e6c596', tag: 'A', tagColor: C.accent });
@@ -539,7 +539,7 @@ SCENES.push({
       <line x1="4" y1="-9" x2="4" y2="9" stroke="#4a3529" stroke-width="3.5"/>
     </g>`;
     const synCard = card(730, 300, { stroke: C.goldSoft, sw: 7 }) +
-      g(badge('にた ことわざ', { fill: C.gold, color: C.ink, size: 28, pad: 24 }), { x: 0, y: -102 }) +
+      g(badge('にた ことわざ', { fill: C.ochre, color: '#fff', size: 28, pad: 24 }), { x: 0, y: -102 }) +
       miniBee(-235, -4, 1) + miniBee(235, -4, -1) +
       rubyText(0, 8, '虻蜂取らず', 'あぶはちとらず', { size: 54, rubySize: 24, fill: C.redUi }) +
       text(0, 92, 'アブも ハチも どっちも とれない！', { size: 30, w: 900, fill: C.ink });
@@ -580,7 +580,7 @@ SCENES.push({
     }
     const bO = prog(t, cue(1) - 0.25, 0.45);
     if (bO > 0) {
-      let b = pop(badge('きょうの チャレンジ！', { fill: C.gold, color: C.ink, size: 46, pad: 40 }), t, cue(1), 960, 148);
+      let b = pop(badge('きょうの チャレンジ！', { fill: C.ochre, color: '#fff', size: 46, pad: 40 }), t, cue(1), 960, 148);
       b += g(text(0, 0, 'まいにちの なかで、「ひとつずつ」を ためしてみよう！', { size: 34, w: 700, fill: C.muted }),
         { x: 960, y: 230, o: prog(t, cue(1) + 0.35, 0.4) });
       // チャレンジカード1：おえかき と おかたづけ
@@ -611,7 +611,7 @@ SCENES.push({
       text(393, -76, 'ず か ん', { size: 28, w: 900, fill: '#cce7dc', ls: 0.16 }) +
       text(0, 0, 'みぢかなことば図鑑', { size: 108, w: 900, fill: '#fff' }),
       t, 0.3, 960, 355);
-    out += g(badge(EPISODE_NO + ' ｜ にとをおうものは いっとをもえず', { fill: C.gold, color: C.ink, size: 34, pad: 32 }), { x: 960, y: 458, o: prog(t, 0.7, 0.4) });
+    out += g(badge('にとをおうものは いっとをもえず', { fill: '#fffaf0', color: C.accent, size: 34, pad: 32 }), { x: 960, y: 458, o: prog(t, 0.7, 0.4) });
     out += g(text(0, 0, 'ことばの ふしぎ、いっしょに のぞこう！', { size: 44, w: 700, fill: '#e8f5ef' }), { x: 960, y: 552, o: prog(t, 0.9, 0.5) });
     out += g(text(0, 0, 'さんこうしりょう・しゅってんは がいようらんに まとめています', { size: 30, w: 700, fill: '#cce7dc' }), { x: 960, y: 685, o: prog(t, 1.6, 0.5) });
     const [kL, kR] = END_SWAP ? ['B', 'S'] : ['S', 'B'];

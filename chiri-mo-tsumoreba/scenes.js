@@ -907,7 +907,7 @@ SCENES.push({
     let out = `<rect width="1920" height="1080" fill="${C.paper}"/>` + topBadge();
     // 上の大きなことわざカード
     out += pop(card(1420, 330, { stroke: C.accentSoft, sw: 6 }) +
-      g(badge('きょうの ことわざ', { fill: C.gold, color: C.ink, size: 32, pad: 28 }), { x: 0, y: -120 }) +
+      g(badge('きょうの ことわざ', { fill: C.ochre, color: '#fff', size: 32, pad: 28 }), { x: 0, y: -120 }) +
       rubyText(0, 14, '「塵も積もれば山となる」', 'ちりもつもればやまとなる', { size: 78, rubySize: 30, fill: C.accent }) +
       text(0, 112, 'ちいさな ツブで ほんとうに やまが できるの？', { size: 40, w: 900, fill: C.redUi }),
       t, cue(0), 960, 345);
@@ -1048,7 +1048,7 @@ SCENES.push({
   id: 'sim_daily',
   draw(t) {
     let out = `<rect width="1920" height="1080" fill="${C.paper}"/>` + topBadge();
-    out += pop(badge('6さいの まいにちの じっけん！', { fill: C.gold, color: C.ink, size: 38, pad: 34 }), t, 0.2, 960, 142);
+    out += pop(badge('6さいの まいにちの じっけん！', { fill: C.ochre, color: '#fff', size: 38, pad: 34 }), t, 0.2, 960, 142);
 
     // 左カード：まいにち えほんを 1さつ → 1ねんで 365さつ！（ほんのおしろ！）
     const pBook = prog(t, cue(1) + 0.4, 2.0);
@@ -1157,7 +1157,7 @@ SCENES.push({
     }
     const bO = prog(t, cue(1) - 0.25, 0.45);
     if (bO > 0) {
-      let b = pop(badge('きょうの チャレンジ！', { fill: C.gold, color: C.ink, size: 46, pad: 40 }), t, cue(1), 960, 160);
+      let b = pop(badge('きょうの チャレンジ！', { fill: C.ochre, color: '#fff', size: 46, pad: 40 }), t, cue(1), 960, 160);
       // チャレンジ①：おはじきやブロックを1こずつ積もう
       b += pop(card(720, 365, { stroke: C.blueSoft, sw: 6 }) +
         iconChallengeTower(0, -64, t) +
@@ -1189,7 +1189,7 @@ SCENES.push({
       text(393, -76, 'ず か ん', { size: 28, w: 900, fill: '#cce7dc', ls: 0.16 }) +
       text(0, 0, 'みぢかなことば図鑑', { size: 108, w: 900, fill: '#fff' }),
       t, 0.3, 960, 355);
-    out += g(badge(EPISODE_NO + ' ｜ ちりもつもればやまとなる', { fill: C.gold, color: C.ink, size: 34, pad: 32 }), { x: 960, y: 458, o: prog(t, 0.7, 0.4) });
+    out += g(badge('ちりもつもればやまとなる', { fill: '#fffaf0', color: C.accent, size: 34, pad: 32 }), { x: 960, y: 458, o: prog(t, 0.7, 0.4) });
     out += g(text(0, 0, 'ことばの ふしぎ、いっしょに のぞこう！', { size: 44, w: 700, fill: '#e8f5ef' }), { x: 960, y: 552, o: prog(t, 0.9, 0.5) });
     out += g(text(0, 0, 'さんこうしりょう・しゅってんは がいようらんに まとめています', { size: 30, w: 700, fill: '#cce7dc' }), { x: 960, y: 685, o: prog(t, 1.6, 0.5) });
     const [kL, kR] = END_SWAP ? ['B', 'S'] : ['S', 'B'];

@@ -134,7 +134,7 @@ SCENES.push({
     let out = `<rect width="1920" height="1080" fill="${C.paper}"/>` + topBadge();
     out += pop(
       card(1420, 344, { stroke: C.accentSoft, sw: 6 }) +
-      g(badge('きょうの ことわざ', { fill: C.gold, color: C.ink, size: 32, pad: 28 }), { x: 0, y: -128 }) +
+      g(badge('きょうの ことわざ', { fill: C.ochre, color: '#fff', size: 32, pad: 28 }), { x: 0, y: -128 }) +
       rubyText(0, 16, '「取らぬ狸の皮算用」', 'とらぬたぬき の かわざんよう', { size: 86, rubySize: 32, fill: C.accent }) +
       text(0, 118, 'まだ つかまえて いないのに、どうして かぞえちゃ ダメ？', { size: 36, w: 900, fill: C.redUi }),
       t, cue(0), 960, 336);
@@ -233,10 +233,10 @@ SCENES.push({
       for (let k = 0; k < 5; k++) {
         coins += g(coinSvg(-110 + k * 55, 118, 0.82), { s: Math.max(back(prog(t, cue(2) + k * 0.12, 0.35)), 0.001) });
       }
-      coins += g(badge('おおもうけ！ おいしいもの かおう！', { fill: C.gold, color: C.ink, size: 25, pad: 20 }), { x: 0, y: 186, o: cp });
+      coins += g(badge('おおもうけ！ おいしいもの かおう！', { fill: C.ochre, color: '#fff', size: 25, pad: 20 }), { x: 0, y: 186, o: cp });
     }
     const leftCard = card(810, 492, { fill: '#fffdf5', stroke: C.gold, sw: 6 }) +
-      g(badge('あたまの なかの「ゆめの よてい」', { fill: C.gold, color: C.ink, size: 26, pad: 22 }), { x: 0, y: -194 }) +
+      g(badge('あたまの なかの「ゆめの よてい」', { fill: C.ochre, color: '#fff', size: 26, pad: 22 }), { x: 0, y: -194 }) +
       // 点線の妄想雲枠
       `<rect x="-355" y="-134" width="710" height="206" rx="34" fill="#fbf6ea" stroke="${C.gold}" stroke-width="4" stroke-dasharray="12 10"/>` +
       (t < cue(1) + 0.5 ? text(0, -32, 'いくつ とれるかな…？', { size: 32, w: 900, fill: C.muted }) : '') +
@@ -356,7 +356,7 @@ SCENES.push({
 
     const bO = prog(t, cue(1) - 0.25, 0.45);
     if (bO > 0) {
-      let b = pop(badge('きょうの チャレンジ！', { fill: C.gold, color: C.ink, size: 46, pad: 40 }), t, cue(1), 960, 158);
+      let b = pop(badge('きょうの チャレンジ！', { fill: C.ochre, color: '#fff', size: 46, pad: 40 }), t, cue(1), 960, 158);
       // チャレンジカード1：まず さいごまで やりとげよう！
       b += pop(
         card(690, 365, { stroke: C.accentSoft, sw: 6 }) +
@@ -371,7 +371,7 @@ SCENES.push({
         card(690, 365, { stroke: C.goldSoft, sw: 6 }) +
         g(badge('1. やる！', { fill: C.accent, size: 30, pad: 24 }), { x: -135, y: -68 }) +
         text(0, -66, '→', { size: 44, w: 900, fill: C.ochre }) +
-        g(badge('2. かぞえる！', { fill: C.gold, color: C.ink, size: 30, pad: 24 }), { x: 145, y: -68 }) +
+        g(badge('2. かぞえる！', { fill: C.ochre, color: '#fff', size: 30, pad: 24 }), { x: 145, y: -68 }) +
         text(0, 56, '②「やってから かぞえる！」が あいことば', { size: 29, w: 900, fill: C.ink }) +
         text(0, 114, 'ほんとうの うれしい けっかが まっているよ！', { size: 25, w: 700, fill: C.muted }),
         t, cue(2) + 0.4, 1325, 434);
@@ -394,7 +394,7 @@ SCENES.push({
       text(393, -76, 'ず か ん', { size: 28, w: 900, fill: '#cce7dc', ls: 0.16 }) +
       text(0, 0, 'みぢかなことば図鑑', { size: 108, w: 900, fill: '#fff' }),
       t, 0.3, 960, 355);
-    out += g(badge(EPISODE_NO + ' ｜ とらぬたぬきの かわざんよう', { fill: C.gold, color: C.ink, size: 34, pad: 32 }), { x: 960, y: 458, o: prog(t, 0.7, 0.4) });
+    out += g(badge('とらぬたぬきの かわざんよう', { fill: '#fffaf0', color: C.accent, size: 34, pad: 32 }), { x: 960, y: 458, o: prog(t, 0.7, 0.4) });
     out += g(text(0, 0, 'ことばの ふしぎ、いっしょに のぞこう！', { size: 44, w: 700, fill: '#e8f5ef' }), { x: 960, y: 552, o: prog(t, 0.9, 0.5) });
     out += g(text(0, 0, 'さんこうしりょう・しゅってんは がいようらんに まとめています', { size: 30, w: 700, fill: '#cce7dc' }), { x: 960, y: 685, o: prog(t, 1.6, 0.5) });
     const [kL, kR] = END_SWAP ? ['B', 'S'] : ['S', 'B'];

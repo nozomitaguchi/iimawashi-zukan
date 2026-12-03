@@ -276,7 +276,7 @@ SCENES.push({
   draw(t) {
     let out = `<rect width="1920" height="1080" fill="${C.paper}"/>` + topBadge();
     const mainCard = card(1480, 410, { stroke: C.accentSoft, sw: 6 }) +
-      g(badge('きょうの ことわざ', { fill: C.gold, color: C.ink, size: 30, pad: 26 }), { x: -210, y: -158 }) +
+      g(badge('きょうの ことわざ', { fill: C.ochre, color: '#fff', size: 30, pad: 26 }), { x: -210, y: -158 }) +
       rubyText(-210, -48, '「負うた子に教えられて', 'おうたこに おしえられて', { size: 58, rubySize: 22, fill: C.accent }) +
       rubyText(-210, 62, '浅瀬を渡る」', 'あさせを わたる', { size: 64, rubySize: 24, fill: C.accent }) +
       text(-210, 148, 'おとなより ちいさな こどもが きづいた りゆうは？', { size: 32, w: 900, fill: C.redUi }) +
@@ -415,7 +415,7 @@ SCENES.push({
       out += g(badge('きらきら はんしゃして みえにくい！', { fill: C.blueUi, size: 26, pad: 22 }), { x: 635, y: 655, o: glare });
     }
     if (reveal > 0.3) {
-      out += g(badge('あさせ（みずが あさい！）', { fill: C.gold, color: C.ink, size: 25, pad: 20 }), { x: 635, y: 446, o: reveal * (1 - clamp((wade - 0.2) * 2.5) * 0.65) });
+      out += g(badge('あさせ（みずが あさい！）', { fill: C.ochre, color: '#fff', size: 25, pad: 20 }), { x: 635, y: 446, o: reveal * (1 - clamp((wade - 0.2) * 2.5) * 0.65) });
       out += g(badge('ふかい ばしょ（あぶない）', { fill: '#27577a', size: 24, pad: 20 }), { x: 635, y: 745, o: reveal });
     }
 
@@ -480,7 +480,7 @@ SCENES.push({
 
     // 比較ミニカード②：子どものめせん＋まとめ
     out += pop(card(660, 185, { fill: '#fffdf5', stroke: C.gold, sw: 6 }) +
-      g(badge('こどもの めせん（たかい！）', { fill: C.gold, color: C.ink, size: 24, pad: 20 }), { x: 0, y: -56 }) +
+      g(badge('こどもの めせん（たかい！）', { fill: C.ochre, color: '#fff', size: 24, pad: 20 }), { x: 0, y: -56 }) +
       text(0, 4, 'うえから みると あさせが くっきり！', { size: 31, w: 900, fill: C.redUi }) +
       text(0, 52, 'ちがう みかたを すると、みえる ものが かわる！', { size: 24, w: 700, fill: C.ink }),
       t, cue(3), 1525, 528);
@@ -563,7 +563,7 @@ SCENES.push({
     // Part B：きょうの チャレンジ！（6歳向け）
     const bO = prog(t, cue(1) - 0.25, 0.45);
     if (bO > 0) {
-      let b = pop(badge('きょうの チャレンジ！', { fill: C.gold, color: C.ink, size: 44, pad: 38 }), t, cue(1), 960, 160);
+      let b = pop(badge('きょうの チャレンジ！', { fill: C.ochre, color: '#fff', size: 44, pad: 38 }), t, cue(1), 960, 160);
       // チャレンジカード1
       b += pop(card(680, 345, { stroke: C.goldSoft, sw: 6 }) +
         iconTellParent(0, -68, t) +
@@ -597,7 +597,7 @@ SCENES.push({
       text(393, -76, 'ず か ん', { size: 28, w: 900, fill: '#cce7dc', ls: 0.16 }) +
       text(0, 0, 'みぢかなことば図鑑', { size: 108, w: 900, fill: '#fff' }),
       t, 0.3, 960, 355);
-    out += g(badge(EPISODE_NO + ' ｜ おうたこにおしえられて', { fill: C.gold, color: C.ink, size: 34, pad: 32 }), { x: 960, y: 458, o: prog(t, 0.7, 0.4) });
+    out += g(badge('おうたこにおしえられて', { fill: '#fffaf0', color: C.accent, size: 34, pad: 32 }), { x: 960, y: 458, o: prog(t, 0.7, 0.4) });
     out += g(text(0, 0, 'ことばの ふしぎ、いっしょに のぞこう！', { size: 44, w: 700, fill: '#e8f5ef' }), { x: 960, y: 552, o: prog(t, 0.9, 0.5) });
     out += g(text(0, 0, 'さんこうしりょう・しゅってんは がいようらんに まとめています', { size: 30, w: 700, fill: '#cce7dc' }), { x: 960, y: 685, o: prog(t, 1.6, 0.5) });
     const [kL, kR] = END_SWAP ? ['B', 'S'] : ['S', 'B'];
