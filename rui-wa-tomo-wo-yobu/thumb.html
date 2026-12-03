@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<title>サムネイル｜類は友を呼ぶ｜いいまわし図鑑</title>
+<style>
+  html, body { margin: 0; padding: 0; background: #fffaf0; }
+  body { width: 1920px; height: 1080px; overflow: hidden; position: relative;
+         font-family: "Noto Sans CJK JP", "IPAGothic", sans-serif; }
+  #stage { position: absolute; inset: 0; width: 1920px; height: 1080px; }
+  #cap { position: absolute; left: 0; right: 0; bottom: 46px; display: flex; justify-content: center; pointer-events: none; }
+</style>
+</head>
+<body>
+<svg id="measure" width="0" height="0" style="position:absolute;visibility:hidden" xmlns="http://www.w3.org/2000/svg"></svg>
+<svg id="stage" viewBox="0 0 1920 1080" xmlns="http://www.w3.org/2000/svg"></svg>
+<div id="cap"><span></span></div>
+<script src="timeline.js"></script>
+<script src="scenes.js"></script>
+<script src="characters.js"></script>
+<script>
+function drawThumb() {
+  let o = DEFS;
+  o += `<rect width="1920" height="1080" fill="${C.paper}"/>`;
+  o += `<polygon points="1115,0 1920,0 1920,1080 905,1080" fill="${C.accentSoft}"/>`;
+  o += `<line x1="1115" y1="0" x2="905" y2="1080" stroke="${C.paper}" stroke-width="14"/>`;
+
+  // 右上：バラバラの図形が3つの光るカラーチームにぎゅっと集まるモチーフ！
+  const clusters = [
+    { cx: 1320, cy: 215, r: 120, fill: C.goldSoft, stroke: C.gold, type: 'music',
+      pts: [[-42, -22], [40, -24], [0, 38]] },
+    { cx: 1625, cy: 215, r: 120, fill: C.redSoft, stroke: C.redUi, type: 'star',
+      pts: [[-44, -18], [40, -22], [-2, 42]] },
+    { cx: 1472, cy: 472, r: 120, fill: '#fffaf0', stroke: C.accent, type: 'leaf',
+      pts: [[-42, -18], [42, -18], [0, 40]] },
+  ];
+  // 引きあう点線カーブ
+  o += `<path d="M 1185 425 Q 1235 350 1272 315" fill="none" stroke="${C.gold}" stroke-width="8" stroke-dasharray="14 12" stroke-linecap="round"/>`;
+  o += `<path d="M 1770 400 Q 1730 335 1690 295" fill="none" stroke="${C.redUi}" stroke-width="8" stroke-dasharray="14 12" stroke-linecap="round"/>`;
+  o += `<path d="M 1245 555 Q 1300 530 1352 505" fill="none" stroke="${C.accent}" stroke-width="8" stroke-dasharray="14 12" stroke-linecap="round"/>`;
+
+  clusters.forEach((cl, ci) => {
+    o += `<circle cx="${cl.cx}" cy="${cl.cy}" r="${cl.r + 16}" fill="${cl.fill}" opacity="0.55" filter="url(#soft)"/>`;
+    o += `<circle cx="${cl.cx}" cy="${cl.cy}" r="${cl.r}" fill="${cl.fill}" stroke="${cl.stroke}" stroke-width="7.5" stroke-dasharray="18 12"/>`;
+    cl.pts.forEach(([dx, dy], pi) => {
+      o += shapeFriend(cl.type, cl.cx + dx, cl.cy + dy, { s: 1.08, t: 0.4, phase: ci + pi, happy: true });
+    });
+  });
+
+  // 周囲から寄ってくる小さな笑顔の図形（見出しとも円ともかぶらない配置）
+  o += shapeFriend('music', 1175, 442, { s: 0.88, t: 0.4, phase: 0.3, happy: false });
+  o += shapeFriend('star', 1785, 425, { s: 0.90, t: 0.4, phase: 1.1, happy: false });
+
+  // 見出し（ふりがな付きで6歳にもやさしい・右側の図解としっかり余白を確保）
+  const T = (y, inner, size) => `<text x="58" y="${y}" font-size="${size}" font-weight="900" letter-spacing="0.02em" fill="${C.ink}" stroke="#fffaf0" stroke-width="26" stroke-linejoin="round" paint-order="stroke" dominant-baseline="middle">${inner}</text>`;
+  o += `<text x="152" y="260" font-size="50" font-weight="900" letter-spacing="0.14em" fill="${C.accent}">るいはともをよぶ</text>`;
+  o += T(395, `<tspan fill="${C.accent}">「類は友を呼ぶ」</tspan>`, 134);
+  o += T(640, `どうして<tspan fill="${C.redUi}">あつまる</tspan>の？`, 114);
+
+  // キャラクター（うさぎのみみ＆しばいぬのまめ）と吹き出し
+  o += `<g transform="translate(1355 1085) scale(0.88)">${shiba(0.5, { pose: 'cheer', eyes: 'smile', mouth: 'open' })}</g>`;
+  o += `<g transform="translate(1690 1085) scale(0.95)">${rabbit(0.3, { pose: 'point', eyes: 'wide', mouth: 'open', look: [-6, -8] })}</g>`;
+  o += g(bubble(160, 128, '？', { size: 86, tail: 'left', fill: C.goldSoft, color: C.redUi }), { x: 1805, y: 565 });
+
+  // バッジ
+  o += g(badge('いいまわし図鑑', { fill: C.accent, size: 54, pad: 50 }), { x: 300, y: 950 });
+  document.getElementById('stage').innerHTML = o;
+  document.getElementById('cap').style.display = 'none';
+}
+</script>
+</body>
+</html>
