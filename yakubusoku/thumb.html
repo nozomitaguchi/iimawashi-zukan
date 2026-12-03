@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<title>サムネイル｜役不足｜いいまわし図鑑</title>
+<style>
+  html, body { margin: 0; padding: 0; background: #fffaf0; }
+  body { width: 1920px; height: 1080px; overflow: hidden; position: relative;
+         font-family: "Noto Sans CJK JP", "IPAGothic", sans-serif; }
+  #stage { position: absolute; inset: 0; width: 1920px; height: 1080px; }
+  #cap { position: absolute; left: 0; right: 0; bottom: 46px; display: flex; justify-content: center; pointer-events: none; }
+</style>
+</head>
+<body>
+<svg id="measure" width="0" height="0" style="position:absolute;visibility:hidden" xmlns="http://www.w3.org/2000/svg"></svg>
+<svg id="stage" viewBox="0 0 1920 1080" xmlns="http://www.w3.org/2000/svg"></svg>
+<div id="cap"><span></span></div>
+<script src="timeline.js"></script>
+<script src="scenes.js"></script>
+<script src="characters.js"></script>
+<script>
+function drawThumb() {
+  let o = DEFS;
+  o += `<rect width="1920" height="1080" fill="${C.paper}"/>`;
+  o += `<polygon points="1050,0 1920,0 1920,1080 830,1080" fill="${C.goldSoft}"/>`;
+  o += `<line x1="1050" y1="0" x2="830" y2="1080" stroke="${C.paper}" stroke-width="14"/>`;
+
+  // 右上：大きく傾く「ちから vs やく」天秤モチーフ！
+  o += `<g filter="url(#shadow)">`;
+  o += scaleWithWeights(1425, 290, -0.92, {
+    width: 420, scale: 1.08,
+    leftColor: C.accent, rightColor: C.redUi,
+    leftContent: (x, y) => starItem(x, y - 50, 50, { fill: C.gold, stroke: '#8a5d14', face: true, sparkle: true, t: 0.4 }),
+    rightContent: (x, y) => leafRoleIcon(x, y - 24, 1.05, 0.4),
+    leftLabel: 'ちから',
+    rightLabel: 'やく',
+  });
+  o += `</g>`;
+
+  // 見出し（ふりがな付きで6歳にも親にも一目で伝わる）
+  const T = (y, inner, size) => `<text x="64" y="${y}" font-size="${size}" font-weight="900" letter-spacing="0.02em" fill="${C.ink}" stroke="#fffaf0" stroke-width="26" stroke-linejoin="round" paint-order="stroke" dominant-baseline="middle">${inner}</text>`;
+  o += `<text x="196" y="232" font-size="56" font-weight="900" letter-spacing="0.22em" fill="${C.accent}">やくぶそく</text>`;
+  o += T(375, `<tspan fill="${C.accent}">「役不足」</tspan>`, 174);
+  o += T(580, `力が足りないの`, 114);
+  o += T(742, `<tspan fill="${C.redUi}">ぎゃく</tspan>って本当？`, 122);
+
+  // キャラクター（しばいぬのまめ＆うさぎのみみ）と「？」吹き出し
+  o += `<g transform="translate(1335 1085) scale(0.86)">${shiba(0.5, { pose: 'cheer', eyes: 'smile', mouth: 'open' })}</g>`;
+  o += `<g transform="translate(1685 1085) scale(0.96)">${rabbit(0.3, { pose: 'point', eyes: 'wide', mouth: 'open', look: [-6, -8] })}</g>`;
+  o += g(bubble(180, 145, '？', { size: 96, fill: '#fff', color: C.redUi }), { x: 1775, y: 170 });
+
+  // バッジ
+  o += g(badge('いいまわし図鑑', { fill: C.accent, size: 54, pad: 50 }), { x: 300, y: 950 });
+  document.getElementById('stage').innerHTML = o;
+  document.getElementById('cap').style.display = 'none';
+}
+</script>
+</body>
+</html>

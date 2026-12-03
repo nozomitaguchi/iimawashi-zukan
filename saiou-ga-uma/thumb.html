@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<title>サムネイル｜塞翁が馬｜いいまわし図鑑</title>
+<style>
+  html, body { margin: 0; padding: 0; background: #fffaf0; }
+  body { width: 1920px; height: 1080px; overflow: hidden; position: relative;
+         font-family: "Noto Sans CJK JP", "IPAGothic", sans-serif; }
+  #stage { position: absolute; inset: 0; width: 1920px; height: 1080px; }
+  #cap { position: absolute; left: 0; right: 0; bottom: 46px; display: flex; justify-content: center; pointer-events: none; }
+</style>
+</head>
+<body>
+<svg id="measure" width="0" height="0" style="position:absolute;visibility:hidden" xmlns="http://www.w3.org/2000/svg"></svg>
+<svg id="stage" viewBox="0 0 1920 1080" xmlns="http://www.w3.org/2000/svg"></svg>
+<div id="cap"><span></span></div>
+<script src="timeline.js"></script>
+<script src="scenes.js"></script>
+<script src="characters.js"></script>
+<script>
+function drawThumb() {
+  let o = DEFS;
+  o += `<rect width="1920" height="1080" fill="${C.paper}"/>`;
+  o += `<polygon points="1080,0 1920,0 1920,1080 860,1080" fill="${C.goldSoft}"/>`;
+  o += `<line x1="1080" y1="0" x2="860" y2="1080" stroke="${C.paper}" stroke-width="14"/>`;
+
+  // 右側：上下になみうつタイムラインカード＋かわいい馬モチーフ
+  o += `<g transform="translate(1455 295)">
+    ${card(680, 345, { fill: '#fff', stroke: C.ochreSoft, sw: 8, rx: 36 })}
+    <rect x="-326" y="-158" width="652" height="158" rx="22" fill="${C.goldSoft}" opacity="0.45"/>
+    <rect x="-326" y="0" width="652" height="158" rx="22" fill="${C.blueSoft}" opacity="0.45"/>
+    <line x1="-300" y1="0" x2="300" y2="0" stroke="${C.line}" stroke-width="5" stroke-dasharray="12 10"/>
+    <!-- なみカーブ（青↓ → 金↑ → 青↓ → 金↑） -->
+    <path d="M -280 0 C -232 108 -174 108 -126 0" fill="none" stroke="${C.blueUi}" stroke-width="18" stroke-linecap="round"/>
+    <path d="M -126 0 C -78 -114 -20 -114 28 0" fill="none" stroke="${C.gold}" stroke-width="18" stroke-linecap="round"/>
+    <path d="M 28 0 C 76 108 134 108 182 0" fill="none" stroke="${C.blueUi}" stroke-width="18" stroke-linecap="round"/>
+    <path d="M 182 0 C 222 -86 254 -100 288 -100" fill="none" stroke="${C.gold}" stroke-width="18" stroke-linecap="round"/>
+    <!-- 谷と山のドット -->
+    <circle cx="-203" cy="81" r="24" fill="${C.blueUi}" stroke="#fff" stroke-width="6"/>
+    ${text(-203, 84, '↓', { size: 30, w: 900, fill: '#fff' })}
+    <circle cx="-49" cy="-85" r="24" fill="${C.gold}" stroke="#fff" stroke-width="6"/>
+    ${text(-49, -82, '↑', { size: 30, w: 900, fill: C.ink })}
+    <circle cx="105" cy="81" r="24" fill="${C.blueUi}" stroke="#fff" stroke-width="6"/>
+    ${text(105, 84, '↓', { size: 30, w: 900, fill: '#fff' })}
+    <circle cx="268" cy="-98" r="24" fill="${C.gold}" stroke="#fff" stroke-width="6"/>
+    ${text(268, -95, '↑', { size: 30, w: 900, fill: C.ink })}
+    <!-- かわいい馬 -->
+    ${horseSvg(-60, 18, { s: 1.22, dir: 1, t: 0.4, happy: true })}
+    ${twinkleStar(188, -104, 22, C.gold, 1)}
+    ${twinkleStar(-238, -92, 16, C.gold, 0.9)}
+  </g>`;
+
+  // 見出し（ふりがな付きで6歳にもやさしい）
+  const T = (y, inner, size) => `<text x="64" y="${y}" font-size="${size}" font-weight="900" letter-spacing="0.02em" fill="${C.ink}" stroke="#fffaf0" stroke-width="26" stroke-linejoin="round" paint-order="stroke" dominant-baseline="middle">${inner}</text>`;
+  o += `<text x="158" y="255" font-size="54" font-weight="900" letter-spacing="0.16em" fill="${C.accent}">さいおうがうま</text>`;
+  o += T(395, `<tspan fill="${C.accent}">「塞翁が馬」</tspan>`, 162);
+  o += T(645, `いいこと<tspan fill="${C.redUi}">わるいこと</tspan>？`, 114);
+
+  // キャラクター（うさぎのみみ＆しばいぬのまめ）と吹き出し
+  o += `<g transform="translate(1310 1085) scale(0.90)">${shiba(0.5, { pose: 'cheer', eyes: 'smile', mouth: 'open' })}</g>`;
+  o += `<g transform="translate(1635 1085) scale(0.98)">${rabbit(0.3, { pose: 'point', eyes: 'wide', mouth: 'open', look: [-6, -8] })}</g>`;
+  o += g(bubble(152, 122, '？', { size: 84, tail: 'left' }), { x: 1810, y: 565 });
+
+  // バッジ
+  o += g(badge('いいまわし図鑑', { fill: C.accent, size: 54, pad: 50 }), { x: 300, y: 950 });
+  document.getElementById('stage').innerHTML = o;
+  document.getElementById('cap').style.display = 'none';
+}
+</script>
+</body>
+</html>

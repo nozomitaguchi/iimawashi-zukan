@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<title>サムネイル｜負うた子に教えられて浅瀬を渡る｜いいまわし図鑑</title>
+<style>
+  html, body { margin: 0; padding: 0; background: #fffaf0; }
+  body { width: 1920px; height: 1080px; overflow: hidden; position: relative;
+         font-family: "Noto Sans CJK JP", "IPAGothic", sans-serif; }
+  #stage { position: absolute; inset: 0; width: 1920px; height: 1080px; }
+  #cap { position: absolute; left: 0; right: 0; bottom: 46px; display: flex; justify-content: center; pointer-events: none; }
+</style>
+</head>
+<body>
+<svg id="measure" width="0" height="0" style="position:absolute;visibility:hidden" xmlns="http://www.w3.org/2000/svg"></svg>
+<svg id="stage" viewBox="0 0 1920 1080" xmlns="http://www.w3.org/2000/svg"></svg>
+<div id="cap"><span></span></div>
+<script src="timeline.js"></script>
+<script src="scenes.js"></script>
+<script src="characters.js"></script>
+<script>
+function drawThumb() {
+  let o = DEFS;
+  o += `<rect width="1920" height="1080" fill="${C.paper}"/>`;
+  o += `<polygon points="1080,0 1920,0 1920,1080 860,1080" fill="${C.blueSoft}"/>`;
+  o += `<line x1="1080" y1="0" x2="860" y2="1080" stroke="${C.paper}" stroke-width="14"/>`;
+
+  // 右上：おんぶの親子＋金色の高い視野角で浅瀬を発見！モチーフ
+  o += `<g transform="translate(1455 340)">
+    <clipPath id="thclip"><rect x="-365" y="-235" width="730" height="445" rx="44"/></clipPath>
+    <rect x="-365" y="-235" width="730" height="445" rx="44" fill="#eef8fc" stroke="#fff" stroke-width="12" filter="url(#shadow)"/>
+    <g clip-path="url(#thclip)">
+      <circle cx="275" cy="-160" r="46" fill="${C.gold}" opacity="0.88"/>
+      <path d="M -370 50 Q -140 -28 60 40 Q 220 -20 370 52 L 370 220 L -370 220 Z" fill="#c7e0bf"/>
+      <!-- 川（奥＝浅瀬、手前＝深み） -->
+      <rect x="-150" y="32" width="530" height="190" fill="#5da7cf"/>
+      <path d="M -150 128 Q 80 112 375 130 L 375 225 L -150 225 Z" fill="#2e6791" opacity="0.85"/>
+      <!-- 光る浅瀬の道 -->
+      <path d="M -140 54 Q 90 42 365 56 L 365 112 Q 90 128 -140 114 Z" fill="#f3dfa7" opacity="0.92"/>
+      <ellipse cx="35" cy="84" rx="28" ry="11" fill="#d9be82"/>
+      <ellipse cx="145" cy="78" rx="34" ry="12" fill="#cfb274"/>
+      <ellipse cx="255" cy="86" rx="28" ry="11" fill="#d9be82"/>
+      ${routeLine([[-125, 84], [40, 82], [180, 86], [335, 82]], 1, { color: C.gold, width: 10, dashed: '16 14', dot: false })}
+      <!-- 左岸 -->
+      <path d="M -375 25 L -128 25 Q -105 55 -125 225 L -375 225 Z" fill="#7bc072"/>
+      <!-- 高い視点の金色視野角コーン -->
+      ${fovCone(-212, -112, 26, 28, 520, { color: C.gold, o: 0.34, stroke: true })}
+      <!-- おんぶ親子 -->
+      ${piggybackPair(-215, 118, 0.4, { dir: 1, pointing: true, happy: true, s: 1.38 })}
+      <!-- 浅瀬バッジ＆きらきら -->
+      ${g(badge('あっちが あさいよ！', { fill: C.gold, color: C.ink, size: 30, pad: 22 }), { x: 45, y: -136 })}
+      <path d="M 160 22 L 166 38 L 182 44 L 166 50 L 160 66 L 154 50 L 138 44 L 154 38 Z" fill="${C.gold}"/>
+    </g>
+  </g>`;
+
+  // 見出し（ふりがな付きで6歳にも読みやすい）
+  const T = (y, inner, size) => `<text x="58" y="${y}" font-size="${size}" font-weight="900" letter-spacing="0.02em" fill="${C.ink}" stroke="#fffaf0" stroke-width="26" stroke-linejoin="round" paint-order="stroke" dominant-baseline="middle">${inner}</text>`;
+  o += `<text x="112" y="182" font-size="40" font-weight="900" letter-spacing="0.14em" fill="${C.accent}">おうたこに おしえられて</text>`;
+  o += T(282, `<tspan fill="${C.accent}">「負うた子に教えられて</tspan>`, 84);
+  o += `<text x="112" y="384" font-size="42" font-weight="900" letter-spacing="0.16em" fill="${C.accent}">あさせを わたる</text>`;
+  o += T(488, `<tspan fill="${C.accent}">浅瀬を渡る」</tspan>`, 110);
+  o += T(680, `どうして<tspan fill="${C.redUi}">子ども</tspan>が`, 100);
+  o += T(808, `<tspan fill="${C.redUi}">気づいた</tspan>の？`, 104);
+
+  // キャラクター（しばいぬのまめ＆うさぎのみみ）と吹き出し
+  o += `<g transform="translate(1310 1085) scale(0.88)">${shiba(0.5, { pose: 'cheer', eyes: 'smile', mouth: 'open' })}</g>`;
+  o += `<g transform="translate(1635 1085) scale(0.94)">${rabbit(0.3, { pose: 'point', eyes: 'wide', mouth: 'open', look: [-6, -8] })}</g>`;
+  o += g(bubble(158, 126, '？', { size: 84, tail: 'left', fill: '#fff', color: C.redUi }), { x: 1805, y: 645 });
+
+  // バッジ
+  o += g(badge('いいまわし図鑑', { fill: C.accent, size: 52, pad: 46 }), { x: 290, y: 958 });
+  document.getElementById('stage').innerHTML = o;
+  document.getElementById('cap').style.display = 'none';
+}
+</script>
+</body>
+</html>
