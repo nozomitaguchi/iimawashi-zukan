@@ -907,7 +907,9 @@ SCENES.push({
 
     const bO = prog(t, cue(1) - 0.25, 0.45);
     if (bO > 0) {
-      let b = pop(badge('きょうの チャレンジ！', { fill: C.gold, color: C.ink, size: 46, pad: 40 }), t, cue(1), 960, 160);
+      let b = pop(badge('きょうの チャレンジ！', { fill: C.gold, color: C.ink, size: 46, pad: 40 }), t, cue(1), 960, 148);
+      b += g(text(0, 0, 'まいにちの なかで、「やくぶそく」を つかってみよう！', { size: 34, w: 700, fill: C.muted }),
+        { x: 960, y: 226, o: prog(t, cue(1) + 0.35, 0.4) });
 
       // チャレンジカード1：クイズカードアイコン
       const quizCardIc = `<g transform="translate(0 -72)">
@@ -923,7 +925,7 @@ SCENES.push({
         text(-206, 118, '「', { size: 30, w: 900, fill: C.blueUi }) +
         rubyText(-140, 118, '役不足', 'やくぶそく', { size: 32, rubySize: 17, fill: C.blueUi, rubyFill: C.muted }) +
         text(70, 118, 'って どっちの いみ？」', { size: 30, w: 900, fill: C.blueUi }),
-        t, cue(2), 575, 425
+        t, cue(2), 575, 455
       );
 
       // チャレンジカード2：かわいいおてつだいエプロンアイコン
@@ -940,7 +942,7 @@ SCENES.push({
         apronIc +
         text(0, 32, '② おてつだいに チャレンジしてみよう！', { size: 31, w: 900, fill: C.ink }) +
         text(0, 112, '「もっと むずかしいのも できるよ！」', { size: 30, w: 900, fill: C.accent }),
-        t, cue(3), 1325, 425
+        t, cue(3), 1325, 455
       );
 
       // うさぎのみみ（S）が登場！

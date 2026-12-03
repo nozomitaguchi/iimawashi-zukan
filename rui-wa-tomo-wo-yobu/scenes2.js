@@ -451,7 +451,9 @@ SCENES.push({
 
     const bO = prog(t, cue(2) - 0.25, 0.45);
     if (bO > 0) {
-      let b = pop(badge('きょうの チャレンジ！', { fill: C.gold, color: C.ink, size: 46, pad: 40 }), t, cue(2), 960, 158);
+      let b = pop(badge('きょうの チャレンジ！', { fill: C.gold, color: C.ink, size: 46, pad: 40 }), t, cue(2), 960, 148);
+      b += g(text(0, 0, 'すてきな おともだちを よぶために、おうちや えんで ためしてみよう！', { size: 33, w: 700, fill: C.muted }),
+        { x: 960, y: 226, o: prog(t, cue(2) + 0.35, 0.4) });
 
       // チャレンジ1アイコン：ハート＆おしゃべり吹き出し
       const heartSpeechIc = `<g transform="translate(0 -76)">
@@ -468,7 +470,7 @@ SCENES.push({
         text(0, 26, '① おともだちと おはなししよう', { size: 35, w: 900, fill: C.ink }) +
         text(0, 80, '「すきな あそび・すきな いろ」を はなしてみよう', { size: 26, w: 900, fill: C.redUi }) +
         text(0, 126, 'おなじ「すき！」が みつかるかも', { size: 25, w: 700, fill: C.muted }),
-        t, cue(3), 545, 430);
+        t, cue(3), 545, 455);
 
       // チャレンジ2アイコン：にこにこひろば＆ごあいさつ
       const playgroundIc = `<g transform="translate(0 -76)">
@@ -488,7 +490,7 @@ SCENES.push({
         text(0, 26, '② じぶんから こえを かけよう！', { size: 35, w: 900, fill: C.ink }) +
         text(0, 80, '「ありがとう」「いっしょに あそぼう」', { size: 28, w: 900, fill: C.accent }) +
         text(0, 126, 'にこにこ していると やさしい なかまが あつまるよ', { size: 24, w: 700, fill: C.muted }),
-        t, cue(4), 1315, 430);
+        t, cue(4), 1315, 455);
 
       // うさぎのみみ（S）登場！「いっしょに あそぼう！」
       b += kidShow('S', t, 1725, 838, { s: 0.54, start: cue(4) + 0.4, n: 0, bubble: false });
