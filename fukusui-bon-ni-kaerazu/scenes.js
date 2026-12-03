@@ -936,21 +936,23 @@ SCENES.push({
     }
     const bO = prog(t, cue(1) - 0.25, 0.45);
     if (bO > 0) {
-      let b = pop(badge('きょうの チャレンジ！', { fill: C.gold, color: C.ink, size: 46, pad: 40 }), t, cue(1), 960, 165);
+      let b = pop(badge('きょうの チャレンジ！', { fill: C.gold, color: C.ink, size: 46, pad: 40 }), t, cue(1), 960, 148);
+      b += g(text(0, 0, 'まいにちの なかで、ふたつ ためしてみよう！', { size: 34, w: 700, fill: C.muted }),
+        { x: 960, y: 226, o: prog(t, cue(1) + 0.35, 0.4) });
       // チャレンジ①：りょうてで そっと コップをもつ
       b += pop(card(760, 425, { stroke: C.blueSoft, sw: 7 }) +
         iconTwoHandsCup(0, -68, t, 1.04) +
         text(0, 62, '① コップを はこぶときは', { size: 36, w: 900, fill: C.ink }) +
         text(0, 114, 'りょうてで そっと もとう', { size: 38, w: 900, fill: C.blueUi }) +
         text(0, 168, 'こぼす まえに ひとくふう！', { size: 27, w: 700, fill: C.muted }),
-        t, cue(2), 535, 480);
+        t, cue(2), 535, 495);
       // チャレンジ②：いうまえに「1・2・3」と ひとこきゅう！
       b += pop(card(760, 425, { stroke: C.accentSoft, sw: 7 }) +
         iconBreathCloud(0, -68, t, 1.04) +
         text(0, 62, '② イライラしたとき、いう まえに', { size: 34, w: 900, fill: C.ink }) +
         text(0, 114, '「1・2・3」と ひとこきゅう！', { size: 38, w: 900, fill: C.accent }) +
         text(0, 168, 'やさしい ことばを えらべるよ', { size: 27, w: 700, fill: C.muted }),
-        t, cue(3), 1385, 480);
+        t, cue(3), 1385, 495);
       out += g(b, { o: bO });
     }
     return out;

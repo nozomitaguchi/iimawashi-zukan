@@ -498,7 +498,9 @@ SCENES.push({
 
     const bO = prog(t, cue(1) - 0.25, 0.45);
     if (bO > 0) {
-      let b = pop(badge('きょうの チャレンジ！', { fill: C.gold, color: C.ink, size: 44, pad: 38 }), t, cue(1), 960, 155);
+      let b = pop(badge('きょうの チャレンジ！', { fill: C.gold, color: C.ink, size: 44, pad: 38 }), t, cue(1), 960, 148);
+      b += g(text(0, 0, 'おうちや まいにちで、ふたつ ためしてみよう！', { size: 34, w: 700, fill: C.muted }),
+        { x: 960, y: 226, o: prog(t, cue(1) + 0.35, 0.4) });
 
       // チャレンジ1：おうちの ふすまや ドアの「しきい」を さがしてみよう！
       const trackIc = `<g transform="translate(0 -66)">
@@ -520,7 +522,7 @@ SCENES.push({
         text(0, 40, '① おうちの ふすまや ドアの', { size: 32, w: 900, fill: C.ink }) +
         text(0, 86, '「しきい」を さがしてみよう！', { size: 34, w: 900, fill: C.blueUi }) +
         text(0, 134, 'ほんとうは どのくらい ひくいかな？', { size: 25, w: 700, fill: C.muted }),
-        t, cue(2), 545, 435);
+        t, cue(2), 545, 455);
 
       // チャレンジ2：まちがえちゃったら はやめに「ごめんね」を いってみよう！
       const heartIc = `<g transform="translate(0 -66)">
@@ -538,7 +540,7 @@ SCENES.push({
         text(0, 40, '② まちがえちゃったら はやめに', { size: 32, w: 900, fill: C.ink }) +
         text(0, 86, '「ごめんね」を いってみよう！', { size: 34, w: 900, fill: C.accent }) +
         text(0, 134, 'こころの カベが すーっと きえるよ', { size: 25, w: 700, fill: C.muted }),
-        t, cue(3), 1305, 435);
+        t, cue(3), 1305, 455);
 
       // しばいぬのまめ登場！（B）
       b += kidShow('B', t, 1730, 835, { s: 0.54, start: cue(3) + 0.3, n: 0, bubble: false });
