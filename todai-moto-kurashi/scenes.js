@@ -902,23 +902,25 @@ SCENES.push({
     }
     const bO = prog(t, cue(1) - 0.25, 0.45);
     if (bO > 0) {
-      let b = pop(badge('きょうの チャレンジ！', { fill: C.gold, color: C.ink, size: 46, pad: 40 }), t, cue(1), 960, 160);
+      let b = pop(badge('きょうの チャレンジ！', { fill: C.gold, color: C.ink, size: 46, pad: 40 }), t, cue(1), 960, 148);
+      b += g(text(0, 0, 'おうちで「とうだいもとくらし」を ためしてみよう！', { size: 36, w: 700, fill: C.muted }),
+        { x: 960, y: 230, o: prog(t, cue(1) + 0.35, 0.4) });
       // チャレンジカード1：でんきスタンドの真下の影をみてみよう
       b += pop(card(660, 385, { stroke: C.blueSoft, sw: 6 }) +
         iconDeskLampShadow(0, -68, t, 1.05) +
         text(0, 52, '① でんきスタンドの ましたの', { size: 34, w: 900, fill: C.ink }) +
         text(0, 100, 'かげを みてみよう', { size: 36, w: 900, fill: C.blueUi }) +
         text(0, 152, 'ひかりの むきと かげが わかるよ！', { size: 26, w: 700, fill: C.muted }),
-        t, cue(2), 575, 455);
+        t, cue(2), 575, 485);
       // チャレンジカード2：さがしものはまず足元をのぞいてみよう
       b += pop(card(660, 385, { stroke: C.accentSoft, sw: 6 }) +
         iconSearchFeet(0, -68, t, 1.05) +
         text(0, 52, '② さがしものは まず', { size: 34, w: 900, fill: C.ink }) +
         text(0, 100, 'あしもとを のぞいてみよう', { size: 36, w: 900, fill: C.accent }) +
         text(0, 152, 'いちばん ちかくに あるかも！', { size: 26, w: 700, fill: C.muted }),
-        t, cue(3), 1345, 455);
+        t, cue(3), 1345, 485);
       // みみ＆まめが左右のすみからにっこり応援（字幕と重ならない位置）
-      b += kidShow('S', t, 150, 835, { s: 0.46, start: cue(2) + 0.3, n: 0, pose: 'wave', eyes: 'smile', bubble: false });
+      b += kidShow('S', t, 150, 835, { s: 0.46, start: cue(1) + 0.7, n: 0, pose: 'wave', eyes: 'smile', bubble: false });
       b += kidShow('B', t, 1770, 835, { s: 0.46, start: cue(3) + 0.3, n: 1, pose: 'cheer', eyes: 'smile', bubble: false });
       out += g(b, { o: bO });
     }
