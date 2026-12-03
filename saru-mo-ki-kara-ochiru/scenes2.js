@@ -595,21 +595,23 @@ SCENES.push({
     }
     const bO = prog(t, cue(1) - 0.25, 0.45);
     if (bO > 0) {
-      let b = pop(badge('きょうの チャレンジ！', { fill: C.gold, color: C.ink, size: 46, pad: 40 }), t, cue(1), 960, 165);
+      let b = pop(badge('きょうの チャレンジ！', { fill: C.gold, color: C.ink, size: 46, pad: 40 }), t, cue(1), 960, 148);
+      b += g(text(0, 0, 'まいにちの なかで、「さるも きから おちる」を おもいだしてみよう！', { size: 34, w: 700, fill: C.muted }),
+        { x: 960, y: 230, o: prog(t, cue(1) + 0.35, 0.4) });
       // チャレンジカード1：とくいなことほど さいごまで しっかり みて やろう
       b += pop(card(660, 355, { stroke: C.accentSoft, sw: 6 }) +
         iconStarRibbon(0, -76, t) +
         text(0, 36, '① とくいな ことほど', { size: 36, w: 900, fill: C.ink }) +
         text(0, 86, 'さいごまで しっかり みて やろう', { size: 33, w: 900, fill: C.accent }) +
         text(0, 138, 'くつはき・てあらいも ていねいに！', { size: 26, w: 700, fill: C.muted }),
-        t, cue(2), 575, 430);
+        t, cue(2), 575, 465);
       // チャレンジカード2：わらって もういっかい！
       b += pop(card(660, 355, { stroke: C.redSoft, sw: 6 }) +
         iconTryAgain(0, -76, t) +
         text(0, 36, '② しっぱいしたら「さるも きから おちる！」', { size: 28, w: 900, fill: C.ink }) +
         text(0, 86, 'って わらって もういっかい！', { size: 34, w: 900, fill: C.redUi }) +
         text(0, 138, 'しっぱいは だれにでも あるよ', { size: 26, w: 700, fill: C.muted }),
-        t, cue(3), 1285, 430);
+        t, cue(3), 1285, 465);
       // うさぎのみみが登場！
       b += kidShow('S', t, 1720, 835, { s: 0.55, start: cue(3) + 0.5, n: 0, bubble: false });
       b += talkBubble('S', 1320, 700, 1665, 670, 38);

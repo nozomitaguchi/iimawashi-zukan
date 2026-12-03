@@ -580,19 +580,21 @@ SCENES.push({
     }
     const bO = prog(t, cue(1) - 0.25, 0.45);
     if (bO > 0) {
-      let b = pop(badge('きょうの チャレンジ！', { fill: C.gold, color: C.ink, size: 46, pad: 40 }), t, cue(1), 960, 165);
+      let b = pop(badge('きょうの チャレンジ！', { fill: C.gold, color: C.ink, size: 46, pad: 40 }), t, cue(1), 960, 148);
+      b += g(text(0, 0, 'まいにちの なかで、「ひとつずつ」を ためしてみよう！', { size: 34, w: 700, fill: C.muted }),
+        { x: 960, y: 230, o: prog(t, cue(1) + 0.35, 0.4) });
       // チャレンジカード1：おえかき と おかたづけ
       b += pop(card(720, 390, { stroke: C.redSoft, sw: 6 }) +
         iconCrayonBox(0, -72, 1.08) +
         text(0, 56, '① おえかき と おかたづけ', { size: 38, w: 900, fill: C.ink }) +
         text(0, 118, 'ひとつずつ おわらせよう！', { size: 34, w: 700, fill: C.accent }),
-        t, cue(2), 560, 480);
+        t, cue(2), 560, 495);
       // チャレンジカード2：あそぶときも たべるときも
       b += pop(card(720, 390, { stroke: C.accentSoft, sw: 6 }) +
         iconFocusNow(0, -72, t, 1.05) +
         text(0, 56, '② あそぶときも たべるときも', { size: 36, w: 900, fill: C.ink }) +
         text(0, 118, '「いまのこと」に しゅうちゅう！', { size: 34, w: 700, fill: C.redUi }),
-        t, cue(3) - 0.15, 1360, 480);
+        t, cue(3) - 0.15, 1360, 495);
       out += g(b, { o: bO });
     }
     return out;

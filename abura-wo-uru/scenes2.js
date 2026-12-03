@@ -549,7 +549,9 @@ SCENES.push({
 
     const bO = prog(t, cue(1) - 0.25, 0.45);
     if (bO > 0) {
-      let b = pop(badge('きょうの チャレンジ！', { fill: C.gold, color: C.ink, size: 46, pad: 40 }), t, cue(1), 960, 165);
+      let b = pop(badge('きょうの チャレンジ！', { fill: C.gold, color: C.ink, size: 46, pad: 40 }), t, cue(1), 960, 148);
+      b += g(text(0, 0, 'おうちで「みず」と「はちみつ」の おちる はやさを くらべてみよう！', { size: 34, w: 700, fill: C.muted }),
+        { x: 960, y: 230, o: prog(t, cue(1) + 0.35, 0.4) });
       // チャレンジカード1：スプーンにのせてみよう
       b += pop(
         card(680, 355, { stroke: C.blueSoft, sw: 6 }) +
@@ -557,7 +559,7 @@ SCENES.push({
         text(0, 32, '① スプーンに「みず」と「はちみつ」', { size: 33, w: 900, fill: C.ink }) +
         text(0, 82, 'を のせてみよう！', { size: 33, w: 900, fill: C.ink }) +
         text(0, 134, 'ちょっとずつ すくうのが コツだよ', { size: 26, w: 700, fill: C.muted }),
-        t, cue(2), 565, 425);
+        t, cue(2), 565, 465);
       // チャレンジカード2：そっとかたむけて比べよう
       b += pop(
         card(680, 355, { stroke: C.goldSoft, sw: 6 }) +
@@ -565,7 +567,7 @@ SCENES.push({
         text(0, 32, '② そっと かたむけて', { size: 33, w: 900, fill: C.ink }) +
         text(0, 82, 'おちる はやさを くらべよう！', { size: 33, w: 900, fill: C.ink }) +
         text(0, 134, 'あぶらうりさんの きもちが わかるよ', { size: 26, w: 700, fill: C.muted }),
-        t, cue(2) + 1.2, 1325, 425);
+        t, cue(2) + 1.2, 1325, 465);
       // しばいぬのまめ登場！
       b += kidShow('B', t, 1715, 835, { s: 0.55, start: cue(2) + 0.4, n: 0, bubble: false });
       b += talkBubble('B', 1315, 715, 1660, 700, 38);
