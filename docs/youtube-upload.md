@@ -1,6 +1,6 @@
 # GitHub ActionsからYouTubeへ
 
-「完成」の動画IDを指定すると、既存のナレーションから4KのMP4を再生成できます。非公開アップロードも選ぶと、同じ実行環境から「いいまわし図鑑」のチャンネルに送り、実行結果にYouTube Studioへのリンクを表示します。
+「完成」の動画IDを指定すると、既存のナレーションから4KのMP4を再生成できます。非公開アップロードも選ぶと、同じ実行環境から「みぢかなことば図鑑」のチャンネルに送り、実行結果にYouTube Studioへのリンクを表示します。
 
 ## 自動アップロード
 
@@ -18,7 +18,7 @@
 
 1. [Google Cloud](https://console.cloud.google.com/) のプロジェクトで [YouTube Data API v3](https://console.cloud.google.com/apis/library/youtube.googleapis.com) を有効にします。
 2. [Google Auth Platform](https://console.cloud.google.com/auth/clients) でOAuthクライアントIDを「デスクトップ アプリ」として作成し、JSONを手元のPCに保存します。外部ユーザー向けの「テスト」状態で試す場合は、チャンネルを管理するGoogleアカウントをテストユーザーに登録します。[この状態の更新用トークンは7日で失効](https://developers.google.com/identity/protocols/oauth2#expiration)します。定常運用時は同意画面の設定を見直して再認可します。
-3. GitHub CLIをリポジトリのSecretsを編集できるアカウントでログインし、このリポジトリのチェックアウトから次のコマンドを実行します。ブラウザが開いたら「いいまわし図鑑」チャンネルを選択します。スクリプトがチャンネルIDを確認し、認可情報を `YOUTUBE_OAUTH_JSON`、チャンネルIDを `YOUTUBE_CHANNEL_ID` としてActions Secretsに自動登録します。
+3. GitHub CLIをリポジトリのSecretsを編集できるアカウントでログインし、このリポジトリのチェックアウトから次のコマンドを実行します。ブラウザが開いたら「みぢかなことば図鑑」チャンネルを選択します。スクリプトがチャンネルIDを確認し、認可情報を `YOUTUBE_OAUTH_JSON`、チャンネルIDを `YOUTUBE_CHANNEL_ID` としてActions Secretsに自動登録します。
 
 ```sh
 python3 -m venv "$HOME/.venvs/iimawashi-youtube"

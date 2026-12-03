@@ -1,7 +1,7 @@
-// いいまわし図鑑 動画エンジン（共通ヘッダ）
+// みぢかなことば図鑑 動画エンジン（共通ヘッダ）
 // show(sceneIndex, t) で、その場面の t 秒目の絵を描く（毎フレーム描き直す、決まった絵になる）。
 
-// ---------- 色（いいまわし図鑑：和モダン配色） ----------
+// ---------- 色（みぢかなことば図鑑：和モダン配色） ----------
 const C = {
   paper: '#fffaf0', paperSoft: '#f6efe0', ink: '#1e1d19', muted: '#69685f', line: '#e4dccb',
   accent: '#2e8b6e', accentSoft: '#d9eee6', greenUi: '#2e8b6e', greenSoft: '#d9eee6',

@@ -2,7 +2,7 @@
 const TOPIC = '石の上にも三年';
 const EPISODE_NO = 'No.013';
 const topBadge = (night = false) => {
-  const str = 'いいまわし図鑑 ｜ ' + TOPIC, size = 30, ls = 0.06, w = tw(str, size, 700, ls) + 64;
+  const str = 'みぢかなことば図鑑 ｜ ' + TOPIC, size = 28, ls = 0.05, w = tw(str, size, 700, ls) + 60;
   return `<g transform="translate(70 70)"><rect x="0" y="-34" width="${w}" height="68" rx="34" fill="${night ? 'rgba(255,250,240,0.14)' : 'rgba(255,250,240,0.88)'}" stroke="${night ? 'rgba(255,250,240,0.22)' : C.line}" stroke-width="2"/>
    ${ctext(w / 2, 2, str, { size, w: 700, fill: night ? '#f4efe2' : C.accent, ls })}</g>`;
 };
@@ -27,7 +27,7 @@ const house = (x, y, s, wall = '#f4ead8', roof = '#c0624c') =>
 const tree = (x, y, s, col = '#3f8f4a') =>
   `<g transform="translate(${x} ${y}) scale(${s})"><rect x="-9" y="-60" width="18" height="60" fill="#7a5a3a"/><circle cx="0" cy="-92" r="52" fill="${col}"/><circle cx="-32" cy="-70" r="34" fill="${col}"/><circle cx="32" cy="-70" r="34" fill="${col}"/></g>`;
 
-// ---------- コード図解の道具（いいまわし図鑑用） ----------
+// ---------- コード図解の道具（みぢかなことば図鑑用） ----------
 
 // ふりがな（ルビ）つきテキスト（小学生にも読みやすく、大人にも自然）
 function rubyText(x, y, base, ruby, { size = 56, rubySize = 24, fill = C.ink, rubyFill = C.muted, w = 900, ls = 0.04 } = {}) {

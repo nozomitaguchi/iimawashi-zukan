@@ -1,4 +1,4 @@
-// いいまわし図鑑：場面の書き方見本（scenes2.js のひな形）
+// みぢかなことば図鑑：場面の書き方見本（scenes2.js のひな形）
 // 1. かならず cue(k) / cueE(k) に合わせて絵を出す（秒を決め打ちにしない）。
 // 2. 字幕は下（y 850〜1050）に出るので、大事な図解やキャラは y 850 より上に置く。
 // 3. 6歳の子が楽しく見られるよう、画面の文はひらがな中心＋漢字には大きなふりがな（rubyText）。
@@ -102,8 +102,8 @@ SCENES.push({
     const D = sceneDur(NOW.i);
     let out = `<rect width="1920" height="1080" fill="${C.accent}"/>`;
     out += pop(
-      text(320, -82, 'ず か ん', { size: 30, w: 900, fill: '#cce7dc', ls: 0.16 }) +
-      text(0, 0, 'いいまわし図鑑', { size: 118, w: 900, fill: '#fff' }),
+      text(393, -76, 'ず か ん', { size: 28, w: 900, fill: '#cce7dc', ls: 0.16 }) +
+      text(0, 0, 'みぢかなことば図鑑', { size: 108, w: 900, fill: '#fff' }),
       t, 0.3, 960, 355);
     out += g(badge(EPISODE_NO, { fill: C.gold, color: C.ink, size: 34, pad: 30 }), { x: 960, y: 458, o: prog(t, 0.7, 0.4) });
     out += g(text(0, 0, 'ことばの ふしぎ、いっしょに のぞこう！', { size: 44, w: 700, fill: '#e8f5ef' }), { x: 960, y: 552, o: prog(t, 0.9, 0.5) });

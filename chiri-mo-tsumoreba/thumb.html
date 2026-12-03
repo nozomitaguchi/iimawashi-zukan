@@ -2,7 +2,7 @@
 <html lang="ja">
 <head>
 <meta charset="utf-8">
-<title>サムネイル｜塵も積もれば山となる｜いいまわし図鑑</title>
+<title>サムネイル｜塵も積もれば山となる｜みぢかなことば図鑑</title>
 <style>
   html, body { margin: 0; padding: 0; background: #fffaf0; }
   body { width: 1920px; height: 1080px; overflow: hidden; position: relative;
@@ -66,8 +66,8 @@ function drawThumb() {
   o += `<g transform="translate(1685 1090) scale(0.96)">${rabbit(0.3, { pose: 'point', eyes: 'wide', mouth: 'open', look: [-6, -8] })}</g>`;
   o += g(bubble(168, 134, '？', { size: 92, fill: C.goldSoft, color: C.redUi }), { x: 1805, y: 495 });
 
-  // いいまわし図鑑バッジ
-  o += g(badge('いいまわし図鑑', { fill: C.accent, size: 54, pad: 50 }), { x: 300, y: 945 });
+  // みぢかなことば図鑑バッジ
+  o += g(badge('みぢかなことば図鑑', { fill: C.accent, size: 48, pad: 44 }), { x: 335, y: 945 });
   document.getElementById('stage').innerHTML = o;
   document.getElementById('cap').style.display = 'none';
 }

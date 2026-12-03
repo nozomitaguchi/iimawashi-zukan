@@ -1,7 +1,7 @@
-// いいまわし図鑑 動画エンジン（共通ヘッダ）
+// みぢかなことば図鑑 動画エンジン（共通ヘッダ）
 // show(sceneIndex, t) で、その場面の t 秒目の絵を描く（毎フレーム描き直す、決まった絵になる）。
 
-// ---------- 色（いいまわし図鑑：和モダン配色） ----------
+// ---------- 色（みぢかなことば図鑑：和モダン配色） ----------
 const C = {
   paper: '#fffaf0', paperSoft: '#f6efe0', ink: '#1e1d19', muted: '#69685f', line: '#e4dccb',
   accent: '#2e8b6e', accentSoft: '#d9eee6', greenUi: '#2e8b6e', greenSoft: '#d9eee6',
@@ -84,7 +84,7 @@ const stars = (seed = 7, n = 70) => {
 const TOPIC = '猫に小判';
 const EPISODE_NO = 'No.012';
 const topBadge = (night = false) => {
-  const str = 'いいまわし図鑑 ｜ ' + TOPIC, size = 30, ls = 0.06, w = tw(str, size, 700, ls) + 64;
+  const str = 'みぢかなことば図鑑 ｜ ' + TOPIC, size = 28, ls = 0.05, w = tw(str, size, 700, ls) + 60;
   return `<g transform="translate(70 70)"><rect x="0" y="-34" width="${w}" height="68" rx="34" fill="${night ? 'rgba(255,250,240,0.14)' : 'rgba(255,250,240,0.88)'}" stroke="${night ? 'rgba(255,250,240,0.22)' : C.line}" stroke-width="2"/>
    ${ctext(w / 2, 2, str, { size, w: 700, fill: night ? '#f4efe2' : C.accent, ls })}</g>`;
 };
@@ -109,7 +109,7 @@ const house = (x, y, s, wall = '#f4ead8', roof = '#c0624c') =>
 const tree = (x, y, s, col = '#3f8f4a') =>
   `<g transform="translate(${x} ${y}) scale(${s})"><rect x="-9" y="-60" width="18" height="60" fill="#7a5a3a"/><circle cx="0" cy="-92" r="52" fill="${col}"/><circle cx="-32" cy="-70" r="34" fill="${col}"/><circle cx="32" cy="-70" r="34" fill="${col}"/></g>`;
 
-// ---------- コード図解の道具（いいまわし図鑑用） ----------
+// ---------- コード図解の道具（みぢかなことば図鑑用） ----------
 
 // ふりがな（ルビ）つきテキスト（小学生にも読みやすく、大人にも自然）
 function rubyText(x, y, base, ruby, { size = 56, rubySize = 24, fill = C.ink, rubyFill = C.muted, w = 900, ls = 0.04 } = {}) {
@@ -363,8 +363,8 @@ function chipsRow(items, t, cx, y, { size = 38, gap = 36, start = 0, step = 0.6 
 
 // ---------- 場面 ----------
 const SCENES = [];
-// 0. オープニング（サウンドロゴに合わせる：い・い・ま・わ・し → 図鑑）
-const NOTE = [0.5, 0.65, 0.8, 0.95, 1.1], ZUKAN = 1.35;
+// 0. オープニング（サウンドロゴに合わせる：み・ぢ・か・な・こ・と・ば → 図鑑）
+const NOTE = [0.42, 0.55, 0.68, 0.81, 0.94, 1.07, 1.20], ZUKAN = 1.46;
 const icons = {
   // ひらめきの星
   star: `<path d="M 0 -46 L 13 -14 L 46 -12 L 20 10 L 29 44 L 0 24 L -29 44 L -20 10 L -46 -12 L -13 -14 Z" fill="${C.gold}" stroke="#4a3529" stroke-width="4" stroke-linejoin="round"/>`,
@@ -372,7 +372,7 @@ const icons = {
   loop: `<path d="M -34 -24 A 40 40 0 1 1 34 -24" fill="none" stroke="${C.sig}" stroke-width="11" stroke-linecap="round"/><path d="M 18 -34 L 38 -20 L 20 -6" fill="none" stroke="${C.sig}" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/><path d="M 34 24 A 40 40 0 1 1 -34 24" fill="none" stroke="${C.ochre}" stroke-width="11" stroke-linecap="round"/><path d="M -18 34 L -38 20 L -20 6" fill="none" stroke="${C.ochre}" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>`,
   // 2方向ベクトル（分岐・比較）
   vectors: `<circle cx="-40" cy="18" r="10" fill="${C.ink}"/><path d="M -34 14 L 40 -30 M 22 -34 L 42 -30 L 34 -10" fill="none" stroke="${C.redUi}" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/><path d="M -34 22 L 40 38 M 24 22 L 42 38 L 20 48" fill="none" stroke="${C.blueUi}" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>`,
-  // 吹き出し（言い回し）
+  // 吹き出し（ことば）
   speech: `<rect x="-56" y="-38" width="112" height="68" rx="34" fill="${C.redUi}"/><path d="M -20 26 L -40 50 L 4 28 Z" fill="${C.redUi}"/><circle cx="-24" cy="-4" r="7" fill="#fffaf0"/><circle cx="0" cy="-4" r="7" fill="#fffaf0"/><circle cx="24" cy="-4" r="7" fill="#fffaf0"/>`,
   // 天秤（つり合い・対比）
   scale: `<path d="M -30 42 L 30 42 L 6 -28 L -6 -28 Z" fill="${C.ochre}"/><line x1="-54" y1="-20" x2="54" y2="-20" stroke="${C.ink}" stroke-width="8" stroke-linecap="round"/><path d="M -54 -20 L -70 16 L -38 16 Z" fill="${C.greenUi}"/><path d="M 54 -20 L 38 16 L 70 16 Z" fill="${C.accent}"/>`,
@@ -388,44 +388,46 @@ SCENES.push({
     out += `<circle cx="960" cy="540" r="${1150 * bg}" fill="${C.goldSoft}"/>`;
     out += `<circle cx="960" cy="540" r="${1150 * eo(prog(t, 0.25, 1.05))}" fill="${C.paper}"/>`;
     // まわりのことばアイコン
-    const ring = [['star', 440, 230], ['loop', 1480, 225], ['vectors', 320, 620], ['speech', 1600, 600], ['scale', 740, 175], ['compass', 1200, 175]];
+    const ring = [['star', 410, 230], ['loop', 1510, 225], ['vectors', 225, 620], ['speech', 1695, 600], ['scale', 730, 175], ['compass', 1200, 175]];
     ring.forEach(([k, x, y], i) => {
       const st = ZUKAN + 0.05 + i * 0.07;
-      out += pop(g(icons[k], { r: Math.sin(t * 2 + i) * 6 }), t, st, x, y + Math.sin(t * 2.2 + i) * 8, { s: 1.02 });
+      out += pop(g(icons[k], { r: Math.sin(t * 2 + i) * 6 }), t, st, x, y + Math.sin(t * 2.2 + i) * 8, { s: 1.0 });
     });
     // ひらく絵本アイコン（上にちょこんと）
     out += pop(g(storyBookIcon(), { r: Math.sin(t * 2.4) * 4 }), t, 0.12, 960, 255, { s: 0.92 });
-    // い・い・ま・わ・し
-    const chars = ['い', 'い', 'ま', 'わ', 'し'], cols = [C.accent, C.blueUi, C.redUi, C.gold, C.accent];
-    const x0 = 960 - 525 + 75;
+    // み・ぢ・か・な・こ・と・ば
+    const chars = ['み', 'ぢ', 'か', 'な', 'こ', 'と', 'ば'];
+    const cols = [C.accent, C.blueUi, C.redUi, C.gold, C.accent, C.blueUi, C.redUi];
+    const x0 = 434, step = 126;
     chars.forEach((ch, i) => {
-      out += pop(text(0, 0, ch, { size: 146, w: 900, fill: cols[i], ls: 0 }), t, NOTE[i], x0 + i * 150, 515 - (1 - eo(prog(t, NOTE[i], 0.3))) * 56, { d: 0.45 });
+      out += pop(text(0, 0, ch, { size: 120, w: 900, fill: cols[i], ls: 0 }), t, NOTE[i], x0 + i * step, 515 - (1 - eo(prog(t, NOTE[i], 0.28))) * 52, { d: 0.42 });
     });
     // 図鑑（ふりがな「ずかん」付き）：上からぽんと着地
+    const zukanX = x0 + 6 * step + 210;
     const zk = prog(t, ZUKAN, 0.5);
     if (zk > 0) {
       const sq = zk < 1 ? 1 + 0.18 * Math.sin(Math.PI * zk) * (zk > 0.5 ? 1 : 0) : 1;
-      const zy = lerp(280, 515, eo(zk));
+      const zy = lerp(285, 515, eo(zk));
       out += g(
-        text(0, -108, 'ず か ん', { size: 34, w: 900, fill: C.muted, ls: 0.16 }) +
-        text(0, 0, '図鑑', { size: 162, w: 900, fill: C.ink, ls: 0 }),
-        { x: x0 + 5 * 150 + 95, y: zy, s: sq, o: prog(t, ZUKAN, 0.1) }
+        text(0, -96, 'ず か ん', { size: 30, w: 900, fill: C.muted, ls: 0.16 }) +
+        text(0, 0, '図鑑', { size: 142, w: 900, fill: C.ink, ls: 0 }),
+        { x: zukanX, y: zy, s: sq, o: prog(t, ZUKAN, 0.1) }
       );
       const sp = prog(t, ZUKAN + 0.35, 0.7);
       if (sp > 0 && sp < 1) for (let k = 0; k < 10; k++) {
-        const a = k / 10 * Math.PI * 2, r = 150 + 140 * eo(sp);
-        out += `<circle cx="${x0 + 845 + Math.cos(a) * r}" cy="${515 + Math.sin(a) * r * 0.7}" r="${9 * (1 - sp)}" fill="${[C.yellow, C.sig, C.red][k % 3]}"/>`;
+        const a = k / 10 * Math.PI * 2, r = 138 + 130 * eo(sp);
+        out += `<circle cx="${zukanX + Math.cos(a) * r}" cy="${515 + Math.sin(a) * r * 0.7}" r="${8.5 * (1 - sp)}" fill="${[C.yellow, C.sig, C.red][k % 3]}"/>`;
       }
     }
-    out += g(text(0, 0, 'ことばの ふしぎ、いっしょに のぞこう！', { size: 46, w: 700, fill: C.muted }), { x: 960, y: 678, o: prog(t, 1.85, 0.5) });
+    out += g(text(0, 0, 'ことばの ふしぎ、いっしょに のぞこう！', { size: 46, w: 700, fill: C.muted }), { x: 960, y: 678, o: prog(t, 1.9, 0.5) });
     // うさぎのみみ・しばいぬのまめ・ふくろうのはかせが下からひょっこり登場
-    out += pop(rabbit(t, { pose: 'wave', eyes: 'smile', mouth: 'open' }), t, 1.65, 290, 1085, { s: 0.62 });
-    out += pop(shiba(t, { pose: 'cheer', eyes: 'smile', mouth: 'open' }), t, 1.85, 510, 1090, { s: 0.60 });
-    out += pop(owl(t, { holdBook: true, eyes: 'open', mouth: 'smile' }), t, 2.05, 1610, 1075, { s: 0.76 });
+    out += pop(rabbit(t, { pose: 'wave', eyes: 'smile', mouth: 'open' }), t, 1.70, 290, 1085, { s: 0.62 });
+    out += pop(shiba(t, { pose: 'cheer', eyes: 'smile', mouth: 'open' }), t, 1.90, 510, 1090, { s: 0.60 });
+    out += pop(owl(t, { holdBook: true, eyes: 'open', mouth: 'smile' }), t, 2.10, 1610, 1075, { s: 0.76 });
     return out;
   },
 });
-// いいまわし図鑑 第12話：「猫に小判」って、どうしてネコはキラキラのお金をほしがらないの？
+// みぢかなことば図鑑 第12話：「猫に小判」って、どうしてネコはキラキラのお金をほしがらないの？
 // 6歳のお子さまにもわかりやすく、親も「へえ！」と楽しめる絵本＋コード図解版
 // 1. かならず cue(k) / cueE(k) に合わせて絵を動かす。
 // 2. 大事な図解・文字・キャラは y 840 より上に置く（下は字幕エリア）。
@@ -1043,8 +1045,8 @@ SCENES.push({
     const D = sceneDur(NOW.i);
     let out = `<rect width="1920" height="1080" fill="${C.accent}"/>`;
     out += pop(
-      text(320, -82, 'ず か ん', { size: 30, w: 900, fill: '#cce7dc', ls: 0.16 }) +
-      text(0, 0, 'いいまわし図鑑', { size: 118, w: 900, fill: '#fff' }),
+      text(393, -76, 'ず か ん', { size: 28, w: 900, fill: '#cce7dc', ls: 0.16 }) +
+      text(0, 0, 'みぢかなことば図鑑', { size: 108, w: 900, fill: '#fff' }),
       t, 0.3, 960, 355);
     out += g(badge(EPISODE_NO + ' ｜ ねこにこばん', { fill: C.gold, color: C.ink, size: 34, pad: 32 }), { x: 960, y: 458, o: prog(t, 0.7, 0.4) });
     out += g(text(0, 0, 'ことばの ふしぎ、いっしょに のぞこう！', { size: 44, w: 700, fill: '#e8f5ef' }), { x: 960, y: 552, o: prog(t, 0.9, 0.5) });

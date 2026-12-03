@@ -82,7 +82,7 @@ fade[end_i - fl:end_i] = np.linspace(1, 0, fl)
 fade[end_i:] = 0
 mus *= gain_bgm * fade
 
-# サウンドロゴ（いいまわし図鑑 オリジナル：絵本ひらき＋木琴＋すず）
+# サウンドロゴ（みぢかなことば図鑑 オリジナル：絵本ひらき＋木琴＋すず）
 sfxlib.opening_logo(lambda t0, y: add(sfx_buf, t0, y), SR, rng)
 
 # 場面の切りかえ：絵本をめくるやさしい音

@@ -25,7 +25,7 @@ def main():
 
     items = youtube.channels().list(part="id,snippet", mine=True, maxResults=50).execute().get("items", [])
     if len(items) != 1:
-        raise SystemExit(f"認可されたチャンネルが1つに定まりませんでした（{len(items)}件）。「いいまわし図鑑」のチャンネルを選択してください。")
+        raise SystemExit(f"認可されたチャンネルが1つに定まりませんでした（{len(items)}件）。「みぢかなことば図鑑」のチャンネルを選択してください。")
     channel_id = items[0]["id"]
     channel_title = items[0]["snippet"].get("title", "")
 
