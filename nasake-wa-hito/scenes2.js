@@ -410,25 +410,27 @@ SCENES.push({
     }
     const bO = prog(t, cue(1) - 0.25, 0.45);
     if (bO > 0) {
-      let b = pop(badge('きょうの チャレンジ！', { fill: C.gold, color: C.ink, size: 46, pad: 40 }), t, cue(1), 960, 165);
+      let b = pop(badge('きょうの チャレンジ！', { fill: C.gold, color: C.ink, size: 46, pad: 40 }), t, cue(1), 960, 150);
+      b += g(text(0, 0, 'まいにちの なかで、ちいさな しんせつを ひとつ してみよう！', { size: 36, w: 700, fill: C.muted }),
+        { x: 960, y: 232, o: prog(t, cue(1) + 0.35, 0.4) });
       // チャレンジカード1：ドアをそっと押さえてあげる
       b += pop(card(650, 350, { stroke: C.blueSoft, sw: 6 }) +
         iconDoorHold(0, -56, 1.08) +
         text(0, 56, '① ドアを そっと おさえてあげる', { size: 36, w: 900, fill: C.ink }) +
         text(0, 114, 'つぎの ひとも にっこり うれしいよ！', { size: 28, w: 700, fill: C.muted }),
-        t, cue(2), 590, 445);
+        t, cue(2), 590, 465);
       // チャレンジカード2：おとしものを拾ってわたす
       b += pop(card(650, 350, { stroke: C.accentSoft, sw: 6 }) +
         iconPickUp(0, -56, 1.08) +
         text(0, 56, '② おとしものを ひろって わたす', { size: 36, w: 900, fill: C.ink }) +
         text(0, 114, '「ありがとう」の ハートが うまれるよ！', { size: 28, w: 700, fill: C.muted }),
-        t, cue(2) + 1.3, 1310, 445);
+        t, cue(2) + 1.3, 1310, 465);
       // 下のあたたかいまとめリボン＋ハート
       b += pop(
         badge('ちいさな しんせつで、やさしい わ を まわそう！', { fill: C.redUi, size: 34, pad: 34 }) +
         heartSvg(-485, 6 + Math.sin(t * 4) * 5, { s: 0.62, fill: '#e85a71', stroke: '#b8324a' }) +
         heartSvg(485, 6 - Math.sin(t * 4) * 5, { s: 0.62, fill: '#e85a71', stroke: '#b8324a' }),
-        t, cue(3), 960, 725);
+        t, cue(3), 960, 735);
       out += g(b, { o: bO });
     }
     return out;
