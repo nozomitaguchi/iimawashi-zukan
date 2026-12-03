@@ -22,11 +22,11 @@ def dur(f, text=''):
 def wrap(s, n=27):
     if len(s) <= n:
         return s
-    cs = [i for i, ch in enumerate(s) if ch in '、！ ']
+    cs = [i + 1 for i, ch in enumerate(s) if ch in '、！ '] + [i for i, ch in enumerate(s) if ch == '「' and i > 4]
     if not cs:
         return s
-    i = min(cs, key=lambda i: abs(i - len(s) / 2))
-    return s[:i + 1].rstrip() + '\n' + s[i + 1:].lstrip()
+    i = min(cs, key=lambda k: (max(k, len(s) - k) > n, abs(k - len(s) / 2)))
+    return s[:i].rstrip() + '\n' + s[i:].lstrip()
 
 
 BUB = 1.7  # 吹き出しを出しておく秒数（声はなし）

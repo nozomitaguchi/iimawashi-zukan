@@ -373,7 +373,9 @@ SCENES.push({
     }
     const bO = prog(t, cue(1) - 0.25, 0.45);
     if (bO > 0) {
-      let b = pop(badge('きょうの チャレンジ！', { fill: C.gold, color: C.ink, size: 46, pad: 40 }), t, cue(1), 960, 165);
+      let b = pop(badge('きょうの チャレンジ！', { fill: C.gold, color: C.ink, size: 46, pad: 40 }), t, cue(1), 960, 155);
+      b += g(text(0, 0, 'おうちや まいにちの中で「急がば回れ」を ためしてみよう！', { size: 36, w: 700, fill: C.muted }),
+        { x: 960, y: 242, o: prog(t, cue(1) + 0.35, 0.4) });
       // チャレンジカード1：くつをはきなおす
       const shoeIc = `<g transform="translate(0 -54)">
         <path d="M -78 24 Q -68 -18 -20 -14 L 58 4 Q 82 14 78 34 L -78 34 Z" fill="${C.blueUi}"/>
@@ -382,7 +384,7 @@ SCENES.push({
       b += pop(card(640, 330, { stroke: C.blueSoft, sw: 6 }) + shoeIc +
         text(0, 44, '① くつを きちんと はきなおす', { size: 36, w: 900, fill: C.ink }) +
         text(0, 102, 'あわてて ころぶより はやいよ！', { size: 28, w: 700, fill: C.muted }),
-        t, cue(2), 590, 425);
+        t, cue(2), 590, 470);
       // チャレンジカード2：おでかけのじゅんび（かわいいリュック）
       const bagIc = `<g transform="translate(0 -52)">
         <path d="M -22 -44 Q 0 -64 22 -44" fill="none" stroke="${C.ochre}" stroke-width="9" stroke-linecap="round"/>
@@ -394,10 +396,10 @@ SCENES.push({
       b += pop(card(640, 330, { stroke: C.accentSoft, sw: 6 }) + bagIc +
         text(0, 44, '② おでかけの じゅんびを おちついて', { size: 34, w: 900, fill: C.ink }) +
         text(0, 102, 'わすれものを ふせいで スムーズ！', { size: 28, w: 700, fill: C.muted }),
-        t, cue(2) + 1.2, 1310, 425);
+        t, cue(2) + 1.2, 1310, 470);
       // しばいぬのまめが登場！
-      b += kidShow('B', t, 1715, 835, { s: 0.55, start: cue(2) + 0.4, n: 0, bubble: false });
-      b += talkBubble('B', 1315, 710, 1660, 700, 38);
+      b += kidShow('B', t, 1715, 835, { s: 0.55, start: cue(1) + 0.8, n: 0, bubble: false });
+      b += talkBubble('B', 1315, 725, 1660, 710, 38);
       out += g(b, { o: bO });
     }
     return out;
