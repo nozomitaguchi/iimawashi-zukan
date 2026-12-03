@@ -750,6 +750,14 @@ SCENES.push({
   draw(t) {
     let out = `<rect width="1920" height="1080" fill="${C.paper}"/>` + topBadge();
     out += pop(badge('3たくクイズ：あさ4こ・ゆうがた3こ に かえたら？', { fill: C.accent, size: 38, pad: 34 }), t, 0.2, 960, 158);
+    // 問題を読んでいるあいだ（選択肢が出るまで）：あさ4こ・ゆうがた3このお皿と「？」のサル
+    const introO = win(t, 0.5, cue(1) - 0.25, 0.3);
+    if (introO > 0) {
+      out += g(acornPlate(0, 0, 4, { label: 'あさ 4こ', badgeCol: C.gold, badgeText: C.ink, s: 1.3 }), { x: 600, y: 500, o: introO });
+      out += g(acornPlate(0, 0, 3, { label: 'ゆうがた 3こ', badgeCol: C.accent, badgeText: '#fff', s: 1.3 }), { x: 960, y: 500, o: introO });
+      out += g(monkeySvg(0, 0, t, { s: 1.45, mood: 'normal', seed: 4 }) +
+        text(100, -112, '？', { size: 120, w: 900, fill: C.redUi }), { x: 1360, y: 500, o: introO });
+    }
     const cur = curLine();
     const cards = [
       ['1', '「かわってないよ！」と', 'ぷんぷん おこった', C.redUi, monkeySvg(0, -30, t, { s: 0.92, mood: 'angry', seed: 0 })],
@@ -913,6 +921,12 @@ SCENES.push({
         g(badge('くれ＝ゆうがた 4こ', { fill: C.accentSoft, color: C.ink, size: 24, pad: 16 }), { x: 0, y: 76 }),
         { x: 202, y: -40, o: prog(t, cue(2) + 0.9, 0.4) }
       ) +
+      // 漢字を分ける前：4文字まるごと「どんな いみ かな？」
+      g(
+        rubyText(0, -50, '朝三暮四', 'ちょうさんぼし', { size: 112, rubySize: 34, fill: C.ink }) +
+        text(0, 90, 'どんな いみ かな？', { size: 40, w: 900, fill: C.muted }),
+        { o: win(t, cue(0) + 0.3, cue(2) - 0.05, 0.3) }
+      ) +
       // 下：いみまとめ
       g(
         text(0, 152, 'めのまえの ちいさな ちがいに きを とられて、', { size: 29, w: 900, fill: C.ink }) +
@@ -974,13 +988,13 @@ SCENES.push({
         snackPlatePair(3, 4, { swapped: false }) +
         text(0, 62, '① おやつを「3こ と 4こ」に わけてみよう', { size: 30, w: 900, fill: C.ink }) +
         text(0, 118, 'あわせて いくつかな？ 7こだよ！', { size: 27, w: 700, fill: C.muted }),
-        t, cue(2), 565, 428);
+        t, cue(1) + 1.0, 565, 428);
       // チャレンジカード2：「4こ と 3こ」にかえても同じか数えよう
       b += pop(card(690, 345, { stroke: C.accentSoft, sw: 6 }) +
         snackPlatePair(4, 3, { swapped: true }) +
         text(0, 62, '② 「4こ と 3こ」に かえても おなじか かぞえよう', { size: 26, w: 900, fill: C.ink }) +
         text(0, 118, 'ぜんぶで いくつ？ とかぞえるのが コツ！', { size: 27, w: 700, fill: C.muted }),
-        t, cue(2) + 1.3, 1335, 428);
+        t, cue(2) + 0.6, 1335, 428);
       // しばいぬのまめが登場！
       b += kidShow('B', t, 1715, 835, { s: 0.55, start: cue(2) + 0.4, n: 0, bubble: false });
       b += talkBubble('B', 1355, 705, 1660, 685, 38);
@@ -1026,6 +1040,9 @@ function show(i, t) {
   svg.innerHTML = DEFS + sc.draw(t) + (edge < 1 ? `<rect width="1920" height="1080" fill="${C.paper}" opacity="${1 - edge}"/>` : '');
   const L = SL().find(l => l.who === 'N' && l.text && t >= l.start - 0.15 && t < l.end + 0.35);
   capEl.textContent = L ? L.text : '';
+  // 1行が長い字幕（28文字こえ）は、2行のまま収まるように文字を少し小さくする（3行にしない）
+  const capMax = L ? Math.max(...L.text.split('\n').map(x => x.length)) : 0;
+  capEl.style.fontSize = capMax > 28 ? Math.floor(1552 / (capMax * 1.04)) + 'px' : '';
   capEl.className = sc.night ? 'night' : '';
   capEl.style.opacity = L ? String(win(t, L.start - 0.15, L.end + 0.35, 0.15)) : '0';
 }

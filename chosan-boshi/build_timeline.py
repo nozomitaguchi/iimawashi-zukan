@@ -19,14 +19,30 @@ def dur(f, text=''):
     return max(0.8, 0.186 * c + 0.33 * k - 0.15)
 
 
-def wrap(s, n=27):
+def wrap(s, n=27, fit=28):
+    # 長い字幕は2行に分ける（3行にしない）。「、」「！」「？」・空白・「」と」などの後ろで切る。
+    # どちらの行も fit 文字以内に収まる切り方があれば、まん中に近いものを、なければ長いほうの行がいちばん短くなるものをえらぶ
     if len(s) <= n:
         return s
-    cs = [i for i, ch in enumerate(s) if ch in '、！ ' and not (ch == '！' and i + 1 < len(s) and s[i + 1] == '」')]
+    cs = []
+    for i, ch in enumerate(s[:-1]):
+        nx = s[i + 1]
+        if ch in '、。！？ ' and nx not in '」』、。！？':
+            cs.append((i, 0))
+        elif i and s[i - 1] in '」』' and ch in 'とはをがにで' and nx not in '、。！？':
+            cs.append((i, 1))
     if not cs:
         return s
-    i = min(cs, key=lambda i: abs(i - len(s) / 2))
-    return s[:i + 1].rstrip() + '\n' + s[i + 1:].lstrip()
+    def parts(i):
+        return s[:i + 1].rstrip(), s[i + 1:].lstrip()
+    def cost(c):
+        i, rank = c
+        a, b = parts(i)
+        m = max(len(a), len(b))
+        return (max(m, fit), rank, abs(i - len(s) / 2))
+    i = min(cs, key=cost)[0]
+    a, b = parts(i)
+    return a + '\n' + b
 
 
 BUB = 1.7  # 吹き出しを出しておく秒数（声はなし）
