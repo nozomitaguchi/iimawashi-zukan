@@ -119,7 +119,7 @@ YouTube「みぢかなことば図鑑」（ことわざ・慣用句・故事成�
    - 音声そのものに致命的な問題（重複読み・欠落・意味が変わる読みまちがい）がある場合は、`lines/` と `audio_review.md` を `git rm` して `ナレーション待ち` にもどす（作り直しは1本につき2回まで）。
 1. `mix.py` に `BGM_PRESET` の行がなければ `python3 set_bgm.py <slug> auto`。`python3 build_timeline.py` → `python3 review.py 3.0` の一覧をぜんぶ見て、本物の長さになったことでのずれ・重なりを直す。
 2. `nohup ./finish.sh > finish.log 2>&1 &` で 4K を書き出す。
-3. できた `<slug>_iimawashi_4k.mp4` を `python3 review_video.py <slug>_iimawashi_4k.mp4 3` で3秒ごとの一覧にしてぜんぶ見る（音とのずれは字幕の出るタイミングで確認。A5 の「とくに見落としやすいところ」も必ず確かめる）。直すところがあれば直して `finish.sh` をやり直す。
+3. できた `<slug>_mijikana_4k.mp4` を `python3 review_video.py <slug>_mijikana_4k.mp4 3` で3秒ごとの一覧にしてぜんぶ見る（音とのずれは字幕の出るタイミングで確認。A5 の「とくに見落としやすいところ」も必ず確かめる）。直すところがあれば直して `finish.sh` をやり直す。
 4. `youtube-description.txt` のチャプターを `timeline.js` から計算しなおす。
 5. `VIDEOS.md` を `完成` にして commit・push（mp4 は git に入れない）。
 6. ユーザーに題名・見どころ・「声：<voice.txt の名前>／BGM：<プリセット名>」を知らせる。

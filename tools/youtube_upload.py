@@ -204,7 +204,7 @@ def main():
         print(f"{args.slug}: {title}")
         return
 
-    path = Path(args.slug) / f"{args.slug}_iimawashi_4k.mp4"
+    path = Path(args.slug) / f"{args.slug}_mijikana_4k.mp4"
     verify_render(path)
     if args.step == "upload":
         if args.kids is None or args.synthetic is None:

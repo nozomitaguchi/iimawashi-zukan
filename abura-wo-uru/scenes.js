@@ -772,7 +772,7 @@ SCENES.push({
     let out = `<rect width="1920" height="1080" fill="${C.paper}"/>` + topBadge();
     out += pop(
       card(1380, 354, { stroke: C.accentSoft, sw: 6 }) +
-      g(badge('きょうの いいまわし', { fill: C.gold, color: C.ink, size: 32, pad: 28 }), { x: 0, y: -130 }) +
+      g(badge('きょうの ことば', { fill: C.gold, color: C.ink, size: 32, pad: 28 }), { x: 0, y: -130 }) +
       oilBarrelAndLadle(-525, 16, t, 1.05) +
       rubyText(20, 22, '「油を売る」', 'あぶらをうる', { size: 96, rubySize: 34, fill: C.accent }) +
       text(20, 126, 'おしごとの はずなのに、どうして サボることに？', { size: 40, w: 900, fill: C.redUi }),

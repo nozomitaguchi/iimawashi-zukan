@@ -79,7 +79,7 @@ jobs:
         if: always()
         run: |
           mkdir -p "$RUNNER_TEMP/movie"
-          cp "$VIDEO_SLUG/${VIDEO_SLUG}_iimawashi_4k.mp4" "$RUNNER_TEMP/movie/" 2>/dev/null || true
+          cp "$VIDEO_SLUG/${VIDEO_SLUG}_mijikana_4k.mp4" "$RUNNER_TEMP/movie/" 2>/dev/null || true
           cp "$VIDEO_SLUG/brand/thumb.jpg" "$RUNNER_TEMP/movie/${VIDEO_SLUG}_thumb.jpg" 2>/dev/null || true
       - uses: actions/upload-artifact@v4
         if: always()

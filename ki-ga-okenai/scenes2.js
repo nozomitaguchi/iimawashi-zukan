@@ -245,7 +245,7 @@ SCENES.push({
     </g>`;
     out += pop(
       card(1360, 470, { stroke: C.accentSoft, sw: 6 }) +
-      g(badge('きょうの いいまわし', { fill: C.gold, color: C.ink, size: 30, pad: 26 }), { x: 0, y: -194 }) +
+      g(badge('きょうの ことば', { fill: C.gold, color: C.ink, size: 30, pad: 26 }), { x: 0, y: -194 }) +
       rubyText(0, -60, '「気が置けない」', 'きがおけない', { size: 86, rubySize: 28, fill: C.accent }) +
       miniScene +
       text(0, 190, 'なかがいい いみ？ それとも こわい いみ？', { size: 40, w: 900, fill: C.redUi }),

@@ -21,8 +21,8 @@
 3. GitHub CLIをリポジトリのSecretsを編集できるアカウントでログインし、このリポジトリのチェックアウトから次のコマンドを実行します。ブラウザが開いたら「みぢかなことば図鑑」チャンネルを選択します。スクリプトがチャンネルIDを確認し、認可情報を `YOUTUBE_OAUTH_JSON`、チャンネルIDを `YOUTUBE_CHANNEL_ID` としてActions Secretsに自動登録します。
 
 ```sh
-python3 -m venv "$HOME/.venvs/iimawashi-youtube"
-. "$HOME/.venvs/iimawashi-youtube/bin/activate"
+python3 -m venv "$HOME/.venvs/mijikana-youtube"
+. "$HOME/.venvs/mijikana-youtube/bin/activate"
 python -m pip install 'google-api-python-client>=2,<3' 'google-auth-oauthlib>=1,<2'
 python tools/authorize_youtube.py "$HOME/Downloads/ダウンロードしたOAuthファイル.json"
 ```
@@ -31,7 +31,7 @@ OAuth JSONと更新用トークンは手元とActions Secretsで管理し、チ�
 
 ## 完成した動画を手元のフォルダに集める
 
-アップロードの実行は、4KのMP4とサムネイルを Actions の実行結果に14日間残します。PCで次を実行すると、まだ手元にないものを `~/iimawashi-zukan-movies` に取りこみます。
+アップロードの実行は、4KのMP4とサムネイルを Actions の実行結果に14日間残します。PCで次を実行すると、まだ手元にないものを `~/mijikana-kotoba-zukan-movies` に取りこみます。
 
 ```sh
 sh tools/sync_movies.sh

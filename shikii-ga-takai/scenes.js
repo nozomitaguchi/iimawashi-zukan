@@ -622,7 +622,7 @@ SCENES.push({
   draw(t) {
     let out = `<rect width="1920" height="1080" fill="${C.paper}"/>` + topBadge();
     const mainCard = card(1340, 355, { stroke: C.accentSoft, sw: 6 }) +
-      g(badge('きょうの いいまわし', { fill: C.gold, color: C.ink, size: 30, pad: 26 }), { x: 0, y: -130 }) +
+      g(badge('きょうの ことば', { fill: C.gold, color: C.ink, size: 30, pad: 26 }), { x: 0, y: -130 }) +
       rubyText(-145, 16, '「敷居が高い」', 'しきいがたかい', { size: 92, rubySize: 32, fill: C.accent }) +
       iconThresholdDoor(445, -2, t, { s: 1.05, glow: true }) +
       g(badge('しきい', { fill: C.ochre, size: 22, pad: 14 }), { x: 445, y: 78 }) +

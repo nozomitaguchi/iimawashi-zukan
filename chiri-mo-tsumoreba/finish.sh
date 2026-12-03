@@ -11,5 +11,5 @@ rm -rf parts2x && SCALE=2 python3 render.py
 n=$(python3 -c "import json,re;print(len(json.loads(re.sub(r'^window.TL = |;\s*$','',open('timeline.js').read()))['scenes']))")
 i=0; : > list2x.txt; while [ $i -lt $n ]; do printf "file 'parts2x/part%02d.mp4'\n" $i >> list2x.txt; i=$((i+1)); done
 ffmpeg -y -v error -f concat -safe 0 -i list2x.txt -c copy video4k_noaudio.mp4
-ffmpeg -y -v error -i video4k_noaudio.mp4 -i mix.wav -map 0:v -map 1:a -c:v copy -c:a aac -b:a 256k -shortest -movflags +faststart "${slug}_iimawashi_4k.mp4"
-echo "done ${slug}_iimawashi_4k.mp4"
+ffmpeg -y -v error -i video4k_noaudio.mp4 -i mix.wav -map 0:v -map 1:a -c:v copy -c:a aac -b:a 256k -shortest -movflags +faststart "${slug}_mijikana_4k.mp4"
+echo "done ${slug}_mijikana_4k.mp4"

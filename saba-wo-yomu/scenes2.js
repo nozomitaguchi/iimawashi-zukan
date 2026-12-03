@@ -218,7 +218,7 @@ SCENES.push({
     const bob = Math.sin(t * 2.6) * 7;
     const wag = Math.sin(t * 5.2) * 8;
     const hookCard = card(1420, 385, { stroke: C.accentSoft, sw: 6 }) +
-      g(badge('きょうの いいまわし', { fill: C.gold, color: C.ink, size: 32, pad: 28 }), { x: 0, y: -145 }) +
+      g(badge('きょうの ことば', { fill: C.gold, color: C.ink, size: 32, pad: 28 }), { x: 0, y: -145 }) +
       rubyText(-205, 8, '「サバを読む」', 'さばをよむ', { size: 92, rubySize: 34, fill: C.accent }) +
       // めがねをかけて小さな本を読むおちゃめなサバ！
       mackerelSvg(410, -8 + bob, { s: 1.48, wag, glasses: true, book: true, freshness: 1 }) +
@@ -466,7 +466,7 @@ SCENES.push({
     const parentNote = card(930, 162, { fill: '#fff', stroke: C.redSoft, sw: 5 }) +
       g(badge('おうちのかたへ まめちしき', { fill: C.redUi, size: 22, pad: 18 }), { x: 0, y: -56 }) +
       text(0, 2, 'サバは「生き腐れ（いきぐされ）」と言われるほど傷みが早い魚。', { size: 27, w: 900, fill: C.ink }) +
-      text(0, 48, '江戸の魚市場で急いで数えたことから生まれた言い回しとされます。', { size: 25, w: 700, fill: C.muted });
+      text(0, 48, '江戸の魚市場で急いで数えたことから生まれたことばとされます。', { size: 25, w: 700, fill: C.muted });
     leftCard += pop(parentNote, t, cue(4), 0, 172);
     out += pop(leftCard, t, cue(0), 605, 500);
 

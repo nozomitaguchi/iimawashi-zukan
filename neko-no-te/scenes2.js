@@ -440,7 +440,7 @@ SCENES.push({
     let out = `<rect width="1920" height="1080" fill="${C.paper}"/>` + topBadge();
     // メインのタイトルカード（大きめふりがな付き）
     out += pop(card(1260, 305, { stroke: C.accentSoft, sw: 6 }) +
-      g(badge('きょうの いいまわし', { fill: C.gold, color: C.ink, size: 30, pad: 26 }), { x: 0, y: -112 }) +
+      g(badge('きょうの ことば', { fill: C.gold, color: C.ink, size: 30, pad: 26 }), { x: 0, y: -112 }) +
       rubyText(0, 24, '「猫の手も借りたい」', 'ねこのてもかりたい', { size: 86, rubySize: 32, fill: C.accent }) +
       text(0, 114, 'ほんとうに ネコが おてつだい できるのかな？', { size: 38, w: 900, fill: C.redUi }),
       t, cue(0), 920, 298);
