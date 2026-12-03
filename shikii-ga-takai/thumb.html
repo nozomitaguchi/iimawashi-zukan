@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<title>サムネイル｜敷居が高い｜いいまわし図鑑</title>
+<style>
+  html, body { margin: 0; padding: 0; background: #fffaf0; }
+  body { width: 1920px; height: 1080px; overflow: hidden; position: relative;
+         font-family: "Noto Sans CJK JP", "IPAGothic", sans-serif; }
+  #stage { position: absolute; inset: 0; width: 1920px; height: 1080px; }
+  #cap { position: absolute; left: 0; right: 0; bottom: 46px; display: flex; justify-content: center; pointer-events: none; }
+</style>
+</head>
+<body>
+<svg id="measure" width="0" height="0" style="position:absolute;visibility:hidden" xmlns="http://www.w3.org/2000/svg"></svg>
+<svg id="stage" viewBox="0 0 1920 1080" xmlns="http://www.w3.org/2000/svg"></svg>
+<div id="cap"><span></span></div>
+<script src="timeline.js"></script>
+<script src="scenes.js"></script>
+<script src="characters.js"></script>
+<script>
+function drawThumb() {
+  let o = DEFS;
+  o += `<rect width="1920" height="1080" fill="${C.paper}"/>`;
+  o += `<polygon points="1090,0 1920,0 1920,1080 870,1080" fill="${C.ochreSoft}"/>`;
+  o += `<line x1="1090" y1="0" x2="870" y2="1080" stroke="${C.paper}" stroke-width="14"/>`;
+
+  // 右側：和風の木の「敷居」がぐーんと高く伸びるモチーフ＋上向き高さ矢印
+  o += `<g transform="translate(1445 345)">
+    <!-- 障子ドア枠の背景 -->
+    <rect x="-250" y="-230" width="460" height="400" rx="22" fill="#fffdf8" stroke="#b07c48" stroke-width="10" filter="url(#shadow)"/>
+    <line x1="-250" y1="-100" x2="210" y2="-100" stroke="#e4d2b4" stroke-width="5"/>
+    <line x1="-250" y1="30" x2="210" y2="30" stroke="#e4d2b4" stroke-width="5"/>
+    <line x1="-96" y1="-230" x2="-96" y2="170" stroke="#e4d2b4" stroke-width="5"/>
+    <line x1="56" y1="-230" x2="56" y2="170" stroke="#e4d2b4" stroke-width="5"/>
+    <!-- ぐーんと高く伸びた木の敷居 -->
+    <g filter="url(#shadow)">
+      <rect x="-86" y="-175" width="144" height="365" rx="14" fill="#c98944" stroke="#6e441c" stroke-width="9"/>
+      <rect x="-74" y="-164" width="120" height="16" rx="5" fill="#6e441c"/>
+      <line x1="-48" y1="-130" x2="-48" y2="170" stroke="#8a5526" stroke-width="6" opacity="0.45"/>
+      <line x1="20" y1="-130" x2="20" y2="170" stroke="#8a5526" stroke-width="6" opacity="0.45"/>
+      <text x="-14" y="25" font-size="44" font-weight="900" fill="#fffaf0" text-anchor="middle" writing-mode="tb">しきい</text>
+    </g>
+    <!-- 上向き高さ矢印 -->
+    <g>
+      <line x1="112" y1="165" x2="112" y2="-165" stroke="${C.redUi}" stroke-width="18" stroke-linecap="round"/>
+      <path d="M 74 -118 L 112 -176 L 150 -118" fill="none" stroke="${C.redUi}" stroke-width="18" stroke-linecap="round" stroke-linejoin="round"/>
+    </g>
+    <!-- 左下の床の「ほんとうは2cm」の対比 -->
+    <rect x="-250" y="156" width="164" height="32" rx="6" fill="#d9a05b" stroke="#6e441c" stroke-width="6"/>
+  </g>`;
+
+  // 見出し（ふりがな付きで6歳にもやさしい）
+  const T = (y, inner, size) => `<text x="64" y="${y}" font-size="${size}" font-weight="900" letter-spacing="0.02em" fill="${C.ink}" stroke="#fffaf0" stroke-width="26" stroke-linejoin="round" paint-order="stroke" dominant-baseline="middle">${inner}</text>`;
+  o += `<text x="178" y="242" font-size="52" font-weight="900" letter-spacing="0.16em" fill="${C.accent}">しきいがたかい</text>`;
+  o += T(385, `<tspan fill="${C.accent}">「敷居が高い」</tspan>`, 158);
+  o += T(615, `<tspan fill="${C.redUi}">だんさ</tspan>じゃないの？`, 128);
+
+  // キャラクター（しばいぬのまめ＆うさぎのみみ）と吹き出し
+  o += `<g transform="translate(1335 1085) scale(0.90)">${shiba(0.5, { pose: 'cheer', eyes: 'wide', mouth: 'open' })}</g>`;
+  o += `<g transform="translate(1675 1085) scale(0.96)">${rabbit(0.3, { pose: 'point', eyes: 'wide', mouth: 'open', look: [-6, -8] })}</g>`;
+  o += g(bubble(186, 146, '？', { size: 96 }), { x: 1785, y: 205 });
+
+  // バッジ
+  o += g(badge('いいまわし図鑑', { fill: C.accent, size: 54, pad: 50 }), { x: 300, y: 950 });
+  document.getElementById('stage').innerHTML = o;
+  document.getElementById('cap').style.display = 'none';
+}
+</script>
+</body>
+</html>
