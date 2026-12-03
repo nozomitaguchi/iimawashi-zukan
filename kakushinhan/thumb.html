@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<title>サムネイル｜確信犯｜いいまわし図鑑</title>
+<style>
+  html, body { margin: 0; padding: 0; background: #fffaf0; }
+  body { width: 1920px; height: 1080px; overflow: hidden; position: relative;
+         font-family: "Noto Sans CJK JP", "IPAGothic", sans-serif; }
+  #stage { position: absolute; inset: 0; width: 1920px; height: 1080px; }
+  #cap { position: absolute; left: 0; right: 0; bottom: 46px; display: flex; justify-content: center; pointer-events: none; }
+</style>
+</head>
+<body>
+<svg id="measure" width="0" height="0" style="position:absolute;visibility:hidden" xmlns="http://www.w3.org/2000/svg"></svg>
+<svg id="stage" viewBox="0 0 1920 1080" xmlns="http://www.w3.org/2000/svg"></svg>
+<div id="cap"><span></span></div>
+<script src="timeline.js"></script>
+<script src="scenes.js"></script>
+<script src="characters.js"></script>
+<script>
+function drawThumb() {
+  let o = DEFS;
+  o += `<rect width="1920" height="1080" fill="${C.paper}"/>`;
+  // 右側：やさしい山吹ゴールドの斜め背景
+  o += `<polygon points="1085,0 1920,0 1920,1080 875,1080" fill="${C.goldSoft}"/>`;
+  o += `<line x1="1085" y1="0" x2="875" y2="1080" stroke="${C.paper}" stroke-width="14"/>`;
+
+  // 右上：こころのやじるし対比モチーフ（いたずら× vs ハート矢印◎）
+  o += `<g transform="translate(1480 285)">
+    <!-- 左：× わざと -->
+    <g transform="translate(-175 0)">
+      ${card(290, 290, { fill: '#fff', stroke: C.redSoft, sw: 8, rx: 32 })}
+      ${faceMischievous(0, -45, 0.3, 0.90)}
+      ${cross(86, -86, 0.36, C.redUi)}
+      ${g(badge('× わざと', { fill: C.redUi, size: 32, pad: 22 }), { x: 0, y: 92 })}
+    </g>
+    <!-- 右：◎ ハート矢印（ただしい！） -->
+    <g transform="translate(175 0)">
+      ${card(290, 290, { fill: '#fffdf7', stroke: C.accentSoft, sw: 8, rx: 32 })}
+      ${heartArrowIcon(0, -44, 0.4, 1.05)}
+      ${g(badge('◎ しんじる！', { fill: C.accent, size: 30, pad: 20 }), { x: 0, y: 92 })}
+    </g>
+    <!-- 中央の矢印バッジ -->
+    <circle cx="0" cy="0" r="34" fill="${C.paper}" stroke="${C.gold}" stroke-width="6"/>
+    ${text(0, 2, '⇔', { size: 38, w: 900, fill: C.ochre })}
+  </g>`;
+
+  // 左側：大きな見出し（ふりがな付きで6歳にもやさしい）
+  const T = (y, inner, size) => `<text x="64" y="${y}" font-size="${size}" font-weight="900" letter-spacing="0.02em" fill="${C.ink}" stroke="#fffaf0" stroke-width="26" stroke-linejoin="round" paint-order="stroke" dominant-baseline="middle">${inner}</text>`;
+  o += `<text x="195" y="195" font-size="54" font-weight="900" letter-spacing="0.18em" fill="${C.accent}">かくしんはん</text>`;
+  o += T(345, `<tspan fill="${C.accent}">「確信犯」</tspan>`, 174);
+  o += T(550, `<tspan fill="${C.redUi}">わざと</tspan>やる人`, 128);
+  o += T(715, `じゃないって本当？`, 112);
+
+  // キャラクター（しばいぬのまめ＆うさぎのみみ）
+  o += `<g transform="translate(1320 1085) scale(0.92)">${shiba(0.5, { pose: 'cheer', eyes: 'wide', mouth: 'open' })}</g>`;
+  o += `<g transform="translate(1665 1085) scale(0.98)">${rabbit(0.3, { pose: 'point', eyes: 'wide', mouth: 'open', look: [-6, -8] })}</g>`;
+  o += g(bubble(260, 140, 'えっ！？', { size: 58, tail: 'right', fill: '#fff', color: C.redUi }), { x: 1188, y: 575 });
+
+  // バッジ
+  o += g(badge('いいまわし図鑑', { fill: C.accent, size: 54, pad: 50 }), { x: 300, y: 950 });
+  document.getElementById('stage').innerHTML = o;
+  document.getElementById('cap').style.display = 'none';
+}
+</script>
+</body>
+</html>
