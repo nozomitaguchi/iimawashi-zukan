@@ -1,0 +1,21 @@
+name: 旧版の復元を中止
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/cancel-video-restoration.yml']
+permissions:
+  actions: write
+jobs:
+  cancel:
+    if: github.event.head_commit.message == '旧版の復元を中止する'
+    runs-on: ubuntu-24.04
+    steps:
+      - name: Cancel the specific restoration run
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          target="repos/$GITHUB_REPOSITORY/actions/runs/47315093273"
+          if [[ "$(gh api "$target" --jq .status)" != "completed" ]]; then
+            gh api --method POST "$target/force-cancel"
+          fi
+          gh api "$target" --jq '{status, conclusion}'
