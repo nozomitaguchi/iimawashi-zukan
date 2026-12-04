@@ -145,10 +145,10 @@
 | ken-en-no-naka | 「犬猿の仲」って、どうしてイヌとサルは仲が悪いことになったの？（ケンカばかりのたとえと桃太郎の豆知識）（[ことわざ・台本パック](ideas/gemini_packs/ken-en-no-naka/)） | ナレーション待ち |
 | toki-wa-kane-nari | 「時は金なり」って、時間がお金に変身するってこと？（戻らない時間の大切さを学ぶことわざ）（[ことわざ・台本パック](ideas/gemini_packs/toki-wa-kane-nari/)） | ナレーション待ち |
 | hyakubun-wa-ikken-ni-shikazu | 「百聞は一見に如かず」って、100回聞くより1回見るほうがすごい？（自分の目で確かめる大切さ）（[ことわざ・台本パック](ideas/gemini_packs/hyakubun-wa-ikken-ni-shikazu/)） | ナレーション待ち |
-| kubi-wo-nagaku-suru | 「首を長くして待つ」って、ほんとうに首がのびるの？（楽しみで背伸びして遠くを見る姿と鶴首の豆知識）（[体の言葉・台本パック](ideas/gemini_packs/kubi-wo-nagaku-suru/)） | 候補 |
-| hoppeta-ga-ochiru | 「ほっぺたが落ちる」って、おいしいと本当に落ちちゃうの？（ほっぺがとろけるほど美味しい表現）（[体の言葉・台本パック](ideas/gemini_packs/hoppeta-ga-ochiru/)） | 候補 |
-| nodo-kara-te-ga-deru | 「のどから手が出る」って、どうしてのどから手が出てくるの？（ほしくてたまらない強い気持ちのたとえ）（[体の言葉・台本パック](ideas/gemini_packs/nodo-kara-te-ga-deru/)） | 候補 |
-| me-ga-mawaru | 「目が回る」って、いそがしいと本当に目がぐるぐるするの？（めまいのように大忙しな様子のたとえ）（[体の言葉・台本パック](ideas/gemini_packs/me-ga-mawaru/)） | 候補 |
+| kubi-wo-nagaku-suru | 「首を長くして待つ」って、ほんとうに首がのびるの？（楽しみで背伸びして遠くを見る姿と鶴首の豆知識）（[体の言葉・台本パック](ideas/gemini_packs/kubi-wo-nagaku-suru/)） | 下書き中（2026-12-04 AG-Gemini） |
+| hoppeta-ga-ochiru | 「ほっぺたが落ちる」って、おいしいと本当に落ちちゃうの？（ほっぺがとろけるほど美味しい表現）（[体の言葉・台本パック](ideas/gemini_packs/hoppeta-ga-ochiru/)） | 下書き中（2026-12-04 AG-Gemini） |
+| nodo-kara-te-ga-deru | 「のどから手が出る」って、どうしてのどから手が出てくるの？（ほしくてたまらない強い気持ちのたとえ）（[体の言葉・台本パック](ideas/gemini_packs/nodo-kara-te-ga-deru/)） | 下書き中（2026-12-04 AG-Gemini） |
+| me-ga-mawaru | 「目が回る」って、いそがしいと本当に目がぐるぐるするの？（めまいのように大忙しな様子のたとえ）（[体の言葉・台本パック](ideas/gemini_packs/me-ga-mawaru/)） | 下書き中（2026-12-04 AG-Gemini） |
 | mune-ga-ippai | 「胸がいっぱい」って、おなかがいっぱいとどう違うの？（うれしさや感動で心があふれる気持ち）（[体の言葉・台本パック](ideas/gemini_packs/mune-ga-ippai/)） | 候補 |
 | kata-no-ni-ga-oriru | 「肩の荷が下りる」って、どんな荷物を下ろすことなの？（大きな役目や心配が終わってホッとする気持ち）（[体の言葉・台本パック](ideas/gemini_packs/kata-no-ni-ga-oriru/)） | 候補 |
 | ashi-wo-hipparu | 「足を引っ張る」って、ほんとうに足をぐいっと引っ張るの？（がんばる人の邪魔をしてしまうたとえ）（[体の言葉・台本パック](ideas/gemini_packs/ashi-wo-hipparu/)） | 候補 |
