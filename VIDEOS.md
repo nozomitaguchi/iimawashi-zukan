@@ -133,10 +133,10 @@
 | dorayaki-yurai | あまい「どらやき」って、どうして「どら」っていうの？（打楽器の銅鑼に似た形のひみつ）（[食べ物・台本パック](ideas/gemini_packs/dorayaki-yurai/)） | ナレーション待ち |
 | takuan-yurai | ポリポリおいしい「たくあん」って、どうしてそんな名前なの？（沢庵和尚にまつわる諸説と干し大根の知恵）（[食べ物・台本パック](ideas/gemini_packs/takuan-yurai/)） | ナレーション待ち |
 | chawanmushi-yurai | ぷるぷるの「ちゃわんむし」って、どうしてお茶碗なの？（フタつき茶碗で蒸す料理と長崎の歴史）（[食べ物・台本パック](ideas/gemini_packs/chawanmushi-yurai/)） | ナレーション待ち |
-| karinto-yurai | カリッと甘い「かりんとう」って、どうして「かりん」なの？（音や木の色にまつわる諸説と黒砂糖のおやつ）（[食べ物・台本パック](ideas/gemini_packs/karinto-yurai/)） | 候補 |
-| donburi-yurai | ごはんがもりもり「どんぶり」って、どうして「どんぶり」っていうの？（江戸の丼鉢と漢字「丼」のひみつ）（[食べ物・台本パック](ideas/gemini_packs/donburi-yurai/)） | 候補 |
-| e-ni-kaita-mochi | 「絵に描いた餅」って、どうしておなかがいっぱいにならないの？（計画だけでなく実行する大切さ）（[ことわざ・台本パック](ideas/gemini_packs/e-ni-kaita-mochi/)） | 候補 |
-| ato-no-matsuri | 「あとの祭り」って、お祭りが終わったあとに何かあるの？（タイミングを逃して間に合わないたとえ）（[ことわざ・台本パック](ideas/gemini_packs/ato-no-matsuri/)） | 候補 |
+| karinto-yurai | カリッと甘い「かりんとう」って、どうして「かりん」なの？（音や木の色にまつわる諸説と黒砂糖のおやつ）（[食べ物・台本パック](ideas/gemini_packs/karinto-yurai/)） | 下書き中（2026-12-04 AG-Gemini） |
+| donburi-yurai | ごはんがもりもり「どんぶり」って、どうして「どんぶり」っていうの？（江戸の丼鉢と漢字「丼」のひみつ）（[食べ物・台本パック](ideas/gemini_packs/donburi-yurai/)） | 下書き中（2026-12-04 AG-Gemini） |
+| e-ni-kaita-mochi | 「絵に描いた餅」って、どうしておなかがいっぱいにならないの？（計画だけでなく実行する大切さ）（[ことわざ・台本パック](ideas/gemini_packs/e-ni-kaita-mochi/)） | 下書き中（2026-12-04 AG-Gemini） |
+| ato-no-matsuri | 「あとの祭り」って、お祭りが終わったあとに何かあるの？（タイミングを逃して間に合わないたとえ）（[ことわざ・台本パック](ideas/gemini_packs/ato-no-matsuri/)） | 下書き中（2026-12-04 AG-Gemini） |
 | uma-no-mimi-ni-nenbutsu | 「馬の耳に念仏」って、どうしてウマに聞かせてもダメなの？（聞く気がない相手に話しても届かないたとえ）（[ことわざ・台本パック](ideas/gemini_packs/uma-no-mimi-ni-nenbutsu/)） | 候補 |
 | ryoyaku-wa-kuchi-ni-nigashi | 「良薬は口に苦し」って、どうして苦いお薬のほうが効くの？（ためになる注意は耳が痛いけれど大切）（[ことわざ・台本パック](ideas/gemini_packs/ryoyaku-wa-kuchi-ni-nigashi/)） | 候補 |
 | shippai-wa-seikou-no-moto | 「失敗は成功のもと」って、どうして失敗するといいことがあるの？（失敗から学んで次に活かすしくみ）（[ことわざ・台本パック](ideas/gemini_packs/shippai-wa-seikou-no-moto/)） | 候補 |
