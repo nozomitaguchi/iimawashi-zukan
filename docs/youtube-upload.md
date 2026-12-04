@@ -1,18 +1,19 @@
 # GitHub ActionsからYouTubeへ
 
-「完成」の動画IDを指定すると、既存のナレーションから4KのMP4を再生成できます。非公開アップロードも選ぶと、同じ実行環境から「みぢかなことば図鑑」のチャンネルに送り、実行結果にYouTube Studioへのリンクを表示します。
+「完成」の動画IDを指定すると、既存のナレーションから4KのMP4と1280×720のカスタムサムネイルを再生成できます。非公開アップロードを選ぶと、同じ実行環境から「みぢかなことば図鑑」のチャンネルに動画とカスタムサムネイルを自動で設定し、実行結果にYouTube Studioへのリンクを表示します。
 
 ## 自動アップロード
 
-`VIDEOS.md` で動画が新しく「完成」になると、Actions の「完成した動画を自動で非公開アップロード」が4Kを書き出し、非公開でアップロードして、`<動画ID>/brand/thumb.jpg` をサムネイルに設定します（子ども向け：はい、リアルな改変・合成コンテンツ：いいえ）。公開は YouTube Studio で行います。前から「完成」だった動画は対象外なので、下の手動実行を使います。失敗した回も、下の手動実行でやり直せます。
+`VIDEOS.md` で動画が新しく「完成」になると、Actions の「完成した動画を自動で非公開アップロード」が4K動画と最新サムネイル（`<動画ID>/brand/thumb.jpg`）を書き出し、非公開でアップロードしてカスタムサムネイルまで自動で設定します（子ども向け：はい、リアルな改変・合成コンテンツ：いいえ）。公開操作は YouTube Studio で行います。前から「完成」だった動画は対象外なので、下の手動実行を使います。失敗した回も、下の手動実行でやり直せます。
 
-## 使い方
+## 使い方（手動実行）
 
-[Actionsの「4K書き出し・YouTube非公開アップロード」](https://github.com/nozomitaguchi/iimawashi-zukan/actions/workflows/youtube-private.yml) の **Run workflow** で、ブランチに `main`、動画IDに [VIDEOS.md](../VIDEOS.md) の「完成」の行にあるIDを指定します。
+[Actionsの「4K書き出し・YouTube非公開アップロード」](https://github.com/nozomitaguchi/iimawashi-zukan/actions/workflows/youtube-private.yml) の **Run workflow** で、ブランチに `main`、動画IDに [VIDEOS.md](../VIDEOS.md) のIDを指定します。
 
-- 初回は `render-only` で書き出しを検証できます。このモードは映像の解像度と音声トラックを確認して、結果を Actions の Summary に残します。
-- アップロードする場合は、その動画がYouTube Studioにまだ無いことを確認し、`upload-private` を選びます。子ども向け設定と[リアルな改変・合成コンテンツの申告](https://support.google.com/youtube/answer/14328491)をそれぞれ選択して実行します。タイトルと概要欄は、動画フォルダの `youtube-description.txt` から取得します。サムネイルの選択と公開はStudioで行います。
-- 同じIDの再送を防ぐため、送信直前に `youtube-upload/<動画ID>` タグを作ります。タグ作成後に失敗した場合は、Studioに動画が無いことを確認したうえで該当タグを削除して再実行します。Studioに動画がある場合はその動画を使ってください。
+- **`render-only`**：4K書き出しとサムネイル生成（`thumb.html` → `brand/thumb.jpg`）だけを検証し、Actions の Artifact と Summary に残します。
+- **`upload-private`**：その動画がYouTube Studioにまだ無いことを確認し、子ども向け設定と[リアルな改変・合成コンテンツの申告](https://support.google.com/youtube/answer/14328491)を選択して実行します。タイトルと概要欄は `youtube-description.txt` から取得し、動画アップロード後にカスタムサムネイル（`brand/thumb.jpg`）も自動で設定します（公開操作のみStudioで行います）。
+- **`set-thumbnail`**：すでにYouTubeにアップロード済みの動画に対して、4K再書き出しをせずに最新の `brand/thumb.jpg` だけを差し替えます。`video_id` に11文字のYouTube動画ID（例: `dQw4w9WgXcQ`）を指定して実行します（クォータ消費は50ユニットのみ・約20秒で完了）。
+- 同じIDの再送を防ぐため、送信直前に `youtube-upload/<動画ID>` タグを作ります。作り直した動画を上げ直す場合は「アップロードずみの印を消す（`youtube-unlock.yml`）」でタグを消してから再実行してください。
 
 ## 初回だけ行うGoogle連携
 

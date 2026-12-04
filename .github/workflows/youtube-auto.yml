@@ -1,7 +1,7 @@
 name: 完成した動画を自動で非公開アップロード
 
 # VIDEOS.md で新しく「完成」になった動画を、4Kで書き出してみぢかなことば図鑑チャンネルに非公開で送り、
-# サムネイルを設定する。公開は YouTube Studio で人が行う。
+# 最新の thumb.html から生成したカスタムサムネイルを設定する。公開は YouTube Studio で人が行う。
 # 前から「完成」だった動画は対象にしない（手動の「4K書き出し・YouTube非公開アップロード」を使う）。
 
 on:
@@ -83,9 +83,12 @@ jobs:
           sudo apt-get install -y ffmpeg fonts-noto-cjk
           python -m pip install 'numpy>=2,<3' 'playwright>=1.50,<2' 'google-api-python-client>=2,<3'
           python -m playwright install --with-deps chromium
-      - name: Render and verify 4K MP4
+      - name: Render and verify 4K MP4 and thumbnail
         run: |
           sh "$VIDEO_SLUG/finish.sh"
+          if [[ -f "$VIDEO_SLUG/thumb.html" ]]; then
+            python tools/render_thumb.py "$VIDEO_SLUG"
+          fi
           python tools/youtube_upload.py verify "$VIDEO_SLUG"
       - name: Keep the MP4 and thumbnail for download (tools/sync_movies.sh)
         if: always()
