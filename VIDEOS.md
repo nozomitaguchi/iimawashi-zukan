@@ -141,10 +141,10 @@
 | ryoyaku-wa-kuchi-ni-nigashi | 「良薬は口に苦し」って、どうして苦いお薬のほうが効くの？（ためになる注意は耳が痛いけれど大切）（[ことわざ・台本パック](ideas/gemini_packs/ryoyaku-wa-kuchi-ni-nigashi/)） | ナレーション待ち |
 | shippai-wa-seikou-no-moto | 「失敗は成功のもと」って、どうして失敗するといいことがあるの？（失敗から学んで次に活かすしくみ）（[ことわざ・台本パック](ideas/gemini_packs/shippai-wa-seikou-no-moto/)） | ナレーション待ち |
 | noren-ni-udeoshi | 「のれんに腕押し」って、どうして手ごたえがないの？（ふわふわの暖簾を押しても反応がないたとえ）（[ことわざ・台本パック](ideas/gemini_packs/noren-ni-udeoshi/)） | ナレーション待ち |
-| nuka-ni-kugi | 「ぬかに釘」って、どうして「ぬか」に釘を打つの？（やわらかい米ぬかに釘を打っても効き目がないたとえ）（[ことわざ・台本パック](ideas/gemini_packs/nuka-ni-kugi/)） | 下書き中（2026-12-04 AG-Gemini） |
-| ken-en-no-naka | 「犬猿の仲」って、どうしてイヌとサルは仲が悪いことになったの？（ケンカばかりのたとえと桃太郎の豆知識）（[ことわざ・台本パック](ideas/gemini_packs/ken-en-no-naka/)） | 下書き中（2026-12-04 AG-Gemini） |
-| toki-wa-kane-nari | 「時は金なり」って、時間がお金に変身するってこと？（戻らない時間の大切さを学ぶことわざ）（[ことわざ・台本パック](ideas/gemini_packs/toki-wa-kane-nari/)） | 下書き中（2026-12-04 AG-Gemini） |
-| hyakubun-wa-ikken-ni-shikazu | 「百聞は一見に如かず」って、100回聞くより1回見るほうがすごい？（自分の目で確かめる大切さ）（[ことわざ・台本パック](ideas/gemini_packs/hyakubun-wa-ikken-ni-shikazu/)） | 下書き中（2026-12-04 AG-Gemini） |
+| nuka-ni-kugi | 「ぬかに釘」って、どうして「ぬか」に釘を打つの？（やわらかい米ぬかに釘を打っても効き目がないたとえ）（[ことわざ・台本パック](ideas/gemini_packs/nuka-ni-kugi/)） | ナレーション待ち |
+| ken-en-no-naka | 「犬猿の仲」って、どうしてイヌとサルは仲が悪いことになったの？（ケンカばかりのたとえと桃太郎の豆知識）（[ことわざ・台本パック](ideas/gemini_packs/ken-en-no-naka/)） | ナレーション待ち |
+| toki-wa-kane-nari | 「時は金なり」って、時間がお金に変身するってこと？（戻らない時間の大切さを学ぶことわざ）（[ことわざ・台本パック](ideas/gemini_packs/toki-wa-kane-nari/)） | ナレーション待ち |
+| hyakubun-wa-ikken-ni-shikazu | 「百聞は一見に如かず」って、100回聞くより1回見るほうがすごい？（自分の目で確かめる大切さ）（[ことわざ・台本パック](ideas/gemini_packs/hyakubun-wa-ikken-ni-shikazu/)） | ナレーション待ち |
 | kubi-wo-nagaku-suru | 「首を長くして待つ」って、ほんとうに首がのびるの？（楽しみで背伸びして遠くを見る姿と鶴首の豆知識）（[体の言葉・台本パック](ideas/gemini_packs/kubi-wo-nagaku-suru/)） | 候補 |
 | hoppeta-ga-ochiru | 「ほっぺたが落ちる」って、おいしいと本当に落ちちゃうの？（ほっぺがとろけるほど美味しい表現）（[体の言葉・台本パック](ideas/gemini_packs/hoppeta-ga-ochiru/)） | 候補 |
 | nodo-kara-te-ga-deru | 「のどから手が出る」って、どうしてのどから手が出てくるの？（ほしくてたまらない強い気持ちのたとえ）（[体の言葉・台本パック](ideas/gemini_packs/nodo-kara-te-ga-deru/)） | 候補 |
