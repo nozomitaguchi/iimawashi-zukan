@@ -21,16 +21,17 @@ import zipfile
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 
 
-def existing_slugs() -> set[str]:
+def existing_slugs(include_videos_md: bool = True) -> set[str]:
     slugs = set()
-    videos_md = ROOT / "VIDEOS.md"
-    if videos_md.is_file():
-        for line in videos_md.read_text(encoding="utf-8").splitlines():
-            if line.startswith("|"):
-                cells = line.strip("|").split("|")
-                s = cells[0].strip().strip("`").rstrip("/")
-                if re.fullmatch(r"[a-z0-9]+(?:-[a-z0-9]+)*", s):
-                    slugs.add(s)
+    if include_videos_md:
+        videos_md = ROOT / "VIDEOS.md"
+        if videos_md.is_file():
+            for line in videos_md.read_text(encoding="utf-8").splitlines():
+                if line.startswith("|"):
+                    cells = line.strip("|").split("|")
+                    s = cells[0].strip().strip("`").rstrip("/")
+                    if re.fullmatch(r"[a-z0-9]+(?:-[a-z0-9]+)*", s):
+                        slugs.add(s)
     for d in ROOT.iterdir():
         if d.is_dir() and (d / "narration.json").is_file():
             slugs.add(d.name)
@@ -127,9 +128,14 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("pack", type=pathlib.Path, help="Geminiアプリから受け取ったZIPファイルまたはフォルダ")
     parser.add_argument("--apply", action="store_true", help="検証通過後にリポジトリへ取り込む")
+    parser.add_argument(
+        "--allow-registered",
+        action="store_true",
+        help="VIDEOS.mdに候補登録済みのパック（ideas/gemini_packs/等）を取り込むことを許可する",
+    )
     args = parser.parse_args()
 
-    taken = existing_slugs()
+    taken = existing_slugs(include_videos_md=not args.allow_registered)
     with tempfile.TemporaryDirectory() as tmp:
         work = pathlib.Path(tmp)
         if args.pack.is_file() and args.pack.suffix.lower() == ".zip":
