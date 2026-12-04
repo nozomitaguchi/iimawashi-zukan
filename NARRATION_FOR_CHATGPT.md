@@ -5,7 +5,11 @@
 
 ## GitHub Actions で自動実行
 
-GitHub Actions の「みぢかなことば図鑑のナレーション」は、3時間ごとの毎時7分（GitHub側で間引かれることがある）と、下書きができたときの起動で main の待ち行列を確認する。Actions 画面から手動でも実行できる。初回だけ、Google AI Studio のプロジェクトのキーを、このリポジトリの Actions secret `GEMINI_API_KEY` に登録する。キーが無ければ進捗を変更せず終了する。
+GitHub Actions の「みぢかなことば図鑑のナレーション」は、3時間ごとの毎時7分（GitHub側で間引かれることがある）と、下書きができたときの起動で main の待ち行列を確認する。Actions 画面から手動でも実行できる。キーが無ければ進捗を変更せず終了する。
+
+- 無料枠を使う場合は、[Google AI Studio](https://aistudio.google.com/api-keys) で Free Tier のプロジェクトから API キーを取得し、[このリポジトリの Actions Secrets](https://github.com/nozomitaguchi/iimawashi-zukan/settings/secrets/actions) に `GEMINI_FREE_API_KEY` として追加する。
+- `GEMINI_FREE_API_KEY` を登録すると、読み上げはそのキーで行う。未登録のときは既存の `GEMINI_API_KEY` を使う。無料枠の上限に達した場合、その実行の読み上げはそこで止まり、残りは次回の実行対象になる。
+- 耳レビューと切れ目補正は、`GEMINI_LISTEN_KEY` が登録されていればそのキーを使う。未登録のときは読み上げと同じキーを使う。
 
 1回の対象は上から最大2本。1回の実行で、待ちがなくなるまで最大4組（8本）。Gemini APIで1回生成し、切り分け・尺の検査・耳レビュー・進捗の更新まで行う。音声はできたのに1行ずつの切り分けで尺が合わないときは、WAVを `incoming/<slug1>__<slug2>.wav` に置いて `仕上げ待ち` に進める（仕上げの C0 で切れ目を確かめて切る）。生成そのものに失敗したときだけ `ナレーション待ち` に戻す。ブラウザで手動実行する場合は以下を参照。
 
