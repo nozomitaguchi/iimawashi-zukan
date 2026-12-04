@@ -125,10 +125,10 @@
 | yamabiko-yurai | 山で「ヤッホー！」と叫ぶと返ってくる「やまびこ」ってだれのこと？（山の神さまの想像と音の反射しくみ図解） | 候補 |
 | seite-wa-koto-wo | 「急いては事を仕損じる」って、あせるとどうして失敗しやすいの？（あわてるスピードvs落ち着く正確さの比較図解） | 候補 |
 | shoshin-wo-wasureru | 「初心忘るべからず」って、はじめたときの気持ちを思い出そう？（世阿弥の言葉と成長ステップのふりかえり図解） | 候補 |
-| oden-no-yurai | 冬の「おでん」って、どうして「でん」っていうの？（田楽から生まれた名前のひみつ）（[食べ物・台本パック](ideas/gemini_packs/oden-no-yurai/)） | 候補 |
-| tana-kara-botamochi | 「棚からぼたもち」って、どうして棚の上から落ちてくるの？（思いがけないラッキーと牡丹・萩の豆知識）（[ことわざ・食べ物・台本パック](ideas/gemini_packs/tana-kara-botamochi/)） | 候補 |
-| konpeito-yurai | キラキラの「こんぺいとう」って、どうしてトゲトゲで不思議な名前なの？（ポルトガル語コンフェイトの由来）（[食べ物・台本パック](ideas/gemini_packs/konpeito-yurai/)） | 候補 |
-| ramune-yurai | 夏の「ラムネ」って、どうしてビー玉が入ってるの？（英語レモネードの由来と炭酸ガスの栓）（[食べ物・台本パック](ideas/gemini_packs/ramune-yurai/)） | 候補 |
+| oden-no-yurai | 冬の「おでん」って、どうして「でん」っていうの？（田楽から生まれた名前のひみつ）（[食べ物・台本パック](ideas/gemini_packs/oden-no-yurai/)） | 下書き中（2026-12-04 AG-Gemini） |
+| tana-kara-botamochi | 「棚からぼたもち」って、どうして棚の上から落ちてくるの？（思いがけないラッキーと牡丹・萩の豆知識）（[ことわざ・食べ物・台本パック](ideas/gemini_packs/tana-kara-botamochi/)） | 下書き中（2026-12-04 AG-Gemini） |
+| konpeito-yurai | キラキラの「こんぺいとう」って、どうしてトゲトゲで不思議な名前なの？（ポルトガル語コンフェイトの由来）（[食べ物・台本パック](ideas/gemini_packs/konpeito-yurai/)） | 下書き中（2026-12-04 AG-Gemini） |
+| ramune-yurai | 夏の「ラムネ」って、どうしてビー玉が入ってるの？（英語レモネードの由来と炭酸ガスの栓）（[食べ物・台本パック](ideas/gemini_packs/ramune-yurai/)） | 下書き中（2026-12-04 AG-Gemini） |
 | okonomiyaki-yurai | 「お好み焼き」って、どうして「おこのみ」っていうの？（好きな具を選べる楽しさと名前の由来）（[食べ物・台本パック](ideas/gemini_packs/okonomiyaki-yurai/)） | 候補 |
 | dorayaki-yurai | あまい「どらやき」って、どうして「どら」っていうの？（打楽器の銅鑼に似た形のひみつ）（[食べ物・台本パック](ideas/gemini_packs/dorayaki-yurai/)） | 候補 |
 | takuan-yurai | ポリポリおいしい「たくあん」って、どうしてそんな名前なの？（沢庵和尚にまつわる諸説と干し大根の知恵）（[食べ物・台本パック](ideas/gemini_packs/takuan-yurai/)） | 候補 |
