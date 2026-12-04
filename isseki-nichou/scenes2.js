@@ -1,0 +1,313 @@
+// ------------------------------------------------------------
+// いっせきにちょう
+// ------------------------------------------------------------
+const paperBg = () => `<rect width="1920" height="1080" fill="${C.paper}"/>` + topBadge();
+
+function oneToTwoIcon(x, y, s = 1) {
+  return `<g transform="translate(${x} ${y}) scale(${s})">
+    <circle cx="-38" cy="4" r="18" fill="${C.ochre}" stroke="#4a3529" stroke-width="4.5"/>
+    <path d="M -16 4 L 18 -20 M -16 4 L 18 24" stroke="${C.accent}" stroke-width="6" stroke-linecap="round"/>
+    <circle cx="30" cy="-22" r="16" fill="${C.yellow}" stroke="#4a3529" stroke-width="4"/>
+    <circle cx="30" cy="24" r="16" fill="${C.redSoft}" stroke="#4a3529" stroke-width="4"/>
+  </g>`;
+}
+
+function twoDaysCalIcon(x, y, s = 1) {
+  return `<g transform="translate(${x} ${y}) scale(${s})">
+    <rect x="-42" y="-30" width="84" height="64" rx="10" fill="#fff" stroke="#4a3529" stroke-width="4.5"/>
+    <rect x="-42" y="-30" width="84" height="20" rx="6" fill="${C.blueUi}" stroke="#4a3529" stroke-width="4"/>
+    <text x="0" y="16" text-anchor="middle" font-size="30" font-weight="900" fill="${C.ink}">2にち</text>
+  </g>`;
+}
+
+function birdsCarryIcon(x, y, s = 1) {
+  return `<g transform="translate(${x} ${y}) scale(${s})">
+    <circle cx="-26" cy="-16" r="15" fill="${C.blueSoft}" stroke="#4a3529" stroke-width="4"/>
+    <circle cx="26" cy="-16" r="15" fill="${C.redSoft}" stroke="#4a3529" stroke-width="4"/>
+    <ellipse cx="0" cy="20" rx="22" ry="15" fill="#9ea6ad" stroke="#4a3529" stroke-width="4.5"/>
+    <line x1="-16" y1="-2" x2="-8" y2="8" stroke="#4a3529" stroke-width="4"/>
+    <line x1="16" y1="-2" x2="8" y2="8" stroke="#4a3529" stroke-width="4"/>
+  </g>`;
+}
+
+function musicCleanIcon(x, y, s = 1) {
+  return `<g transform="translate(${x} ${y}) scale(${s})">
+    <rect x="-46" y="-22" width="44" height="48" rx="8" fill="${C.greenSoft}" stroke="#4a3529" stroke-width="4.5"/>
+    <circle cx="-24" cy="2" r="10" fill="${C.accent}"/>
+    <path d="M 10 18 V -22 L 40 -28 V 12" fill="none" stroke="${C.redUi}" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="4" cy="20" r="10" fill="${C.redUi}" stroke="#4a3529" stroke-width="3.5"/>
+    <circle cx="34" cy="14" r="10" fill="${C.redUi}" stroke="#4a3529" stroke-width="3.5"/>
+  </g>`;
+}
+
+function walkShopIcon(x, y, s = 1) {
+  return `<g transform="translate(${x} ${y}) scale(${s})">
+    <rect x="-44" y="-8" width="44" height="40" rx="8" fill="${C.redSoft}" stroke="#4a3529" stroke-width="4.5"/>
+    <path d="M -32 -8 C -32 -24 -12 -24 -12 -8" fill="none" stroke="${C.redUi}" stroke-width="5"/>
+    <ellipse cx="22" cy="18" rx="11" ry="18" transform="rotate(-14 22 18)" fill="${C.blueUi}" stroke="#4a3529" stroke-width="4"/>
+    <ellipse cx="40" cy="-6" rx="11" ry="18" transform="rotate(14 40 -6)" fill="${C.accent}" stroke="#4a3529" stroke-width="4"/>
+  </g>`;
+}
+
+function bulbDoubleIcon(x, y, s = 1) {
+  return `<g transform="translate(${x} ${y}) scale(${s})">
+    <circle cx="0" cy="-14" r="24" fill="${C.yellow}" stroke="${C.ochre}" stroke-width="5"/>
+    <rect x="-10" y="10" width="20" height="12" rx="4" fill="#d9d2c5" stroke="#4a3529" stroke-width="4"/>
+    <circle cx="-36" cy="-18" r="10" fill="${C.accent}"/>
+    <circle cx="36" cy="-18" r="10" fill="${C.redUi}"/>
+  </g>`;
+}
+
+// ---------- 2. 導入（hook） ----------
+SCENES.push({
+  id: 'hook',
+  draw(t) {
+    let o = paperBg();
+    const kCard = back(clamp((t - 0.4) / 0.6));
+    o += g(
+      card(1180, 320, { fill: '#fff', stroke: C.line, sw: 4 }) +
+      g(badge('きょうの よじじゅくご', { fill: C.ochre, color: '#fff', size: 32, pad: 28 }), { x: 0, y: -120 }) +
+      text(-40, 14, 'いっせきにちょう', { size: 74, w: 900, fill: C.accent, ls: 0.04 }) +
+      text(0, 108, '1つの いし と 2わの とり って どういう いみ？', { size: 34, w: 700, fill: C.redUi }),
+      { x: 960, y: 315, s: Math.max(kCard, 0.001) }
+    );
+    const kMotif = back(clamp((t - cue(1)) / 0.55));
+    if (kMotif > 0.01) {
+      o += g(oneToTwoIcon(0, 0, 1.05), { x: 1475, y: 315, s: kMotif });
+      o += g(bubble(130, 100, '？', { size: 60, fill: C.goldSoft, color: C.accent }), { x: 1615, y: 205, s: kMotif });
+    }
+    o += kidShow('K', t, 1740, 795, { s: 0.48, start: cue(2) - 0.35, side: 'left' });
+    return o;
+  }
+});
+
+// ---------- 3. 3たくクイズ（guess） ----------
+SCENES.push({
+  id: 'guess',
+  draw(t) {
+    let o = paperBg();
+    o += pop(badge('3たくクイズ：「いっせきにちょう」は どんな たとえ？', { fill: C.accent, size: 36, pad: 34 }), t, 0.2, 960, 165);
+    const choices = [
+      { n: '1', title: '2にち かけて やる', sub: '1つの ことを じっくり？', icon: twoDaysCalIcon(0, -52, 1.02) },
+      { n: '2', title: '1つで 2つ よいこと', sub: 'Wの うれしい ことが かなう！', icon: oneToTwoIcon(0, -52, 1.02) },
+      { n: '3', title: '2わで いしを はこぶ', sub: 'とりが いしを もっていく？', icon: birdsCarryIcon(0, -52, 1.02) },
+    ];
+    choices.forEach((c, i) => {
+      const cx = 420 + i * 540, cy = 475;
+      const st = cue(i + 1) - 0.15;
+      const k = back(clamp((t - st) / 0.48));
+      if (k <= 0.01) return;
+      const active = curLine() === i + 1;
+      const body = card(480, 345, { fill: '#fff', stroke: active ? C.ochre : C.line, sw: active ? 7 : 3 }) +
+        `<circle cx="-185" cy="-120" r="34" fill="${active ? C.ochre : C.accent}"/>` +
+        text(-185, -118, c.n, { size: 38, w: 900, fill: '#fff' }) +
+        c.icon +
+        text(0, 62, c.title, { size: 33, w: 900, fill: C.ink }) +
+        text(0, 118, c.sub, { size: 24, w: 700, fill: C.muted });
+      o += g(body, { x: cx, y: cy, s: k });
+    });
+    const tEnd = cueE(3), tWait = cue(4) - tEnd;
+    if (t >= tEnd && t < cue(4) && tWait > 0.2) {
+      const remain = clamp(1 - (t - tEnd) / 3.2);
+      o += countdownBar(960, 720, 720, 26, remain, { color: C.ochre });
+    }
+    return o;
+  }
+});
+
+// ---------- 4. 由来：1つの石で2羽の鳥（origin） ----------
+SCENES.push({
+  id: 'origin',
+  draw(t) {
+    let o = paperBg();
+    o += pop(badge('「一石（1つの石）」で「二鳥（2わの鳥）」＝ Wのメリット！', { fill: C.blueUi, size: 34, pad: 34 }), t, 0.2, 960, 152);
+
+    const k1 = back(clamp((t - 0.45) / 0.55));
+    if (k1 > 0.01) {
+      const body = card(690, 380, { fill: C.blueSoft, stroke: C.blueUi, sw: 5 }) +
+        g(badge('ことば の しくみ！', { fill: C.blueUi, size: 28, pad: 24 }), { x: 0, y: -136 }) +
+        g(badge('一石＝1つの石', { fill: C.ochre, color: '#fff', size: 30, pad: 22 }), { x: -165, y: -22 }) +
+        arrow(-42, -22, 34, -22, { color: C.blueUi, width: 9, head: 20 }) +
+        g(badge('二鳥＝2わの鳥', { fill: C.blueUi, size: 30, pad: 22 }), { x: 165, y: -22 }) +
+        text(0, 88, '1かい の こうどう で 2つ ゲット！', { size: 32, w: 900, fill: C.ink }) +
+        text(0, 136, 'とっても かしこくて おトク な たとえ だよ', { size: 24, w: 700, fill: C.muted });
+      o += g(body, { x: 520, y: 425, s: k1 });
+    }
+
+    const k2 = back(clamp((t - cue(2) + 0.15) / 0.55));
+    if (k2 > 0.01) {
+      const body = card(690, 380, { fill: C.greenSoft, stroke: C.accent, sw: 5 }) +
+        g(badge('1つの くふう → 2つの うれしさ！', { fill: C.accent, size: 28, pad: 24 }), { x: 0, y: -136 }) +
+        oneToTwoIcon(0, -22, 1.38) +
+        text(0, 88, 'どうじに 2つの よいことが かなう！', { size: 31, w: 900, fill: C.ink }) +
+        text(0, 136, 'まいにち の くふう で どんどん ふやせるよ！', { size: 24, w: 700, fill: C.muted });
+      o += g(body, { x: 1380, y: 425, s: k2 });
+    }
+
+    o += kidShow('S', t, 1710, 995, { s: 0.48, start: cue(3) - 0.35, side: 'left', size: 40 });
+    return o;
+  }
+});
+
+// ---------- 5. 毎日の例（daily） ----------
+SCENES.push({
+  id: 'daily',
+  draw(t) {
+    let o = paperBg();
+    o += pop(badge('まいにち の なかの「いっせきにちょう」！', { fill: C.accent, size: 36, pad: 34 }), t, 0.2, 960, 152);
+
+    const k1 = back(clamp((t - 0.45) / 0.55));
+    if (k1 > 0.01) {
+      const body = card(690, 380, { fill: '#fff', stroke: C.redUi, sw: 5 }) +
+        g(badge('れい① うた を ききながら おかたづけ', { fill: C.redUi, size: 26, pad: 22 }), { x: 0, y: -136 }) +
+        musicCleanIcon(0, -20, 1.35) +
+        text(0, 88, 'たのしい ＋ へや も ピカピカ！', { size: 32, w: 900, fill: C.ink }) +
+        text(0, 136, 'たいへん な おかたづけ も わくわく タイム に！', { size: 24, w: 700, fill: C.muted });
+      o += g(body, { x: 520, y: 425, s: k1 });
+    }
+
+    const k2 = back(clamp((t - cue(1) + 0.15) / 0.55));
+    if (k2 > 0.01) {
+      const body = card(690, 380, { fill: C.goldSoft, stroke: C.ochre, sw: 5 }) +
+        g(badge('れい② あるいて おかいもの へ', { fill: C.ochre, color: '#fff', size: 28, pad: 24 }), { x: 0, y: -136 }) +
+        walkShopIcon(0, -20, 1.35) +
+        text(0, 88, 'おてつだい ＋ げんきに うんどう！', { size: 32, w: 900, fill: C.ink }) +
+        text(0, 136, 'かぞく も うれしくて からだ も つよく なるよ！', { size: 24, w: 700, fill: C.muted });
+      o += g(body, { x: 1380, y: 425, s: k2 });
+    }
+
+    o += kidShow('B', t, 220, 1005, { s: 0.48, start: cue(2) - 0.35, side: 'right', size: 40 });
+    return o;
+  }
+});
+
+// ---------- 6. はかせのまめちしき（trivia） ----------
+SCENES.push({
+  id: 'trivia',
+  draw(t) {
+    let o = paperBg();
+    o += pop(badge('はかせの まめちしき（おうちのかたも「へえ！」）', { fill: C.ochre, color: '#fff', size: 36, pad: 34 }), t, 0.2, 960, 162);
+
+    const k1 = back(clamp((t - 0.5) / 0.55));
+    if (k1 > 0.01) {
+      const body = card(690, 400, { fill: '#fff', stroke: C.accent, sw: 5 }) +
+        g(badge('じつは えいご うまれ！？', { fill: C.accent, size: 30, pad: 24 }), { x: 0, y: -145 }) +
+        g(badge('Kill two birds', { fill: C.ochre, color: '#fff', size: 34, pad: 28 }), { x: 0, y: -42 }) +
+        g(badge('with one stone', { fill: C.blueUi, size: 34, pad: 28 }), { x: 0, y: 26 }) +
+        text(0, 102, '「1つの石で 2わの鳥を とる」', { size: 32, w: 900, fill: C.ink }) +
+        text(0, 150, 'えいご の ことわざ が めいじじだい に やくされたよ', { size: 23, w: 700, fill: C.muted });
+      o += g(body, { x: 520, y: 470, s: k1 });
+    }
+
+    const k2 = back(clamp((t - cue(2) + 0.15) / 0.55));
+    if (k2 > 0.01) {
+      const body = card(690, 400, { fill: '#fff', stroke: C.blueUi, sw: 5 }) +
+        g(badge('せいよう うまれ の 四字熟語！', { fill: C.blueUi, size: 28, pad: 24 }), { x: 0, y: -145 }) +
+        bulbDoubleIcon(0, -20, 1.38) +
+        text(0, 92, 'かんじ 4もじ でも ルーツ は ヨーロッパ', { size: 30, w: 900, fill: C.ink }) +
+        text(0, 142, 'おうちの ひと にも おしえて あげると「へえ！」', { size: 23, w: 700, fill: C.muted });
+      o += g(body, { x: 1380, y: 470, s: k2 });
+    }
+    return o;
+  }
+});
+
+// ---------- 7. 正解とチャレンジ（answer） ----------
+SCENES.push({
+  id: 'answer',
+  draw(t) {
+    let o = paperBg();
+    const t2 = cue(1) - 0.2;
+    const o1 = clamp((t2 - t) / 0.45);
+    if (o1 > 0.01) {
+      let p1 = '';
+      p1 += text(380, 215, 'せいかい！', { size: 54, w: 900, fill: C.redUi });
+      p1 += g(
+        card(1360, 185, { fill: '#fff', stroke: C.green, sw: 6 }) +
+        `<circle cx="-565" cy="0" r="56" fill="${C.green}"/>` +
+        text(-565, 4, '2', { size: 58, w: 900, fill: '#fff' }) +
+        oneToTwoIcon(-425, 0, 0.85) +
+        text(70, 4, '「1つの くふうで 2つの よいこと」でした！', { size: 38, w: 900, fill: C.ink }),
+        { x: 960, y: 360 }
+      );
+      p1 += chipsRow([
+        ['1つの行動でWの得', C.accent],
+        ['毎日のくふうで発見', C.blueUi],
+        ['じつは英語うまれ', C.ochre],
+      ], t, 960, 565, { size: 34, gap: 34, start: 0.7, step: 0.35 });
+      o += `<g opacity="${o1}">${p1}</g>`;
+    }
+
+    const o2 = clamp((t - t2) / 0.45);
+    if (o2 > 0.01) {
+      let p2 = '';
+      p2 += g(badge('きょうの チャレンジ！', { fill: C.ochre, color: '#fff', size: 42, pad: 36 }), { x: 960, y: 155 });
+      p2 += text(960, 226, '1つの ことで 2つ うれしい「いっせきにちょう」を かんがえてみよう！', { size: 30, w: 700, fill: C.muted });
+
+      const k1 = back(clamp((t - cue(1) + 0.1) / 0.5));
+      if (k1 > 0.01) {
+        const c1 = card(640, 355, { fill: '#fff', stroke: C.accent, sw: 5 }) +
+          bulbDoubleIcon(0, -64, 1.25) +
+          text(0, 62, '① じぶん だけの くふう を 発見！', { size: 32, w: 900, fill: C.ink }) +
+          text(0, 118, 'おかたづけ や おてつだい で ためしてみよう', { size: 25, w: 700, fill: C.muted });
+        p2 += g(c1, { x: 580, y: 500, s: k1 });
+      }
+      const k2 = back(clamp((t - cue(2) + 0.1) / 0.5));
+      if (k2 > 0.01) {
+        const c2 = card(640, 355, { fill: '#fff', stroke: C.blueUi, sw: 5 }) +
+          oneToTwoIcon(0, -64, 1.25) +
+          text(0, 62, '②「いっせきにちょう！」と いおう', { size: 31, w: 900, fill: C.ink }) +
+          text(0, 118, 'いいことが 2つ そろったら 声に だしてみよう！', { size: 24, w: 700, fill: C.muted });
+        p2 += g(c2, { x: 1340, y: 500, s: k2 });
+      }
+      p2 += kidShow('S', t, 145, 800, { s: 0.40, start: cue(1), bubble: false, pose: 'cheer' });
+      p2 += kidShow('B', t, 1775, 805, { s: 0.42, start: cue(2), bubble: false, pose: 'wave' });
+      o += `<g opacity="${o2}">${p2}</g>`;
+    }
+    return o;
+  }
+});
+
+// ---------- 8. おわり（end） ----------
+SCENES.push({
+  id: 'end',
+  draw(t) {
+    const D = sceneDur(NOW.i);
+    let out = `<rect width="1920" height="1080" fill="${C.accent}"/>`;
+    out += pop(
+      text(393, -76, 'ず か ん', { size: 28, w: 900, fill: '#cce7dc', ls: 0.16 }) +
+      text(0, 0, 'みぢかなことば図鑑', { size: 108, w: 900, fill: '#fff' }),
+      t, 0.3, 960, 355);
+    out += g(badge(TOPIC, { fill: '#fffaf0', color: C.accent, size: 34, pad: 32 }), { x: 960, y: 458, o: prog(t, 0.7, 0.4) });
+    out += g(text(0, 0, 'ことばの ふしぎ、いっしょに のぞこう！', { size: 44, w: 700, fill: '#e8f5ef' }), { x: 960, y: 552, o: prog(t, 0.9, 0.5) });
+    out += g(text(0, 0, 'さんこうしりょう・しゅってんは がいようらんに まとめています', { size: 30, w: 700, fill: '#cce7dc' }), { x: 960, y: 685, o: prog(t, 1.6, 0.5) });
+    const [kL, kR] = END_SWAP ? ['B', 'S'] : ['S', 'B'];
+    out += kidShow(kL, t, 175, 1060, { s: 0.56, start: 0.8, n: 0, bubble: false });
+    out += kidShow(kR, t, 365, 1060, { s: 0.56, start: 1.0, n: 1, bubble: false });
+    out += pop(owl(NOW.t, { holdBook: true }), t, 1.2, 1650, 1045, { s: 0.78 });
+    const headTop = w => 1060 - KID_HEAD[w][0] * 0.56, face = w => 1060 - KID_HEAD[w][2] * 0.56;
+    out += talkBubble(kL, 210, headTop(kL) - 110, 185, headTop(kL) - 8) + talkBubble(kR, 635, face(kR), 430, face(kR));
+    out += `<rect width="1920" height="1080" fill="#000" opacity="${prog(t, D - 1.0, 1.0)}"/>`;
+    return out;
+  },
+});
+
+// ---------- 描く ----------
+const svg = document.getElementById('stage');
+const capEl = document.querySelector('#cap span');
+function sceneDur(i) { return window.TL ? TL.scenes[i].dur : 10; }
+function show(i, t) {
+  const sc = SCENES[i];
+  const D = sceneDur(i);
+  NOW = { i, t };
+  const edge = i === 0 ? 1 - prog(t, D - 0.3, 0.3) : i === SCENES.length - 1 ? prog(t, 0, 0.3) : Math.min(prog(t, 0, 0.3), 1 - prog(t, D - 0.3, 0.3));
+  svg.innerHTML = DEFS + sc.draw(t) + (edge < 1 ? `<rect width="1920" height="1080" fill="${C.paper}" opacity="${1 - edge}"/>` : '');
+  const L = SL().find(l => l.who === 'N' && l.text && t >= l.start - 0.15 && t < l.end + 0.35);
+  capEl.textContent = L ? L.text : '';
+  capEl.className = sc.night ? 'night' : '';
+  capEl.style.opacity = L ? String(win(t, L.start - 0.15, L.end + 0.35, 0.15)) : '0';
+}
+window.sceneDur = sceneDur;
+window.SCENES = SCENES;
+window.show = show;
+window.TOTAL = SCENES.reduce((a, s, i) => a + sceneDur(i), 0);
