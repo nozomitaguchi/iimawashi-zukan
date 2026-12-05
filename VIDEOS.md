@@ -156,14 +156,14 @@
 | hoppeta-ga-ochiru | 「ほっぺたが落ちる」って、おいしいと本当に落ちちゃうの？（ほっぺがとろけるほど美味しい表現）（[体の言葉・台本パック](ideas/gemini_packs/hoppeta-ga-ochiru/)） | ナレーション待ち |
 | nodo-kara-te-ga-deru | 「のどから手が出る」って、どうしてのどから手が出てくるの？（ほしくてたまらない強い気持ちのたとえ）（[体の言葉・台本パック](ideas/gemini_packs/nodo-kara-te-ga-deru/)） | ナレーション待ち |
 | me-ga-mawaru | 「目が回る」って、いそがしいと本当に目がぐるぐるするの？（めまいのように大忙しな様子のたとえ）（[体の言葉・台本パック](ideas/gemini_packs/me-ga-mawaru/)） | ナレーション待ち |
-| mune-ga-ippai | 「胸がいっぱい」って、おなかがいっぱいとどう違うの？（うれしさや感動で心があふれる気持ち）（[体の言葉・台本パック](ideas/gemini_packs/mune-ga-ippai/)） | 下書き中（2026-12-05 AG-Gemini） |
-| kata-no-ni-ga-oriru | 「肩の荷が下りる」って、どんな荷物を下ろすことなの？（大きな役目や心配が終わってホッとする気持ち）（[体の言葉・台本パック](ideas/gemini_packs/kata-no-ni-ga-oriru/)） | 下書き中（2026-12-05 AG-Gemini） |
-| ashi-wo-hipparu | 「足を引っ張る」って、ほんとうに足をぐいっと引っ張るの？（がんばる人の邪魔をしてしまうたとえ）（[体の言葉・台本パック](ideas/gemini_packs/ashi-wo-hipparu/)） | 下書き中（2026-12-05 AG-Gemini） |
-| te-wo-kashite | 「手を貸して！」って、ほんとうに手をはずして貸すの？（手伝って助けることを表すやさしい言葉）（[体の言葉・台本パック](ideas/gemini_packs/te-wo-kashite/)） | 下書き中（2026-12-05 AG-Gemini） |
-| kao-ga-hiroi | 「顔が広い」って、ほんとうに顔が大きい人のこと？（知り合いやお友達がとても多いことのたとえ）（[体の言葉・台本パック](ideas/gemini_packs/kao-ga-hiroi/)） | 候補 |
-| kokoro-ga-hiroi | 「心が広い」って、心の中がどれくらい広い人のこと？（小さなことで怒らず優しく受け止められる人）（[体の言葉・台本パック](ideas/gemini_packs/kokoro-ga-hiroi/)） | 候補 |
-| janken-yurai | 「じゃんけん」って、どうして「グー・チョキ・パー」なの？（三すくみのルールと中国の拳・江戸の虫拳）（[遊び・生活・台本パック](ideas/gemini_packs/janken-yurai/)） | 候補 |
-| kakurenbo-yurai | 「かくれんぼ」の「ぼ」って、どうして「ぼ」がつくの？（「隠れ坊」が変化したかわいい言葉）（[遊び・生活・台本パック](ideas/gemini_packs/kakurenbo-yurai/)） | 候補 |
+| mune-ga-ippai | 「胸がいっぱい」って、おなかがいっぱいとどう違うの？（うれしさや感動で心があふれる気持ち）（[体の言葉・台本パック](ideas/gemini_packs/mune-ga-ippai/)） | ナレーション待ち |
+| kata-no-ni-ga-oriru | 「肩の荷が下りる」って、どんな荷物を下ろすことなの？（大きな役目や心配が終わってホッとする気持ち）（[体の言葉・台本パック](ideas/gemini_packs/kata-no-ni-ga-oriru/)） | ナレーション待ち |
+| ashi-wo-hipparu | 「足を引っ張る」って、ほんとうに足をぐいっと引っ張るの？（がんばる人の邪魔をしてしまうたとえ）（[体の言葉・台本パック](ideas/gemini_packs/ashi-wo-hipparu/)） | ナレーション待ち |
+| te-wo-kashite | 「手を貸して！」って、ほんとうに手をはずして貸すの？（手伝って助けることを表すやさしい言葉）（[体の言葉・台本パック](ideas/gemini_packs/te-wo-kashite/)） | ナレーション待ち |
+| kao-ga-hiroi | 「顔が広い」って、ほんとうに顔が大きい人のこと？（知り合いやお友達がとても多いことのたとえ）（[体の言葉・台本パック](ideas/gemini_packs/kao-ga-hiroi/)） | 下書き中（2026-12-05 AG-Gemini） |
+| kokoro-ga-hiroi | 「心が広い」って、心の中がどれくらい広い人のこと？（小さなことで怒らず優しく受け止められる人）（[体の言葉・台本パック](ideas/gemini_packs/kokoro-ga-hiroi/)） | 下書き中（2026-12-05 AG-Gemini） |
+| janken-yurai | 「じゃんけん」って、どうして「グー・チョキ・パー」なの？（三すくみのルールと中国の拳・江戸の虫拳）（[遊び・生活・台本パック](ideas/gemini_packs/janken-yurai/)） | 下書き中（2026-12-05 AG-Gemini） |
+| kakurenbo-yurai | 「かくれんぼ」の「ぼ」って、どうして「ぼ」がつくの？（「隠れ坊」が変化したかわいい言葉）（[遊び・生活・台本パック](ideas/gemini_packs/kakurenbo-yurai/)） | 下書き中（2026-12-05 AG-Gemini） |
 | kendama-yurai | 日本の「けんだま」って、じつは外国からやってきた遊びなの？（剣と玉の名前＆フランスからの伝来）（[遊び・生活・台本パック](ideas/gemini_packs/kendama-yurai/)） | 候補 |
 | kasa-no-yurai | 雨の日の「かさ（傘）」って、どうして「かさ」っていうの？（頭の上にかぶる笠と重なる傘のひみつ）（[遊び・生活・台本パック](ideas/gemini_packs/kasa-no-yurai/)） | 候補 |
 | getabako-yurai | くつを入れるのに、どうして「げたばこ（下駄箱）」っていうの？（昔はみんな木の下駄を履いていた名残）（[遊び・生活・台本パック](ideas/gemini_packs/getabako-yurai/)） | 候補 |
