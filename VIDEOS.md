@@ -148,7 +148,7 @@
 | ryoyaku-wa-kuchi-ni-nigashi | 「良薬は口に苦し」って、どうして苦いお薬のほうが効くの？（ためになる注意は耳が痛いけれど大切）（[ことわざ・台本パック](ideas/gemini_packs/ryoyaku-wa-kuchi-ni-nigashi/)） | 完成 |
 | shippai-wa-seikou-no-moto | 「失敗は成功のもと」って、どうして失敗するといいことがあるの？（失敗から学んで次に活かすしくみ）（[ことわざ・台本パック](ideas/gemini_packs/shippai-wa-seikou-no-moto/)） | 完成 |
 | noren-ni-udeoshi | 「のれんに腕押し」って、どうして手ごたえがないの？（ふわふわの暖簾を押しても反応がないたとえ）（[ことわざ・台本パック](ideas/gemini_packs/noren-ni-udeoshi/)） | 完成 |
-| nuka-ni-kugi | 「ぬかに釘」って、どうして「ぬか」に釘を打つの？（やわらかい米ぬかに釘を打っても効き目がないたとえ）（[ことわざ・台本パック](ideas/gemini_packs/nuka-ni-kugi/)） | 仕上げ中（2026-12-06 06:30） |
+| nuka-ni-kugi | 「ぬかに釘」って、どうして「ぬか」に釘を打つの？（やわらかい米ぬかに釘を打っても効き目がないたとえ）（[ことわざ・台本パック](ideas/gemini_packs/nuka-ni-kugi/)） | 完成 |
 | ken-en-no-naka | 「犬猿の仲」って、どうしてイヌとサルは仲が悪いことになったの？（ケンカばかりのたとえと桃太郎の豆知識）（[ことわざ・台本パック](ideas/gemini_packs/ken-en-no-naka/)） | 仕上げ待ち |
 | toki-wa-kane-nari | 「時は金なり」って、時間がお金に変身するってこと？（戻らない時間の大切さを学ぶことわざ）（[ことわざ・台本パック](ideas/gemini_packs/toki-wa-kane-nari/)） | 仕上げ待ち |
 | hyakubun-wa-ikken-ni-shikazu | 「百聞は一見に如かず」って、100回聞くより1回見るほうがすごい？（自分の目で確かめる大切さ）（[ことわざ・台本パック](ideas/gemini_packs/hyakubun-wa-ikken-ni-shikazu/)） | 仕上げ待ち |
