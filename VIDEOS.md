@@ -134,8 +134,8 @@
 | shoshin-wo-wasureru | 「初心忘るべからず」って、はじめたときの気持ちを思い出そう？（世阿弥の言葉と成長ステップのふりかえり図解） | 候補 |
 | oden-no-yurai | 冬の「おでん」って、どうして「でん」っていうの？（田楽から生まれた名前のひみつ）（[食べ物・台本パック](ideas/gemini_packs/oden-no-yurai/)） | 仕上げ待ち |
 | tana-kara-botamochi | 「棚からぼたもち」って、どうして棚の上から落ちてくるの？（思いがけないラッキーと牡丹・萩の豆知識）（[ことわざ・食べ物・台本パック](ideas/gemini_packs/tana-kara-botamochi/)） | 仕上げ待ち |
-| konpeito-yurai | キラキラの「こんぺいとう」って、どうしてトゲトゲで不思議な名前なの？（ポルトガル語コンフェイトの由来）（[食べ物・台本パック](ideas/gemini_packs/konpeito-yurai/)） | ナレーション中（2026-12-05 12:01） |
-| ramune-yurai | 夏の「ラムネ」って、どうしてビー玉が入ってるの？（英語レモネードの由来と炭酸ガスの栓）（[食べ物・台本パック](ideas/gemini_packs/ramune-yurai/)） | ナレーション中（2026-12-05 12:01） |
+| konpeito-yurai | キラキラの「こんぺいとう」って、どうしてトゲトゲで不思議な名前なの？（ポルトガル語コンフェイトの由来）（[食べ物・台本パック](ideas/gemini_packs/konpeito-yurai/)） | 仕上げ待ち |
+| ramune-yurai | 夏の「ラムネ」って、どうしてビー玉が入ってるの？（英語レモネードの由来と炭酸ガスの栓）（[食べ物・台本パック](ideas/gemini_packs/ramune-yurai/)） | 仕上げ待ち |
 | okonomiyaki-yurai | 「お好み焼き」って、どうして「おこのみ」っていうの？（好きな具を選べる楽しさと名前の由来）（[食べ物・台本パック](ideas/gemini_packs/okonomiyaki-yurai/)） | ナレーション待ち |
 | dorayaki-yurai | あまい「どらやき」って、どうして「どら」っていうの？（打楽器の銅鑼に似た形のひみつ）（[食べ物・台本パック](ideas/gemini_packs/dorayaki-yurai/)） | ナレーション待ち |
 | takuan-yurai | ポリポリおいしい「たくあん」って、どうしてそんな名前なの？（沢庵和尚にまつわる諸説と干し大根の知恵）（[食べ物・台本パック](ideas/gemini_packs/takuan-yurai/)） | ナレーション待ち |
