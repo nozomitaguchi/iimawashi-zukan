@@ -470,8 +470,8 @@ SCENES.push({
     o += g(
       card(1180, 320, { fill: '#fff', stroke: C.line, sw: 4 }) +
       g(badge('きょうの ことば', { fill: C.ochre, size: 32, pad: 28 }), { x: 0, y: -120 }) +
-      text(-120, 14, 'ゆびきり', { size: 78, w: 900, fill: C.ink, ls: 0.04 }) +
-      text(185, 14, 'げんまん', { size: 82, w: 900, fill: C.accent, ls: 0.04 }) +
+      text(-170, 14, 'ゆびきり', { size: 78, w: 900, fill: C.ink, ls: 0.04 }) +
+      text(174, 14, 'げんまん', { size: 82, w: 900, fill: C.accent, ls: 0.04 }) +
       text(0, 108, '「げんまん」って じつは どんな いみ なの？', { size: 34, w: 700, fill: C.redUi }),
       { x: 960, y: 315, s: Math.max(kCard, 0.001) }
     );
@@ -480,7 +480,7 @@ SCENES.push({
       o += g(pinkyLinkIcon(0, 0, 1.0), { x: 1430, y: 315, s: kMotif });
       o += g(bubble(130, 100, '？', { size: 60, fill: C.goldSoft, color: C.accent }), { x: 1570, y: 205, s: kMotif });
     }
-    o += kidShow('S', t, 1740, 795, { s: 0.48, start: cue(2) - 0.35, side: 'left' });
+    o += kidShow('S', t, 1740, 930, { s: 0.48, start: cue(2) - 0.35, side: 'left' });
     return o;
   }
 });
