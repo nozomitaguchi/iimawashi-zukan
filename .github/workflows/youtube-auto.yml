@@ -25,6 +25,7 @@ jobs:
       - id: find
         env:
           BEFORE: ${{ github.event.before }}
+          GH_TOKEN: ${{ github.token }}
         run: |
           python - <<'PY'
           import json, os, re, subprocess
@@ -46,6 +47,23 @@ jobs:
           before = finished(old.stdout) if old.returncode == 0 else None
           now = finished(open("VIDEOS.md", encoding="utf-8").read())
           tags = subprocess.check_output(["git", "tag", "-l", "youtube-upload/*"], text=True).split()
+          # 作り直し対象は、完成への状態変更を検知したときだけ既存の登録印を解除する。
+          # YouTube上の旧版動画は削除せず、修正版を別動画として登録する。
+          remake = {
+              "isogaba-maware", "nasake-wa-hito", "todai-moto-kurashi",
+              "chosan-boshi", "abura-wo-uru", "nito-wo-ou-mono",
+              "saru-mo-ki-kara-ochiru",
+          }
+          if before is not None:
+              for s in sorted((now - before) & remake):
+                  ref = f"youtube-upload/{s}"
+                  if ref in tags:
+                      subprocess.run(
+                          ["gh", "api", "-X", "DELETE",
+                           f"repos/{os.environ['GITHUB_REPOSITORY']}/git/refs/tags/{ref}"],
+                          check=False,
+                      )
+                      tags.remove(ref)
           slugs = [] if before is None else sorted(
               s for s in now - before if f"youtube-upload/{s}" not in tags
           )
