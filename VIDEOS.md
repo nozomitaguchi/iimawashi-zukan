@@ -160,14 +160,14 @@
 | kata-no-ni-ga-oriru | 「肩の荷が下りる」って、どんな荷物を下ろすことなの？（大きな役目や心配が終わってホッとする気持ち）（[体の言葉・台本パック](ideas/gemini_packs/kata-no-ni-ga-oriru/)） | ナレーション待ち |
 | ashi-wo-hipparu | 「足を引っ張る」って、ほんとうに足をぐいっと引っ張るの？（がんばる人の邪魔をしてしまうたとえ）（[体の言葉・台本パック](ideas/gemini_packs/ashi-wo-hipparu/)） | ナレーション待ち |
 | te-wo-kashite | 「手を貸して！」って、ほんとうに手をはずして貸すの？（手伝って助けることを表すやさしい言葉）（[体の言葉・台本パック](ideas/gemini_packs/te-wo-kashite/)） | ナレーション待ち |
-| kao-ga-hiroi | 「顔が広い」って、ほんとうに顔が大きい人のこと？（知り合いやお友達がとても多いことのたとえ）（[体の言葉・台本パック](ideas/gemini_packs/kao-ga-hiroi/)） | 下書き中（2026-12-05 AG-Gemini） |
-| kokoro-ga-hiroi | 「心が広い」って、心の中がどれくらい広い人のこと？（小さなことで怒らず優しく受け止められる人）（[体の言葉・台本パック](ideas/gemini_packs/kokoro-ga-hiroi/)） | 下書き中（2026-12-05 AG-Gemini） |
-| janken-yurai | 「じゃんけん」って、どうして「グー・チョキ・パー」なの？（三すくみのルールと中国の拳・江戸の虫拳）（[遊び・生活・台本パック](ideas/gemini_packs/janken-yurai/)） | 下書き中（2026-12-05 AG-Gemini） |
-| kakurenbo-yurai | 「かくれんぼ」の「ぼ」って、どうして「ぼ」がつくの？（「隠れ坊」が変化したかわいい言葉）（[遊び・生活・台本パック](ideas/gemini_packs/kakurenbo-yurai/)） | 下書き中（2026-12-05 AG-Gemini） |
-| kendama-yurai | 日本の「けんだま」って、じつは外国からやってきた遊びなの？（剣と玉の名前＆フランスからの伝来）（[遊び・生活・台本パック](ideas/gemini_packs/kendama-yurai/)） | 候補 |
-| kasa-no-yurai | 雨の日の「かさ（傘）」って、どうして「かさ」っていうの？（頭の上にかぶる笠と重なる傘のひみつ）（[遊び・生活・台本パック](ideas/gemini_packs/kasa-no-yurai/)） | 候補 |
-| getabako-yurai | くつを入れるのに、どうして「げたばこ（下駄箱）」っていうの？（昔はみんな木の下駄を履いていた名残）（[遊び・生活・台本パック](ideas/gemini_packs/getabako-yurai/)） | 候補 |
-| shabon-dama-yurai | ふわふわ飛ぶ「シャボン玉」の「シャボン」って、どういう意味？（ポルトガル語の石けん「サボン」の由来）（[遊び・生活・台本パック](ideas/gemini_packs/shabon-dama-yurai/)） | 候補 |
+| kao-ga-hiroi | 「顔が広い」って、ほんとうに顔が大きい人のこと？（知り合いやお友達がとても多いことのたとえ）（[体の言葉・台本パック](ideas/gemini_packs/kao-ga-hiroi/)） | ナレーション待ち |
+| kokoro-ga-hiroi | 「心が広い」って、心の中がどれくらい広い人のこと？（小さなことで怒らず優しく受け止められる人）（[体の言葉・台本パック](ideas/gemini_packs/kokoro-ga-hiroi/)） | ナレーション待ち |
+| janken-yurai | 「じゃんけん」って、どうして「グー・チョキ・パー」なの？（三すくみのルールと中国の拳・江戸の虫拳）（[遊び・生活・台本パック](ideas/gemini_packs/janken-yurai/)） | ナレーション待ち |
+| kakurenbo-yurai | 「かくれんぼ」の「ぼ」って、どうして「ぼ」がつくの？（「隠れ坊」が変化したかわいい言葉）（[遊び・生活・台本パック](ideas/gemini_packs/kakurenbo-yurai/)） | ナレーション待ち |
+| kendama-yurai | 日本の「けんだま」って、じつは外国からやってきた遊びなの？（剣と玉の名前＆フランスからの伝来）（[遊び・生活・台本パック](ideas/gemini_packs/kendama-yurai/)） | 下書き中（2026-12-05 AG-Gemini） |
+| kasa-no-yurai | 雨の日の「かさ（傘）」って、どうして「かさ」っていうの？（頭の上にかぶる笠と重なる傘のひみつ）（[遊び・生活・台本パック](ideas/gemini_packs/kasa-no-yurai/)） | 下書き中（2026-12-05 AG-Gemini） |
+| getabako-yurai | くつを入れるのに、どうして「げたばこ（下駄箱）」っていうの？（昔はみんな木の下駄を履いていた名残）（[遊び・生活・台本パック](ideas/gemini_packs/getabako-yurai/)） | 下書き中（2026-12-05 AG-Gemini） |
+| shabon-dama-yurai | ふわふわ飛ぶ「シャボン玉」の「シャボン」って、どういう意味？（ポルトガル語の石けん「サボン」の由来）（[遊び・生活・台本パック](ideas/gemini_packs/shabon-dama-yurai/)） | 下書き中（2026-12-05 AG-Gemini） |
 | hanabi-yurai | 夜空の「花火（はなび）」って、どうして「火の花」じゃなくて「花火」？（夜空に咲く花の美しさと「たまや・かぎや」の豆知識）（[遊び・生活・台本パック](ideas/gemini_packs/hanabi-yurai/)） | 候補 |
 | takoage-yurai | 空をとぶ「たこ（凧）」って、どうして海のタコと同じ名前なの？（江戸の「いかのぼり」から変化した歴史）（[遊び・生活・台本パック](ideas/gemini_packs/takoage-yurai/)） | 候補 |
 | koma-no-yurai | くるくる回る「こま（独楽）」って、どうして「ひとりで楽しむ」って書くの？（高麗伝来説と当て字のひみつ）（[遊び・生活・台本パック](ideas/gemini_packs/koma-no-yurai/)） | 候補 |
