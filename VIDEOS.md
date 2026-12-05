@@ -136,8 +136,8 @@
 | tana-kara-botamochi | 「棚からぼたもち」って、どうして棚の上から落ちてくるの？（思いがけないラッキーと牡丹・萩の豆知識）（[ことわざ・食べ物・台本パック](ideas/gemini_packs/tana-kara-botamochi/)） | 仕上げ待ち |
 | konpeito-yurai | キラキラの「こんぺいとう」って、どうしてトゲトゲで不思議な名前なの？（ポルトガル語コンフェイトの由来）（[食べ物・台本パック](ideas/gemini_packs/konpeito-yurai/)） | 仕上げ待ち |
 | ramune-yurai | 夏の「ラムネ」って、どうしてビー玉が入ってるの？（英語レモネードの由来と炭酸ガスの栓）（[食べ物・台本パック](ideas/gemini_packs/ramune-yurai/)） | 仕上げ待ち |
-| okonomiyaki-yurai | 「お好み焼き」って、どうして「おこのみ」っていうの？（好きな具を選べる楽しさと名前の由来）（[食べ物・台本パック](ideas/gemini_packs/okonomiyaki-yurai/)） | ナレーション中（2026-12-05 15:37） |
-| dorayaki-yurai | あまい「どらやき」って、どうして「どら」っていうの？（打楽器の銅鑼に似た形のひみつ）（[食べ物・台本パック](ideas/gemini_packs/dorayaki-yurai/)） | ナレーション中（2026-12-05 15:37） |
+| okonomiyaki-yurai | 「お好み焼き」って、どうして「おこのみ」っていうの？（好きな具を選べる楽しさと名前の由来）（[食べ物・台本パック](ideas/gemini_packs/okonomiyaki-yurai/)） | 仕上げ待ち |
+| dorayaki-yurai | あまい「どらやき」って、どうして「どら」っていうの？（打楽器の銅鑼に似た形のひみつ）（[食べ物・台本パック](ideas/gemini_packs/dorayaki-yurai/)） | 仕上げ待ち |
 | takuan-yurai | ポリポリおいしい「たくあん」って、どうしてそんな名前なの？（沢庵和尚にまつわる諸説と干し大根の知恵）（[食べ物・台本パック](ideas/gemini_packs/takuan-yurai/)） | ナレーション待ち |
 | chawanmushi-yurai | ぷるぷるの「ちゃわんむし」って、どうしてお茶碗なの？（フタつき茶碗で蒸す料理と長崎の歴史）（[食べ物・台本パック](ideas/gemini_packs/chawanmushi-yurai/)） | ナレーション待ち |
 | karinto-yurai | カリッと甘い「かりんとう」って、どうして「かりん」なの？（音や木の色にまつわる諸説と黒砂糖のおやつ）（[食べ物・台本パック](ideas/gemini_packs/karinto-yurai/)） | ナレーション待ち |
