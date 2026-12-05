@@ -79,7 +79,7 @@ SCENES.push({
       o += g(furoshikiBundleIcon(0, 0, 1.05), { x: 1415, y: 315, s: kMotif });
       o += g(bubble(130, 100, '？', { size: 60, fill: C.goldSoft, color: C.accent }), { x: 1560, y: 205, s: kMotif });
     }
-    o += kidShow('B', t, 1740, 795, { s: 0.48, start: cue(2) - 0.35, side: 'left' });
+    o += kidShow('B', t, 1740, 930, { s: 0.48, start: cue(2) - 0.35, side: 'left' });
     return o;
   }
 });
@@ -140,7 +140,7 @@ SCENES.push({
       const body = card(690, 380, { fill: C.redSoft, stroke: C.redUi, sw: 5 }) +
         g(badge('② あしの したに しいて きがえる！', { fill: C.redUi, size: 30, pad: 24 }), { x: 0, y: -136 }) +
         matClothIcon(0, -20, 1.32) +
-        text(0, 88, 'おふろで しいた から「風呂敷」！', { size: 33, w: 900, fill: C.ink }) +
+        text(0, 88, 'なまえの 由来の ひとつ だよ！', { size: 33, w: 900, fill: C.ink }) +
         text(0, 136, 'そのまま べんりな つつみ として ひろまったよ', { size: 24, w: 700, fill: C.muted });
       o += g(body, { x: 1380, y: 425, s: k2 });
     }
