@@ -164,14 +164,14 @@
 | kokoro-ga-hiroi | 「心が広い」って、心の中がどれくらい広い人のこと？（小さなことで怒らず優しく受け止められる人）（[体の言葉・台本パック](ideas/gemini_packs/kokoro-ga-hiroi/)） | ナレーション待ち |
 | janken-yurai | 「じゃんけん」って、どうして「グー・チョキ・パー」なの？（三すくみのルールと中国の拳・江戸の虫拳）（[遊び・生活・台本パック](ideas/gemini_packs/janken-yurai/)） | ナレーション待ち |
 | kakurenbo-yurai | 「かくれんぼ」の「ぼ」って、どうして「ぼ」がつくの？（「隠れ坊」が変化したかわいい言葉）（[遊び・生活・台本パック](ideas/gemini_packs/kakurenbo-yurai/)） | ナレーション待ち |
-| kendama-yurai | 日本の「けんだま」って、じつは外国からやってきた遊びなの？（剣と玉の名前＆フランスからの伝来）（[遊び・生活・台本パック](ideas/gemini_packs/kendama-yurai/)） | 下書き中（2026-12-05 AG-Gemini） |
-| kasa-no-yurai | 雨の日の「かさ（傘）」って、どうして「かさ」っていうの？（頭の上にかぶる笠と重なる傘のひみつ）（[遊び・生活・台本パック](ideas/gemini_packs/kasa-no-yurai/)） | 下書き中（2026-12-05 AG-Gemini） |
-| getabako-yurai | くつを入れるのに、どうして「げたばこ（下駄箱）」っていうの？（昔はみんな木の下駄を履いていた名残）（[遊び・生活・台本パック](ideas/gemini_packs/getabako-yurai/)） | 下書き中（2026-12-05 AG-Gemini） |
-| shabon-dama-yurai | ふわふわ飛ぶ「シャボン玉」の「シャボン」って、どういう意味？（ポルトガル語の石けん「サボン」の由来）（[遊び・生活・台本パック](ideas/gemini_packs/shabon-dama-yurai/)） | 下書き中（2026-12-05 AG-Gemini） |
-| hanabi-yurai | 夜空の「花火（はなび）」って、どうして「火の花」じゃなくて「花火」？（夜空に咲く花の美しさと「たまや・かぎや」の豆知識）（[遊び・生活・台本パック](ideas/gemini_packs/hanabi-yurai/)） | 候補 |
-| takoage-yurai | 空をとぶ「たこ（凧）」って、どうして海のタコと同じ名前なの？（江戸の「いかのぼり」から変化した歴史）（[遊び・生活・台本パック](ideas/gemini_packs/takoage-yurai/)） | 候補 |
-| koma-no-yurai | くるくる回る「こま（独楽）」って、どうして「ひとりで楽しむ」って書くの？（高麗伝来説と当て字のひみつ）（[遊び・生活・台本パック](ideas/gemini_packs/koma-no-yurai/)） | 候補 |
-| oshikura-manju-yurai | 冬の遊び「おしくらまんじゅう」って、どうしておまんじゅうなの？（せいろにぎっしり並ぶおまんじゅうのたとえ）（[遊び・生活・台本パック](ideas/gemini_packs/oshikura-manju-yurai/)） | 候補 |
+| kendama-yurai | 日本の「けんだま」って、じつは外国からやってきた遊びなの？（剣と玉の名前＆フランスからの伝来）（[遊び・生活・台本パック](ideas/gemini_packs/kendama-yurai/)） | ナレーション待ち |
+| kasa-no-yurai | 雨の日の「かさ（傘）」って、どうして「かさ」っていうの？（頭の上にかぶる笠と重なる傘のひみつ）（[遊び・生活・台本パック](ideas/gemini_packs/kasa-no-yurai/)） | ナレーション待ち |
+| getabako-yurai | くつを入れるのに、どうして「げたばこ（下駄箱）」っていうの？（昔はみんな木の下駄を履いていた名残）（[遊び・生活・台本パック](ideas/gemini_packs/getabako-yurai/)） | ナレーション待ち |
+| shabon-dama-yurai | ふわふわ飛ぶ「シャボン玉」の「シャボン」って、どういう意味？（ポルトガル語の石けん「サボン」の由来）（[遊び・生活・台本パック](ideas/gemini_packs/shabon-dama-yurai/)） | ナレーション待ち |
+| hanabi-yurai | 夜空の「花火（はなび）」って、どうして「火の花」じゃなくて「花火」？（夜空に咲く花の美しさと「たまや・かぎや」の豆知識）（[遊び・生活・台本パック](ideas/gemini_packs/hanabi-yurai/)） | 下書き中（2026-12-05 AG-Gemini） |
+| takoage-yurai | 空をとぶ「たこ（凧）」って、どうして海のタコと同じ名前なの？（江戸の「いかのぼり」から変化した歴史）（[遊び・生活・台本パック](ideas/gemini_packs/takoage-yurai/)） | 下書き中（2026-12-05 AG-Gemini） |
+| koma-no-yurai | くるくる回る「こま（独楽）」って、どうして「ひとりで楽しむ」って書くの？（高麗伝来説と当て字のひみつ）（[遊び・生活・台本パック](ideas/gemini_packs/koma-no-yurai/)） | 下書き中（2026-12-05 AG-Gemini） |
+| oshikura-manju-yurai | 冬の遊び「おしくらまんじゅう」って、どうしておまんじゅうなの？（せいろにぎっしり並ぶおまんじゅうのたとえ）（[遊び・生活・台本パック](ideas/gemini_packs/oshikura-manju-yurai/)） | 下書き中（2026-12-05 AG-Gemini） |
 | shiwasu-yurai | 12月の「師走（しわす）」って、どうして先生が走るの？（年末の忙しさと「年が果てる」など諸説）（[季節・暦・台本パック](ideas/gemini_packs/shiwasu-yurai/)） | 候補 |
 | kogarashi-yurai | 冬の冷たい風「木枯らし（こがらし）」って、本当に木を枯らすの？（葉を吹き落とす冷たい北風と木枯らし1号）（[季節・自然・台本パック](ideas/gemini_packs/kogarashi-yurai/)） | 候補 |
 | hanafubuki-yurai | 春の「花吹雪（はなふぶき）」って、雪じゃないのにどうして吹雪なの？（桜の花びらが雪のように舞う美しい表現）（[季節・自然・台本パック](ideas/gemini_packs/hanafubuki-yurai/)） | 候補 |
