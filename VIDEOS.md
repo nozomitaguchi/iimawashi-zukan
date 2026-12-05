@@ -146,7 +146,7 @@
 | ato-no-matsuri | 「あとの祭り」って、お祭りが終わったあとに何かあるの？（タイミングを逃して間に合わないたとえ）（[ことわざ・台本パック](ideas/gemini_packs/ato-no-matsuri/)） | 仕上げ待ち |
 | uma-no-mimi-ni-nenbutsu | 「馬の耳に念仏」って、どうしてウマに聞かせてもダメなの？（聞く気がない相手に話しても届かないたとえ）（[ことわざ・台本パック](ideas/gemini_packs/uma-no-mimi-ni-nenbutsu/)） | 仕上げ待ち |
 | ryoyaku-wa-kuchi-ni-nigashi | 「良薬は口に苦し」って、どうして苦いお薬のほうが効くの？（ためになる注意は耳が痛いけれど大切）（[ことわざ・台本パック](ideas/gemini_packs/ryoyaku-wa-kuchi-ni-nigashi/)） | 完成 |
-| shippai-wa-seikou-no-moto | 「失敗は成功のもと」って、どうして失敗するといいことがあるの？（失敗から学んで次に活かすしくみ）（[ことわざ・台本パック](ideas/gemini_packs/shippai-wa-seikou-no-moto/)） | 仕上げ中（2026-12-06 03:40） |
+| shippai-wa-seikou-no-moto | 「失敗は成功のもと」って、どうして失敗するといいことがあるの？（失敗から学んで次に活かすしくみ）（[ことわざ・台本パック](ideas/gemini_packs/shippai-wa-seikou-no-moto/)） | 完成 |
 | noren-ni-udeoshi | 「のれんに腕押し」って、どうして手ごたえがないの？（ふわふわの暖簾を押しても反応がないたとえ）（[ことわざ・台本パック](ideas/gemini_packs/noren-ni-udeoshi/)） | 仕上げ待ち |
 | nuka-ni-kugi | 「ぬかに釘」って、どうして「ぬか」に釘を打つの？（やわらかい米ぬかに釘を打っても効き目がないたとえ）（[ことわざ・台本パック](ideas/gemini_packs/nuka-ni-kugi/)） | ナレーション待ち |
 | ken-en-no-naka | 「犬猿の仲」って、どうしてイヌとサルは仲が悪いことになったの？（ケンカばかりのたとえと桃太郎の豆知識）（[ことわざ・台本パック](ideas/gemini_packs/ken-en-no-naka/)） | ナレーション待ち |
