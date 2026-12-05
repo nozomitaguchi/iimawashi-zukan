@@ -152,14 +152,14 @@
 | ken-en-no-naka | 「犬猿の仲」って、どうしてイヌとサルは仲が悪いことになったの？（ケンカばかりのたとえと桃太郎の豆知識）（[ことわざ・台本パック](ideas/gemini_packs/ken-en-no-naka/)） | 完成 |
 | toki-wa-kane-nari | 「時は金なり」って、時間がお金に変身するってこと？（戻らない時間の大切さを学ぶことわざ）（[ことわざ・台本パック](ideas/gemini_packs/toki-wa-kane-nari/)） | 仕上げ待ち |
 | hyakubun-wa-ikken-ni-shikazu | 「百聞は一見に如かず」って、100回聞くより1回見るほうがすごい？（自分の目で確かめる大切さ）（[ことわざ・台本パック](ideas/gemini_packs/hyakubun-wa-ikken-ni-shikazu/)） | 仕上げ待ち |
-| kubi-wo-nagaku-suru | 「首を長くして待つ」って、ほんとうに首がのびるの？（楽しみで背伸びして遠くを見る姿と鶴首の豆知識）（[体の言葉・台本パック](ideas/gemini_packs/kubi-wo-nagaku-suru/)） | 下書き中（2026-12-04 AG-Gemini） |
-| hoppeta-ga-ochiru | 「ほっぺたが落ちる」って、おいしいと本当に落ちちゃうの？（ほっぺがとろけるほど美味しい表現）（[体の言葉・台本パック](ideas/gemini_packs/hoppeta-ga-ochiru/)） | 下書き中（2026-12-04 AG-Gemini） |
-| nodo-kara-te-ga-deru | 「のどから手が出る」って、どうしてのどから手が出てくるの？（ほしくてたまらない強い気持ちのたとえ）（[体の言葉・台本パック](ideas/gemini_packs/nodo-kara-te-ga-deru/)） | 下書き中（2026-12-04 AG-Gemini） |
-| me-ga-mawaru | 「目が回る」って、いそがしいと本当に目がぐるぐるするの？（めまいのように大忙しな様子のたとえ）（[体の言葉・台本パック](ideas/gemini_packs/me-ga-mawaru/)） | 下書き中（2026-12-04 AG-Gemini） |
-| mune-ga-ippai | 「胸がいっぱい」って、おなかがいっぱいとどう違うの？（うれしさや感動で心があふれる気持ち）（[体の言葉・台本パック](ideas/gemini_packs/mune-ga-ippai/)） | 候補 |
-| kata-no-ni-ga-oriru | 「肩の荷が下りる」って、どんな荷物を下ろすことなの？（大きな役目や心配が終わってホッとする気持ち）（[体の言葉・台本パック](ideas/gemini_packs/kata-no-ni-ga-oriru/)） | 候補 |
-| ashi-wo-hipparu | 「足を引っ張る」って、ほんとうに足をぐいっと引っ張るの？（がんばる人の邪魔をしてしまうたとえ）（[体の言葉・台本パック](ideas/gemini_packs/ashi-wo-hipparu/)） | 候補 |
-| te-wo-kashite | 「手を貸して！」って、ほんとうに手をはずして貸すの？（手伝って助けることを表すやさしい言葉）（[体の言葉・台本パック](ideas/gemini_packs/te-wo-kashite/)） | 候補 |
+| kubi-wo-nagaku-suru | 「首を長くして待つ」って、ほんとうに首がのびるの？（楽しみで背伸びして遠くを見る姿と鶴首の豆知識）（[体の言葉・台本パック](ideas/gemini_packs/kubi-wo-nagaku-suru/)） | ナレーション待ち |
+| hoppeta-ga-ochiru | 「ほっぺたが落ちる」って、おいしいと本当に落ちちゃうの？（ほっぺがとろけるほど美味しい表現）（[体の言葉・台本パック](ideas/gemini_packs/hoppeta-ga-ochiru/)） | ナレーション待ち |
+| nodo-kara-te-ga-deru | 「のどから手が出る」って、どうしてのどから手が出てくるの？（ほしくてたまらない強い気持ちのたとえ）（[体の言葉・台本パック](ideas/gemini_packs/nodo-kara-te-ga-deru/)） | ナレーション待ち |
+| me-ga-mawaru | 「目が回る」って、いそがしいと本当に目がぐるぐるするの？（めまいのように大忙しな様子のたとえ）（[体の言葉・台本パック](ideas/gemini_packs/me-ga-mawaru/)） | ナレーション待ち |
+| mune-ga-ippai | 「胸がいっぱい」って、おなかがいっぱいとどう違うの？（うれしさや感動で心があふれる気持ち）（[体の言葉・台本パック](ideas/gemini_packs/mune-ga-ippai/)） | 下書き中（2026-12-05 AG-Gemini） |
+| kata-no-ni-ga-oriru | 「肩の荷が下りる」って、どんな荷物を下ろすことなの？（大きな役目や心配が終わってホッとする気持ち）（[体の言葉・台本パック](ideas/gemini_packs/kata-no-ni-ga-oriru/)） | 下書き中（2026-12-05 AG-Gemini） |
+| ashi-wo-hipparu | 「足を引っ張る」って、ほんとうに足をぐいっと引っ張るの？（がんばる人の邪魔をしてしまうたとえ）（[体の言葉・台本パック](ideas/gemini_packs/ashi-wo-hipparu/)） | 下書き中（2026-12-05 AG-Gemini） |
+| te-wo-kashite | 「手を貸して！」って、ほんとうに手をはずして貸すの？（手伝って助けることを表すやさしい言葉）（[体の言葉・台本パック](ideas/gemini_packs/te-wo-kashite/)） | 下書き中（2026-12-05 AG-Gemini） |
 | kao-ga-hiroi | 「顔が広い」って、ほんとうに顔が大きい人のこと？（知り合いやお友達がとても多いことのたとえ）（[体の言葉・台本パック](ideas/gemini_packs/kao-ga-hiroi/)） | 候補 |
 | kokoro-ga-hiroi | 「心が広い」って、心の中がどれくらい広い人のこと？（小さなことで怒らず優しく受け止められる人）（[体の言葉・台本パック](ideas/gemini_packs/kokoro-ga-hiroi/)） | 候補 |
 | janken-yurai | 「じゃんけん」って、どうして「グー・チョキ・パー」なの？（三すくみのルールと中国の拳・江戸の虫拳）（[遊び・生活・台本パック](ideas/gemini_packs/janken-yurai/)） | 候補 |
