@@ -13,23 +13,31 @@ _dead = set()   # 今日の上限に当たった・使えないモデル
 
 
 def generate(key, payload):
-    """聞かせて答えをもらう。上限（429）や、ない名前（404）のモデルは次のモデルに切りかえる。混雑（503）は待ってやり直す。"""
+    """聞かせて答えをもらう。ない名前（404）のモデルは次のモデルに切りかえ、分あたり上限（429）は他モデルを試して65秒待ってやり直す。混雑（503）も待ってやり直す。"""
     global MODEL
     key = os.environ.get("GEMINI_LISTEN_KEY") or key   # 聞くほうは、有料枠のキーがあればそちらを使う（読み上げは無料枠のまま）
     last = None
-    for model in MODELS:
-        if model in _dead: continue
-        for attempt in range(3):
-            try:
-                response = request(key, f"/models/{model}:generateContent", payload)
-                MODEL = model
-                return response
-            except RuntimeError as error:
-                last = error
-                if "HTTP 429" in str(error) or "HTTP 404" in str(error) or "HTTP 400" in str(error):
-                    print(f"{model}: 使えません（{str(error)[16:24]}）。次のモデルへ。"); _dead.add(model); break
-                if attempt == 2 or not any(c in str(error) for c in ("HTTP 503", "HTTP 500")): raise
-                time.sleep(30 * (attempt + 1))
+    for round_idx in range(3):
+        hit_429 = False
+        for model in MODELS:
+            if model in _dead: continue
+            for attempt in range(3):
+                try:
+                    response = request(key, f"/models/{model}:generateContent", payload)
+                    MODEL = model
+                    return response
+                except RuntimeError as error:
+                    last = error
+                    if "HTTP 404" in str(error) or "HTTP 400" in str(error):
+                        print(f"{model}: 使えません（{str(error)[16:24]}）。次のモデルへ。"); _dead.add(model); break
+                    if "HTTP 429" in str(error):
+                        print(f"{model}: 一時上限（429）。次のモデルへ。"); hit_429 = True; break
+                    if attempt == 2 or not any(c in str(error) for c in ("HTTP 503", "HTTP 500")): raise
+                    time.sleep(30 * (attempt + 1))
+        if not hit_429 or round_idx == 2:
+            break
+        print("429 回復待ち（65秒）...", flush=True)
+        time.sleep(65)
     raise last or RuntimeError("使えるモデルがありません")
 PROMPT = """あなたは子ども向け動画のナレーションの検品係です。
 このあと「行 N」「台本: …」に続けて、その行の音声が1つずつ入っています。
