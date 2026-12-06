@@ -176,14 +176,14 @@
 | kogarashi-yurai | 冬の冷たい風「木枯らし（こがらし）」って、本当に木を枯らすの？（葉を吹き落とす冷たい北風と木枯らし1号）（[季節・自然・台本パック](ideas/gemini_packs/kogarashi-yurai/)） | ナレーション待ち |
 | hanafubuki-yurai | 春の「花吹雪（はなふぶき）」って、雪じゃないのにどうして吹雪なの？（桜の花びらが雪のように舞う美しい表現）（[季節・自然・台本パック](ideas/gemini_packs/hanafubuki-yurai/)） | ナレーション待ち |
 | konayuki-botanyuki | 「粉雪（こなゆき）」と「牡丹雪（ぼたんゆき）」って、どうして形が違うの？（気温と結晶のくっつき方の科学）（[季節・自然・台本パック](ideas/gemini_packs/konayuki-botanyuki/)） | ナレーション待ち |
-| inazuma-yurai | ピカッと光る「稲妻（いなずま）」に、どうして「稲」と「妻」がつくの？（雷が光ると稲がよく実るという昔の人の考え）（[季節・自然・台本パック](ideas/gemini_packs/inazuma-yurai/)） | 下書き中（2026-12-05 AG-Gemini） |
-| tsumujikaze-yurai | くるくる回る「つむじかぜ」って、頭のつむじと関係あるの？（渦を巻く形が頭のつむじに似ている由来）（[季節・自然・台本パック](ideas/gemini_packs/tsumujikaze-yurai/)） | 下書き中（2026-12-05 AG-Gemini） |
-| shichigosan-yurai | 「七五三（しちごさん）」って、どうして3歳・5歳・7歳でお祝いするの？（成長の節目と千歳飴の長い願い）（[季節・文化・台本パック](ideas/gemini_packs/shichigosan-yurai/)） | 下書き中（2026-12-05 AG-Gemini） |
-| omikuji-yurai | 神社の「おみくじ」って、どうして「みくじ」っていうの？（神さまのアドバイスを引く「御神籤」のひみつ）（[季節・文化・台本パック](ideas/gemini_packs/omikuji-yurai/)） | 下書き中（2026-12-05 AG-Gemini） |
-| kanpai-yurai | お祝いの「かんぱい（乾杯）」って、どうして「乾く」って書くの？（さかずきを全部飲み干すほどの祝福の気持ち）（[あいさつ・文化・台本パック](ideas/gemini_packs/kanpai-yurai/)） | 候補 |
-| yoroshiku-yurai | あいさつの「よろしくおねがいします」って、もともとどういう意味？（「よろしい」から生まれた相手を思いやる万能あいさつ）（[あいさつ・文化・台本パック](ideas/gemini_packs/yoroshiku-yurai/)） | 候補 |
-| senbei-yurai | パリパリの「おせんべい」って、どうして「煎餅」って書くの？（油で炒った中国の餅から日本のお米おやつへ）（[食べ物・台本パック](ideas/gemini_packs/senbei-yurai/)） | 候補 |
-| daifuku-yurai | あまい「大福（だいふく）」って、もともとは「大腹（だいふく）」だったの？（おなかがいっぱいになる大腹餅の由来）（[食べ物・台本パック](ideas/gemini_packs/daifuku-yurai/)） | 候補 |
+| inazuma-yurai | ピカッと光る「稲妻（いなずま）」に、どうして「稲」と「妻」がつくの？（雷が光ると稲がよく実るという昔の人の考え）（[季節・自然・台本パック](ideas/gemini_packs/inazuma-yurai/)） | ナレーション待ち |
+| tsumujikaze-yurai | くるくる回る「つむじかぜ」って、頭のつむじと関係あるの？（渦を巻く形が頭のつむじに似ている由来）（[季節・自然・台本パック](ideas/gemini_packs/tsumujikaze-yurai/)） | ナレーション待ち |
+| shichigosan-yurai | 「七五三（しちごさん）」って、どうして3歳・5歳・7歳でお祝いするの？（成長の節目と千歳飴の長い願い）（[季節・文化・台本パック](ideas/gemini_packs/shichigosan-yurai/)） | ナレーション待ち |
+| omikuji-yurai | 神社の「おみくじ」って、どうして「みくじ」っていうの？（神さまのアドバイスを引く「御神籤」のひみつ）（[季節・文化・台本パック](ideas/gemini_packs/omikuji-yurai/)） | ナレーション待ち |
+| kanpai-yurai | お祝いの「かんぱい（乾杯）」って、どうして「乾く」って書くの？（さかずきを全部飲み干すほどの祝福の気持ち）（[あいさつ・文化・台本パック](ideas/gemini_packs/kanpai-yurai/)） | 下書き中（2026-12-05 AG-Gemini） |
+| yoroshiku-yurai | あいさつの「よろしくおねがいします」って、もともとどういう意味？（「よろしい」から生まれた相手を思いやる万能あいさつ）（[あいさつ・文化・台本パック](ideas/gemini_packs/yoroshiku-yurai/)） | 下書き中（2026-12-05 AG-Gemini） |
+| senbei-yurai | パリパリの「おせんべい」って、どうして「煎餅」って書くの？（油で炒った中国の餅から日本のお米おやつへ）（[食べ物・台本パック](ideas/gemini_packs/senbei-yurai/)） | 下書き中（2026-12-05 AG-Gemini） |
+| daifuku-yurai | あまい「大福（だいふく）」って、もともとは「大腹（だいふく）」だったの？（おなかがいっぱいになる大腹餅の由来）（[食べ物・台本パック](ideas/gemini_packs/daifuku-yurai/)） | 下書き中（2026-12-05 AG-Gemini） |
 | yokan-yurai | あまい「ようかん（羊羹）」に、どうして「ヒツジ」の漢字がつくの？（中国の羊スープから精進料理の小豆菓子へ）（[食べ物・台本パック](ideas/gemini_packs/yokan-yurai/)） | 候補 |
 | monaka-yurai | サクサクの和菓子「もなか（最中）」って、どうして「さいちゅう」と同じ漢字なの？（まんまる十五夜の月「最中の月」の由来）（[食べ物・台本パック](ideas/gemini_packs/monaka-yurai/)） | 候補 |
 | kakigori-yurai | 夏の「かき氷」って、1000年前の平安時代にもあったってホント？（清少納言も食べた「削り氷」の歴史）（[食べ物・台本パック](ideas/gemini_packs/kakigori-yurai/)） | 候補 |
