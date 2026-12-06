@@ -112,7 +112,7 @@ if 'guess' in SC and len(SC['guess'][1]['lines']) >= 5:
         add(sfx_buf, cueE('guess', 3, 0.35 + k * 0.95), sfxlib.quiz_tick(k, 0.19, SR))
     add(sfx_buf, cueE('guess', 3, 3.2), sfxlib.quiz_done(0.18, SR))
 if 'morph' in SC:
-    add(sfx_buf, cue('morph', 1, 0.4), sfxlib.whoosh_soft(0.20, SR))
+    add(sfx_buf, cue('morph', 1, 0.4), sfxlib.whoosh_soft(dur=0.20, amp=0.08, sr=SR))
     add(sfx_buf, cue('morph', 1, 1.3), sfxlib.boing_soft(0.18, SR))
     add(sfx_buf, cue('morph', 3, 0.5), sfxlib.sparkle(0.16, SR))
 if 'history' in SC:
