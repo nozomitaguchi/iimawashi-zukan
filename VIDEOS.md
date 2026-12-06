@@ -196,14 +196,14 @@
 | uso-kara-deta-makoto | 「うそから出た実（まこと）」って、うそが本当になっちゃうこと？（冗談で言ったことがたまたま本当になるたとえ）（[ことわざ・台本パック](ideas/gemini_packs/uso-kara-deta-makoto/)） | ナレーション待ち |
 | deru-kui-wa-utareru | 「出る杭は打たれる」って、どうして飛び出していると叩かれるの？（目立つと注意されやすい＆思いやりと個性の大切さ）（[ことわざ・台本パック](ideas/gemini_packs/deru-kui-wa-utareru/)） | ナレーション待ち |
 | tade-kuu-mushi | 「蓼（たで）食う虫も好き好き」って、どんな虫と草のこと？（辛い草が好きな虫のように人の好みはみんな違う！）（[ことわざ・台本パック](ideas/gemini_packs/tade-kuu-mushi/)） | ナレーション待ち |
-| oni-ni-kanabou | 「鬼に金棒」って、もともと強い鬼がもっと強くなっちゃうこと？（強いものにさらに強い武器が加わるたとえ）（[ことわざ・台本パック](ideas/gemini_packs/oni-ni-kanabou/)） | 下書き中（2026-12-05 AG-Gemini） |
-| naki-tsura-ni-hachi | 「泣きっ面に蜂」って、泣いているところにハチが来ちゃうこと？（困ったことが続けて起きてしまうたとえ）（[ことわざ・台本パック](ideas/gemini_packs/naki-tsura-ni-hachi/)） | 下書き中（2026-12-05 AG-Gemini） |
-| koubou-mo-fude-no-ayamari | 「弘法も筆の誤り」って、字の名人でも書き間違えるの？（どんな名人でも失敗することがあるという安心のことわざ）（[ことわざ・台本パック](ideas/gemini_packs/koubou-mo-fude-no-ayamari/)） | 下書き中（2026-12-05 AG-Gemini） |
-| kappa-no-kawanagare | 「河童（かっぱ）の川流れ」って、泳ぎの名人なのに流されちゃうの？（得意なことでも油断すると失敗するたとえ）（[ことわざ・台本パック](ideas/gemini_packs/kappa-no-kawanagare/)） | 下書き中（2026-12-05 AG-Gemini） |
-| sumeba-miyako | 「住めば都（みやこ）」って、どんな場所でも大好きになっちゃうこと？（慣れて愛着がわくと一番心地よい場所になるたとえ）（[ことわざ・台本パック](ideas/gemini_packs/sumeba-miyako/)） | 候補 |
-| me-wa-kuchi-hodo-ni | 「目は口ほどに物を言う」って、しゃべらなくても気持ちは伝わるの？（目の表情が言葉と同じくらい気持ちを伝えるたとえ）（[ことわざ・台本パック](ideas/gemini_packs/me-wa-kuchi-hodo-ni/)） | 候補 |
-| torihada-ga-tatsu | 寒いと出る「鳥肌（とりはだ）」って、どうして鳥の名前なの？（毛を立てて体を守る反応と鳥の皮膚に似た見た目）（[体の言葉・台本パック](ideas/gemini_packs/torihada-ga-tatsu/)） | 候補 |
-| atama-ga-sagaru | 「頭が下がる」って、ねむくてカクンと下を向くことじゃないの？（心から尊敬してペコリとおじぎしたくなる気持ち）（[体の言葉・台本パック](ideas/gemini_packs/atama-ga-sagaru/)） | 候補 |
+| oni-ni-kanabou | 「鬼に金棒」って、もともと強い鬼がもっと強くなっちゃうこと？（強いものにさらに強い武器が加わるたとえ）（[ことわざ・台本パック](ideas/gemini_packs/oni-ni-kanabou/)） | ナレーション待ち |
+| naki-tsura-ni-hachi | 「泣きっ面に蜂」って、泣いているところにハチが来ちゃうこと？（困ったことが続けて起きてしまうたとえ）（[ことわざ・台本パック](ideas/gemini_packs/naki-tsura-ni-hachi/)） | ナレーション待ち |
+| koubou-mo-fude-no-ayamari | 「弘法も筆の誤り」って、字の名人でも書き間違えるの？（どんな名人でも失敗することがあるという安心のことわざ）（[ことわざ・台本パック](ideas/gemini_packs/koubou-mo-fude-no-ayamari/)） | ナレーション待ち |
+| kappa-no-kawanagare | 「河童（かっぱ）の川流れ」って、泳ぎの名人なのに流されちゃうの？（得意なことでも油断すると失敗するたとえ）（[ことわざ・台本パック](ideas/gemini_packs/kappa-no-kawanagare/)） | ナレーション待ち |
+| sumeba-miyako | 「住めば都（みやこ）」って、どんな場所でも大好きになっちゃうこと？（慣れて愛着がわくと一番心地よい場所になるたとえ）（[ことわざ・台本パック](ideas/gemini_packs/sumeba-miyako/)） | 下書き中（2026-12-05 AG-Gemini） |
+| me-wa-kuchi-hodo-ni | 「目は口ほどに物を言う」って、しゃべらなくても気持ちは伝わるの？（目の表情が言葉と同じくらい気持ちを伝えるたとえ）（[ことわざ・台本パック](ideas/gemini_packs/me-wa-kuchi-hodo-ni/)） | 下書き中（2026-12-05 AG-Gemini） |
+| torihada-ga-tatsu | 寒いと出る「鳥肌（とりはだ）」って、どうして鳥の名前なの？（毛を立てて体を守る反応と鳥の皮膚に似た見た目）（[体の言葉・台本パック](ideas/gemini_packs/torihada-ga-tatsu/)） | 下書き中（2026-12-05 AG-Gemini） |
+| atama-ga-sagaru | 「頭が下がる」って、ねむくてカクンと下を向くことじゃないの？（心から尊敬してペコリとおじぎしたくなる気持ち）（[体の言葉・台本パック](ideas/gemini_packs/atama-ga-sagaru/)） | 下書き中（2026-12-05 AG-Gemini） |
 | mimi-ga-itai | 「耳が痛い」って、本当に耳がズキズキ痛くなること？（自分の弱点をズバリ言われてギクッとする気持ち）（[体の言葉・台本パック](ideas/gemini_packs/mimi-ga-itai/)） | 候補 |
 | me-ni-iretemo-itakunai | 「目に入れても痛くない」って、本当に目に入れるの！？（それくらい大切でかわいくてたまらない深い愛情のたとえ）（[体の言葉・台本パック](ideas/gemini_packs/me-ni-iretemo-itakunai/)） | 候補 |
 | hana-ga-takai | 「鼻が高い」って、ほめられると本当に鼻がのびるの？（誇らしくてうれしい気持ちのたとえと天狗の豆知識）（[体の言葉・台本パック](ideas/gemini_packs/hana-ga-takai/)） | 候補 |
