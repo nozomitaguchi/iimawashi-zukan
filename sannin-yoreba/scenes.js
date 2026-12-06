@@ -483,7 +483,7 @@ SCENES.push({
       o += g(threeIdeasIcon(0, 0, 1.00), { x: 1500, y: 315, s: kMotif });
       o += g(bubble(130, 100, '？', { size: 60, fill: C.goldSoft, color: C.accent }), { x: 1640, y: 205, s: kMotif });
     }
-    o += kidShow('K', t, 1730, 795, { s: 0.48, start: cue(2) - 0.35, side: 'left' });
+    o += kidShow('K', t, 1730, 845, { s: 0.48, start: cue(2) - 0.35, side: 'left' });
     return o;
   }
 });

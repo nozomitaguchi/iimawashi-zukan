@@ -91,7 +91,7 @@ SCENES.push({
       o += g(coldWindIcon(0, 0, 1.02), { x: 1460, y: 315, s: kMotif });
       o += g(bubble(130, 100, '？', { size: 60, fill: C.goldSoft, color: C.accent }), { x: 1600, y: 205, s: kMotif });
     }
-    o += kidShow('S', t, 1740, 795, { s: 0.48, start: cue(2) - 0.35, side: 'left' });
+    o += kidShow('S', t, 1740, 845, { s: 0.48, start: cue(2) - 0.35, side: 'left' });
     return o;
   }
 });

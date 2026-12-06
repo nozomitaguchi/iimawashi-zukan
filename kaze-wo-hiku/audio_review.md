@@ -1,3 +1,3 @@
-# kaze-wo-hiku ナレーションの耳レビュー
+# kaze-wo-hiku ナレーションの耳レビュー（AI Studio の画面、台本を見せずに書き起こしてから照合）
 
-未レビュー（RuntimeError）。
+19行のうち、問題 0行。 OK
