@@ -212,14 +212,14 @@
 | te-ga-hanasenai | 「今、手が離せないの！」って、手がくっついちゃったの？（作業の途中で今すぐやめられない忙しい状態）（[体の言葉・台本パック](ideas/gemini_packs/te-ga-hanasenai/)） | ナレーション待ち |
 | kimo-wo-tsubusu | 「肝（きも）をつぶす」って、からだのどこがつぶれちゃうの？（心が宿ると考えられた肝が縮むほど驚くたとえ）（[体の言葉・台本パック](ideas/gemini_packs/kimo-wo-tsubusu/)） | ナレーション待ち |
 | hiza-wo-utsu | 「膝（ひざ）を打つ」って、転んで膝をぶつけることじゃないの？（なるほど！とひらめいて思わずポンと膝をたたくしぐさ）（[体の言葉・台本パック](ideas/gemini_packs/hiza-wo-utsu/)） | ナレーション待ち |
-| ayatori-yurai | ひも1本の遊び「あやとり（綾取り）」の「あや」ってなに？（織物の模様「綾」をつくる昔の遊びの由来）（[遊び・生活・台本パック](ideas/gemini_packs/ayatori-yurai/)） | 下書き中（2026-12-05 AG-Gemini） |
-| menko-yurai | バシッとひっくり返す「めんこ」って、昔は紙じゃなかったの？（粘土のお面「面型」から紙のカードへ進化した歴史）（[遊び・生活・台本パック](ideas/gemini_packs/menko-yurai/)） | 下書き中（2026-12-05 AG-Gemini） |
-| ohajiki-yurai | キラキラの「おはじき」って、昔はガラスじゃなかったってホント？（指ではじく名前と貝殻・小石からガラスへ）（[遊び・生活・台本パック](ideas/gemini_packs/ohajiki-yurai/)） | 下書き中（2026-12-05 AG-Gemini） |
-| fukuwarai-yurai | お正月の「福笑い（ふくわらい）」って、どうして目隠しして遊ぶの？（笑う門には福来る！笑顔で幸せを呼ぶ遊び）（[遊び・生活・台本パック](ideas/gemini_packs/fukuwarai-yurai/)） | 下書き中（2026-12-05 AG-Gemini） |
-| karuta-yurai | 日本の伝統遊び「かるた」って、実はポルトガル語からきたってホント？（カードを意味するポルトガル語「カルタ」の由来）（[遊び・生活・台本パック](ideas/gemini_packs/karuta-yurai/)） | 候補 |
-| sensu-uchiwa-yurai | たためる「扇子（せんす）」って、じつは日本生まれの大発明なの？（平安時代の木簡から生まれた折りたたみ扇子と団扇）（[遊び・生活・台本パック](ideas/gemini_packs/sensu-uchiwa-yurai/)） | 候補 |
-| tansu-yurai | お洋服をしまう「たんす（箪笥）」って、昔は竹でできたカゴだったの？（竹かんむりの漢字と江戸の引き出し家具の誕生）（[遊び・生活・台本パック](ideas/gemini_packs/tansu-yurai/)） | 候補 |
-| zabuton-yurai | 和室の「座布団（ざぶとん）」って、いつから日本にあるの？（「座る＋布団」の由来と昔は畳の上に直接座っていた歴史）（[遊び・生活・台本パック](ideas/gemini_packs/zabuton-yurai/)） | 候補 |
+| ayatori-yurai | ひも1本の遊び「あやとり（綾取り）」の「あや」ってなに？（織物の模様「綾」をつくる昔の遊びの由来）（[遊び・生活・台本パック](ideas/gemini_packs/ayatori-yurai/)） | ナレーション待ち |
+| menko-yurai | バシッとひっくり返す「めんこ」って、昔は紙じゃなかったの？（粘土のお面「面型」から紙のカードへ進化した歴史）（[遊び・生活・台本パック](ideas/gemini_packs/menko-yurai/)） | ナレーション待ち |
+| ohajiki-yurai | キラキラの「おはじき」って、昔はガラスじゃなかったってホント？（指ではじく名前と貝殻・小石からガラスへ）（[遊び・生活・台本パック](ideas/gemini_packs/ohajiki-yurai/)） | ナレーション待ち |
+| fukuwarai-yurai | お正月の「福笑い（ふくわらい）」って、どうして目隠しして遊ぶの？（笑う門には福来る！笑顔で幸せを呼ぶ遊び）（[遊び・生活・台本パック](ideas/gemini_packs/fukuwarai-yurai/)） | ナレーション待ち |
+| karuta-yurai | 日本の伝統遊び「かるた」って、実はポルトガル語からきたってホント？（カードを意味するポルトガル語「カルタ」の由来）（[遊び・生活・台本パック](ideas/gemini_packs/karuta-yurai/)） | 下書き中（2026-12-05 AG-Gemini） |
+| sensu-uchiwa-yurai | たためる「扇子（せんす）」って、じつは日本生まれの大発明なの？（平安時代の木簡から生まれた折りたたみ扇子と団扇）（[遊び・生活・台本パック](ideas/gemini_packs/sensu-uchiwa-yurai/)） | 下書き中（2026-12-05 AG-Gemini） |
+| tansu-yurai | お洋服をしまう「たんす（箪笥）」って、昔は竹でできたカゴだったの？（竹かんむりの漢字と江戸の引き出し家具の誕生）（[遊び・生活・台本パック](ideas/gemini_packs/tansu-yurai/)） | 下書き中（2026-12-05 AG-Gemini） |
+| zabuton-yurai | 和室の「座布団（ざぶとん）」って、いつから日本にあるの？（「座る＋布団」の由来と昔は畳の上に直接座っていた歴史）（[遊び・生活・台本パック](ideas/gemini_packs/zabuton-yurai/)） | 下書き中（2026-12-05 AG-Gemini） |
 | kaban-yurai | まいにち持つ「かばん（鞄）」って、どうして「かばん」っていうの？（オランダ語カバスや中国の夾板など語源の諸説）（[遊び・生活・台本パック](ideas/gemini_packs/kaban-yurai/)） | 候補 |
 | hasami-yurai | チョキチョキ切る「はさみ」って、どうして「はさむ」って言うの？（2枚の刃で紙を挟んで切るしくみと和ばさみ）（[遊び・生活・台本パック](ideas/gemini_packs/hasami-yurai/)） | 候補 |
 | haruichiban-yurai | 春の風「春一番（はるいちばん）」って、1年で一番強い風なの？（冬の終わりに初めて吹く暖かい南風と漁師の言葉）（[季節・自然・台本パック](ideas/gemini_packs/haruichiban-yurai/)） | 候補 |
