@@ -1,3 +1,3 @@
-# kakushinhan ナレーションの耳レビュー
+# kakushinhan ナレーションの耳レビュー（AI Studio の画面、台本を見せずに書き起こしてから照合）
 
-未レビュー（RuntimeError）。
+25行のうち、問題 0行。 OK
