@@ -143,7 +143,7 @@
 | karinto-yurai | カリッと甘い「かりんとう」って、どうして「かりん」なの？（音や木の色にまつわる諸説と黒砂糖のおやつ）（[食べ物・台本パック](ideas/gemini_packs/karinto-yurai/)） | 完成 |
 | donburi-yurai | ごはんがもりもり「どんぶり」って、どうして「どんぶり」っていうの？（江戸の丼鉢と漢字「丼」のひみつ）（[食べ物・台本パック](ideas/gemini_packs/donburi-yurai/)） | 仕上げ待ち |
 | e-ni-kaita-mochi | 「絵に描いた餅」って、どうしておなかがいっぱいにならないの？（計画だけでなく実行する大切さ）（[ことわざ・台本パック](ideas/gemini_packs/e-ni-kaita-mochi/)） | 完成 |
-| ato-no-matsuri | 「あとの祭り」って、お祭りが終わったあとに何かあるの？（タイミングを逃して間に合わないたとえ）（[ことわざ・台本パック](ideas/gemini_packs/ato-no-matsuri/)） | 仕上げ待ち |
+| ato-no-matsuri | 「あとの祭り」って、お祭りが終わったあとに何かあるの？（タイミングを逃して間に合わないたとえ）（[ことわざ・台本パック](ideas/gemini_packs/ato-no-matsuri/)） | 完成 |
 | uma-no-mimi-ni-nenbutsu | 「馬の耳に念仏」って、どうしてウマに聞かせてもダメなの？（聞く気がない相手に話しても届かないたとえ）（[ことわざ・台本パック](ideas/gemini_packs/uma-no-mimi-ni-nenbutsu/)） | 仕上げ待ち |
 | ryoyaku-wa-kuchi-ni-nigashi | 「良薬は口に苦し」って、どうして苦いお薬のほうが効くの？（ためになる注意は耳が痛いけれど大切）（[ことわざ・台本パック](ideas/gemini_packs/ryoyaku-wa-kuchi-ni-nigashi/)） | 完成 |
 | shippai-wa-seikou-no-moto | 「失敗は成功のもと」って、どうして失敗するといいことがあるの？（失敗から学んで次に活かすしくみ）（[ことわざ・台本パック](ideas/gemini_packs/shippai-wa-seikou-no-moto/)） | 完成 |
