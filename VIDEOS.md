@@ -204,14 +204,14 @@
 | me-wa-kuchi-hodo-ni | 「目は口ほどに物を言う」って、しゃべらなくても気持ちは伝わるの？（目の表情が言葉と同じくらい気持ちを伝えるたとえ）（[ことわざ・台本パック](ideas/gemini_packs/me-wa-kuchi-hodo-ni/)） | ナレーション待ち |
 | torihada-ga-tatsu | 寒いと出る「鳥肌（とりはだ）」って、どうして鳥の名前なの？（毛を立てて体を守る反応と鳥の皮膚に似た見た目）（[体の言葉・台本パック](ideas/gemini_packs/torihada-ga-tatsu/)） | ナレーション待ち |
 | atama-ga-sagaru | 「頭が下がる」って、ねむくてカクンと下を向くことじゃないの？（心から尊敬してペコリとおじぎしたくなる気持ち）（[体の言葉・台本パック](ideas/gemini_packs/atama-ga-sagaru/)） | ナレーション待ち |
-| mimi-ga-itai | 「耳が痛い」って、本当に耳がズキズキ痛くなること？（自分の弱点をズバリ言われてギクッとする気持ち）（[体の言葉・台本パック](ideas/gemini_packs/mimi-ga-itai/)） | 下書き中（2026-12-05 AG-Gemini） |
-| me-ni-iretemo-itakunai | 「目に入れても痛くない」って、本当に目に入れるの！？（それくらい大切でかわいくてたまらない深い愛情のたとえ）（[体の言葉・台本パック](ideas/gemini_packs/me-ni-iretemo-itakunai/)） | 下書き中（2026-12-05 AG-Gemini） |
-| hana-ga-takai | 「鼻が高い」って、ほめられると本当に鼻がのびるの？（誇らしくてうれしい気持ちのたとえと天狗の豆知識）（[体の言葉・台本パック](ideas/gemini_packs/hana-ga-takai/)） | 下書き中（2026-12-05 AG-Gemini） |
-| koshi-ga-nukeru | 「腰が抜ける」って、びっくりすると本当に腰がとれちゃうの？（驚きすぎて足に力が入らなくなるたとえ）（[体の言葉・台本パック](ideas/gemini_packs/koshi-ga-nukeru/)） | 下書き中（2026-12-05 AG-Gemini） |
-| kata-wo-motsu | 「肩を持つ」って、だれかの肩に手を置くことじゃないの？（どちらかの味方になって応援・助けることのたとえ）（[体の言葉・台本パック](ideas/gemini_packs/kata-wo-motsu/)） | 候補 |
-| te-ga-hanasenai | 「今、手が離せないの！」って、手がくっついちゃったの？（作業の途中で今すぐやめられない忙しい状態）（[体の言葉・台本パック](ideas/gemini_packs/te-ga-hanasenai/)） | 候補 |
-| kimo-wo-tsubusu | 「肝（きも）をつぶす」って、からだのどこがつぶれちゃうの？（心が宿ると考えられた肝が縮むほど驚くたとえ）（[体の言葉・台本パック](ideas/gemini_packs/kimo-wo-tsubusu/)） | 候補 |
-| hiza-wo-utsu | 「膝（ひざ）を打つ」って、転んで膝をぶつけることじゃないの？（なるほど！とひらめいて思わずポンと膝をたたくしぐさ）（[体の言葉・台本パック](ideas/gemini_packs/hiza-wo-utsu/)） | 候補 |
+| mimi-ga-itai | 「耳が痛い」って、本当に耳がズキズキ痛くなること？（自分の弱点をズバリ言われてギクッとする気持ち）（[体の言葉・台本パック](ideas/gemini_packs/mimi-ga-itai/)） | ナレーション待ち |
+| me-ni-iretemo-itakunai | 「目に入れても痛くない」って、本当に目に入れるの！？（それくらい大切でかわいくてたまらない深い愛情のたとえ）（[体の言葉・台本パック](ideas/gemini_packs/me-ni-iretemo-itakunai/)） | ナレーション待ち |
+| hana-ga-takai | 「鼻が高い」って、ほめられると本当に鼻がのびるの？（誇らしくてうれしい気持ちのたとえと天狗の豆知識）（[体の言葉・台本パック](ideas/gemini_packs/hana-ga-takai/)） | ナレーション待ち |
+| koshi-ga-nukeru | 「腰が抜ける」って、びっくりすると本当に腰がとれちゃうの？（驚きすぎて足に力が入らなくなるたとえ）（[体の言葉・台本パック](ideas/gemini_packs/koshi-ga-nukeru/)） | ナレーション待ち |
+| kata-wo-motsu | 「肩を持つ」って、だれかの肩に手を置くことじゃないの？（どちらかの味方になって応援・助けることのたとえ）（[体の言葉・台本パック](ideas/gemini_packs/kata-wo-motsu/)） | 下書き中（2026-12-05 AG-Gemini） |
+| te-ga-hanasenai | 「今、手が離せないの！」って、手がくっついちゃったの？（作業の途中で今すぐやめられない忙しい状態）（[体の言葉・台本パック](ideas/gemini_packs/te-ga-hanasenai/)） | 下書き中（2026-12-05 AG-Gemini） |
+| kimo-wo-tsubusu | 「肝（きも）をつぶす」って、からだのどこがつぶれちゃうの？（心が宿ると考えられた肝が縮むほど驚くたとえ）（[体の言葉・台本パック](ideas/gemini_packs/kimo-wo-tsubusu/)） | 下書き中（2026-12-05 AG-Gemini） |
+| hiza-wo-utsu | 「膝（ひざ）を打つ」って、転んで膝をぶつけることじゃないの？（なるほど！とひらめいて思わずポンと膝をたたくしぐさ）（[体の言葉・台本パック](ideas/gemini_packs/hiza-wo-utsu/)） | 下書き中（2026-12-05 AG-Gemini） |
 | ayatori-yurai | ひも1本の遊び「あやとり（綾取り）」の「あや」ってなに？（織物の模様「綾」をつくる昔の遊びの由来）（[遊び・生活・台本パック](ideas/gemini_packs/ayatori-yurai/)） | 候補 |
 | menko-yurai | バシッとひっくり返す「めんこ」って、昔は紙じゃなかったの？（粘土のお面「面型」から紙のカードへ進化した歴史）（[遊び・生活・台本パック](ideas/gemini_packs/menko-yurai/)） | 候補 |
 | ohajiki-yurai | キラキラの「おはじき」って、昔はガラスじゃなかったってホント？（指ではじく名前と貝殻・小石からガラスへ）（[遊び・生活・台本パック](ideas/gemini_packs/ohajiki-yurai/)） | 候補 |
