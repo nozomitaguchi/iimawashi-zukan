@@ -228,7 +228,7 @@
 | shimobashira-yurai | 冬の朝にサクサク踏める「霜柱（しもばしら）」って、どうやって土から生えるの？（土の中の水が吸い上がって凍る科学）（[季節・自然・台本パック](ideas/gemini_packs/shimobashira-yurai/)） | ナレーション待ち |
 | amagaeru-yurai | みどり色の「アマガエル」って、どうして「雨」のカエルなの？（雨の前の湿気を感じてゲコゲコ鳴く天気予報士）（[季節・生き物・台本パック](ideas/gemini_packs/amagaeru-yurai/)） | ナレーション待ち |
 | tentoumushi-yurai | 赤くてかわいい「てんとうむし（天道虫）」って、どうしてお日さまの名前なの？（枝のてっぺんから太陽へ向かって飛ぶ習性）（[季節・生き物・台本パック](ideas/gemini_packs/tentoumushi-yurai/)） | ナレーション待ち |
-| kamakiri-yurai | かっこいい昆虫「カマキリ」って、どうして「カマ」で「キリ」なの？（草を刈るカマのような前足と獲物を捕るワザ）（[季節・生き物・台本パック](ideas/gemini_packs/kamakiri-yurai/)） | 下書き中（2026-12-06 AG-Gemini） |
-| hotaru-yurai | 夜に光る「ほたる（蛍）」って、どうして「ほ・たる」っていうの？（おしりから「火を垂らす」美しい由来と冷たい光）（[季節・生き物・台本パック](ideas/gemini_packs/hotaru-yurai/)） | 下書き中（2026-12-06 AG-Gemini） |
-| ohigan-yurai | 「暑さ寒さも彼岸（ひがん）まで」って、お彼岸ってどんな日なの？（昼と夜がほぼ同じ長さになる春分・秋分の季節の節目）（[季節・文化・台本パック](ideas/gemini_packs/ohigan-yurai/)） | 下書き中（2026-12-06 AG-Gemini） |
-| gokigenyou-yurai | すてきなあいさつ「ごきげんよう」って、朝も夜もいつでも使えるの？（「元気でよい気分でいてね」の万能あいさつ）（[あいさつ・文化・台本パック](ideas/gemini_packs/gokigenyou-yurai/)） | 下書き中（2026-12-06 AG-Gemini） |
+| kamakiri-yurai | かっこいい昆虫「カマキリ」って、どうして「カマ」で「キリ」なの？（草を刈るカマのような前足と獲物を捕るワザ）（[季節・生き物・台本パック](ideas/gemini_packs/kamakiri-yurai/)） | ナレーション待ち |
+| hotaru-yurai | 夜に光る「ほたる（蛍）」って、どうして「ほ・たる」っていうの？（おしりから「火を垂らす」美しい由来と冷たい光）（[季節・生き物・台本パック](ideas/gemini_packs/hotaru-yurai/)） | ナレーション待ち |
+| ohigan-yurai | 「暑さ寒さも彼岸（ひがん）まで」って、お彼岸ってどんな日なの？（昼と夜がほぼ同じ長さになる春分・秋分の季節の節目）（[季節・文化・台本パック](ideas/gemini_packs/ohigan-yurai/)） | ナレーション待ち |
+| gokigenyou-yurai | すてきなあいさつ「ごきげんよう」って、朝も夜もいつでも使えるの？（「元気でよい気分でいてね」の万能あいさつ）（[あいさつ・文化・台本パック](ideas/gemini_packs/gokigenyou-yurai/)） | ナレーション待ち |
