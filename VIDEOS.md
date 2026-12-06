@@ -180,14 +180,14 @@
 | tsumujikaze-yurai | くるくる回る「つむじかぜ」って、頭のつむじと関係あるの？（渦を巻く形が頭のつむじに似ている由来）（[季節・自然・台本パック](ideas/gemini_packs/tsumujikaze-yurai/)） | ナレーション待ち |
 | shichigosan-yurai | 「七五三（しちごさん）」って、どうして3歳・5歳・7歳でお祝いするの？（成長の節目と千歳飴の長い願い）（[季節・文化・台本パック](ideas/gemini_packs/shichigosan-yurai/)） | ナレーション待ち |
 | omikuji-yurai | 神社の「おみくじ」って、どうして「みくじ」っていうの？（神さまのアドバイスを引く「御神籤」のひみつ）（[季節・文化・台本パック](ideas/gemini_packs/omikuji-yurai/)） | ナレーション待ち |
-| kanpai-yurai | お祝いの「かんぱい（乾杯）」って、どうして「乾く」って書くの？（さかずきを全部飲み干すほどの祝福の気持ち）（[あいさつ・文化・台本パック](ideas/gemini_packs/kanpai-yurai/)） | 下書き中（2026-12-05 AG-Gemini） |
-| yoroshiku-yurai | あいさつの「よろしくおねがいします」って、もともとどういう意味？（「よろしい」から生まれた相手を思いやる万能あいさつ）（[あいさつ・文化・台本パック](ideas/gemini_packs/yoroshiku-yurai/)） | 下書き中（2026-12-05 AG-Gemini） |
-| senbei-yurai | パリパリの「おせんべい」って、どうして「煎餅」って書くの？（油で炒った中国の餅から日本のお米おやつへ）（[食べ物・台本パック](ideas/gemini_packs/senbei-yurai/)） | 下書き中（2026-12-05 AG-Gemini） |
-| daifuku-yurai | あまい「大福（だいふく）」って、もともとは「大腹（だいふく）」だったの？（おなかがいっぱいになる大腹餅の由来）（[食べ物・台本パック](ideas/gemini_packs/daifuku-yurai/)） | 下書き中（2026-12-05 AG-Gemini） |
-| yokan-yurai | あまい「ようかん（羊羹）」に、どうして「ヒツジ」の漢字がつくの？（中国の羊スープから精進料理の小豆菓子へ）（[食べ物・台本パック](ideas/gemini_packs/yokan-yurai/)） | 候補 |
-| monaka-yurai | サクサクの和菓子「もなか（最中）」って、どうして「さいちゅう」と同じ漢字なの？（まんまる十五夜の月「最中の月」の由来）（[食べ物・台本パック](ideas/gemini_packs/monaka-yurai/)） | 候補 |
-| kakigori-yurai | 夏の「かき氷」って、1000年前の平安時代にもあったってホント？（清少納言も食べた「削り氷」の歴史）（[食べ物・台本パック](ideas/gemini_packs/kakigori-yurai/)） | 候補 |
-| umeboshi-yurai | 「梅干し」を見ると、どうして食べる前からよだれが出るの？（酸っぱさの記憶と昔の保存食の知恵）（[食べ物・台本パック](ideas/gemini_packs/umeboshi-yurai/)） | 候補 |
+| kanpai-yurai | お祝いの「かんぱい（乾杯）」って、どうして「乾く」って書くの？（さかずきを全部飲み干すほどの祝福の気持ち）（[あいさつ・文化・台本パック](ideas/gemini_packs/kanpai-yurai/)） | ナレーション待ち |
+| yoroshiku-yurai | あいさつの「よろしくおねがいします」って、もともとどういう意味？（「よろしい」から生まれた相手を思いやる万能あいさつ）（[あいさつ・文化・台本パック](ideas/gemini_packs/yoroshiku-yurai/)） | ナレーション待ち |
+| senbei-yurai | パリパリの「おせんべい」って、どうして「煎餅」って書くの？（油で炒った中国の餅から日本のお米おやつへ）（[食べ物・台本パック](ideas/gemini_packs/senbei-yurai/)） | ナレーション待ち |
+| daifuku-yurai | あまい「大福（だいふく）」って、もともとは「大腹（だいふく）」だったの？（おなかがいっぱいになる大腹餅の由来）（[食べ物・台本パック](ideas/gemini_packs/daifuku-yurai/)） | ナレーション待ち |
+| yokan-yurai | あまい「ようかん（羊羹）」に、どうして「ヒツジ」の漢字がつくの？（中国の羊スープから精進料理の小豆菓子へ）（[食べ物・台本パック](ideas/gemini_packs/yokan-yurai/)） | 下書き中（2026-12-05 AG-Gemini） |
+| monaka-yurai | サクサクの和菓子「もなか（最中）」って、どうして「さいちゅう」と同じ漢字なの？（まんまる十五夜の月「最中の月」の由来）（[食べ物・台本パック](ideas/gemini_packs/monaka-yurai/)） | 下書き中（2026-12-05 AG-Gemini） |
+| kakigori-yurai | 夏の「かき氷」って、1000年前の平安時代にもあったってホント？（清少納言も食べた「削り氷」の歴史）（[食べ物・台本パック](ideas/gemini_packs/kakigori-yurai/)） | 下書き中（2026-12-05 AG-Gemini） |
+| umeboshi-yurai | 「梅干し」を見ると、どうして食べる前からよだれが出るの？（酸っぱさの記憶と昔の保存食の知恵）（[食べ物・台本パック](ideas/gemini_packs/umeboshi-yurai/)） | 下書き中（2026-12-05 AG-Gemini） |
 | natto-yurai | ネバネバの「納豆（なっとう）」って、どうして「納める豆」って書くの？（お寺の台所「納所」の豆が由来）（[食べ物・台本パック](ideas/gemini_packs/natto-yurai/)） | 候補 |
 | soba-udon-yurai | つるつる「うどん」と「そば」って、どうしてそんな名前なの？（角のあるそばの実と「うんとん」の由来）（[食べ物・台本パック](ideas/gemini_packs/soba-udon-yurai/)） | 候補 |
 | miso-yurai | 毎日の「おみそ（味噌）」って、どうして「まだの味」って書くの？（発酵途中の「未醤」が変化した由来）（[食べ物・台本パック](ideas/gemini_packs/miso-yurai/)） | 候補 |
