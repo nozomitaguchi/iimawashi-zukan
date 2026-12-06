@@ -19,9 +19,10 @@ def dur(f, text=''):
 
 
 def wrap(s, n=27):
+    s = s.strip()
     if len(s) <= n:
         return s
-    cs = [i + 1 for i, ch in enumerate(s) if ch in '、！ '] + [i for i, ch in enumerate(s) if ch == '「' and i > 4]
+    cs = [i + 1 for i, ch in enumerate(s) if ch in '、！ ' and (i + 1 >= len(s) or s[i + 1] != '」')] + [i for i, ch in enumerate(s) if ch == '「' and i > 4] + [i + 1 for i, ch in enumerate(s) if ch == '」' and i + 1 < len(s)]
     if not cs:
         return s
     i = min(cs, key=lambda k: (max(k, len(s) - k) > n, abs(k - len(s) / 2)))
