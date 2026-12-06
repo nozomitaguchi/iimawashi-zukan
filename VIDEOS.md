@@ -154,8 +154,8 @@
 | hyakubun-wa-ikken-ni-shikazu | 「百聞は一見に如かず」って、100回聞くより1回見るほうがすごい？（自分の目で確かめる大切さ）（[ことわざ・台本パック](ideas/gemini_packs/hyakubun-wa-ikken-ni-shikazu/)） | 仕上げ待ち |
 | kubi-wo-nagaku-suru | 「首を長くして待つ」って、ほんとうに首がのびるの？（楽しみで背伸びして遠くを見る姿と鶴首の豆知識）（[体の言葉・台本パック](ideas/gemini_packs/kubi-wo-nagaku-suru/)） | 仕上げ待ち |
 | hoppeta-ga-ochiru | 「ほっぺたが落ちる」って、おいしいと本当に落ちちゃうの？（ほっぺがとろけるほど美味しい表現）（[体の言葉・台本パック](ideas/gemini_packs/hoppeta-ga-ochiru/)） | 仕上げ待ち |
-| nodo-kara-te-ga-deru | 「のどから手が出る」って、どうしてのどから手が出てくるの？（ほしくてたまらない強い気持ちのたとえ）（[体の言葉・台本パック](ideas/gemini_packs/nodo-kara-te-ga-deru/)） | ナレーション中（2026-12-06 11:19） |
-| me-ga-mawaru | 「目が回る」って、いそがしいと本当に目がぐるぐるするの？（めまいのように大忙しな様子のたとえ）（[体の言葉・台本パック](ideas/gemini_packs/me-ga-mawaru/)） | ナレーション中（2026-12-06 11:19） |
+| nodo-kara-te-ga-deru | 「のどから手が出る」って、どうしてのどから手が出てくるの？（ほしくてたまらない強い気持ちのたとえ）（[体の言葉・台本パック](ideas/gemini_packs/nodo-kara-te-ga-deru/)） | 仕上げ待ち |
+| me-ga-mawaru | 「目が回る」って、いそがしいと本当に目がぐるぐるするの？（めまいのように大忙しな様子のたとえ）（[体の言葉・台本パック](ideas/gemini_packs/me-ga-mawaru/)） | 仕上げ待ち |
 | mune-ga-ippai | 「胸がいっぱい」って、おなかがいっぱいとどう違うの？（うれしさや感動で心があふれる気持ち）（[体の言葉・台本パック](ideas/gemini_packs/mune-ga-ippai/)） | ナレーション待ち |
 | kata-no-ni-ga-oriru | 「肩の荷が下りる」って、どんな荷物を下ろすことなの？（大きな役目や心配が終わってホッとする気持ち）（[体の言葉・台本パック](ideas/gemini_packs/kata-no-ni-ga-oriru/)） | ナレーション待ち |
 | ashi-wo-hipparu | 「足を引っ張る」って、ほんとうに足をぐいっと引っ張るの？（がんばる人の邪魔をしてしまうたとえ）（[体の言葉・台本パック](ideas/gemini_packs/ashi-wo-hipparu/)） | ナレーション待ち |
