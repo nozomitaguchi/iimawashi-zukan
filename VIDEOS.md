@@ -208,14 +208,14 @@
 | me-ni-iretemo-itakunai | 「目に入れても痛くない」って、本当に目に入れるの！？（それくらい大切でかわいくてたまらない深い愛情のたとえ）（[体の言葉・台本パック](ideas/gemini_packs/me-ni-iretemo-itakunai/)） | ナレーション待ち |
 | hana-ga-takai | 「鼻が高い」って、ほめられると本当に鼻がのびるの？（誇らしくてうれしい気持ちのたとえと天狗の豆知識）（[体の言葉・台本パック](ideas/gemini_packs/hana-ga-takai/)） | ナレーション待ち |
 | koshi-ga-nukeru | 「腰が抜ける」って、びっくりすると本当に腰がとれちゃうの？（驚きすぎて足に力が入らなくなるたとえ）（[体の言葉・台本パック](ideas/gemini_packs/koshi-ga-nukeru/)） | ナレーション待ち |
-| kata-wo-motsu | 「肩を持つ」って、だれかの肩に手を置くことじゃないの？（どちらかの味方になって応援・助けることのたとえ）（[体の言葉・台本パック](ideas/gemini_packs/kata-wo-motsu/)） | 下書き中（2026-12-05 AG-Gemini） |
-| te-ga-hanasenai | 「今、手が離せないの！」って、手がくっついちゃったの？（作業の途中で今すぐやめられない忙しい状態）（[体の言葉・台本パック](ideas/gemini_packs/te-ga-hanasenai/)） | 下書き中（2026-12-05 AG-Gemini） |
-| kimo-wo-tsubusu | 「肝（きも）をつぶす」って、からだのどこがつぶれちゃうの？（心が宿ると考えられた肝が縮むほど驚くたとえ）（[体の言葉・台本パック](ideas/gemini_packs/kimo-wo-tsubusu/)） | 下書き中（2026-12-05 AG-Gemini） |
-| hiza-wo-utsu | 「膝（ひざ）を打つ」って、転んで膝をぶつけることじゃないの？（なるほど！とひらめいて思わずポンと膝をたたくしぐさ）（[体の言葉・台本パック](ideas/gemini_packs/hiza-wo-utsu/)） | 下書き中（2026-12-05 AG-Gemini） |
-| ayatori-yurai | ひも1本の遊び「あやとり（綾取り）」の「あや」ってなに？（織物の模様「綾」をつくる昔の遊びの由来）（[遊び・生活・台本パック](ideas/gemini_packs/ayatori-yurai/)） | 候補 |
-| menko-yurai | バシッとひっくり返す「めんこ」って、昔は紙じゃなかったの？（粘土のお面「面型」から紙のカードへ進化した歴史）（[遊び・生活・台本パック](ideas/gemini_packs/menko-yurai/)） | 候補 |
-| ohajiki-yurai | キラキラの「おはじき」って、昔はガラスじゃなかったってホント？（指ではじく名前と貝殻・小石からガラスへ）（[遊び・生活・台本パック](ideas/gemini_packs/ohajiki-yurai/)） | 候補 |
-| fukuwarai-yurai | お正月の「福笑い（ふくわらい）」って、どうして目隠しして遊ぶの？（笑う門には福来る！笑顔で幸せを呼ぶ遊び）（[遊び・生活・台本パック](ideas/gemini_packs/fukuwarai-yurai/)） | 候補 |
+| kata-wo-motsu | 「肩を持つ」って、だれかの肩に手を置くことじゃないの？（どちらかの味方になって応援・助けることのたとえ）（[体の言葉・台本パック](ideas/gemini_packs/kata-wo-motsu/)） | ナレーション待ち |
+| te-ga-hanasenai | 「今、手が離せないの！」って、手がくっついちゃったの？（作業の途中で今すぐやめられない忙しい状態）（[体の言葉・台本パック](ideas/gemini_packs/te-ga-hanasenai/)） | ナレーション待ち |
+| kimo-wo-tsubusu | 「肝（きも）をつぶす」って、からだのどこがつぶれちゃうの？（心が宿ると考えられた肝が縮むほど驚くたとえ）（[体の言葉・台本パック](ideas/gemini_packs/kimo-wo-tsubusu/)） | ナレーション待ち |
+| hiza-wo-utsu | 「膝（ひざ）を打つ」って、転んで膝をぶつけることじゃないの？（なるほど！とひらめいて思わずポンと膝をたたくしぐさ）（[体の言葉・台本パック](ideas/gemini_packs/hiza-wo-utsu/)） | ナレーション待ち |
+| ayatori-yurai | ひも1本の遊び「あやとり（綾取り）」の「あや」ってなに？（織物の模様「綾」をつくる昔の遊びの由来）（[遊び・生活・台本パック](ideas/gemini_packs/ayatori-yurai/)） | 下書き中（2026-12-05 AG-Gemini） |
+| menko-yurai | バシッとひっくり返す「めんこ」って、昔は紙じゃなかったの？（粘土のお面「面型」から紙のカードへ進化した歴史）（[遊び・生活・台本パック](ideas/gemini_packs/menko-yurai/)） | 下書き中（2026-12-05 AG-Gemini） |
+| ohajiki-yurai | キラキラの「おはじき」って、昔はガラスじゃなかったってホント？（指ではじく名前と貝殻・小石からガラスへ）（[遊び・生活・台本パック](ideas/gemini_packs/ohajiki-yurai/)） | 下書き中（2026-12-05 AG-Gemini） |
+| fukuwarai-yurai | お正月の「福笑い（ふくわらい）」って、どうして目隠しして遊ぶの？（笑う門には福来る！笑顔で幸せを呼ぶ遊び）（[遊び・生活・台本パック](ideas/gemini_packs/fukuwarai-yurai/)） | 下書き中（2026-12-05 AG-Gemini） |
 | karuta-yurai | 日本の伝統遊び「かるた」って、実はポルトガル語からきたってホント？（カードを意味するポルトガル語「カルタ」の由来）（[遊び・生活・台本パック](ideas/gemini_packs/karuta-yurai/)） | 候補 |
 | sensu-uchiwa-yurai | たためる「扇子（せんす）」って、じつは日本生まれの大発明なの？（平安時代の木簡から生まれた折りたたみ扇子と団扇）（[遊び・生活・台本パック](ideas/gemini_packs/sensu-uchiwa-yurai/)） | 候補 |
 | tansu-yurai | お洋服をしまう「たんす（箪笥）」って、昔は竹でできたカゴだったの？（竹かんむりの漢字と江戸の引き出し家具の誕生）（[遊び・生活・台本パック](ideas/gemini_packs/tansu-yurai/)） | 候補 |
