@@ -188,14 +188,14 @@
 | monaka-yurai | サクサクの和菓子「もなか（最中）」って、どうして「さいちゅう」と同じ漢字なの？（まんまる十五夜の月「最中の月」の由来）（[食べ物・台本パック](ideas/gemini_packs/monaka-yurai/)） | ナレーション待ち |
 | kakigori-yurai | 夏の「かき氷」って、1000年前の平安時代にもあったってホント？（清少納言も食べた「削り氷」の歴史）（[食べ物・台本パック](ideas/gemini_packs/kakigori-yurai/)） | ナレーション待ち |
 | umeboshi-yurai | 「梅干し」を見ると、どうして食べる前からよだれが出るの？（酸っぱさの記憶と昔の保存食の知恵）（[食べ物・台本パック](ideas/gemini_packs/umeboshi-yurai/)） | ナレーション待ち |
-| natto-yurai | ネバネバの「納豆（なっとう）」って、どうして「納める豆」って書くの？（お寺の台所「納所」の豆が由来）（[食べ物・台本パック](ideas/gemini_packs/natto-yurai/)） | 下書き中（2026-12-05 AG-Gemini） |
-| soba-udon-yurai | つるつる「うどん」と「そば」って、どうしてそんな名前なの？（角のあるそばの実と「うんとん」の由来）（[食べ物・台本パック](ideas/gemini_packs/soba-udon-yurai/)） | 下書き中（2026-12-05 AG-Gemini） |
-| miso-yurai | 毎日の「おみそ（味噌）」って、どうして「まだの味」って書くの？（発酵途中の「未醤」が変化した由来）（[食べ物・台本パック](ideas/gemini_packs/miso-yurai/)） | 下書き中（2026-12-05 AG-Gemini） |
-| pan-yurai | 英語はブレッドなのに、どうして日本では「パン」っていうの？（ポルトガル語「パォン」が海を渡って伝わった歴史）（[食べ物・台本パック](ideas/gemini_packs/pan-yurai/)） | 下書き中（2026-12-05 AG-Gemini） |
-| ishibashi-wo-tataku | 「石橋を叩いて渡る」って、じょうぶな石の橋なのになんで叩くの？（念には念を入れて安全確認する慎重さ）（[ことわざ・台本パック](ideas/gemini_packs/ishibashi-wo-tataku/)） | 候補 |
-| uso-kara-deta-makoto | 「うそから出た実（まこと）」って、うそが本当になっちゃうこと？（冗談で言ったことがたまたま本当になるたとえ）（[ことわざ・台本パック](ideas/gemini_packs/uso-kara-deta-makoto/)） | 候補 |
-| deru-kui-wa-utareru | 「出る杭は打たれる」って、どうして飛び出していると叩かれるの？（目立つと注意されやすい＆思いやりと個性の大切さ）（[ことわざ・台本パック](ideas/gemini_packs/deru-kui-wa-utareru/)） | 候補 |
-| tade-kuu-mushi | 「蓼（たで）食う虫も好き好き」って、どんな虫と草のこと？（辛い草が好きな虫のように人の好みはみんな違う！）（[ことわざ・台本パック](ideas/gemini_packs/tade-kuu-mushi/)） | 候補 |
+| natto-yurai | ネバネバの「納豆（なっとう）」って、どうして「納める豆」って書くの？（お寺の台所「納所」の豆が由来）（[食べ物・台本パック](ideas/gemini_packs/natto-yurai/)） | ナレーション待ち |
+| soba-udon-yurai | つるつる「うどん」と「そば」って、どうしてそんな名前なの？（角のあるそばの実と「うんとん」の由来）（[食べ物・台本パック](ideas/gemini_packs/soba-udon-yurai/)） | ナレーション待ち |
+| miso-yurai | 毎日の「おみそ（味噌）」って、どうして「まだの味」って書くの？（発酵途中の「未醤」が変化した由来）（[食べ物・台本パック](ideas/gemini_packs/miso-yurai/)） | ナレーション待ち |
+| pan-yurai | 英語はブレッドなのに、どうして日本では「パン」っていうの？（ポルトガル語「パォン」が海を渡って伝わった歴史）（[食べ物・台本パック](ideas/gemini_packs/pan-yurai/)） | ナレーション待ち |
+| ishibashi-wo-tataku | 「石橋を叩いて渡る」って、じょうぶな石の橋なのになんで叩くの？（念には念を入れて安全確認する慎重さ）（[ことわざ・台本パック](ideas/gemini_packs/ishibashi-wo-tataku/)） | 下書き中（2026-12-05 AG-Gemini） |
+| uso-kara-deta-makoto | 「うそから出た実（まこと）」って、うそが本当になっちゃうこと？（冗談で言ったことがたまたま本当になるたとえ）（[ことわざ・台本パック](ideas/gemini_packs/uso-kara-deta-makoto/)） | 下書き中（2026-12-05 AG-Gemini） |
+| deru-kui-wa-utareru | 「出る杭は打たれる」って、どうして飛び出していると叩かれるの？（目立つと注意されやすい＆思いやりと個性の大切さ）（[ことわざ・台本パック](ideas/gemini_packs/deru-kui-wa-utareru/)） | 下書き中（2026-12-05 AG-Gemini） |
+| tade-kuu-mushi | 「蓼（たで）食う虫も好き好き」って、どんな虫と草のこと？（辛い草が好きな虫のように人の好みはみんな違う！）（[ことわざ・台本パック](ideas/gemini_packs/tade-kuu-mushi/)） | 下書き中（2026-12-05 AG-Gemini） |
 | oni-ni-kanabou | 「鬼に金棒」って、もともと強い鬼がもっと強くなっちゃうこと？（強いものにさらに強い武器が加わるたとえ）（[ことわざ・台本パック](ideas/gemini_packs/oni-ni-kanabou/)） | 候補 |
 | naki-tsura-ni-hachi | 「泣きっ面に蜂」って、泣いているところにハチが来ちゃうこと？（困ったことが続けて起きてしまうたとえ）（[ことわざ・台本パック](ideas/gemini_packs/naki-tsura-ni-hachi/)） | 候補 |
 | koubou-mo-fude-no-ayamari | 「弘法も筆の誤り」って、字の名人でも書き間違えるの？（どんな名人でも失敗することがあるという安心のことわざ）（[ことわざ・台本パック](ideas/gemini_packs/koubou-mo-fude-no-ayamari/)） | 候補 |
