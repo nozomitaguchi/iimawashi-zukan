@@ -159,7 +159,7 @@
 | mune-ga-ippai | 「胸がいっぱい」って、おなかがいっぱいとどう違うの？（うれしさや感動で心があふれる気持ち）（[体の言葉・台本パック](ideas/gemini_packs/mune-ga-ippai/)） | 完成 |
 | kata-no-ni-ga-oriru | 「肩の荷が下りる」って、どんな荷物を下ろすことなの？（大きな役目や心配が終わってホッとする気持ち）（[体の言葉・台本パック](ideas/gemini_packs/kata-no-ni-ga-oriru/)） | 完成 |
 | ashi-wo-hipparu | 「足を引っ張る」って、ほんとうに足をぐいっと引っ張るの？（がんばる人の邪魔をしてしまうたとえ）（[体の言葉・台本パック](ideas/gemini_packs/ashi-wo-hipparu/)） | 仕上げ待ち |
-| te-wo-kashite | 「手を貸して！」って、ほんとうに手をはずして貸すの？（手伝って助けることを表すやさしい言葉）（[体の言葉・台本パック](ideas/gemini_packs/te-wo-kashite/)） | 仕上げ待ち |
+| te-wo-kashite | 「手を貸して！」って、ほんとうに手をはずして貸すの？（手伝って助けることを表すやさしい言葉）（[体の言葉・台本パック](ideas/gemini_packs/te-wo-kashite/)） | 完成 |
 | kao-ga-hiroi | 「顔が広い」って、ほんとうに顔が大きい人のこと？（知り合いやお友達がとても多いことのたとえ）（[体の言葉・台本パック](ideas/gemini_packs/kao-ga-hiroi/)） | ナレーション待ち |
 | kokoro-ga-hiroi | 「心が広い」って、心の中がどれくらい広い人のこと？（小さなことで怒らず優しく受け止められる人）（[体の言葉・台本パック](ideas/gemini_packs/kokoro-ga-hiroi/)） | ナレーション待ち |
 | janken-yurai | 「じゃんけん」って、どうして「グー・チョキ・パー」なの？（三すくみのルールと中国の拳・江戸の虫拳）（[遊び・生活・台本パック](ideas/gemini_packs/janken-yurai/)） | ナレーション待ち |
