@@ -192,14 +192,14 @@
 | soba-udon-yurai | つるつる「うどん」と「そば」って、どうしてそんな名前なの？（角のあるそばの実と「うんとん」の由来）（[食べ物・台本パック](ideas/gemini_packs/soba-udon-yurai/)） | ナレーション待ち |
 | miso-yurai | 毎日の「おみそ（味噌）」って、どうして「まだの味」って書くの？（発酵途中の「未醤」が変化した由来）（[食べ物・台本パック](ideas/gemini_packs/miso-yurai/)） | ナレーション待ち |
 | pan-yurai | 英語はブレッドなのに、どうして日本では「パン」っていうの？（ポルトガル語「パォン」が海を渡って伝わった歴史）（[食べ物・台本パック](ideas/gemini_packs/pan-yurai/)） | ナレーション待ち |
-| ishibashi-wo-tataku | 「石橋を叩いて渡る」って、じょうぶな石の橋なのになんで叩くの？（念には念を入れて安全確認する慎重さ）（[ことわざ・台本パック](ideas/gemini_packs/ishibashi-wo-tataku/)） | 下書き中（2026-12-05 AG-Gemini） |
-| uso-kara-deta-makoto | 「うそから出た実（まこと）」って、うそが本当になっちゃうこと？（冗談で言ったことがたまたま本当になるたとえ）（[ことわざ・台本パック](ideas/gemini_packs/uso-kara-deta-makoto/)） | 下書き中（2026-12-05 AG-Gemini） |
-| deru-kui-wa-utareru | 「出る杭は打たれる」って、どうして飛び出していると叩かれるの？（目立つと注意されやすい＆思いやりと個性の大切さ）（[ことわざ・台本パック](ideas/gemini_packs/deru-kui-wa-utareru/)） | 下書き中（2026-12-05 AG-Gemini） |
-| tade-kuu-mushi | 「蓼（たで）食う虫も好き好き」って、どんな虫と草のこと？（辛い草が好きな虫のように人の好みはみんな違う！）（[ことわざ・台本パック](ideas/gemini_packs/tade-kuu-mushi/)） | 下書き中（2026-12-05 AG-Gemini） |
-| oni-ni-kanabou | 「鬼に金棒」って、もともと強い鬼がもっと強くなっちゃうこと？（強いものにさらに強い武器が加わるたとえ）（[ことわざ・台本パック](ideas/gemini_packs/oni-ni-kanabou/)） | 候補 |
-| naki-tsura-ni-hachi | 「泣きっ面に蜂」って、泣いているところにハチが来ちゃうこと？（困ったことが続けて起きてしまうたとえ）（[ことわざ・台本パック](ideas/gemini_packs/naki-tsura-ni-hachi/)） | 候補 |
-| koubou-mo-fude-no-ayamari | 「弘法も筆の誤り」って、字の名人でも書き間違えるの？（どんな名人でも失敗することがあるという安心のことわざ）（[ことわざ・台本パック](ideas/gemini_packs/koubou-mo-fude-no-ayamari/)） | 候補 |
-| kappa-no-kawanagare | 「河童（かっぱ）の川流れ」って、泳ぎの名人なのに流されちゃうの？（得意なことでも油断すると失敗するたとえ）（[ことわざ・台本パック](ideas/gemini_packs/kappa-no-kawanagare/)） | 候補 |
+| ishibashi-wo-tataku | 「石橋を叩いて渡る」って、じょうぶな石の橋なのになんで叩くの？（念には念を入れて安全確認する慎重さ）（[ことわざ・台本パック](ideas/gemini_packs/ishibashi-wo-tataku/)） | ナレーション待ち |
+| uso-kara-deta-makoto | 「うそから出た実（まこと）」って、うそが本当になっちゃうこと？（冗談で言ったことがたまたま本当になるたとえ）（[ことわざ・台本パック](ideas/gemini_packs/uso-kara-deta-makoto/)） | ナレーション待ち |
+| deru-kui-wa-utareru | 「出る杭は打たれる」って、どうして飛び出していると叩かれるの？（目立つと注意されやすい＆思いやりと個性の大切さ）（[ことわざ・台本パック](ideas/gemini_packs/deru-kui-wa-utareru/)） | ナレーション待ち |
+| tade-kuu-mushi | 「蓼（たで）食う虫も好き好き」って、どんな虫と草のこと？（辛い草が好きな虫のように人の好みはみんな違う！）（[ことわざ・台本パック](ideas/gemini_packs/tade-kuu-mushi/)） | ナレーション待ち |
+| oni-ni-kanabou | 「鬼に金棒」って、もともと強い鬼がもっと強くなっちゃうこと？（強いものにさらに強い武器が加わるたとえ）（[ことわざ・台本パック](ideas/gemini_packs/oni-ni-kanabou/)） | 下書き中（2026-12-05 AG-Gemini） |
+| naki-tsura-ni-hachi | 「泣きっ面に蜂」って、泣いているところにハチが来ちゃうこと？（困ったことが続けて起きてしまうたとえ）（[ことわざ・台本パック](ideas/gemini_packs/naki-tsura-ni-hachi/)） | 下書き中（2026-12-05 AG-Gemini） |
+| koubou-mo-fude-no-ayamari | 「弘法も筆の誤り」って、字の名人でも書き間違えるの？（どんな名人でも失敗することがあるという安心のことわざ）（[ことわざ・台本パック](ideas/gemini_packs/koubou-mo-fude-no-ayamari/)） | 下書き中（2026-12-05 AG-Gemini） |
+| kappa-no-kawanagare | 「河童（かっぱ）の川流れ」って、泳ぎの名人なのに流されちゃうの？（得意なことでも油断すると失敗するたとえ）（[ことわざ・台本パック](ideas/gemini_packs/kappa-no-kawanagare/)） | 下書き中（2026-12-05 AG-Gemini） |
 | sumeba-miyako | 「住めば都（みやこ）」って、どんな場所でも大好きになっちゃうこと？（慣れて愛着がわくと一番心地よい場所になるたとえ）（[ことわざ・台本パック](ideas/gemini_packs/sumeba-miyako/)） | 候補 |
 | me-wa-kuchi-hodo-ni | 「目は口ほどに物を言う」って、しゃべらなくても気持ちは伝わるの？（目の表情が言葉と同じくらい気持ちを伝えるたとえ）（[ことわざ・台本パック](ideas/gemini_packs/me-wa-kuchi-hodo-ni/)） | 候補 |
 | torihada-ga-tatsu | 寒いと出る「鳥肌（とりはだ）」って、どうして鳥の名前なの？（毛を立てて体を守る反応と鳥の皮膚に似た見た目）（[体の言葉・台本パック](ideas/gemini_packs/torihada-ga-tatsu/)） | 候補 |
