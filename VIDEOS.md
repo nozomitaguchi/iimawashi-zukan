@@ -152,8 +152,8 @@
 | ken-en-no-naka | 「犬猿の仲」って、どうしてイヌとサルは仲が悪いことになったの？（ケンカばかりのたとえと桃太郎の豆知識）（[ことわざ・台本パック](ideas/gemini_packs/ken-en-no-naka/)） | 完成 |
 | toki-wa-kane-nari | 「時は金なり」って、時間がお金に変身するってこと？（戻らない時間の大切さを学ぶことわざ）（[ことわざ・台本パック](ideas/gemini_packs/toki-wa-kane-nari/)） | 仕上げ待ち |
 | hyakubun-wa-ikken-ni-shikazu | 「百聞は一見に如かず」って、100回聞くより1回見るほうがすごい？（自分の目で確かめる大切さ）（[ことわざ・台本パック](ideas/gemini_packs/hyakubun-wa-ikken-ni-shikazu/)） | 仕上げ待ち |
-| kubi-wo-nagaku-suru | 「首を長くして待つ」って、ほんとうに首がのびるの？（楽しみで背伸びして遠くを見る姿と鶴首の豆知識）（[体の言葉・台本パック](ideas/gemini_packs/kubi-wo-nagaku-suru/)） | ナレーション中（2026-12-06 11:16） |
-| hoppeta-ga-ochiru | 「ほっぺたが落ちる」って、おいしいと本当に落ちちゃうの？（ほっぺがとろけるほど美味しい表現）（[体の言葉・台本パック](ideas/gemini_packs/hoppeta-ga-ochiru/)） | ナレーション中（2026-12-06 11:16） |
+| kubi-wo-nagaku-suru | 「首を長くして待つ」って、ほんとうに首がのびるの？（楽しみで背伸びして遠くを見る姿と鶴首の豆知識）（[体の言葉・台本パック](ideas/gemini_packs/kubi-wo-nagaku-suru/)） | 仕上げ待ち |
+| hoppeta-ga-ochiru | 「ほっぺたが落ちる」って、おいしいと本当に落ちちゃうの？（ほっぺがとろけるほど美味しい表現）（[体の言葉・台本パック](ideas/gemini_packs/hoppeta-ga-ochiru/)） | 仕上げ待ち |
 | nodo-kara-te-ga-deru | 「のどから手が出る」って、どうしてのどから手が出てくるの？（ほしくてたまらない強い気持ちのたとえ）（[体の言葉・台本パック](ideas/gemini_packs/nodo-kara-te-ga-deru/)） | ナレーション待ち |
 | me-ga-mawaru | 「目が回る」って、いそがしいと本当に目がぐるぐるするの？（めまいのように大忙しな様子のたとえ）（[体の言葉・台本パック](ideas/gemini_packs/me-ga-mawaru/)） | ナレーション待ち |
 | mune-ga-ippai | 「胸がいっぱい」って、おなかがいっぱいとどう違うの？（うれしさや感動で心があふれる気持ち）（[体の言葉・台本パック](ideas/gemini_packs/mune-ga-ippai/)） | ナレーション待ち |
