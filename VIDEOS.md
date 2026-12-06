@@ -156,8 +156,8 @@
 | hoppeta-ga-ochiru | 「ほっぺたが落ちる」って、おいしいと本当に落ちちゃうの？（ほっぺがとろけるほど美味しい表現）（[体の言葉・台本パック](ideas/gemini_packs/hoppeta-ga-ochiru/)） | 完成 |
 | nodo-kara-te-ga-deru | 「のどから手が出る」って、どうしてのどから手が出てくるの？（ほしくてたまらない強い気持ちのたとえ）（[体の言葉・台本パック](ideas/gemini_packs/nodo-kara-te-ga-deru/)） | 仕上げ待ち |
 | me-ga-mawaru | 「目が回る」って、いそがしいと本当に目がぐるぐるするの？（めまいのように大忙しな様子のたとえ）（[体の言葉・台本パック](ideas/gemini_packs/me-ga-mawaru/)） | 仕上げ待ち |
-| mune-ga-ippai | 「胸がいっぱい」って、おなかがいっぱいとどう違うの？（うれしさや感動で心があふれる気持ち）（[体の言葉・台本パック](ideas/gemini_packs/mune-ga-ippai/)） | 仕上げ待ち |
-| kata-no-ni-ga-oriru | 「肩の荷が下りる」って、どんな荷物を下ろすことなの？（大きな役目や心配が終わってホッとする気持ち）（[体の言葉・台本パック](ideas/gemini_packs/kata-no-ni-ga-oriru/)） | 仕上げ待ち |
+| mune-ga-ippai | 「胸がいっぱい」って、おなかがいっぱいとどう違うの？（うれしさや感動で心があふれる気持ち）（[体の言葉・台本パック](ideas/gemini_packs/mune-ga-ippai/)） | 完成 |
+| kata-no-ni-ga-oriru | 「肩の荷が下りる」って、どんな荷物を下ろすことなの？（大きな役目や心配が終わってホッとする気持ち）（[体の言葉・台本パック](ideas/gemini_packs/kata-no-ni-ga-oriru/)） | 完成 |
 | ashi-wo-hipparu | 「足を引っ張る」って、ほんとうに足をぐいっと引っ張るの？（がんばる人の邪魔をしてしまうたとえ）（[体の言葉・台本パック](ideas/gemini_packs/ashi-wo-hipparu/)） | 仕上げ待ち |
 | te-wo-kashite | 「手を貸して！」って、ほんとうに手をはずして貸すの？（手伝って助けることを表すやさしい言葉）（[体の言葉・台本パック](ideas/gemini_packs/te-wo-kashite/)） | 仕上げ待ち |
 | kao-ga-hiroi | 「顔が広い」って、ほんとうに顔が大きい人のこと？（知り合いやお友達がとても多いことのたとえ）（[体の言葉・台本パック](ideas/gemini_packs/kao-ga-hiroi/)） | ナレーション待ち |
