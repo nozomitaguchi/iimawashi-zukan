@@ -77,12 +77,12 @@
 | komorebi-yurai | 「こもれび（木漏れ日）」って、外国語にない日本語だけの言葉なの？（葉っぱのすき間と光の粒図解） | ナレーション待ち |
 | ohashi-yurai | どうしてごはんの「はし」と川の「はし」はおなじ音なの？（端と端をつなぐ道具のひみつ図解） | 完成 |
 | furoshiki-yurai | 「ふろしき（風呂敷）」って、どうして「おふろ」の「しきもの」なの？（江戸のおふろ屋で服を包んだ知恵図解） | 完成 |
-| irasshaimase-yurai | おみせの「いらっしゃいませ」って、もともとはどんな言葉？（「入る・居る」が丁寧なあいさつに変身する図解） | 仕上げ待ち |
+| irasshaimase-yurai | おみせの「いらっしゃいませ」って、もともとはどんな言葉？（「入る・居る」が丁寧なあいさつに変身する図解） | ナレーション待ち |
 | sannin-yoreba | 「三人寄れば文殊の知恵」の「もんじゅ」って、だれのこと？（3人のアイデアが合体してひらめく図解） | ナレーション待ち |
 | osechi-no-yurai | お正月の「おせち」って、どうして重箱（じゅうばこ）に入れるの？（季節の節句「御節供」と福を重ねる図解） | ナレーション待ち |
 | kaze-wo-hiku | 「かぜをひく」って、どうして「ひく（引く）」っていうの？（昔の「風邪」の考え方とからだを守るひみつ図解） | ナレーション待ち |
 | teruteru-bozu | 「てるてるぼうず」って、どうして晴れをねがうお人形なの？（江戸から続くお天気ねがいのひみつ図解） | 完成 |
-| oyasuminasai-yurai | 「おやすみなさい」って、もともとどんなあいさつだったの？（「休む」＋丁寧な「お〜なさい」と夜のおやすみ図解） | 仕上げ待ち |
+| oyasuminasai-yurai | 「おやすみなさい」って、もともとどんなあいさつだったの？（「休む」＋丁寧な「お〜なさい」と夜のおやすみ図解） | ナレーション待ち |
 | randoseru-yurai | 「ランドセル」って、じつはオランダ語からきたの？（背負うカバン「ランセル」が日本の小学生の相棒になる歴史図解） | 仕上げ待ち |
 | nihon-kazoekata | どうして「1ぴき・1とう・1わ・1ほん」って数え方がいっぱいあるの？（形や大きさでわける日本語の数え方マップ図解） | 完成 |
 | senri-no-michi | 「千里の道も一歩から」って、千里はどれくらい遠いの？（約4000kmの長い道もはじめの1歩から始まる地図図解） | 完成 |
@@ -136,12 +136,12 @@
 | tana-kara-botamochi | 「棚からぼたもち」って、どうして棚の上から落ちてくるの？（思いがけないラッキーと牡丹・萩の豆知識）（[ことわざ・食べ物・台本パック](ideas/gemini_packs/tana-kara-botamochi/)） | 完成 |
 | konpeito-yurai | キラキラの「こんぺいとう」って、どうしてトゲトゲで不思議な名前なの？（ポルトガル語コンフェイトの由来）（[食べ物・台本パック](ideas/gemini_packs/konpeito-yurai/)） | 完成 |
 | ramune-yurai | 夏の「ラムネ」って、どうしてビー玉が入ってるの？（英語レモネードの由来と炭酸ガスの栓）（[食べ物・台本パック](ideas/gemini_packs/ramune-yurai/)） | ナレーション待ち |
-| okonomiyaki-yurai | 「お好み焼き」って、どうして「おこのみ」っていうの？（好きな具を選べる楽しさと名前の由来）（[食べ物・台本パック](ideas/gemini_packs/okonomiyaki-yurai/)） | 仕上げ待ち |
+| okonomiyaki-yurai | 「お好み焼き」って、どうして「おこのみ」っていうの？（好きな具を選べる楽しさと名前の由来）（[食べ物・台本パック](ideas/gemini_packs/okonomiyaki-yurai/)） | ナレーション待ち |
 | dorayaki-yurai | あまい「どらやき」って、どうして「どら」っていうの？（打楽器の銅鑼に似た形のひみつ）（[食べ物・台本パック](ideas/gemini_packs/dorayaki-yurai/)） | 完成 |
 | takuan-yurai | ポリポリおいしい「たくあん」って、どうしてそんな名前なの？（沢庵和尚にまつわる諸説と干し大根の知恵）（[食べ物・台本パック](ideas/gemini_packs/takuan-yurai/)） | ナレーション待ち |
 | chawanmushi-yurai | ぷるぷるの「ちゃわんむし」って、どうしてお茶碗なの？（フタつき茶碗で蒸す料理と長崎の歴史）（[食べ物・台本パック](ideas/gemini_packs/chawanmushi-yurai/)） | 仕上げ待ち |
 | karinto-yurai | カリッと甘い「かりんとう」って、どうして「かりん」なの？（音や木の色にまつわる諸説と黒砂糖のおやつ）（[食べ物・台本パック](ideas/gemini_packs/karinto-yurai/)） | 完成 |
-| donburi-yurai | ごはんがもりもり「どんぶり」って、どうして「どんぶり」っていうの？（江戸の丼鉢と漢字「丼」のひみつ）（[食べ物・台本パック](ideas/gemini_packs/donburi-yurai/)） | 仕上げ待ち |
+| donburi-yurai | ごはんがもりもり「どんぶり」って、どうして「どんぶり」っていうの？（江戸の丼鉢と漢字「丼」のひみつ）（[食べ物・台本パック](ideas/gemini_packs/donburi-yurai/)） | ナレーション待ち |
 | e-ni-kaita-mochi | 「絵に描いた餅」って、どうしておなかがいっぱいにならないの？（計画だけでなく実行する大切さ）（[ことわざ・台本パック](ideas/gemini_packs/e-ni-kaita-mochi/)） | 完成 |
 | ato-no-matsuri | 「あとの祭り」って、お祭りが終わったあとに何かあるの？（タイミングを逃して間に合わないたとえ）（[ことわざ・台本パック](ideas/gemini_packs/ato-no-matsuri/)） | 完成 |
 | uma-no-mimi-ni-nenbutsu | 「馬の耳に念仏」って、どうしてウマに聞かせてもダメなの？（聞く気がない相手に話しても届かないたとえ）（[ことわざ・台本パック](ideas/gemini_packs/uma-no-mimi-ni-nenbutsu/)） | ナレーション待ち |
@@ -220,10 +220,10 @@
 | sensu-uchiwa-yurai | たためる「扇子（せんす）」って、じつは日本生まれの大発明なの？（平安時代の木簡から生まれた折りたたみ扇子と団扇）（[遊び・生活・台本パック](ideas/gemini_packs/sensu-uchiwa-yurai/)） | ナレーション待ち |
 | tansu-yurai | お洋服をしまう「たんす（箪笥）」って、昔は竹でできたカゴだったの？（竹かんむりの漢字と江戸の引き出し家具の誕生）（[遊び・生活・台本パック](ideas/gemini_packs/tansu-yurai/)） | ナレーション待ち |
 | zabuton-yurai | 和室の「座布団（ざぶとん）」って、いつから日本にあるの？（「座る＋布団」の由来と昔は畳の上に直接座っていた歴史）（[遊び・生活・台本パック](ideas/gemini_packs/zabuton-yurai/)） | ナレーション待ち |
-| kaban-yurai | まいにち持つ「かばん（鞄）」って、どうして「かばん」っていうの？（オランダ語カバスや中国の夾板など語源の諸説）（[遊び・生活・台本パック](ideas/gemini_packs/kaban-yurai/)） | 候補 |
-| hasami-yurai | チョキチョキ切る「はさみ」って、どうして「はさむ」って言うの？（2枚の刃で紙を挟んで切るしくみと和ばさみ）（[遊び・生活・台本パック](ideas/gemini_packs/hasami-yurai/)） | 候補 |
-| haruichiban-yurai | 春の風「春一番（はるいちばん）」って、1年で一番強い風なの？（冬の終わりに初めて吹く暖かい南風と漁師の言葉）（[季節・自然・台本パック](ideas/gemini_packs/haruichiban-yurai/)） | 候補 |
-| kaminazuki-yurai | 10月の「神無月（かんなづき）」って、本当に神さまがいなくなるの？（出雲に集まる伝説と出雲の「神在月」）（[季節・文化・台本パック](ideas/gemini_packs/kaminazuki-yurai/)） | 候補 |
+| kaban-yurai | まいにち持つ「かばん（鞄）」って、どうして「かばん」っていうの？（オランダ語カバスや中国の夾板など語源の諸説）（[遊び・生活・台本パック](ideas/gemini_packs/kaban-yurai/)） | 下書き中（2026-12-06 AG-Gemini） |
+| hasami-yurai | チョキチョキ切る「はさみ」って、どうして「はさむ」って言うの？（2枚の刃で紙を挟んで切るしくみと和ばさみ）（[遊び・生活・台本パック](ideas/gemini_packs/hasami-yurai/)） | 下書き中（2026-12-06 AG-Gemini） |
+| haruichiban-yurai | 春の風「春一番（はるいちばん）」って、1年で一番強い風なの？（冬の終わりに初めて吹く暖かい南風と漁師の言葉）（[季節・自然・台本パック](ideas/gemini_packs/haruichiban-yurai/)） | 下書き中（2026-12-06 AG-Gemini） |
+| kaminazuki-yurai | 10月の「神無月（かんなづき）」って、本当に神さまがいなくなるの？（出雲に集まる伝説と出雲の「神在月」）（[季節・文化・台本パック](ideas/gemini_packs/kaminazuki-yurai/)） | 下書き中（2026-12-06 AG-Gemini） |
 | tsurara-yurai | 屋根に下がる「つらら」って、どうして「つらら」っていうの？（ツルツル光る氷「つらつら」の由来とできる仕組み）（[季節・自然・台本パック](ideas/gemini_packs/tsurara-yurai/)） | 候補 |
 | shimobashira-yurai | 冬の朝にサクサク踏める「霜柱（しもばしら）」って、どうやって土から生えるの？（土の中の水が吸い上がって凍る科学）（[季節・自然・台本パック](ideas/gemini_packs/shimobashira-yurai/)） | 候補 |
 | amagaeru-yurai | みどり色の「アマガエル」って、どうして「雨」のカエルなの？（雨の前の湿気を感じてゲコゲコ鳴く天気予報士）（[季節・生き物・台本パック](ideas/gemini_packs/amagaeru-yurai/)） | 候補 |
