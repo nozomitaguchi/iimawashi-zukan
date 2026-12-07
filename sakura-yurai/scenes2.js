@@ -1,0 +1,275 @@
+// ------------------------------------------------------------
+// さくら の ひみつ
+// ------------------------------------------------------------
+const paperBg = () => `<rect width="1920" height="1080" fill="${C.paper}"/>` + topBadge();
+
+function sakuraBloomIcon(x, y, s = 1) {
+  return `<g transform="translate(${x} ${y}) scale(${s})">
+    <circle cx="0" cy="-10" r="7" fill="#f7b6c2" stroke="#4a3529" stroke-width="2.2"/>
+    <circle cx="10" cy="-3" r="7" fill="#f7b6c2" stroke="#4a3529" stroke-width="2.2"/>
+    <circle cx="6" cy="9" r="7" fill="#f7b6c2" stroke="#4a3529" stroke-width="2.2"/>
+    <circle cx="-6" cy="9" r="7" fill="#f7b6c2" stroke="#4a3529" stroke-width="2.2"/>
+    <circle cx="-10" cy="-3" r="7" fill="#f7b6c2" stroke="#4a3529" stroke-width="2.2"/>
+    <circle cx="0" cy="0" r="4.5" fill="${C.gold}" stroke="#4a3529" stroke-width="1.8"/>
+  </g>`;
+}
+function springGodIcon(x, y, s = 1) {
+  return `<g transform="translate(${x} ${y}) scale(${s})">
+    <rect x="-4" y="2" width="8" height="14" fill="${C.ochre}" stroke="#4a3529" stroke-width="2.2"/>
+    <circle cx="0" cy="-6" r="13" fill="#f7b6c2" stroke="#4a3529" stroke-width="2.6"/>
+    <circle cx="-5" cy="-8" r="2.5" fill="#fff"/>
+    <circle cx="5" cy="-4" r="2.5" fill="#fff"/>
+  </g>`;
+}
+function fishSpringIcon(x, y, s = 1) {
+  return `<g transform="translate(${x} ${y}) scale(${s})">
+    <ellipse cx="-2" cy="0" rx="13" ry="8" fill="${C.blueUi}" stroke="#4a3529" stroke-width="2.4"/>
+    <polygon points="10,0 18,-7 18,7" fill="${C.blueUi}" stroke="#4a3529" stroke-width="2.2"/>
+  </g>`;
+}
+function upsideIcon(x, y, s = 1) {
+  return `<g transform="translate(${x} ${y}) scale(${s})">
+    <path d="M 0 -14 L 0 12 M -8 4 L 0 14 L 8 4" fill="none" stroke="${C.redUi}" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>`;
+}
+
+// ---------- 2. 導入（hook） ----------
+SCENES.push({
+  id: 'hook',
+  draw(t) {
+    let o = paperBg();
+    const kCard = back(clamp((t - 0.4) / 0.6));
+    o += g(
+      card(1180, 320, { fill: '#fff', stroke: C.line, sw: 4 }) +
+      g(badge('きょうの しぜん', { fill: C.ochre, color: '#fff', size: 32, pad: 28 }), { x: 0, y: -120 }) +
+      text(-45, 14, 'さくら の ひみつ', { size: 56, w: 900, fill: C.accent, ls: 0.04 }) +
+      text(0, 108, 'どうして「さくら」っていうの？', { size: 34, w: 700, fill: C.redUi }),
+      { x: 960, y: 315, s: Math.max(kCard, 0.001) }
+    );
+    const kMotif = back(clamp((t - cue(1)) / 0.55));
+    if (kMotif > 0.01) {
+      o += g(sakuraBloomIcon(0, 2, 1.15), { x: 1480, y: 315, s: kMotif });
+      o += g(bubble(130, 100, '？', { size: 60, fill: C.goldSoft, color: C.accent }), { x: 1620, y: 205, s: kMotif });
+    }
+    o += kidShow('S', t, 1720, 845, { s: 0.48, start: cue(2) - 0.35, side: 'left', size: 28 });
+    return o;
+  }
+});
+
+// ---------- 3. 3たくクイズ（guess） ----------
+SCENES.push({
+  id: 'guess',
+  draw(t) {
+    let o = paperBg();
+    o += pop(badge('3たくクイズ：「さくら」の 語源と して 有名な 説は？', { fill: C.accent, size: 30, pad: 28 }), t, 0.2, 960, 165);
+    const choices = [
+      { n: '1', title: '「咲く＋ら」や「神さまの座」説', sub: '春をよろこぶ言葉！', icon: sakuraBloomIcon(0, -48, 0.98) },
+      { n: '2', title: '魚がたくさんとれるから', sub: 'さかな の 「さ」？', icon: fishSpringIcon(0, -48, 0.98) },
+      { n: '3', title: 'さかさまに花が咲くから', sub: 'さかさま の 「さ」？', icon: upsideIcon(0, -48, 0.98) }
+    ];
+    choices.forEach((c, i) => {
+      const cx = 420 + i * 540, cy = 475;
+      const st = cue(i + 1) - 0.15;
+      const k = back(clamp((t - st) / 0.48));
+      if (k <= 0.01) return;
+      const active = curLine() === i + 1;
+      const body = card(480, 345, { fill: '#fff', stroke: active ? C.ochre : C.line, sw: active ? 7 : 3 }) +
+        `<circle cx="-185" cy="-120" r="34" fill="${active ? C.ochre : C.accent}"/>` +
+        text(-185, -118, c.n, { size: 38, w: 900, fill: '#fff' }) +
+        c.icon +
+        text(0, 62, c.title, { size: 25, w: 900, fill: C.ink }) +
+        text(0, 118, c.sub, { size: 24, w: 700, fill: C.muted });
+      o += g(body, { x: cx, y: cy, s: k });
+    });
+    const tEnd = cueE(3), tWait = cue(4) - tEnd;
+    if (t >= tEnd && t < cue(4) && tWait > 0.2) {
+      const remain = clamp(1 - (t - tEnd) / 3.2);
+      o += countdownBar(960, 720, 720, 26, remain, { color: C.ochre });
+    }
+    return o;
+  }
+});
+
+// ---------- 4. 由来・しくみ（origin） ----------
+SCENES.push({
+  id: 'origin',
+  draw(t) {
+    let o = paperBg();
+    o += pop(badge('「咲く＋ら（群がる）」＆「さ（田の神）＋くら（座）」説！', { fill: C.blueUi, size: 30, pad: 26 }), t, 0.2, 960, 152);
+    const k1 = back(clamp((t - 0.45) / 0.55));
+    if (k1 > 0.01) {
+      const body = card(690, 380, { fill: C.blueSoft, stroke: C.blueUi, sw: 5 }) +
+        g(badge('説①「咲く＋ら」＝花がいっぱい', { fill: C.blueUi, size: 23, pad: 18 }), { x: 0, y: -136 }) +
+        sakuraBloomIcon(0, -14, 1.48) +
+        text(0, 92, '枝いっぱいに群れて咲く姿！', { size: 27, w: 900, fill: C.ink }) +
+        text(0, 140, '「うららか」「ほがらか」 の よう に 美しさ を あらわす 説 も あるよ', { size: 19, w: 700, fill: C.muted });
+      o += g(body, { x: 520, y: 425, s: k1 });
+    }
+    const k2 = back(clamp((t - cue(2) + 0.15) / 0.55));
+    if (k2 > 0.01) {
+      const body = card(690, 380, { fill: C.greenSoft, stroke: C.accent, sw: 5 }) +
+        g(badge('説②「さ（田の神）＋くら（座）」', { fill: C.accent, size: 23, pad: 18 }), { x: 0, y: -136 }) +
+        springGodIcon(0, -14, 1.48) +
+        text(0, 92, '春に神さまが降りてくる木！', { size: 27, w: 900, fill: C.ink }) +
+        text(0, 140, 'さくら が 咲く と 田植え の じゅんび を はじめたんだね', { size: 19, w: 700, fill: C.muted });
+      o += g(body, { x: 1380, y: 425, s: k2 });
+    }
+    o += kidShow('B', t, 220, 1005, { s: 0.48, start: cue(3) - 0.35, side: 'right', size: 28 });
+    return o;
+  }
+});
+
+// ---------- 5. 深掘り（bloom） ----------
+SCENES.push({
+  id: 'bloom',
+  draw(t) {
+    let o = paperBg();
+    o += pop(badge('寒い冬を乗りこえて一斉に咲く！満開のひみつ', { fill: C.accent, size: 30, pad: 28 }), t, 0.2, 960, 152);
+    const k1 = back(clamp((t - 0.45) / 0.55));
+    if (k1 > 0.01) {
+      const body = card(690, 380, { fill: '#fff', stroke: C.ochre, sw: 5 }) +
+        g(badge('① 冬の寒さでスイッチON！', { fill: C.ochre, color: '#fff', size: 23, pad: 18 }), { x: 0, y: -136 }) +
+        sakuraBloomIcon(0, -14, 1.48) +
+        text(0, 92, '「休眠打破」というすごい仕組み', { size: 27, w: 900, fill: C.ink }) +
+        text(0, 140, 'さむい ふゆ を がんばって こえる から 春 に 満開 に なるよ', { size: 19, w: 700, fill: C.muted });
+      o += g(body, { x: 520, y: 425, s: k1 });
+    }
+    const k2 = back(clamp((t - cue(1) + 0.15) / 0.55));
+    if (k2 > 0.01) {
+      const body = card(690, 380, { fill: C.blueSoft, stroke: C.blueUi, sw: 5 }) +
+        g(badge('② ソメイヨシノは江戸の東京生', { fill: C.blueUi, size: 23, pad: 18 }), { x: 0, y: -136 }) +
+        springGodIcon(0, -14, 1.48) +
+        text(0, 92, '同じクローンだから一斉に咲く！', { size: 27, w: 900, fill: C.ink }) +
+        text(0, 140, 'まちじゅう の さくら が いっしょ に 咲いて きれい なんだね', { size: 19, w: 700, fill: C.muted });
+      o += g(body, { x: 1380, y: 425, s: k2 });
+    }
+    o += kidShow('S', t, 1735, 995, { s: 0.48, start: cue(2) - 0.35, side: 'left', size: 28 });
+    return o;
+  }
+});
+
+// ---------- 6. はかせのまめちしき（trivia） ----------
+SCENES.push({
+  id: 'trivia',
+  draw(t) {
+    let o = paperBg();
+    o += pop(badge('はかせの まめちしき（おうちのかたも「へえ！」）', { fill: C.ochre, color: '#fff', size: 36, pad: 34 }), t, 0.2, 960, 162);
+    const k1 = back(clamp((t - 0.5) / 0.55));
+    if (k1 > 0.01) {
+      const body = card(690, 400, { fill: '#fff', stroke: C.accent, sw: 5 }) +
+        g(badge('花びら5枚＋ハート型の切れ込み', { fill: C.accent, size: 23, pad: 18 }), { x: 0, y: -145 }) +
+        sakuraBloomIcon(0, -16, 1.48) +
+        text(0, 92, 'ウメは丸く・サクラは切れ込み！', { size: 26, w: 900, fill: C.ink }) +
+        text(0, 142, 'はなびら の さき を みる と ウメ や モモ と 見分けられるよ', { size: 19, w: 700, fill: C.muted });
+      o += g(body, { x: 520, y: 470, s: k1 });
+    }
+    const k2 = back(clamp((t - cue(2) + 0.15) / 0.55));
+    if (k2 > 0.01) {
+      const body = card(690, 400, { fill: '#fff', stroke: C.blueUi, sw: 5 }) +
+        g(badge('漢字「桜」の旧字体は「櫻」', { fill: C.blueUi, size: 23, pad: 18 }), { x: 0, y: -145 }) +
+        springGodIcon(0, -16, 1.48) +
+        text(0, 92, '貝の首飾りのように連なる花', { size: 26, w: 900, fill: C.ink }) +
+        text(0, 142, 'かわいらしい 花 が ぶらさがる すがた を 漢字 に したんだね', { size: 19, w: 700, fill: C.muted });
+      o += g(body, { x: 1380, y: 470, s: k2 });
+    }
+    return o;
+  }
+});
+
+// ---------- 7. 正解とチャレンジ（answer） ----------
+SCENES.push({
+  id: 'answer',
+  draw(t) {
+    let o = paperBg();
+    const t2 = cue(1) - 0.2;
+    const o1 = clamp((t2 - t) / 0.45);
+    if (o1 > 0.01) {
+      let p1 = '';
+      p1 += text(380, 215, 'せいかい！', { size: 54, w: 900, fill: C.redUi });
+      p1 += g(
+        card(1360, 185, { fill: '#fff', stroke: C.green, sw: 6 }) +
+        `<circle cx="-565" cy="0" r="56" fill="${C.green}"/>` +
+        text(-565, 4, '1', { size: 58, w: 900, fill: '#fff' }) +
+        sakuraBloomIcon(-425, 0, 0.88) +
+        text(70, 4, '「『咲く＋ら』や『神さまの座（さ・くら）』説」でした！', { size: 28, w: 900, fill: C.ink }),
+        { x: 960, y: 360 }
+      );
+      p1 += chipsRow([
+        ['咲く＋ら＆神の座説', C.redUi],
+        ['冬の寒さで開花準備', C.blueUi],
+        ['花びらの切れ込み', C.accent]
+      ], t, 960, 565, { size: 28, gap: 22, start: 0.7, step: 0.35 });
+      o += `<g opacity="${o1}">${p1}</g>`;
+    }
+    const o2 = clamp((t - t2) / 0.45);
+    if (o2 > 0.01) {
+      let p2 = '';
+      p2 += g(badge('きょうの チャレンジ！', { fill: C.ochre, color: '#fff', size: 42, pad: 36 }), { x: 960, y: 155 });
+      p2 += text(960, 226, 'はるに さくらの はなびらを ひろったら、さきっぽの かたちを じっくり みてみよう！', { size: 30, w: 700, fill: C.muted });
+      const k1 = back(clamp((t - cue(1) + 0.1) / 0.5));
+      if (k1 > 0.01) {
+        const c1 = card(640, 355, { fill: '#fff', stroke: C.accent, sw: 5 }) +
+          sakuraBloomIcon(0, -56, 1.32) +
+          text(0, 62, '① 花びらの先をチェック！', { size: 28, w: 900, fill: C.ink }) +
+          text(0, 118, 'ちいさな きれこみ が あって ハート みたい に かわいいよ！', { size: 20, w: 700, fill: C.muted });
+        p2 += g(c1, { x: 580, y: 500, s: k1 });
+      }
+      const k2 = back(clamp((t - cue(2) + 0.1) / 0.5));
+      if (k2 > 0.01) {
+        const c2 = card(640, 355, { fill: '#fff', stroke: C.blueUi, sw: 5 }) +
+          springGodIcon(0, -56, 1.32) +
+          text(0, 62, '② 梅・桃・桜を見分けよう！', { size: 28, w: 900, fill: C.ink }) +
+          text(0, 118, 'うめ は まる、もも は とんがり、さくら は きれこみ だよ！', { size: 20, w: 700, fill: C.muted });
+        p2 += g(c2, { x: 1340, y: 500, s: k2 });
+      }
+      p2 += kidShow('S', t, 145, 800, { s: 0.40, start: cue(1), bubble: false, pose: 'cheer' });
+      p2 += kidShow('B', t, 1775, 805, { s: 0.42, start: cue(2), bubble: false, pose: 'wave' });
+      o += `<g opacity="${o2}">${p2}</g>`;
+    }
+    return o;
+  }
+});
+
+// ---------- 8. おわり（end） ----------
+SCENES.push({
+  id: 'end',
+  draw(t) {
+    const D = sceneDur(NOW.i);
+    let out = `<rect width="1920" height="1080" fill="${C.accent}"/>`;
+    out += pop(
+      text(393, -76, 'ず か ん', { size: 28, w: 900, fill: '#cce7dc', ls: 0.16 }) +
+      text(0, 0, 'みぢかなことば図鑑', { size: 108, w: 900, fill: '#fff' }),
+      t, 0.3, 960, 355);
+    out += g(badge(TOPIC, { fill: '#fffaf0', color: C.accent, size: 34, pad: 32 }), { x: 960, y: 458, o: prog(t, 0.7, 0.4) });
+    out += g(text(0, 0, 'ことばの ふしぎ、いっしょに のぞこう！', { size: 44, w: 700, fill: '#e8f5ef' }), { x: 960, y: 552, o: prog(t, 0.9, 0.5) });
+    out += g(text(0, 0, 'さんこうしりょう・しゅってんは がいようらんに まとめています', { size: 30, w: 700, fill: '#cce7dc' }), { x: 960, y: 685, o: prog(t, 1.6, 0.5) });
+    const [kL, kR] = END_SWAP ? ['B', 'S'] : ['S', 'B'];
+    out += kidShow(kL, t, 175, 1060, { s: 0.56, start: 0.8, n: 0, bubble: false });
+    out += kidShow(kR, t, 365, 1060, { s: 0.56, start: 1.0, n: 1, bubble: false });
+    out += pop(owl(NOW.t, { holdBook: true }), t, 1.2, 1650, 1045, { s: 0.78 });
+    const headTop = w => 1060 - KID_HEAD[w][0] * 0.56, face = w => 1060 - KID_HEAD[w][2] * 0.56;
+    out += talkBubble(kL, 210, headTop(kL) - 110, 185, headTop(kL) - 8) + talkBubble(kR, 635, face(kR), 430, face(kR));
+    out += `<rect width="1920" height="1080" fill="#000" opacity="${prog(t, D - 1.0, 1.0)}"/>`;
+    return out;
+  },
+});
+
+// ---------- 描く ----------
+const svg = document.getElementById('stage');
+const capEl = document.querySelector('#cap span');
+function sceneDur(i) { return window.TL ? TL.scenes[i].dur : 10; }
+function show(i, t) {
+  const sc = SCENES[i];
+  const D = sceneDur(i);
+  NOW = { i, t };
+  const edge = i === 0 ? 1 - prog(t, D - 0.3, 0.3) : i === SCENES.length - 1 ? prog(t, 0, 0.3) : Math.min(prog(t, 0, 0.3), 1 - prog(t, D - 0.3, 0.3));
+  svg.innerHTML = DEFS + sc.draw(t) + (edge < 1 ? `<rect width="1920" height="1080" fill="${C.paper}" opacity="${1 - edge}"/>` : '');
+  const L = SL().find(l => l.who === 'N' && l.text && t >= l.start - 0.15 && t < l.end + 0.35);
+  capEl.textContent = L ? L.text : '';
+  capEl.className = sc.night ? 'night' : '';
+  capEl.style.opacity = L ? String(win(t, L.start - 0.15, L.end + 0.35, 0.15)) : '0';
+}
+window.sceneDur = sceneDur;
+window.SCENES = SCENES;
+window.show = show;
+window.TOTAL = SCENES.reduce((a, s, i) => a + sceneDur(i), 0);
