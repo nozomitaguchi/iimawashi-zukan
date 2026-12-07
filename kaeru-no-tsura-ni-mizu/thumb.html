@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<title>サムネイル｜蛙の面に水｜みぢかなことば図鑑</title>
+<style>
+  html, body { margin: 0; padding: 0; background: #fffaf0; }
+  body { width: 1920px; height: 1080px; overflow: hidden; position: relative;
+         font-family: "Noto Sans CJK JP", "IPAGothic", sans-serif; }
+  #stage { position: absolute; inset: 0; width: 1920px; height: 1080px; }
+  #cap { position: absolute; left: 0; right: 0; bottom: 46px; display: flex; justify-content: center; pointer-events: none; }
+</style>
+</head>
+<body>
+<svg id="measure" width="0" height="0" style="position:absolute;visibility:hidden" xmlns="http://www.w3.org/2000/svg"></svg>
+<svg id="stage" viewBox="0 0 1920 1080" xmlns="http://www.w3.org/2000/svg"></svg>
+<div id="cap"><span></span></div>
+<script src="timeline.js"></script>
+<script src="scenes.js"></script>
+<script src="characters.js"></script>
+<script>
+function drawThumb() {
+  let o = DEFS;
+  o += `<rect width="1920" height="1080" fill="${C.paper}"/>`;
+  o += `<polygon points="1080,0 1920,0 1920,1080 860,1080" fill="${C.greenSoft}"/>`;
+  o += `<line x1="1080" y1="0" x2="860" y2="1080" stroke="${C.paper}" stroke-width="14"/>`;
+
+  o += frogSplashIcon(1395, 345, 2.0);
+  o += earPassIcon(1655, 345, 2.0);
+  o += g(badge('水をかけてもケロッと平気！？', { fill: C.ochre, color: '#fff', size: 26, pad: 20 }), { x: 1520, y: 525 });
+  o += g(bubble(185, 145, '？', { size: 92 }), { x: 1790, y: 195 });
+
+  const T = (y, inner, size) => `<text x="64" y="${y}" font-size="${size}" font-weight="900" letter-spacing="0.02em" fill="${C.ink}" stroke="#fffaf0" stroke-width="26" stroke-linejoin="round" paint-order="stroke" dominant-baseline="middle">${inner}</text>`;
+  o += `<text x="112" y="245" font-size="46" font-weight="900" letter-spacing="0.12em" fill="${C.accent}">みぢかな ことば の ひみつ</text>`;
+  o += T(390, `「<tspan fill="${C.accent}">蛙の面に水</tspan>」`, 90);
+  o += T(575, `カエルに水をかけても`, 74);
+  o += T(735, `<tspan fill="${C.blueUi}">へいき</tspan>なの？`, 86);
+
+  o += `<g transform="translate(1360 1085) scale(0.90)">${shiba(0.5, { pose: 'cheer', eyes: 'wide', mouth: 'open' })}</g>`;
+  o += `<g transform="translate(1690 1085) scale(0.98)">${rabbit(0.3, { pose: 'wave', eyes: 'smile', mouth: 'open', look: [-6, -8] })}</g>`;
+  o += g(badge('みぢかなことば図鑑', { fill: C.accent, size: 48, pad: 44 }), { x: 335, y: 950 });
+
+  document.getElementById('stage').innerHTML = o;
+  document.getElementById('cap').style.display = 'none';
+}
+drawThumb();
+</script>
+</body>
+</html>
