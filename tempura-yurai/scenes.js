@@ -504,6 +504,13 @@ SCENES.push({
   draw(t) {
     let o = paperBg();
     o += pop(badge('3たくクイズ：「てんぷら」の ゆらいで ゆうめいなのは どれ？', { fill: C.accent, size: 30, pad: 28 }), t, 0.2, 960, 165);
+    const introO = win(t, 0.35, cue(1) - 0.25, 0.3);
+    if (introO > 0) {
+      o += g(card(720, 310, { fill: '#fff', stroke: C.accentSoft, sw: 5 }) +
+        shrimpTempuraIcon(-145, -10, 2.4) + nanbanShipIcon(145, -10, 2.4) +
+        g(bubble(130, 100, '？', { size: 64, fill: C.goldSoft, color: C.redUi }), { x: 280, y: -110 }) +
+        text(0, 105, 'どこから きた ことば かな？', { size: 34, w: 900, fill: C.muted }), { x: 960, y: 475, o: introO });
+    }
     const choices = [
       { n: '1', title: '空の雲みたいにふわふわ', sub: 'おそら の てん の くも？', icon: cloudFluffIcon(0, -48, 0.98) },
       { n: '2', title: '晴れた日だけ作る料理', sub: 'いい てんき の ひ 限定？', icon: sunnySkyIcon(0, -48, 0.98) },
@@ -605,7 +612,7 @@ SCENES.push({
         text(0, 142, 'ひとつ に きめきれず たくさん の おもしろい せつ が あるよ', { size: 19, w: 700, fill: C.muted });
       o += g(body, { x: 520, y: 470, s: k1 });
     }
-    const k2 = back(clamp((t - cue(2) + 0.15) / 0.55));
+    const k2 = back(clamp((t - cue(1) + 0.15) / 0.55));
     if (k2 > 0.01) {
       const body = card(690, 400, { fill: '#fff', stroke: C.blueUi, sw: 5 }) +
         g(badge('「天麩羅」の当て字の逸話も！', { fill: C.blueUi, size: 23, pad: 18 }), { x: 0, y: -145 }) +
@@ -614,6 +621,7 @@ SCENES.push({
         text(0, 142, 'もじ の あそび で にほん らしく たのしんだ 歴史 が あるんだね', { size: 19, w: 700, fill: C.muted });
       o += g(body, { x: 1380, y: 470, s: k2 });
     }
+    o += pop(owl(t, { holdBook: true }), t, 0.4, 1745, 845, { s: 0.54 });
     return o;
   }
 });
@@ -708,6 +716,8 @@ function show(i, t) {
   svg.innerHTML = DEFS + sc.draw(t) + (edge < 1 ? `<rect width="1920" height="1080" fill="${C.paper}" opacity="${1 - edge}"/>` : '');
   const L = SL().find(l => l.who === 'N' && l.text && t >= l.start - 0.15 && t < l.end + 0.35);
   capEl.textContent = L ? L.text : '';
+  const capMax = L ? Math.max(...L.text.split('\n').map(x => x.length)) : 0;
+  capEl.style.fontSize = capMax > 28 ? Math.floor(1552 / (capMax * 1.04)) + 'px' : '';
   capEl.className = sc.night ? 'night' : '';
   capEl.style.opacity = L ? String(win(t, L.start - 0.15, L.end + 0.35, 0.15)) : '0';
 }
