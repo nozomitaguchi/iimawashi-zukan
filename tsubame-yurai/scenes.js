@@ -427,236 +427,194 @@ SCENES.push({
     return out;
   },
 });
-// ------------------------------------------------------------
-// つばめ の ひみつ
-// ------------------------------------------------------------
 const paperBg = () => `<rect width="1920" height="1080" fill="${C.paper}"/>` + topBadge();
-
-function swallowFlyIcon(x, y, s = 1) {
-  return `<g transform="translate(${x} ${y}) scale(${s})">
-    <path d="M -22 -4 Q -6 -14 0 -4 Q 6 -14 22 -4 Q 8 2 2 2 L 10 14 L 0 7 L -10 14 L -2 2 Q -8 2 -22 -4 Z" fill="#3a4c6b" stroke="#4a3529" stroke-width="2.4" stroke-linejoin="round"/>
-    <circle cx="0" cy="-2" r="3" fill="${C.redUi}"/>
-  </g>`;
-}
-function swallowNestIcon(x, y, s = 1) {
-  return `<g transform="translate(${x} ${y}) scale(${s})">
-    <path d="M -18 0 Q 0 20 18 0 Z" fill="${C.ochre}" stroke="#4a3529" stroke-width="2.6"/>
-    <circle cx="-6" cy="-4" r="5" fill="#fffaf0" stroke="#4a3529" stroke-width="2.2"/>
-    <circle cx="6" cy="-4" r="5" fill="#fffaf0" stroke="#4a3529" stroke-width="2.2"/>
-    <polygon points="-6,-5 -3,-2 -9,-2" fill="${C.gold}"/>
-    <polygon points="6,-5 9,-2 3,-2" fill="${C.gold}"/>
-  </g>`;
-}
-function chatMiniIcon(x, y, s = 1) {
-  return `<g transform="translate(${x} ${y}) scale(${s})">
-    <rect x="-18" y="-12" width="36" height="22" rx="10" fill="#fff" stroke="#4a3529" stroke-width="2.6"/>
-    <circle cx="-7" cy="-1" r="2.2" fill="${C.blueUi}"/><circle cx="0" cy="-1" r="2.2" fill="${C.blueUi}"/><circle cx="7" cy="-1" r="2.2" fill="${C.blueUi}"/>
-  </g>`;
-}
-function shopFoodIcon(x, y, s = 1) {
-  return `<g transform="translate(${x} ${y}) scale(${s})">
-    <path d="M -18 -2 L 18 -2 C 16 14 -16 14 -18 -2 Z" fill="${C.redUi}" stroke="#4a3529" stroke-width="2.6"/>
-  </g>`;
+function arrowH(len, col) { return arrow(-len / 2, 0, len / 2, 0, { color: col, width: 10, head: 24, progress: 1 }); }
+function quizScene(t, qText, items) {
+  let o = paperBg();
+  const title1 = qText.replace(/\n/g, ' ');
+  o += g(badge('3たくクイズ：' + title1, { fill: C.accent, color: '#fff', size: 30, pad: 24 }), { x: 960, y: 126, s: back(clamp((t - 0.2) / 0.5)) });
+  const cols = [C.redUi, C.ochre, C.blueUi];
+  items.forEach(([num, head, sub], idx) => {
+    const k = back(clamp((t - cue(idx + 1)) / 0.5));
+    if (k <= 0.01) return;
+    const col = cols[idx % 3];
+    o += g(
+      card(530, 480, { fill: '#fff', stroke: col, sw: 4.5, rx: 30 }) +
+      `<circle cx="0" cy="-130" r="56" fill="${col}"/>` +
+      ctext(0, -126, num, { size: 58, w: 900, fill: '#fff' }) +
+      ctext(0, 20, head, { size: 32, w: 900, fill: C.ink }) +
+      ctext(0, 110, sub, { size: 24, w: 700, fill: C.muted }),
+      { x: 360 + idx * 600, y: 470, s: k }
+    );
+  });
+  const thinkStart = cueE(3) + 0.15;
+  if (t >= thinkStart) o += countdownBar(960, 775, 760, 22, clamp(1 - (t - thinkStart) / 3.2), { color: C.ochre, bg: C.line });
+  return o;
 }
 
-// ---------- 2. 導入（hook） ----------
+const DEEP_TOPIC = 'つばめのゆらい';
+
+function swallowCompassSvg(x, y, t, sc = 1) {
+  const flap = Math.sin(t * 7) * 14;
+  return `<g transform="translate(${x} ${y}) scale(${sc})">
+    <circle cx="0" cy="-14" r="78" fill="none" stroke="${C.blueUi}" stroke-width="3" stroke-dasharray="10 7" opacity="0.65"/>
+    <text x="0" y="-96" text-anchor="middle" font-size="18" font-weight="900" fill="${C.blueUi}">N（地球の磁場コンパス）</text>
+    <path d="M-20 -10 L-88 ${(-54 + flap).toFixed(1)} L-14 4 Z" fill="#23374d" stroke="${C.ink}" stroke-width="3.5"/>
+    <path d="M18 -10 L92 ${(-46 - flap).toFixed(1)} L12 8 Z" fill="#23374d" stroke="${C.ink}" stroke-width="3.5"/>
+    <ellipse cx="0" cy="4" rx="44" ry="22" fill="#23374d" stroke="${C.ink}" stroke-width="4"/>
+    <ellipse cx="4" cy="12" rx="28" ry="12" fill="#fff"/>
+    <circle cx="38" cy="-4" r="14" fill="#23374d" stroke="${C.ink}" stroke-width="3.5"/>
+    <circle cx="42" cy="2" r="7" fill="${C.redUi}"/>
+    <polygon points="50,-6 68,-2 50,3" fill="${C.ochre}"/>
+    <polygon points="-38,4 -98,28 -44,14" fill="#23374d"/>
+    <polygon points="-38,8 -88,48 -34,18" fill="#23374d"/>
+    <text x="0" y="102" text-anchor="middle" font-size="20" font-weight="900" fill="${C.accent}">数千キロ先から同じ軒下へ帰還！</text>
+  </g>`;
+}
+
+// 1. フック
 SCENES.push({
   id: 'hook',
   draw(t) {
     let o = paperBg();
-    const kCard = back(clamp((t - 0.4) / 0.6));
-    o += g(
-      card(1180, 320, { fill: '#fff', stroke: C.line, sw: 4 }) +
-      g(badge('きょうの いきもの', { fill: C.ochre, color: '#fff', size: 32, pad: 28 }), { x: 0, y: -120 }) +
-      text(-45, 14, 'つばめ の ひみつ', { size: 56, w: 900, fill: C.accent, ls: 0.04 }) +
-      text(0, 108, 'どうしておうちの軒下に巣を作るの？', { size: 34, w: 700, fill: C.redUi }),
-      { x: 960, y: 315, s: Math.max(kCard, 0.001) }
-    );
-    const kMotif = back(clamp((t - cue(1)) / 0.55));
-    if (kMotif > 0.01) {
-      o += g(swallowFlyIcon(0, 2, 1.15), { x: 1480, y: 315, s: kMotif });
-      o += g(bubble(130, 100, '？', { size: 60, fill: C.goldSoft, color: C.accent }), { x: 1620, y: 205, s: kMotif });
+    o += g(badge(DEEP_TOPIC, { fill: C.accent, color: '#fff', size: 32, pad: 24 }), { x: 960, y: 126, s: back(clamp(t / 0.5)) });
+    o += g(card(1160, 445, { fill: '#fffcf4', stroke: C.line, sw: 4, rx: 34 }), { x: 960, y: 465, s: back(clamp((t - 0.2) / 0.5)) });
+    o += swallowCompassSvg(705, 480, t, 0.96);
+    if (t >= cue(1) - 0.1) {
+      const k = back(clamp((t - cue(1) + 0.1) / 0.5));
+      o += g(
+        card(455, 275, { fill: '#fff', stroke: C.blueUi, sw: 4, rx: 24 }) +
+        ctext(0, -68, '数千キロを迷わず帰る', { size: 25, w: 900, fill: C.ink }) +
+        ctext(0, -10, '地磁気コンパス！？', { size: 30, w: 900, fill: C.blueUi }) +
+        ctext(0, 56, '人間をボディガードにする作戦＆', { size: 22, w: 800, fill: C.accent }) +
+        ctext(0, 96, '二股尾羽の急カーブ航空力学！', { size: 21, w: 700, fill: C.muted }),
+        { x: 1230, y: 465, s: k }
+      );
     }
-    o += kidShow('B', t, 1720, 845, { s: 0.48, start: cue(2) - 0.35, side: 'left', size: 28 });
+    o += kidShow('B', t, 1680, 1020, { s: 0.58, start: cue(2) - 0.3, n: 0 });
     return o;
   }
 });
 
-// ---------- 3. 3たくクイズ（guess） ----------
+// 2. 3たくクイズ
 SCENES.push({
   id: 'guess',
   draw(t) {
-    let o = paperBg();
-    o += pop(badge('3たくクイズ：つばめが 人の 近くに 巣を 作る わけは？', { fill: C.accent, size: 30, pad: 28 }), t, 0.2, 960, 165);
-    const choices = [
-      { n: '1', title: '人のおしゃべりが好きだから', sub: 'おしゃべり 聞きたい？', icon: chatMiniIcon(0, -48, 0.98) },
-      { n: '2', title: 'カラスやヘビが近寄れないから', sub: '人間がガードマン！', icon: swallowNestIcon(0, -48, 0.98) },
-      { n: '3', title: 'お店のごはんをもらうため', sub: 'ごはん を わけてもらう？', icon: shopFoodIcon(0, -48, 0.98) }
-    ];
-    choices.forEach((c, i) => {
-      const cx = 420 + i * 540, cy = 475;
-      const st = cue(i + 1) - 0.15;
-      const k = back(clamp((t - st) / 0.48));
-      if (k <= 0.01) return;
-      const active = curLine() === i + 1;
-      const body = card(480, 345, { fill: '#fff', stroke: active ? C.ochre : C.line, sw: active ? 7 : 3 }) +
-        `<circle cx="-185" cy="-120" r="34" fill="${active ? C.ochre : C.accent}"/>` +
-        text(-185, -118, c.n, { size: 38, w: 900, fill: '#fff' }) +
-        c.icon +
-        text(0, 62, c.title, { size: 25, w: 900, fill: C.ink }) +
-        text(0, 118, c.sub, { size: 24, w: 700, fill: C.muted });
-      o += g(body, { x: cx, y: cy, s: k });
-    });
-    const tEnd = cueE(3), tWait = cue(4) - tEnd;
-    if (t >= tEnd && t < cue(4) && tWait > 0.2) {
-      const remain = clamp(1 - (t - tEnd) / 3.2);
-      o += countdownBar(960, 720, 720, 26, remain, { color: C.ochre });
-    }
-    return o;
+    return quizScene(t, 'ツバメがわざわざ人の出入りが多い軒下に巣を作る理由は？', [
+      ['1', 'ごはんのにおいが好き', '人間の食べ物をねらう？'],
+      ['2', '天敵が人に近づけない', '人間をボディガードに！'],
+      ['3', '雨の音が静かだから', '雨宿りできるからだけ？'],
+    ]);
   }
 });
 
-// ---------- 4. 由来・しくみ（origin） ----------
+// 3. ヒミツ1：つばくらめ＆人間ボディガード（origin）
 SCENES.push({
   id: 'origin',
   draw(t) {
     let o = paperBg();
-    o += pop(badge('人通りの多い軒下＝カラスやヘビからヒナを守る安全基地！', { fill: C.blueUi, size: 30, pad: 26 }), t, 0.2, 960, 152);
-    const k1 = back(clamp((t - 0.45) / 0.55));
-    if (k1 > 0.01) {
-      const body = card(690, 380, { fill: C.blueSoft, stroke: C.blueUi, sw: 5 }) +
-        g(badge('人間をガードマンに！', { fill: C.blueUi, size: 23, pad: 18 }), { x: 0, y: -136 }) +
-        swallowNestIcon(0, -14, 1.48) +
-        text(0, 92, '天敵が苦手な人通りのある場所', { size: 27, w: 900, fill: C.ink }) +
-        text(0, 140, 'おみせ や えき の のきした は 雨風 も ふせげて 安心 だよ', { size: 19, w: 700, fill: C.muted });
-      o += g(body, { x: 520, y: 425, s: k1 });
+    o += g(badge('ヒミツ 1：「つばくらめ」の語源＆人間ボディガード作戦！', { fill: C.ochre, color: '#fff', size: 27, pad: 22 }), { x: 960, y: 126, s: back(clamp(t / 0.5)) });
+    o += g(
+      card(500, 410, { fill: '#fffcf2', stroke: C.ochre, sw: 4, rx: 28 }) +
+      g(badge('古語「つばくらめ」が語源！', { fill: C.ochre, color: '#fff', size: 22, pad: 14 }), { x: 0, y: -175 }) +
+      ctext(0, -56, 'つばくらめ → つばめ', { size: 31, w: 900, fill: C.ochre }) +
+      ctext(0, 16, '泥の粒（つば）をくわえて巣を作る姿や', { size: 24, w: 800, fill: C.ink }) +
+      ctext(0, 62, '黒い羽（くろめ）から来た説が有名！', { size: 24, w: 900, fill: C.ink }) +
+      ctext(0, 120, '害虫を食べてくれる大切な益鳥だよ', { size: 23, w: 800, fill: C.accent }),
+      { x: 520, y: 470, s: back(clamp((t - 0.2) / 0.5)) }
+    );
+    if (t >= cue(1) - 0.1) {
+      o += g(arrowH(110, C.accent), { x: 865, y: 470, s: back(clamp((t - cue(1) + 0.1) / 0.4)) });
+      o += g(
+        card(540, 410, { fill: '#f3fbf7', stroke: C.accent, sw: 4.5, rx: 28 }) +
+        g(badge('人間＝最強のボディガード！', { fill: C.accent, color: '#fff', size: 22, pad: 14 }), { x: 0, y: -175 }) +
+        ctext(0, -56, '駅・お店の軒下は超安全！', { size: 30, w: 900, fill: C.accent }) +
+        ctext(0, 16, 'ヒナをねらうカラスやヘビは', { size: 25, w: 800, fill: C.ink }) +
+        ctext(0, 62, '人間が多い場所には近づけない！', { size: 26, w: 900, fill: C.redUi }) +
+        ctext(0, 120, '人との信頼関係が生んだ共生ワザだね！', { size: 23, w: 800, fill: C.muted }),
+        { x: 1220, y: 470, s: back(clamp((t - cue(1) + 0.1) / 0.5)) }
+      );
     }
-    const k2 = back(clamp((t - cue(2) + 0.15) / 0.55));
-    if (k2 > 0.01) {
-      const body = card(690, 380, { fill: C.greenSoft, stroke: C.accent, sw: 5 }) +
-        g(badge('田んぼを守るうれしい味方', { fill: C.accent, size: 23, pad: 18 }), { x: 0, y: -136 }) +
-        swallowFlyIcon(0, -14, 1.48) +
-        text(0, 92, '飛びながら虫をキャッチ！', { size: 27, w: 900, fill: C.ink }) +
-        text(0, 140, 'むかし から 縁起 の いい とり と して 大事 に されて きたんだ', { size: 19, w: 700, fill: C.muted });
-      o += g(body, { x: 1380, y: 425, s: k2 });
-    }
-    o += kidShow('K', t, 220, 1005, { s: 0.48, start: cue(3) - 0.35, side: 'right', size: 28 });
+    o += kidShow('K', t, 1715, 1020, { s: 0.56, start: cue(3) - 0.2, n: 0 });
     return o;
   }
 });
 
-// ---------- 5. 深掘り（journey） ----------
+// 4. ヒミツ2：地磁気センサー（science）
 SCENES.push({
-  id: 'journey',
+  id: 'science',
   draw(t) {
     let o = paperBg();
-    o += pop(badge('海をこえて数千キロ！つばめのすごい渡り鳥パワー', { fill: C.accent, size: 30, pad: 28 }), t, 0.2, 960, 152);
-    const k1 = back(clamp((t - 0.45) / 0.55));
-    if (k1 > 0.01) {
-      const body = card(690, 380, { fill: '#fff', stroke: C.ochre, sw: 5 }) +
-        g(badge('① 南の国から春に大旅行！', { fill: C.ochre, color: '#fff', size: 23, pad: 18 }), { x: 0, y: -136 }) +
-        swallowFlyIcon(0, -14, 1.48) +
-        text(0, 92, '東南アジアから日本へ飛来', { size: 27, w: 900, fill: C.ink }) +
-        text(0, 140, 'しっぽ の わかれた つばさ で スイスイ じょうず に 飛ぶよ', { size: 19, w: 700, fill: C.muted });
-      o += g(body, { x: 520, y: 425, s: k1 });
+    o += g(badge('ヒミツ 2：目の奥に「地球の磁場コンパス」がある！？', { fill: C.blueUi, color: '#fff', size: 28, pad: 22 }), { x: 960, y: 126, s: back(clamp(t / 0.5)) });
+    o += g(
+      card(540, 420, { fill: '#f2f7ff', stroke: C.blueUi, sw: 4.5, rx: 28 }) +
+      g(badge('数千キロの大移動ルート', { fill: C.blueUi, color: '#fff', size: 22, pad: 14 }), { x: 0, y: -180 }) +
+      swallowCompassSvg(0, 38, t, 0.85),
+      { x: 560, y: 475, s: back(clamp((t - 0.2) / 0.5)) }
+    );
+    if (t >= cue(1) - 0.1) {
+      o += g(
+        card(620, 420, { fill: '#f3fbf7', stroke: C.accent, sw: 4.5, rx: 28 }) +
+        g(badge('なぜ海の上でも迷わない？', { fill: C.accent, color: '#fff', size: 22, pad: 14 }), { x: 0, y: -180 }) +
+        ctext(0, -64, '目の網膜に「クリプトクロム」！', { size: 28, w: 900, fill: C.blueUi }) +
+        ctext(0, 6, '地球の磁場（N極・S極）に反応して', { size: 25, w: 900, fill: C.ink }) +
+        ctext(0, 58, 'まるで視界に方位マークが浮かぶように', { size: 25, w: 900, fill: C.redUi }) +
+        ctext(0, 114, '方角を感じ取るすごい量子生物学だよ！', { size: 24, w: 800, fill: C.accent }),
+        { x: 1230, y: 475, s: back(clamp((t - cue(1) + 0.1) / 0.5)) }
+      );
     }
-    const k2 = back(clamp((t - cue(1) + 0.15) / 0.55));
-    if (k2 > 0.01) {
-      const body = card(690, 380, { fill: C.blueSoft, stroke: C.blueUi, sw: 5 }) +
-        g(badge('② 泥と枯れ草で丈夫な巣作り', { fill: C.blueUi, size: 23, pad: 18 }), { x: 0, y: -136 }) +
-        swallowNestIcon(0, -14, 1.48) +
-        text(0, 92, 'お父さん・お母さん協力プレイ', { size: 27, w: 900, fill: C.ink }) +
-        text(0, 140, 'なんびゃっかい も どろ を はこんで しっかり 作るんだね', { size: 19, w: 700, fill: C.muted });
-      o += g(body, { x: 1380, y: 425, s: k2 });
-    }
-    o += kidShow('S', t, 1735, 995, { s: 0.48, start: cue(2) - 0.35, side: 'left', size: 28 });
+    o += kidShow('S', t, 1715, 1020, { s: 0.56, start: cue(2) - 0.2, n: 0 });
     return o;
   }
 });
 
-// ---------- 6. はかせのまめちしき（trivia） ----------
+// 5. はかせのまめちしき（trivia）
 SCENES.push({
   id: 'trivia',
   draw(t) {
     let o = paperBg();
-    o += pop(badge('はかせの まめちしき（おうちのかたも「へえ！」）', { fill: C.ochre, color: '#fff', size: 36, pad: 34 }), t, 0.2, 960, 162);
-    const k1 = back(clamp((t - 0.5) / 0.55));
-    if (k1 > 0.01) {
-      const body = card(690, 400, { fill: '#fff', stroke: C.accent, sw: 5 }) +
-        g(badge('「つばめが低く飛ぶと雨」？', { fill: C.accent, size: 23, pad: 18 }), { x: 0, y: -145 }) +
-        swallowFlyIcon(0, -16, 1.48) +
-        text(0, 92, '湿気で虫が低く飛ぶのを追う！', { size: 26, w: 900, fill: C.ink }) +
-        text(0, 142, 'しぜん の 天気予報 を おしえて くれる すごい とり だよ', { size: 19, w: 700, fill: C.muted });
-      o += g(body, { x: 520, y: 470, s: k1 });
-    }
-    const k2 = back(clamp((t - cue(2) + 0.15) / 0.55));
-    if (k2 > 0.01) {
-      const body = card(690, 400, { fill: '#fff', stroke: C.blueUi, sw: 5 }) +
-        g(badge('昔の言葉では「つばくらめ」', { fill: C.blueUi, size: 23, pad: 18 }), { x: 0, y: -145 }) +
-        swallowNestIcon(0, -16, 1.48) +
-        text(0, 92, '黒い姿や土を食べる様子など諸説', { size: 26, w: 900, fill: C.ink }) +
-        text(0, 142, 'にほん の 春 を つげる だいすき な おきゃくさま だね！', { size: 19, w: 700, fill: C.muted });
-      o += g(body, { x: 1380, y: 470, s: k2 });
-    }
+    o += g(badge('はかせの まめちしき：急カーブの二股尾羽＆時速50km！', { fill: C.accent, color: '#fff', size: 27, pad: 22 }), { x: 960, y: 126, s: back(clamp(t / 0.5)) });
+    o += g(
+      card(1100, 430, { fill: '#f3fbf7', stroke: C.accent, sw: 4, rx: 30 }) +
+      ctext(0, -135, 'ツバメのV字に割れた長い尾羽＝空中で急旋回する航空力学の舵！', { size: 28, w: 900, fill: C.accent }) +
+      ctext(0, -52, '時速50キロ以上で飛びながら、小さなハエや蚊を空中でパッとキャッチ！', { size: 25, w: 800, fill: C.ink }) +
+      ctext(0, 22, 'ちなみに「燕尾服（えんびふく）」の名前もツバメの尾羽の形が由来だよ！', { size: 25, w: 900, fill: C.blueUi }) +
+      ctext(0, 106, '人間との共生ワザと地球コンパスを持つツバメは、春のスーパー渡り鳥だね！', { size: 24, w: 700, fill: C.muted }),
+      { x: 960, y: 475, s: back(clamp((t - 0.15) / 0.5)) }
+    );
+    o += pop(owl(t, { holdBook: true }), t, 0.3, 1715, 1020, { s: 0.72 });
     return o;
   }
 });
 
-// ---------- 7. 正解とチャレンジ（answer） ----------
+// 6. せいかい＆チャレンジ（answer）
 SCENES.push({
   id: 'answer',
   draw(t) {
     let o = paperBg();
-    const t2 = cue(1) - 0.2;
-    const o1 = clamp((t2 - t) / 0.45);
-    if (o1 > 0.01) {
-      let p1 = '';
-      p1 += text(380, 215, 'せいかい！', { size: 54, w: 900, fill: C.redUi });
-      p1 += g(
-        card(1360, 185, { fill: '#fff', stroke: C.green, sw: 6 }) +
-        `<circle cx="-565" cy="0" r="56" fill="${C.green}"/>` +
-        text(-565, 4, '2', { size: 58, w: 900, fill: '#fff' }) +
-        swallowNestIcon(-425, 0, 0.88) +
-        text(70, 4, '「こわいカラスやヘビが人の近くに来にくいから」でした！', { size: 28, w: 900, fill: C.ink }),
-        { x: 960, y: 360 }
+    o += g(badge('せいかいは 2ばん！', { fill: C.redUi, color: '#fff', size: 36, pad: 28 }), { x: 960, y: 126, s: back(clamp(t / 0.5)) });
+    o += g(
+      card(1160, 220, { fill: '#fff8ec', stroke: C.redUi, sw: 5, rx: 30 }) +
+      ctext(0, -34, '② カラスやヘビなどの天敵が人間に近づけないから！', { size: 33, w: 900, fill: C.redUi }) +
+      ctext(0, 38, '人間ボディガード作戦＋目の奥の地磁気コンパス＆二股尾羽の航空力学！', { size: 24, w: 800, fill: C.ink }),
+      { x: 960, y: 315, s: back(clamp((t - 0.15) / 0.5)) }
+    );
+    if (t >= cue(1) - 0.1) {
+      o += g(
+        card(1160, 235, { fill: '#f3fbf7', stroke: C.accent, sw: 4.5, rx: 30 }) +
+        g(badge('きょうの チャレンジ！', { fill: C.accent, color: '#fff', size: 26, pad: 20 }), { x: 0, y: -115 }) +
+        ctext(0, -14, '春〜夏に駅やお店の軒下でツバメの巣をそっと探してみよう！', { size: 29, w: 900, fill: C.ink }) +
+        ctext(0, 52, '※ひな鳥を驚かせないよう離れて、丈夫な泥の巣と急旋回を観察してね！', { size: 22, w: 700, fill: C.redUi }),
+        { x: 960, y: 605, s: back(clamp((t - cue(1) + 0.1) / 0.5)) }
       );
-      p1 += chipsRow([
-        ['人間＝最強ガードマン', C.blueUi],
-        ['数千kmの渡り鳥', C.accent],
-        ['そっと見守ろう', C.ochre]
-      ], t, 960, 565, { size: 28, gap: 22, start: 0.7, step: 0.35 });
-      o += `<g opacity="${o1}">${p1}</g>`;
     }
-    const o2 = clamp((t - t2) / 0.45);
-    if (o2 > 0.01) {
-      let p2 = '';
-      p2 += g(badge('きょうの チャレンジ！', { fill: C.ochre, color: '#fff', size: 42, pad: 36 }), { x: 960, y: 155 });
-      p2 += text(960, 226, 'はるに 駅や おみせで つばめの 巣を みつけたら、おどろかせずに そっと 見守ろう！', { size: 30, w: 700, fill: C.muted });
-      const k1 = back(clamp((t - cue(1) + 0.1) / 0.5));
-      if (k1 > 0.01) {
-        const c1 = card(640, 355, { fill: '#fff', stroke: C.accent, sw: 5 }) +
-          swallowNestIcon(0, -56, 1.32) +
-          text(0, 62, '① 巣の場所をチェックしよう！', { size: 28, w: 900, fill: C.ink }) +
-          text(0, 118, 'あめ が あたらなくて 人 が とおる ばしょ に 作ってるよ！', { size: 20, w: 700, fill: C.muted });
-        p2 += g(c1, { x: 580, y: 500, s: k1 });
-      }
-      const k2 = back(clamp((t - cue(2) + 0.1) / 0.5));
-      if (k2 > 0.01) {
-        const c2 = card(640, 355, { fill: '#fff', stroke: C.blueUi, sw: 5 }) +
-          swallowFlyIcon(0, -56, 1.32) +
-          text(0, 62, '② 飛び方も観察してみよう！', { size: 28, w: 900, fill: C.ink }) +
-          text(0, 118, 'しっぽ が 2つ に わかれた Vじ が つばめ の マーク だよ！', { size: 20, w: 700, fill: C.muted });
-        p2 += g(c2, { x: 1340, y: 500, s: k2 });
-      }
-      p2 += kidShow('S', t, 145, 800, { s: 0.40, start: cue(1), bubble: false, pose: 'cheer' });
-      p2 += kidShow('B', t, 1775, 805, { s: 0.42, start: cue(2), bubble: false, pose: 'wave' });
-      o += `<g opacity="${o2}">${p2}</g>`;
-    }
+    o += kidShow('B', t, 200, 1025, { s: 0.55, start: 0.3, n: 0, bubble: false });
+    o += kidShow('S', t, 1720, 1025, { s: 0.55, start: 0.5, n: 1, bubble: false });
     return o;
   }
 });
 
-// ---------- 8. おわり（end） ----------
+// ---------- 8. エンディング（end） ----------
 SCENES.push({
   id: 'end',
   draw(t) {
@@ -666,7 +624,7 @@ SCENES.push({
       text(393, -76, 'ず か ん', { size: 28, w: 900, fill: '#cce7dc', ls: 0.16 }) +
       text(0, 0, 'みぢかなことば図鑑', { size: 108, w: 900, fill: '#fff' }),
       t, 0.3, 960, 355);
-    out += g(badge(TOPIC, { fill: '#fffaf0', color: C.accent, size: 34, pad: 32 }), { x: 960, y: 458, o: prog(t, 0.7, 0.4) });
+    out += g(badge('つばめのゆらい', { fill: '#fffaf0', color: C.accent, size: 34, pad: 30 }), { x: 960, y: 458, o: prog(t, 0.7, 0.4) });
     out += g(text(0, 0, 'ことばの ふしぎ、いっしょに のぞこう！', { size: 44, w: 700, fill: '#e8f5ef' }), { x: 960, y: 552, o: prog(t, 0.9, 0.5) });
     out += g(text(0, 0, 'さんこうしりょう・しゅってんは がいようらんに まとめています', { size: 30, w: 700, fill: '#cce7dc' }), { x: 960, y: 685, o: prog(t, 1.6, 0.5) });
     const [kL, kR] = END_SWAP ? ['B', 'S'] : ['S', 'B'];
@@ -677,7 +635,7 @@ SCENES.push({
     out += talkBubble(kL, 210, headTop(kL) - 110, 185, headTop(kL) - 8) + talkBubble(kR, 635, face(kR), 430, face(kR));
     out += `<rect width="1920" height="1080" fill="#000" opacity="${prog(t, D - 1.0, 1.0)}"/>`;
     return out;
-  },
+  }
 });
 
 // ---------- 描く ----------
@@ -692,6 +650,8 @@ function show(i, t) {
   svg.innerHTML = DEFS + sc.draw(t) + (edge < 1 ? `<rect width="1920" height="1080" fill="${C.paper}" opacity="${1 - edge}"/>` : '');
   const L = SL().find(l => l.who === 'N' && l.text && t >= l.start - 0.15 && t < l.end + 0.35);
   capEl.textContent = L ? L.text : '';
+  const capMax = L ? Math.max(...L.text.split('\n').map(x => x.length)) : 0;
+  capEl.style.fontSize = capMax > 28 ? Math.floor(1552 / (capMax * 1.04)) + 'px' : '';
   capEl.className = sc.night ? 'night' : '';
   capEl.style.opacity = L ? String(win(t, L.start - 0.15, L.end + 0.35, 0.15)) : '0';
 }

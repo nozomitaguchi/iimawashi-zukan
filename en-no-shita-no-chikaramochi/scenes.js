@@ -427,235 +427,196 @@ SCENES.push({
     return out;
   },
 });
-// ------------------------------------------------------------
-// 縁の下の力持ち
-// ------------------------------------------------------------
 const paperBg = () => `<rect width="1920" height="1080" fill="${C.paper}"/>` + topBadge();
-
-function pillarSupportIcon(x, y, s = 1) {
-  return `<g transform="translate(${x} ${y}) scale(${s})">
-    <rect x="-22" y="-12" width="44" height="9" rx="3" fill="${C.ochre}" stroke="#4a3529" stroke-width="2.6"/>
-    <rect x="-14" y="-3" width="8" height="18" fill="${C.gold}" stroke="#4a3529" stroke-width="2.4"/>
-    <rect x="6" y="-3" width="8" height="18" fill="${C.gold}" stroke="#4a3529" stroke-width="2.4"/>
-    <line x1="-22" y1="15" x2="22" y2="15" stroke="#4a3529" stroke-width="2.8" stroke-linecap="round"/>
-  </g>`;
-}
-function heartSupportIcon(x, y, s = 1) {
-  return `<g transform="translate(${x} ${y}) scale(${s})">
-    <path d="M 0 6 C -11 -2 -12 -11 -5 -13 C -1 -14 0 -9 0 -9 C 0 -9 1 -14 5 -13 C 12 -11 11 -2 0 6 Z" fill="${C.redUi}" stroke="#4a3529" stroke-width="2.2"/>
-    <path d="M -18 10 Q -8 16 0 12 Q 8 16 18 10" fill="none" stroke="${C.accent}" stroke-width="3.6" stroke-linecap="round"/>
-  </g>`;
-}
-function chestMiniIcon(x, y, s = 1) {
-  return `<g transform="translate(${x} ${y}) scale(${s})">
-    <rect x="-16" y="-8" width="32" height="22" rx="4" fill="${C.ochre}" stroke="#4a3529" stroke-width="2.6"/>
-    <rect x="-4" y="-2" width="8" height="8" fill="${C.gold}" stroke="#4a3529" stroke-width="2"/>
-  </g>`;
-}
-function starStageIcon(x, y, s = 1) {
-  return `<g transform="translate(${x} ${y}) scale(${s})">
-    <polygon points="0,-16 5,-5 16,-4 8,4 10,15 0,9 -10,15 -8,4 -16,-4 -5,-5" fill="${C.gold}" stroke="#4a3529" stroke-width="2.4" stroke-linejoin="round"/>
-  </g>`;
+function arrowH(len, col) { return arrow(-len / 2, 0, len / 2, 0, { color: col, width: 10, head: 24, progress: 1 }); }
+function quizScene(t, qText, items) {
+  let o = paperBg();
+  const title1 = qText.replace(/\n/g, ' ');
+  o += g(badge('3たくクイズ：' + title1, { fill: C.accent, color: '#fff', size: 30, pad: 24 }), { x: 960, y: 126, s: back(clamp((t - 0.2) / 0.5)) });
+  const cols = [C.redUi, C.ochre, C.blueUi];
+  items.forEach(([num, head, sub], idx) => {
+    const k = back(clamp((t - cue(idx + 1)) / 0.5));
+    if (k <= 0.01) return;
+    const col = cols[idx % 3];
+    o += g(
+      card(530, 480, { fill: '#fff', stroke: col, sw: 4.5, rx: 30 }) +
+      `<circle cx="0" cy="-130" r="56" fill="${col}"/>` +
+      ctext(0, -126, num, { size: 58, w: 900, fill: '#fff' }) +
+      ctext(0, 20, head, { size: 32, w: 900, fill: C.ink }) +
+      ctext(0, 110, sub, { size: 24, w: 700, fill: C.muted }),
+      { x: 360 + idx * 600, y: 470, s: k }
+    );
+  });
+  const thinkStart = cueE(3) + 0.15;
+  if (t >= thinkStart) o += countdownBar(960, 775, 760, 22, clamp(1 - (t - thinkStart) / 3.2), { color: C.ochre, bg: C.line });
+  return o;
 }
 
-// ---------- 2. 導入（hook） ----------
+const DEEP_TOPIC = 'えんのしたのちからもち';
+
+function underfloorSvg(x, y, t, sc = 1) {
+  const wind = (t * 55) % 80;
+  return `<g transform="translate(${x} ${y}) scale(${sc})">
+    <rect x="-125" y="-58" width="250" height="32" rx="6" fill="#d9a066" stroke="${C.ink}" stroke-width="4.5"/>
+    <rect x="-92" y="-26" width="24" height="72" fill="#b37840" stroke="${C.ink}" stroke-width="4"/>
+    <rect x="-12" y="-26" width="24" height="72" fill="#b37840" stroke="${C.ink}" stroke-width="4"/>
+    <rect x="68" y="-26" width="24" height="72" fill="#b37840" stroke="${C.ink}" stroke-width="4"/>
+    <ellipse cx="-80" cy="52" rx="22" ry="12" fill="#8f9aa3" stroke="${C.ink}" stroke-width="3.5"/>
+    <ellipse cx="0" cy="52" rx="22" ry="12" fill="#8f9aa3" stroke="${C.ink}" stroke-width="3.5"/>
+    <ellipse cx="80" cy="52" rx="22" ry="12" fill="#8f9aa3" stroke="${C.ink}" stroke-width="3.5"/>
+    <line x1="-132" y1="62" x2="132" y2="62" stroke="#6b4b2a" stroke-width="6"/>
+    <path d="M${(-125 + wind).toFixed(1)} 10 Q${(-95 + wind).toFixed(1)} -4 ${(-65 + wind).toFixed(1)} 10" fill="none" stroke="${C.blueUi}" stroke-width="5" stroke-linecap="round" opacity="0.8"/>
+    <path d="M${(-35 + wind).toFixed(1)} 24 Q${(-5 + wind).toFixed(1)} 10 ${(25 + wind).toFixed(1)} 24" fill="none" stroke="${C.blueUi}" stroke-width="5" stroke-linecap="round" opacity="0.8"/>
+    <text x="0" y="102" text-anchor="middle" font-size="20" font-weight="900" fill="${C.blueUi}">床下の風通し＋石場建てで家を守る！</text>
+  </g>`;
+}
+
+// 1. フック
 SCENES.push({
   id: 'hook',
   draw(t) {
     let o = paperBg();
-    const kCard = back(clamp((t - 0.4) / 0.6));
-    o += g(
-      card(1180, 320, { fill: '#fff', stroke: C.line, sw: 4 }) +
-      g(badge('きょうの ことわざ', { fill: C.ochre, color: '#fff', size: 32, pad: 28 }), { x: 0, y: -120 }) +
-      text(-45, 14, '縁の下の力持ち', { size: 56, w: 900, fill: C.accent, ls: 0.04 }) +
-      text(0, 108, '家の床の下でだれかが支えているの？', { size: 34, w: 700, fill: C.redUi }),
-      { x: 960, y: 315, s: Math.max(kCard, 0.001) }
-    );
-    const kMotif = back(clamp((t - cue(1)) / 0.55));
-    if (kMotif > 0.01) {
-      o += g(pillarSupportIcon(0, 2, 1.15), { x: 1480, y: 315, s: kMotif });
-      o += g(bubble(130, 100, '？', { size: 60, fill: C.goldSoft, color: C.accent }), { x: 1620, y: 205, s: kMotif });
+    o += g(badge(DEEP_TOPIC, { fill: C.accent, color: '#fff', size: 30, pad: 24 }), { x: 960, y: 126, s: back(clamp(t / 0.5)) });
+    o += g(card(1160, 445, { fill: '#fffcf4', stroke: C.line, sw: 4, rx: 34 }), { x: 960, y: 465, s: back(clamp((t - 0.2) / 0.5)) });
+    o += underfloorSvg(705, 475, t, 0.98);
+    if (t >= cue(1) - 0.1) {
+      const k = back(clamp((t - cue(1) + 0.1) / 0.5));
+      o += g(
+        card(455, 275, { fill: '#fff', stroke: C.ochre, sw: 4, rx: 24 }) +
+        ctext(0, -68, 'なぜわざわざ', { size: 26, w: 900, fill: C.ink }) +
+        ctext(0, -10, '「縁の下」を作る！？', { size: 30, w: 900, fill: C.ochre }) +
+        ctext(0, 56, '湿気を逃がす高床通気＆', { size: 23, w: 800, fill: C.blueUi }) +
+        ctext(0, 96, '地震に強い石場建て工学！', { size: 22, w: 700, fill: C.muted }),
+        { x: 1230, y: 465, s: k }
+      );
     }
-    o += kidShow('S', t, 1720, 845, { s: 0.48, start: cue(2) - 0.35, side: 'left', size: 28 });
+    o += kidShow('S', t, 1680, 1020, { s: 0.58, start: cue(2) - 0.3, n: 0 });
     return o;
   }
 });
 
-// ---------- 3. 3たくクイズ（guess） ----------
+// 2. 3たくクイズ
 SCENES.push({
   id: 'guess',
   draw(t) {
-    let o = paperBg();
-    o += pop(badge('3たくクイズ：「えんの したの ちからもち」は どんな 人？', { fill: C.accent, size: 30, pad: 28 }), t, 0.2, 960, 165);
-    const choices = [
-      { n: '1', title: '目立たない所で支える人', sub: '床下の柱のように！', icon: pillarSupportIcon(0, -48, 0.98) },
-      { n: '2', title: '床の下に宝をかくす人', sub: 'たからばこ かな？', icon: chestMiniIcon(0, -48, 0.98) },
-      { n: '3', title: '一番目立つ主役の人', sub: 'スポットライト？', icon: starStageIcon(0, -48, 0.98) }
-    ];
-    choices.forEach((c, i) => {
-      const cx = 420 + i * 540, cy = 475;
-      const st = cue(i + 1) - 0.15;
-      const k = back(clamp((t - st) / 0.48));
-      if (k <= 0.01) return;
-      const active = curLine() === i + 1;
-      const body = card(480, 345, { fill: '#fff', stroke: active ? C.ochre : C.line, sw: active ? 7 : 3 }) +
-        `<circle cx="-185" cy="-120" r="34" fill="${active ? C.ochre : C.accent}"/>` +
-        text(-185, -118, c.n, { size: 38, w: 900, fill: '#fff' }) +
-        c.icon +
-        text(0, 62, c.title, { size: 25, w: 900, fill: C.ink }) +
-        text(0, 118, c.sub, { size: 24, w: 700, fill: C.muted });
-      o += g(body, { x: cx, y: cy, s: k });
-    });
-    const tEnd = cueE(3), tWait = cue(4) - tEnd;
-    if (t >= tEnd && t < cue(4) && tWait > 0.2) {
-      const remain = clamp(1 - (t - tEnd) / 3.2);
-      o += countdownBar(960, 720, 720, 26, remain, { color: C.ochre });
-    }
-    return o;
+    return quizScene(t, '昔の日本の家に床を高く上げた「縁の下」がある大きな理由は？', [
+      ['1', '忍者が隠れる秘密基地', '休む場所にするため？'],
+      ['2', '風を通し柱の腐敗を防ぐ', '湿気を逃がす伝統建築！'],
+      ['3', '水に浮かんで川を渡る', '船のかわりにするため？'],
+    ]);
   }
 });
 
-// ---------- 4. 由来・しくみ（origin） ----------
+// 3. ヒミツ1：ことわざの由来（origin）
 SCENES.push({
   id: 'origin',
   draw(t) {
     let o = paperBg();
-    o += pop(badge('縁側（えんがわ）の下で重い家を支える「見えない柱」のたとえ！', { fill: C.blueUi, size: 30, pad: 26 }), t, 0.2, 960, 152);
-    const k1 = back(clamp((t - 0.45) / 0.55));
-    if (k1 > 0.01) {
-      const body = card(690, 380, { fill: C.blueSoft, stroke: C.blueUi, sw: 5 }) +
-        g(badge('昔の家の「縁の下」', { fill: C.blueUi, size: 23, pad: 18 }), { x: 0, y: -136 }) +
-        pillarSupportIcon(0, -14, 1.48) +
-        text(0, 92, '床の下でずっと家を支える柱！', { size: 27, w: 900, fill: C.ink }) +
-        text(0, 140, 'ふだん は 見えなくても おうち を まもる だいじ な 役目 だよ', { size: 19, w: 700, fill: C.muted });
-      o += g(body, { x: 520, y: 425, s: k1 });
+    o += g(badge('ヒミツ 1：見えない場所で家全体を支える柱と土台！', { fill: C.ochre, color: '#fff', size: 28, pad: 22 }), { x: 960, y: 126, s: back(clamp(t / 0.5)) });
+    o += g(
+      card(500, 410, { fill: '#fffcf2', stroke: C.ochre, sw: 4, rx: 28 }) +
+      g(badge('暗くて目立たないけれど…', { fill: C.ochre, color: '#fff', size: 22, pad: 14 }), { x: 0, y: -175 }) +
+      ctext(0, -56, '重たい屋根・柱・人を支える！', { size: 28, w: 900, fill: C.ochre }) +
+      ctext(0, 16, '縁側の下は誰も注目しない暗い場所', { size: 24, w: 800, fill: C.ink }) +
+      ctext(0, 62, 'でもここが崩れたら家ごと倒れる！', { size: 25, w: 900, fill: C.redUi }) +
+      ctext(0, 120, '陰でみんなを支える大切な働きだよ', { size: 23, w: 800, fill: C.muted }),
+      { x: 520, y: 470, s: back(clamp((t - 0.2) / 0.5)) }
+    );
+    if (t >= cue(1) - 0.1) {
+      o += g(arrowH(110, C.accent), { x: 865, y: 470, s: back(clamp((t - cue(1) + 0.1) / 0.4)) });
+      o += g(
+        card(540, 410, { fill: '#f3fbf7', stroke: C.accent, sw: 4.5, rx: 28 }) +
+        g(badge('日本の気候が生んだ名設計！', { fill: C.accent, color: '#fff', size: 22, pad: 14 }), { x: 0, y: -175 }) +
+        ctext(0, -56, 'ヨーロッパの石の家とは別世界！', { size: 28, w: 900, fill: C.accent }) +
+        ctext(0, 16, '雨が多くてジメジメし、地震も多い', { size: 25, w: 800, fill: C.ink }) +
+        ctext(0, 62, '日本の自然に合わせた高床デザイン！', { size: 25, w: 900, fill: C.blueUi }) +
+        ctext(0, 120, '2つのすごい科学が隠れているよ！', { size: 24, w: 900, fill: C.redUi }),
+        { x: 1220, y: 470, s: back(clamp((t - cue(1) + 0.1) / 0.5)) }
+      );
     }
-    const k2 = back(clamp((t - cue(2) + 0.15) / 0.55));
-    if (k2 > 0.01) {
-      const body = card(690, 380, { fill: C.greenSoft, stroke: C.accent, sw: 5 }) +
-        g(badge('目立たず支える大切な人', { fill: C.accent, size: 23, pad: 18 }), { x: 0, y: -136 }) +
-        heartSupportIcon(0, -14, 1.48) +
-        text(0, 92, '準備・掃除・応援の力持ち！', { size: 27, w: 900, fill: C.ink }) +
-        text(0, 140, 'だれか の がんばり の おかげ で 毎日 が たのしく なるんだね', { size: 19, w: 700, fill: C.muted });
-      o += g(body, { x: 1380, y: 425, s: k2 });
-    }
-    o += kidShow('B', t, 220, 1005, { s: 0.48, start: cue(3) - 0.35, side: 'right', size: 28 });
+    o += kidShow('B', t, 1715, 1020, { s: 0.56, start: cue(3) - 0.2, n: 0 });
     return o;
   }
 });
 
-// ---------- 5. 深掘り（thanks） ----------
+// 4. ヒミツ2：通気＆石場建て免震（architecture）
 SCENES.push({
-  id: 'thanks',
+  id: 'architecture',
   draw(t) {
     let o = paperBg();
-    o += pop(badge('みんなのまわりにも「縁の下の力持ち」がいっぱい！', { fill: C.accent, size: 30, pad: 28 }), t, 0.2, 960, 152);
-    const k1 = back(clamp((t - 0.45) / 0.55));
-    if (k1 > 0.01) {
-      const body = card(690, 380, { fill: '#fff', stroke: C.ochre, sw: 5 }) +
-        g(badge('① 毎日を支えてくれる人たち', { fill: C.ochre, color: '#fff', size: 23, pad: 18 }), { x: 0, y: -136 }) +
-        heartSupportIcon(0, -14, 1.48) +
-        text(0, 92, '給食・道路・ごみ収集・おうちの人', { size: 27, w: 900, fill: C.ink }) +
-        text(0, 140, '見えない ところ で はたらいて くれる ひと に 感謝 しよう！', { size: 19, w: 700, fill: C.muted });
-      o += g(body, { x: 520, y: 425, s: k1 });
+    o += g(badge('ヒミツ 2：湿気を逃がす通気＆地震に強い「石場建て」！', { fill: C.blueUi, color: '#fff', size: 27, pad: 22 }), { x: 960, y: 126, s: back(clamp(t / 0.5)) });
+    o += g(
+      card(540, 420, { fill: '#f2f7ff', stroke: C.blueUi, sw: 4.5, rx: 28 }) +
+      g(badge('科学① 高床通気で木材を守る', { fill: C.blueUi, color: '#fff', size: 22, pad: 14 }), { x: 0, y: -180 }) +
+      ctext(0, -64, '地面から離して風を通す！', { size: 30, w: 900, fill: C.blueUi }) +
+      ctext(0, 6, '地面の湿気が木に直接触れないから', { size: 25, w: 900, fill: C.ink }) +
+      ctext(0, 58, '腐朽菌・カビ・シロアリを強力ガード！', { size: 24, w: 900, fill: C.accent }) +
+      ctext(0, 114, '夏の涼しい風も床下から取り込めるよ！', { size: 23, w: 800, fill: C.muted }),
+      { x: 560, y: 475, s: back(clamp((t - 0.2) / 0.5)) }
+    );
+    if (t >= cue(1) - 0.1) {
+      o += g(
+        card(620, 420, { fill: '#fff7f0', stroke: C.redUi, sw: 4.5, rx: 28 }) +
+        g(badge('科学② 石の上に置く「石場建て」', { fill: C.redUi, color: '#fff', size: 22, pad: 14 }), { x: 0, y: -180 }) +
+        ctext(0, -64, '釘で固定しない天然の免震！', { size: 30, w: 900, fill: C.redUi }) +
+        ctext(0, 6, '束石（つかいし）の上に柱をそっと置く', { size: 24, w: 900, fill: C.ink }) +
+        ctext(0, 58, '大地震が来ると石の上で少し滑って', { size: 25, w: 900, fill: C.blueUi }) +
+        ctext(0, 114, '激しい揺れの力を逃がして折れにくくする！', { size: 23, w: 900, fill: C.accent }),
+        { x: 1230, y: 475, s: back(clamp((t - cue(1) + 0.1) / 0.5)) }
+      );
     }
-    const k2 = back(clamp((t - cue(1) + 0.15) / 0.55));
-    if (k2 > 0.01) {
-      const body = card(690, 380, { fill: C.blueSoft, stroke: C.blueUi, sw: 5 }) +
-        g(badge('② 自分も力持ちになれるよ', { fill: C.blueUi, size: 23, pad: 18 }), { x: 0, y: -136 }) +
-        pillarSupportIcon(0, -14, 1.48) +
-        text(0, 92, 'そっと片づけ・靴をそろえる', { size: 27, w: 900, fill: C.ink }) +
-        text(0, 140, 'だれも みて いなくても できる やさしさ って かっこいいよ！', { size: 19, w: 700, fill: C.muted });
-      o += g(body, { x: 1380, y: 425, s: k2 });
-    }
-    o += kidShow('S', t, 1735, 995, { s: 0.48, start: cue(2) - 0.35, side: 'left', size: 28 });
+    o += kidShow('S', t, 1715, 1020, { s: 0.56, start: cue(2) - 0.2, n: 0 });
     return o;
   }
 });
 
-// ---------- 6. はかせのまめちしき（trivia） ----------
+// 5. はかせのまめちしき（trivia）
 SCENES.push({
   id: 'trivia',
   draw(t) {
     let o = paperBg();
-    o += pop(badge('はかせの まめちしき（おうちのかたも「へえ！」）', { fill: C.ochre, color: '#fff', size: 36, pad: 34 }), t, 0.2, 960, 162);
-    const k1 = back(clamp((t - 0.5) / 0.55));
-    if (k1 > 0.01) {
-      const body = card(690, 400, { fill: '#fff', stroke: C.accent, sw: 5 }) +
-        g(badge('昔の縁の下は風通しのため！', { fill: C.accent, size: 23, pad: 18 }), { x: 0, y: -145 }) +
-        pillarSupportIcon(0, -16, 1.48) +
-        text(0, 92, '湿気の多い日本の暮らしの知恵', { size: 26, w: 900, fill: C.ink }) +
-        text(0, 142, 'ゆか を たかく あげて 風 を とおし、家 を 長もち させたんだよ', { size: 19, w: 700, fill: C.muted });
-      o += g(body, { x: 520, y: 470, s: k1 });
-    }
-    const k2 = back(clamp((t - cue(2) + 0.15) / 0.55));
-    if (k2 > 0.01) {
-      const body = card(690, 400, { fill: '#fff', stroke: C.blueUi, sw: 5 }) +
-        g(badge('スポーツの「裏方（うらかた）」', { fill: C.blueUi, size: 23, pad: 18 }), { x: 0, y: -145 }) +
-        heartSupportIcon(0, -16, 1.48) +
-        text(0, 92, 'マネージャーや道具係も大活躍！', { size: 26, w: 900, fill: C.ink }) +
-        text(0, 142, 'チーム ぜんいん の チカラ で しょうり に つながるんだね', { size: 19, w: 700, fill: C.muted });
-      o += g(body, { x: 1380, y: 470, s: k2 });
-    }
+    o += g(badge('はかせの まめちしき：千年建つお寺の土台＆縁の下の舞！', { fill: C.accent, color: '#fff', size: 27, pad: 22 }), { x: 960, y: 126, s: back(clamp(t / 0.5)) });
+    o += g(
+      card(1100, 430, { fill: '#f3fbf7', stroke: C.accent, sw: 4, rx: 30 }) +
+      ctext(0, -135, '千年建ち続ける日本の木造寺院も、縁の下の通気と石場建てが土台！', { size: 28, w: 900, fill: C.accent }) +
+      ctext(0, -52, 'また江戸時代には「縁の下の舞」という人知れず頑張る言葉もあったよ！', { size: 25, w: 800, fill: C.ink }) +
+      ctext(0, 22, '縁の下の柱1本1本が助け合うように、社会も裏方さんの力が支えているね！', { size: 24, w: 900, fill: C.ochre }) +
+      ctext(0, 106, '見えない場所の工夫が家もチームも長く守る、日本ならではの深い知恵だよ！', { size: 24, w: 700, fill: C.muted }),
+      { x: 960, y: 475, s: back(clamp((t - 0.15) / 0.5)) }
+    );
+    o += pop(owl(t, { holdBook: true }), t, 0.3, 1715, 1020, { s: 0.72 });
     return o;
   }
 });
 
-// ---------- 7. 正解とチャレンジ（answer） ----------
+// 6. せいかい＆チャレンジ（answer）
 SCENES.push({
   id: 'answer',
   draw(t) {
     let o = paperBg();
-    const t2 = cue(1) - 0.2;
-    const o1 = clamp((t2 - t) / 0.45);
-    if (o1 > 0.01) {
-      let p1 = '';
-      p1 += text(380, 215, 'せいかい！', { size: 54, w: 900, fill: C.redUi });
-      p1 += g(
-        card(1360, 185, { fill: '#fff', stroke: C.green, sw: 6 }) +
-        `<circle cx="-565" cy="0" r="56" fill="${C.green}"/>` +
-        text(-565, 4, '1', { size: 58, w: 900, fill: '#fff' }) +
-        pillarSupportIcon(-425, 0, 0.88) +
-        text(70, 4, '「目立たないところでみんなを支えてくれる大切な人」でした！', { size: 28, w: 900, fill: C.ink }),
-        { x: 960, y: 360 }
+    o += g(badge('せいかいは 2ばん！', { fill: C.redUi, color: '#fff', size: 36, pad: 28 }), { x: 960, y: 126, s: back(clamp(t / 0.5)) });
+    o += g(
+      card(1160, 220, { fill: '#fff8ec', stroke: C.redUi, sw: 5, rx: 30 }) +
+      ctext(0, -34, '② 風を通して湿気を逃がし、柱が腐るのを防ぐため！', { size: 33, w: 900, fill: C.redUi }) +
+      ctext(0, 38, '高床通気で木材を守る知恵＋石場建てで地震を逃がす伝統建築工学！', { size: 24, w: 800, fill: C.ink }),
+      { x: 960, y: 315, s: back(clamp((t - 0.15) / 0.5)) }
+    );
+    if (t >= cue(1) - 0.1) {
+      o += g(
+        card(1160, 235, { fill: '#f3fbf7', stroke: C.accent, sw: 4.5, rx: 30 }) +
+        g(badge('きょうの チャレンジ！', { fill: C.accent, color: '#fff', size: 26, pad: 20 }), { x: 0, y: -115 }) +
+        ctext(0, -14, '古民家やお寺を見かけたら、床下の柱と石の土台を見てみよう！', { size: 29, w: 900, fill: C.ink }) +
+        ctext(0, 52, '普段見えない所で支えてくれる家族や仲間にも「ありがとう」を伝えてね！', { size: 23, w: 700, fill: C.accent }),
+        { x: 960, y: 605, s: back(clamp((t - cue(1) + 0.1) / 0.5)) }
       );
-      p1 += chipsRow([
-        ['縁側の下の柱が由来', C.ochre],
-        ['見えない所で支える', C.accent],
-        ['感謝の気持ちを伝えよう', C.redUi]
-      ], t, 960, 565, { size: 28, gap: 22, start: 0.7, step: 0.35 });
-      o += `<g opacity="${o1}">${p1}</g>`;
     }
-    const o2 = clamp((t - t2) / 0.45);
-    if (o2 > 0.01) {
-      let p2 = '';
-      p2 += g(badge('きょうの チャレンジ！', { fill: C.ochre, color: '#fff', size: 42, pad: 36 }), { x: 960, y: 155 });
-      p2 += text(960, 226, 'まいにち 見えない ところで 助けて くれる 人を 見つけて、「ありがとう！」と 伝えてみよう！', { size: 30, w: 700, fill: C.muted });
-      const k1 = back(clamp((t - cue(1) + 0.1) / 0.5));
-      if (k1 > 0.01) {
-        const c1 = card(640, 355, { fill: '#fff', stroke: C.accent, sw: 5 }) +
-          heartSupportIcon(0, -56, 1.32) +
-          text(0, 62, '① 身近な力持ちを見つけよう！', { size: 28, w: 900, fill: C.ink }) +
-          text(0, 118, 'ごはん を つくる・掃除 を する… いつも ありがとう！', { size: 20, w: 700, fill: C.muted });
-        p2 += g(c1, { x: 580, y: 500, s: k1 });
-      }
-      const k2 = back(clamp((t - cue(2) + 0.1) / 0.5));
-      if (k2 > 0.01) {
-        const c2 = card(640, 355, { fill: '#fff', stroke: C.blueUi, sw: 5 }) +
-          pillarSupportIcon(0, -56, 1.32) +
-          text(0, 62, '② 自分も1つ力持ちをしよう！', { size: 28, w: 900, fill: C.ink }) +
-          text(0, 118, 'くつ を そろえる など そっと やさしい こと を やってみよう', { size: 20, w: 700, fill: C.muted });
-        p2 += g(c2, { x: 1340, y: 500, s: k2 });
-      }
-      p2 += kidShow('S', t, 145, 800, { s: 0.40, start: cue(1), bubble: false, pose: 'cheer' });
-      p2 += kidShow('B', t, 1775, 805, { s: 0.42, start: cue(2), bubble: false, pose: 'wave' });
-      o += `<g opacity="${o2}">${p2}</g>`;
-    }
+    o += kidShow('S', t, 200, 1025, { s: 0.55, start: 0.3, n: 0, bubble: false });
+    o += kidShow('B', t, 1720, 1025, { s: 0.55, start: 0.5, n: 1, bubble: false });
     return o;
   }
 });
 
-// ---------- 8. おわり（end） ----------
+// ---------- 8. エンディング（end） ----------
 SCENES.push({
   id: 'end',
   draw(t) {
@@ -665,7 +626,7 @@ SCENES.push({
       text(393, -76, 'ず か ん', { size: 28, w: 900, fill: '#cce7dc', ls: 0.16 }) +
       text(0, 0, 'みぢかなことば図鑑', { size: 108, w: 900, fill: '#fff' }),
       t, 0.3, 960, 355);
-    out += g(badge(TOPIC, { fill: '#fffaf0', color: C.accent, size: 34, pad: 32 }), { x: 960, y: 458, o: prog(t, 0.7, 0.4) });
+    out += g(badge('えんのしたのちからもち', { fill: '#fffaf0', color: C.accent, size: 34, pad: 30 }), { x: 960, y: 458, o: prog(t, 0.7, 0.4) });
     out += g(text(0, 0, 'ことばの ふしぎ、いっしょに のぞこう！', { size: 44, w: 700, fill: '#e8f5ef' }), { x: 960, y: 552, o: prog(t, 0.9, 0.5) });
     out += g(text(0, 0, 'さんこうしりょう・しゅってんは がいようらんに まとめています', { size: 30, w: 700, fill: '#cce7dc' }), { x: 960, y: 685, o: prog(t, 1.6, 0.5) });
     const [kL, kR] = END_SWAP ? ['B', 'S'] : ['S', 'B'];
@@ -676,7 +637,7 @@ SCENES.push({
     out += talkBubble(kL, 210, headTop(kL) - 110, 185, headTop(kL) - 8) + talkBubble(kR, 635, face(kR), 430, face(kR));
     out += `<rect width="1920" height="1080" fill="#000" opacity="${prog(t, D - 1.0, 1.0)}"/>`;
     return out;
-  },
+  }
 });
 
 // ---------- 描く ----------
@@ -691,6 +652,8 @@ function show(i, t) {
   svg.innerHTML = DEFS + sc.draw(t) + (edge < 1 ? `<rect width="1920" height="1080" fill="${C.paper}" opacity="${1 - edge}"/>` : '');
   const L = SL().find(l => l.who === 'N' && l.text && t >= l.start - 0.15 && t < l.end + 0.35);
   capEl.textContent = L ? L.text : '';
+  const capMax = L ? Math.max(...L.text.split('\n').map(x => x.length)) : 0;
+  capEl.style.fontSize = capMax > 28 ? Math.floor(1552 / (capMax * 1.04)) + 'px' : '';
   capEl.className = sc.night ? 'night' : '';
   capEl.style.opacity = L ? String(win(t, L.start - 0.15, L.end + 0.35, 0.15)) : '0';
 }
