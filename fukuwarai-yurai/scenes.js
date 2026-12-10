@@ -427,273 +427,192 @@ SCENES.push({
     return out;
   },
 });
-// ------------------------------------------------------------
-// 福笑い（ふくわらい）
-// ------------------------------------------------------------
 const paperBg = () => `<rect width="1920" height="1080" fill="${C.paper}"/>` + topBadge();
+function arrowH(len, col) { return arrow(-len / 2, 0, len / 2, 0, { color: col, width: 10, head: 24, progress: 1 }); }
+function quizScene(t, qText, items) {
+  let o = paperBg();
+  const title1 = qText.replace(/\n/g, ' ');
+  o += g(badge('3たくクイズ：' + title1, { fill: C.accent, color: '#fff', size: 30, pad: 24 }), { x: 960, y: 126, s: back(clamp((t - 0.2) / 0.5)) });
+  const cols = [C.redUi, C.ochre, C.blueUi];
+  items.forEach(([num, head, sub], idx) => {
+    const k = back(clamp((t - cue(idx + 1)) / 0.5));
+    if (k <= 0.01) return;
+    const col = cols[idx % 3];
+    o += g(
+      card(530, 480, { fill: '#fff', stroke: col, sw: 4.5, rx: 30 }) +
+      `<circle cx="0" cy="-130" r="56" fill="${col}"/>` +
+      ctext(0, -126, num, { size: 58, w: 900, fill: '#fff' }) +
+      ctext(0, 20, head, { size: 32, w: 900, fill: C.ink }) +
+      ctext(0, 110, sub, { size: 24, w: 700, fill: C.muted }),
+      { x: 360 + idx * 600, y: 470, s: k }
+    );
+  });
+  const thinkStart = cueE(3) + 0.15;
+  if (t >= thinkStart) o += countdownBar(960, 775, 760, 22, clamp(1 - (t - thinkStart) / 3.2), { color: C.ochre, bg: C.line });
+  return o;
+}
 
-function okameFaceIcon(x, y, s = 1) {
-  return `<g transform="translate(${x} ${y}) scale(${s})">
-    <ellipse cx="0" cy="2" rx="22" ry="24" fill="#fffaf0" stroke="#4a3529" stroke-width="3.5"/>
-    <path d="M -20 -6 C -14 -24 14 -24 20 -6" fill="#2c2420"/>
-    <circle cx="-11" cy="7" r="5" fill="#f5a7b8"/>
-    <circle cx="11" cy="7" r="5" fill="#f5a7b8"/>
-    <path d="M -11 -2 Q -7 -7 -3 -2 M 3 -2 Q 7 -7 11 -2" fill="none" stroke="#4a3529" stroke-width="2.5" stroke-linecap="round"/>
-    <circle cx="0" cy="11" r="3" fill="${C.redUi}"/>
+const DEEP_TOPIC = 'ふくわらいのゆらい';
+
+function fukuwaraiFaceSvg(x, y, t, sc = 1) {
+  const dx = Math.sin(t * 2.2) * 14;
+  const dy = Math.cos(t * 2.2) * 10;
+  return `<g transform="translate(${x} ${y}) scale(${sc})">
+    <ellipse cx="0" cy="0" rx="108" ry="118" fill="#fff5e6" stroke="${C.ink}" stroke-width="5"/>
+    <path d="M-96 -34 C-96 -112 96 -112 96 -34 C65 -68 -65 -68 -96 -34 Z" fill="${C.ink}"/>
+    <circle cx="-54" cy="24" r="20" fill="#ffb3b3" opacity="0.7"/>
+    <circle cx="54" cy="24" r="20" fill="#ffb3b3" opacity="0.7"/>
+    <path d="M${(-56 + dx * 0.5).toFixed(1)} ${(-18 + dy * 0.4).toFixed(1)} Q${(-36 + dx * 0.5).toFixed(1)} ${(-38 + dy * 0.4).toFixed(1)} ${(-16 + dx * 0.5).toFixed(1)} ${(-18 + dy * 0.4).toFixed(1)}" fill="none" stroke="${C.ink}" stroke-width="6" stroke-linecap="round"/>
+    <path d="M${(16 - dx * 0.4).toFixed(1)} ${(-12 - dy * 0.5).toFixed(1)} Q${(36 - dx * 0.4).toFixed(1)} ${(-32 - dy * 0.5).toFixed(1)} ${(56 - dx * 0.4).toFixed(1)} ${(-12 - dy * 0.5).toFixed(1)}" fill="none" stroke="${C.ink}" stroke-width="6" stroke-linecap="round"/>
+    <ellipse cx="${(dx * 0.7).toFixed(1)}" cy="${(16 - dy * 0.6).toFixed(1)}" rx="14" ry="11" fill="#f7c8a0" stroke="${C.ink}" stroke-width="3.5"/>
+    <path d="M-24 56 Q0 76 24 56" fill="none" stroke="${C.redUi}" stroke-width="7" stroke-linecap="round"/>
   </g>`;
 }
 
-function bagLaughIcon(x, y, s = 1) {
-  return `<g transform="translate(${x} ${y}) scale(${s})">
-    <path d="M -18 -8 H 18 L 22 22 H -22 Z" fill="${C.goldSoft}" stroke="${C.ochre}" stroke-width="3.5" stroke-linejoin="round"/>
-    <path d="M -10 -18 L -6 -8 M 10 -18 L 6 -8" stroke="${C.ochre}" stroke-width="3.5" stroke-linecap="round"/>
-    <path d="M -8 6 Q 0 13 8 6" fill="none" stroke="${C.redUi}" stroke-width="3" stroke-linecap="round"/>
-  </g>`;
-}
-
-function puppetDollIcon(x, y, s = 1) {
-  return `<g transform="translate(${x} ${y}) scale(${s})">
-    <circle cx="0" cy="-4" r="18" fill="${C.blueSoft}" stroke="#4a3529" stroke-width="3.5"/>
-    <circle cx="-6" cy="-7" r="2.5" fill="#4a3529"/>
-    <circle cx="6" cy="-7" r="2.5" fill="#4a3529"/>
-    <rect x="-8" y="3" width="16" height="8" rx="2" fill="#fffaf0" stroke="#4a3529" stroke-width="2.5"/>
-  </g>`;
-}
-
-function funnyPartsIcon(x, y, s = 1) {
-  return `<g transform="translate(${x} ${y}) scale(${s})">
-    <ellipse cx="0" cy="2" rx="21" ry="23" fill="${C.goldSoft}" stroke="#4a3529" stroke-width="3.5"/>
-    <path d="M -12 -6 Q -8 -10 -4 -6" fill="none" stroke="#4a3529" stroke-width="3" stroke-linecap="round"/>
-    <path d="M 4 2 Q 8 -2 12 2" fill="none" stroke="#4a3529" stroke-width="3" stroke-linecap="round"/>
-    <circle cx="-4" cy="12" r="4" fill="${C.redUi}"/>
-    <circle cx="8" cy="-10" r="3" fill="${C.ochre}"/>
-  </g>`;
-}
-
-function luckyLaughIcon(x, y, s = 1) {
-  return `<g transform="translate(${x} ${y}) scale(${s})">
-    <circle cx="0" cy="0" r="24" fill="${C.redUi}" stroke="#4a3529" stroke-width="3.5"/>
-    <text x="0" y="9" font-size="26" font-weight="900" fill="${C.gold}" text-anchor="middle">福</text>
-  </g>`;
-}
-
-function paperCraftFaceIcon(x, y, s = 1) {
-  return `<g transform="translate(${x} ${y}) scale(${s})">
-    <rect x="-24" y="-20" width="48" height="40" rx="5" fill="#fffaf0" stroke="${C.accent}" stroke-width="3.5"/>
-    <circle cx="-9" cy="-4" r="4" fill="#4a3529"/>
-    <circle cx="9" cy="-4" r="4" fill="#4a3529"/>
-    <path d="M -8 9 Q 0 15 8 9" fill="none" stroke="${C.redUi}" stroke-width="3.5" stroke-linecap="round"/>
-  </g>`;
-}
-
-// ---------- 2. 導入（hook） ----------
+// 1. フック
 SCENES.push({
   id: 'hook',
   draw(t) {
     let o = paperBg();
-    const kCard = back(clamp((t - 0.4) / 0.6));
-    o += g(
-      card(1180, 320, { fill: '#fff', stroke: C.line, sw: 4 }) +
-      g(badge('きょうの あそびことば', { fill: C.ochre, color: '#fff', size: 32, pad: 28 }), { x: 0, y: -120 }) +
-      text(-45, 14, '福笑い（ふくわらい）', { size: 58, w: 900, fill: C.accent, ls: 0.04 }) +
-      text(0, 108, 'どうして目隠しして遊ぶの？', { size: 34, w: 700, fill: C.redUi }),
-      { x: 960, y: 315, s: Math.max(kCard, 0.001) }
-    );
-    const kMotif = back(clamp((t - cue(1)) / 0.55));
-    if (kMotif > 0.01) {
-      o += g(okameFaceIcon(0, 4, 1.15), { x: 1480, y: 315, s: kMotif });
-      o += g(bubble(130, 100, '？', { size: 60, fill: C.goldSoft, color: C.accent }), { x: 1620, y: 205, s: kMotif });
+    o += g(badge(DEEP_TOPIC, { fill: C.accent, color: '#fff', size: 32, pad: 24 }), { x: 960, y: 126, s: back(clamp(t / 0.5)) });
+    o += g(card(1160, 445, { fill: '#fffcf4', stroke: C.line, sw: 4, rx: 34 }), { x: 960, y: 465, s: back(clamp((t - 0.2) / 0.5)) });
+    o += fukuwaraiFaceSvg(710, 465, t, 1.15);
+    if (t >= cue(1) - 0.1) {
+      const k = back(clamp((t - cue(1) + 0.1) / 0.5));
+      o += g(
+        card(455, 275, { fill: '#fff', stroke: C.redUi, sw: 4, rx: 24 }) +
+        ctext(0, -68, '笑う門には福来る！', { size: 28, w: 900, fill: C.ink }) +
+        ctext(0, -10, '本当に病気に強く！？', { size: 32, w: 900, fill: C.redUi }) +
+        ctext(0, 56, 'お多福さんの語源＆', { size: 23, w: 800, fill: C.accent }) +
+        ctext(0, 96, '免疫が上がる笑いの医学！', { size: 22, w: 700, fill: C.muted }),
+        { x: 1230, y: 465, s: k }
+      );
     }
-    o += kidShow('S', t, 1740, 815, { s: 0.48, start: cue(2) - 0.35, side: 'left', size: 31 });
+    o += kidShow('S', t, 1680, 1020, { s: 0.58, start: cue(2) - 0.3, n: 0 });
     return o;
   }
 });
 
-// ---------- 3. 3たくクイズ（guess） ----------
+// 2. 3たくクイズ
 SCENES.push({
   id: 'guess',
   draw(t) {
-    let o = paperBg();
-    o += pop(badge('3たくクイズ：「ふくわらい」に こめられた ねがいは どれ？', { fill: C.accent, size: 30, pad: 28 }), t, 0.2, 960, 165);
-    const choices = [
-      { n: '1', title: 'みんなで笑って幸せを呼ぶ', sub: 'わらう かど に ふく きたる！', icon: luckyLaughIcon(0, -48, 0.98) },
-      { n: '2', title: '袋の中で笑う遊びだから', sub: 'ふくろ の なか で ワハハ？', icon: bagLaughIcon(0, -48, 0.98) },
-      { n: '3', title: '腹話術の練習だから', sub: 'にんぎょう が おしゃべり？', icon: puppetDollIcon(0, -48, 0.98) },
-    ];
-    choices.forEach((c, i) => {
-      const cx = 420 + i * 540, cy = 475;
-      const st = cue(i + 1) - 0.15;
-      const k = back(clamp((t - st) / 0.48));
-      if (k <= 0.01) return;
-      const active = curLine() === i + 1;
-      const body = card(480, 345, { fill: '#fff', stroke: active ? C.ochre : C.line, sw: active ? 7 : 3 }) +
-        `<circle cx="-185" cy="-120" r="34" fill="${active ? C.ochre : C.accent}"/>` +
-        text(-185, -118, c.n, { size: 38, w: 900, fill: '#fff' }) +
-        c.icon +
-        text(0, 62, c.title, { size: 25, w: 900, fill: C.ink }) +
-        text(0, 118, c.sub, { size: 24, w: 700, fill: C.muted });
-      o += g(body, { x: cx, y: cy, s: k });
-    });
-    const tEnd = cueE(3), tWait = cue(4) - tEnd;
-    if (t >= tEnd && t < cue(4) && tWait > 0.2) {
-      const remain = clamp(1 - (t - tEnd) / 3.2);
-      o += countdownBar(960, 720, 720, 26, remain, { color: C.ochre });
-    }
-    return o;
+    return quizScene(t, 'みんなで大笑いすると、体の中で起きるすごい科学パワーは？', [
+      ['1', '免疫細胞が元気＆ストレス減', '病気と戦うガードマン強化！'],
+      ['2', '身長が一晩で1センチ伸びる', '笑うとぐんぐん背が伸びる？'],
+      ['3', 'おなかがすかなくなる', 'ごはん抜きでもずっと元気？'],
+    ]);
   }
 });
 
-// ---------- 4. 由来：「笑う門には福来る」で幸せを呼ぶ（origin） ----------
+// 3. ヒミツ1（origin）
 SCENES.push({
   id: 'origin',
   draw(t) {
     let o = paperBg();
-    o += pop(badge('「笑う門には福来る」！笑顔で幸せを呼ぶお正月遊び', { fill: C.blueUi, size: 31, pad: 30 }), t, 0.2, 960, 152);
-
-    const k1 = back(clamp((t - 0.45) / 0.55));
-    if (k1 > 0.01) {
-      const body = card(690, 380, { fill: C.blueSoft, stroke: C.blueUi, sw: 5 }) +
-        g(badge('目隠しでへんな顔に大笑い！', { fill: C.blueUi, size: 25, pad: 20 }), { x: 0, y: -136 }) +
-        funnyPartsIcon(0, -14, 1.42) +
-        text(0, 92, 'お正月から元気いっぱい笑おう！', { size: 28, w: 900, fill: C.ink }) +
-        text(0, 140, 'わざと ずれて へんな かお に なる の が おもしろいんだね', { size: 20, w: 700, fill: C.muted });
-      o += g(body, { x: 520, y: 425, s: k1 });
+    o += g(badge('ヒミツ1：お多福さんの顔で大笑い！1年の福を呼ぶ遊び', { fill: C.ochre, color: '#fff', size: 29, pad: 22 }), { x: 960, y: 126, s: back(clamp(t / 0.5)) });
+    o += g(
+      card(540, 445, { fill: '#fffdf7', stroke: C.ochre, sw: 4, rx: 28 }) +
+      g(badge('縁起のよい「お多福さん」', { fill: C.ochre, color: '#fff', size: 24, pad: 18 }), { x: 0, y: -175 }) +
+      fukuwaraiFaceSvg(0, 22, t, 0.96),
+      { x: 645, y: 475, s: back(clamp((t - 0.15) / 0.5)) }
+    );
+    if (t >= cue(1) - 0.1) {
+      const k = back(clamp((t - cue(1) + 0.1) / 0.5));
+      o += g(arrowH(86, C.redUi), { x: 960, y: 475, s: k });
+      o += g(
+        card(540, 445, { fill: '#fff6f2', stroke: C.redUi, sw: 4, rx: 28 }) +
+        g(badge('わはは！で幸せスタート', { fill: C.redUi, color: '#fff', size: 24, pad: 18 }), { x: 0, y: -175 }) +
+        ctext(0, -52, '江戸末期〜明治のお正月遊び', { size: 27, w: 900, fill: C.redUi }) +
+        ctext(0, 18, '目隠しでずれた顔を見て大爆笑！', { size: 24, w: 800, fill: C.ink }) +
+        ctext(0, 62, '「笑う門には福来る」の願い', { size: 25, w: 900, fill: C.accent }) +
+        ctext(0, 130, '家族みんなで1年を笑顔で始める知恵', { size: 21, w: 700, fill: C.muted }),
+        { x: 1275, y: 475, s: k }
+      );
     }
-
-    const k2 = back(clamp((t - cue(2) + 0.15) / 0.55));
-    if (k2 > 0.01) {
-      const body = card(690, 380, { fill: C.greenSoft, stroke: C.accent, sw: 5 }) +
-        g(badge('幸せの「福」を呼ぶ「笑い」！', { fill: C.accent, size: 25, pad: 20 }), { x: 0, y: -136 }) +
-        luckyLaughIcon(0, -14, 1.42) +
-        text(0, 92, '1年中ハッピーに過ごせる願い！', { size: 28, w: 900, fill: C.ink }) +
-        text(0, 140, 'えがお の おうち に は しあわせ が やって くるんだよ', { size: 21, w: 700, fill: C.muted });
-      o += g(body, { x: 1380, y: 425, s: k2 });
-    }
-
-    o += kidShow('B', t, 220, 995, { s: 0.48, start: cue(3) - 0.35, side: 'right', size: 30 });
+    o += kidShow('B', t, 220, 1020, { s: 0.56, start: cue(3) - 0.3, n: 0 });
     return o;
   }
 });
 
-// ---------- 5. 深掘り：縁起物の「おかめ」「おたふく」（okame） ----------
+// 4. ヒミツ2（science）
 SCENES.push({
-  id: 'okame',
+  id: 'science',
   draw(t) {
     let o = paperBg();
-    o += pop(badge('まるい笑顔の「おかめ・おたふく」は幸せの縁起物！', { fill: C.accent, size: 31, pad: 30 }), t, 0.2, 960, 152);
-
-    const k1 = back(clamp((t - 0.45) / 0.55));
-    if (k1 > 0.01) {
-      const body = card(690, 380, { fill: '#fff', stroke: C.ochre, sw: 5 }) +
-        g(badge('① 福を呼ぶ「おかめ」「おたふく」', { fill: C.ochre, color: '#fff', size: 24, pad: 18 }), { x: 0, y: -136 }) +
-        okameFaceIcon(0, -14, 1.42) +
-        text(0, 92, 'たくさんの福をもたらす笑顔！', { size: 29, w: 900, fill: C.ink }) +
-        text(0, 140, 'むかし から みんな に だいすき な えんぎもの なんだよ', { size: 21, w: 700, fill: C.muted });
-      o += g(body, { x: 520, y: 425, s: k1 });
+    o += g(badge('ヒミツ2：「笑いの医学」免疫パワー＆幸せホルモン！', { fill: C.redUi, color: '#fff', size: 30, pad: 24 }), { x: 960, y: 126, s: back(clamp(t / 0.5)) });
+    o += g(
+      card(540, 445, { fill: '#fff8ec', stroke: C.ochre, sw: 4, rx: 28 }) +
+      g(badge('① 脳のストレスがスッキリ！', { fill: C.ochre, color: '#fff', size: 23, pad: 16 }), { x: 0, y: -175 }) +
+      ctext(0, -48, '幸せホルモンがふわっと出る！', { size: 27, w: 900, fill: C.ochre }) +
+      ctext(0, 22, '大笑いすると緊張がほぐれ', { size: 24, w: 800, fill: C.ink }) +
+      ctext(0, 66, '心のストレス物質がグッと減少！', { size: 24, w: 800, fill: C.ink }) +
+      ctext(0, 130, 'おなかの底から笑うほど効果大', { size: 21, w: 700, fill: C.muted }),
+      { x: 645, y: 475, s: back(clamp((t - 0.15) / 0.5)) }
+    );
+    if (t >= cue(1) - 0.1) {
+      o += g(
+        card(540, 445, { fill: '#f3fbf7', stroke: C.accent, sw: 4, rx: 28 }) +
+        g(badge('② 免疫ガードマンが元気！', { fill: C.accent, color: '#fff', size: 23, pad: 16 }), { x: 0, y: -175 }) +
+        ctext(0, -48, 'NK細胞がパワーアップ！', { size: 29, w: 900, fill: C.accent }) +
+        ctext(0, 22, 'ウイルスや病気と戦う免疫細胞が', { size: 24, w: 800, fill: C.ink }) +
+        ctext(0, 66, '笑いの刺激で活発に働くよ！', { size: 24, w: 800, fill: C.ink }) +
+        ctext(0, 130, '「笑う門には福来る」は医学でも正解', { size: 21, w: 700, fill: C.muted }),
+        { x: 1275, y: 475, s: back(clamp((t - cue(1) + 0.1) / 0.5)) }
+      );
     }
-
-    const k2 = back(clamp((t - cue(1) + 0.15) / 0.55));
-    if (k2 > 0.01) {
-      const body = card(690, 380, { fill: C.blueSoft, stroke: C.blueUi, sw: 5 }) +
-        g(badge('② 江戸時代から続く伝統遊び！', { fill: C.blueUi, size: 25, pad: 20 }), { x: 0, y: -136 }) +
-        luckyLaughIcon(0, -14, 1.42) +
-        text(0, 92, '笑顔まんてんのすてきな文化！', { size: 29, w: 900, fill: C.ink }) +
-        text(0, 140, 'かぞく みんな で わいわい たのしめる 伝統 の あそび だね', { size: 20, w: 700, fill: C.muted });
-      o += g(body, { x: 1380, y: 425, s: k2 });
-    }
-
-    o += kidShow('K', t, 1710, 1005, { s: 0.48, start: cue(2) - 0.35, side: 'left', size: 30 });
+    o += kidShow('S', t, 1680, 1020, { s: 0.56, start: cue(2) - 0.3, n: 0 });
     return o;
   }
 });
 
-// ---------- 6. はかせのまめちしき（trivia） ----------
+// 5. まめちしき（trivia）
 SCENES.push({
   id: 'trivia',
   draw(t) {
     let o = paperBg();
-    o += pop(badge('はかせの まめちしき（おうちのかたも「へえ！」）', { fill: C.ochre, color: '#fff', size: 36, pad: 34 }), t, 0.2, 960, 162);
-
-    const k1 = back(clamp((t - 0.5) / 0.55));
-    if (k1 > 0.01) {
-      const body = card(690, 400, { fill: '#fff', stroke: C.accent, sw: 5 }) +
-        g(badge('「右！上！」とヒントも楽しい！', { fill: C.accent, size: 25, pad: 20 }), { x: 0, y: -145 }) +
-        funnyPartsIcon(0, -16, 1.42) +
-        text(0, 92, 'ひょっとこ・動物の顔も人気！', { size: 29, w: 900, fill: C.ink }) +
-        text(0, 142, 'まわり が ヒント を だして あげる と もっと もりあがるよ', { size: 20, w: 700, fill: C.muted });
-      o += g(body, { x: 520, y: 470, s: k1 });
-    }
-
-    const k2 = back(clamp((t - cue(2) + 0.15) / 0.55));
-    if (k2 > 0.01) {
-      const body = card(690, 400, { fill: '#fff', stroke: C.blueUi, sw: 5 }) +
-        g(badge('笑い声は魔法のパワー！', { fill: C.blueUi, size: 26, pad: 22 }), { x: 0, y: -145 }) +
-        luckyLaughIcon(0, -16, 1.42) +
-        text(0, 92, '周りの人も元気にする力がある！', { size: 28, w: 900, fill: C.ink }) +
-        text(0, 142, 'おおきな わらいごえ が みんな を ハッピー に するんだよ', { size: 20, w: 700, fill: C.muted });
-      o += g(body, { x: 1380, y: 470, s: k2 });
-    }
+    o += g(badge('はかせの まめちしき：「作り笑い」でも脳が元気になる！', { fill: C.blueUi, color: '#fff', size: 29, pad: 22 }), { x: 960, y: 126, s: back(clamp(t / 0.5)) });
+    o += g(
+      card(1100, 430, { fill: '#f4f9ff', stroke: C.blueUi, sw: 4, rx: 30 }) +
+      ctext(0, -135, '心理学「顔面フィードバック効果」のふしぎ！', { size: 32, w: 900, fill: C.blueUi }) +
+      ctext(0, -52, '楽しいから笑うだけじゃなく、口角をキュッと上げるだけでも…', { size: 26, w: 800, fill: C.ink }) +
+      ctext(0, 22, '脳が「今、楽しいんだ！」と反応して、前向きスイッチが入るよ！', { size: 27, w: 900, fill: C.redUi }) +
+      ctext(0, 106, '笑顔はいつでもどこでも使える、最強の「福を呼ぶ魔法」なんだね！', { size: 24, w: 700, fill: C.muted }),
+      { x: 960, y: 475, s: back(clamp((t - 0.15) / 0.5)) }
+    );
+    o += pop(owl(t, { holdBook: true }), t, 0.3, 1715, 1020, { s: 0.72 });
     return o;
   }
 });
 
-// ---------- 7. 正解とチャレンジ（answer） ----------
+// 6. せいかい＆チャレンジ（answer）
 SCENES.push({
   id: 'answer',
   draw(t) {
     let o = paperBg();
-    const t2 = cue(1) - 0.2;
-    const o1 = clamp((t2 - t) / 0.45);
-    if (o1 > 0.01) {
-      let p1 = '';
-      p1 += text(380, 215, 'せいかい！', { size: 54, w: 900, fill: C.redUi });
-      p1 += g(
-        card(1360, 185, { fill: '#fff', stroke: C.green, sw: 6 }) +
-        `<circle cx="-565" cy="0" r="56" fill="${C.green}"/>` +
-        text(-565, 4, '1', { size: 58, w: 900, fill: '#fff' }) +
-        luckyLaughIcon(-425, 0, 0.88) +
-        text(70, 4, '「みんなで わらって しあわせを よぶため」でした！', { size: 30, w: 900, fill: C.ink }),
-        { x: 960, y: 360 }
+    o += g(badge('せいかいは 1ばん！', { fill: C.redUi, color: '#fff', size: 36, pad: 28 }), { x: 960, y: 126, s: back(clamp(t / 0.5)) });
+    o += g(
+      card(1160, 220, { fill: '#fff8ec', stroke: C.redUi, sw: 5, rx: 30 }) +
+      ctext(0, -34, '① 病気と戦う免疫細胞が元気になり、ストレスが減る！', { size: 35, w: 900, fill: C.redUi }) +
+      ctext(0, 38, '「笑う門には福来る」は医学でも証明された健康パワーだったんだ！', { size: 24, w: 800, fill: C.ink }),
+      { x: 960, y: 315, s: back(clamp((t - 0.15) / 0.5)) }
+    );
+    if (t >= cue(1) - 0.1) {
+      o += g(
+        card(1160, 235, { fill: '#f3fbf7', stroke: C.accent, sw: 4.5, rx: 30 }) +
+        g(badge('きょうの チャレンジ！', { fill: C.accent, color: '#fff', size: 26, pad: 20 }), { x: 0, y: -115 }) +
+        ctext(0, -14, '紙に顔のパーツを描いて切りぬき、家族で福笑いをやってみよう！', { size: 30, w: 900, fill: C.ink }) +
+        ctext(0, 52, 'みんなでわははと笑うだけで、おうちじゅうに幸せと元気が広がるよ！', { size: 23, w: 700, fill: C.accent }),
+        { x: 960, y: 605, s: back(clamp((t - cue(1) + 0.1) / 0.5)) }
       );
-      p1 += chipsRow([
-        ['笑う門には福来る', C.accent],
-        ['縁起物のおかめ・おたふく', C.blueUi],
-        ['笑い声は魔法の力', C.ochre],
-      ], t, 960, 565, { size: 28, gap: 22, start: 0.7, step: 0.35 });
-      o += `<g opacity="${o1}">${p1}</g>`;
     }
-
-    const o2 = clamp((t - t2) / 0.45);
-    if (o2 > 0.01) {
-      let p2 = '';
-      p2 += g(badge('きょうの チャレンジ！', { fill: C.ochre, color: '#fff', size: 42, pad: 36 }), { x: 960, y: 155 });
-      p2 += text(960, 226, 'かみに パーツを かいて、ふくわらいを つくってみよう！', { size: 32, w: 700, fill: C.muted });
-
-      const k1 = back(clamp((t - cue(1) + 0.1) / 0.5));
-      if (k1 > 0.01) {
-        const c1 = card(640, 355, { fill: '#fff', stroke: C.accent, sw: 5 }) +
-          paperCraftFaceIcon(0, -56, 1.32) +
-          text(0, 62, '① 紙にパーツを描いて切ろう！', { size: 29, w: 900, fill: C.ink }) +
-          text(0, 118, 'め や はな や くち を かんたん に てづくり できるよ', { size: 22, w: 700, fill: C.muted });
-        p2 += g(c1, { x: 580, y: 500, s: k1 });
-      }
-      const k2 = back(clamp((t - cue(2) + 0.1) / 0.5));
-      if (k2 > 0.01) {
-        const c2 = card(640, 355, { fill: '#fff', stroke: C.blueUi, sw: 5 }) +
-          okameFaceIcon(0, -56, 1.32) +
-          text(0, 62, '② 家族みんなで大笑いしよう！', { size: 29, w: 900, fill: C.ink }) +
-          text(0, 118, 'おおきな わらいごえ で たくさん ふく を よぼうね！', { size: 22, w: 700, fill: C.muted });
-        p2 += g(c2, { x: 1340, y: 500, s: k2 });
-      }
-      p2 += kidShow('S', t, 145, 800, { s: 0.40, start: cue(1), bubble: false, pose: 'cheer' });
-      p2 += kidShow('B', t, 1775, 805, { s: 0.42, start: cue(2), bubble: false, pose: 'wave' });
-      o += `<g opacity="${o2}">${p2}</g>`;
-    }
+    o += kidShow('S', t, 200, 1025, { s: 0.55, start: 0.3, n: 0, bubble: false });
+    o += kidShow('B', t, 1720, 1025, { s: 0.55, start: 0.5, n: 1, bubble: false });
     return o;
   }
 });
 
-// ---------- 8. おわり（end） ----------
+// ---------- 8. エンディング（end） ----------
 SCENES.push({
   id: 'end',
   draw(t) {
@@ -703,7 +622,7 @@ SCENES.push({
       text(393, -76, 'ず か ん', { size: 28, w: 900, fill: '#cce7dc', ls: 0.16 }) +
       text(0, 0, 'みぢかなことば図鑑', { size: 108, w: 900, fill: '#fff' }),
       t, 0.3, 960, 355);
-    out += g(badge(TOPIC, { fill: '#fffaf0', color: C.accent, size: 34, pad: 32 }), { x: 960, y: 458, o: prog(t, 0.7, 0.4) });
+    out += g(badge('ふくわらいのゆらい', { fill: '#fffaf0', color: C.accent, size: 34, pad: 30 }), { x: 960, y: 458, o: prog(t, 0.7, 0.4) });
     out += g(text(0, 0, 'ことばの ふしぎ、いっしょに のぞこう！', { size: 44, w: 700, fill: '#e8f5ef' }), { x: 960, y: 552, o: prog(t, 0.9, 0.5) });
     out += g(text(0, 0, 'さんこうしりょう・しゅってんは がいようらんに まとめています', { size: 30, w: 700, fill: '#cce7dc' }), { x: 960, y: 685, o: prog(t, 1.6, 0.5) });
     const [kL, kR] = END_SWAP ? ['B', 'S'] : ['S', 'B'];
@@ -714,7 +633,7 @@ SCENES.push({
     out += talkBubble(kL, 210, headTop(kL) - 110, 185, headTop(kL) - 8) + talkBubble(kR, 635, face(kR), 430, face(kR));
     out += `<rect width="1920" height="1080" fill="#000" opacity="${prog(t, D - 1.0, 1.0)}"/>`;
     return out;
-  },
+  }
 });
 
 // ---------- 描く ----------
@@ -729,6 +648,8 @@ function show(i, t) {
   svg.innerHTML = DEFS + sc.draw(t) + (edge < 1 ? `<rect width="1920" height="1080" fill="${C.paper}" opacity="${1 - edge}"/>` : '');
   const L = SL().find(l => l.who === 'N' && l.text && t >= l.start - 0.15 && t < l.end + 0.35);
   capEl.textContent = L ? L.text : '';
+  const capMax = L ? Math.max(...L.text.split('\n').map(x => x.length)) : 0;
+  capEl.style.fontSize = capMax > 28 ? Math.floor(1552 / (capMax * 1.04)) + 'px' : '';
   capEl.className = sc.night ? 'night' : '';
   capEl.style.opacity = L ? String(win(t, L.start - 0.15, L.end + 0.35, 0.15)) : '0';
 }

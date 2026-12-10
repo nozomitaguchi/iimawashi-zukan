@@ -2,11 +2,9 @@
 <html lang="ja">
 <head>
 <meta charset="utf-8">
-<title>サムネイル｜福笑い（ふくわらい）｜みぢかなことば図鑑</title>
 <style>
   html, body { margin: 0; padding: 0; background: #fffaf0; }
-  body { width: 1920px; height: 1080px; overflow: hidden; position: relative;
-         font-family: "Noto Sans CJK JP", "IPAGothic", sans-serif; }
+  body { width: 1920px; height: 1080px; overflow: hidden; position: relative; font-family: "Noto Sans CJK JP", "IPAGothic", sans-serif; }
   #stage { position: absolute; inset: 0; width: 1920px; height: 1080px; }
   #cap { position: absolute; left: 0; right: 0; bottom: 46px; display: flex; justify-content: center; pointer-events: none; }
 </style>
@@ -15,39 +13,42 @@
 <svg id="measure" width="0" height="0" style="position:absolute;visibility:hidden" xmlns="http://www.w3.org/2000/svg"></svg>
 <svg id="stage" viewBox="0 0 1920 1080" xmlns="http://www.w3.org/2000/svg"></svg>
 <div id="cap"><span></span></div>
-<script src="timeline.js"></script>
-<script src="scenes.js"></script>
-<script src="characters.js"></script>
+<script src="timeline.js"></script><script src="scenes.js"></script><script src="characters.js"></script>
 <script>
 function drawThumb() {
-  let o = DEFS;
-  o += `<rect width="1920" height="1080" fill="${C.paper}"/>`;
-  o += `<polygon points="1080,0 1920,0 1920,1080 860,1080" fill="${C.greenSoft}"/>`;
-  o += `<line x1="1080" y1="0" x2="860" y2="1080" stroke="${C.paper}" stroke-width="14"/>`;
+  let o = `<rect width="1920" height="1080" fill="${C.paper}"/>`;
+  o += `<circle cx="150" cy="940" r="240" fill="${C.redUi}" opacity="0.11"/>`;
+  o += `<circle cx="1790" cy="140" r="210" fill="${C.ochre}" opacity="0.12"/>`;
+  o += g(card(780, 490, { fill: '#fffcf4', stroke: '#e8e0cf', sw: 5, rx: 42 }), { x: 1455, y: 345 });
+  o += `<g transform="translate(1285 325) scale(1.0)">
+    <ellipse cx="0" cy="0" rx="104" ry="114" fill="#fff5e6" stroke="${C.ink}" stroke-width="5"/>
+    <path d="M-92 -34 C-92 -108 92 -108 92 -34 C62 -66 -62 -66 -92 -34 Z" fill="${C.ink}"/>
+    <circle cx="-52" cy="24" r="19" fill="#ffb3b3" opacity="0.7"/><circle cx="52" cy="24" r="19" fill="#ffb3b3" opacity="0.7"/>
+    <path d="M-52 -16 Q-32 -36 -12 -16 M18 -24 Q38 -44 58 -24" fill="none" stroke="${C.ink}" stroke-width="6" stroke-linecap="round"/>
+    <ellipse cx="8" cy="12" rx="14" ry="11" fill="#f7c8a0" stroke="${C.ink}" stroke-width="3.5"/>
+    <path d="M-24 54 Q0 74 24 54" fill="none" stroke="${C.redUi}" stroke-width="7" stroke-linecap="round"/>
+  </g>`;
+  o += `<g transform="translate(1635 325)">
+    <rect x="-150" y="-110" width="300" height="220" rx="24" fill="#fff" stroke="${C.redUi}" stroke-width="4.5"/>
+    <text x="0" y="-56" text-anchor="middle" font-size="27" font-weight="900" fill="${C.redUi}">笑いの医学パワー！</text>
+    <text x="0" y="-2" text-anchor="middle" font-size="24" font-weight="900" fill="${C.ink}">免疫細胞が元気になり</text>
+    <text x="0" y="38" text-anchor="middle" font-size="24" font-weight="900" fill="${C.accent}">ストレスがグッと減る！</text>
+    <text x="0" y="84" text-anchor="middle" font-size="22" font-weight="900" fill="${C.blueUi}">作り笑いでも効果あり</text>
+  </g>`;
+  o += g(badge('お多福さんの語源×免疫UPの笑いの医学！', { fill: C.redUi, color: '#fff', size: 24, pad: 18 }), { x: 1455, y: 540 });
+  o += g(bubble(165, 130, '？', { size: 84 }), { x: 1810, y: 140 });
 
-  // 右上：おかめ＋福モチーフ
-  o += okameFaceIcon(1395, 345, 1.48);
-  o += luckyLaughIcon(1655, 345, 1.48);
-  o += g(badge('笑う門には福来る！', { fill: C.ochre, color: '#fff', size: 28, pad: 24 }), { x: 1520, y: 525 });
-  o += g(bubble(185, 145, '？', { size: 92 }), { x: 1790, y: 195 });
-
-  // 見出し
   const T = (y, inner, size) => `<text x="64" y="${y}" font-size="${size}" font-weight="900" letter-spacing="0.02em" fill="${C.ink}" stroke="#fffaf0" stroke-width="26" stroke-linejoin="round" paint-order="stroke" dominant-baseline="middle">${inner}</text>`;
-  o += `<text x="112" y="245" font-size="46" font-weight="900" letter-spacing="0.12em" fill="${C.accent}">みぢかな ことば の ひみつ</text>`;
-  o += T(390, `「<tspan fill="${C.accent}">福笑い</tspan>」って`, 96);
-  o += T(595, `なぜ<tspan fill="${C.redUi}">目隠し</tspan>して`, 92);
-  o += T(745, `遊ぶの？`, 102);
+  o += `<text x="96" y="215" font-size="44" font-weight="900" letter-spacing="0.12em" fill="${C.accent}">みぢかな ことば の ひみつ</text>`;
+  o += T(365, `「<tspan fill="${C.accent}">福笑い</tspan>」`, 92);
+  o += T(535, `笑うだけで病気に強い`, 66);
+  o += T(705, `<tspan fill="${C.redUi}">医学のヒミツ</tspan>！？`, 78);
 
-  // 動物キャラクター
-  o += `<g transform="translate(1360 1085) scale(0.90)">${shiba(0.5, { pose: 'cheer', eyes: 'wide', mouth: 'open' })}</g>`;
-  o += `<g transform="translate(1690 1085) scale(0.98)">${rabbit(0.3, { pose: 'wave', eyes: 'smile', mouth: 'open', look: [-6, -8] })}</g>`;
-  // ブランドバッジ
+  o += `<g transform="translate(1310 1085) scale(0.86)">${shiba(0.5, { pose: 'cheer', eyes: 'wide', mouth: 'open' })}</g>`;
+  o += `<g transform="translate(1640 1085) scale(0.94)">${rabbit(0.3, { pose: 'wave', eyes: 'smile', mouth: 'open', look: [-6, -8] })}</g>`;
   o += g(badge('みぢかなことば図鑑', { fill: C.accent, size: 48, pad: 44 }), { x: 335, y: 950 });
-
   document.getElementById('stage').innerHTML = o;
   document.getElementById('cap').style.display = 'none';
 }
 drawThumb();
-</script>
-</body>
-</html>
+</script></body></html>
