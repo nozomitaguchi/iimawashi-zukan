@@ -1,264 +1,199 @@
-// ------------------------------------------------------------
-// 肝（きも）をつぶす
-// ------------------------------------------------------------
 const paperBg = () => `<rect width="1920" height="1080" fill="${C.paper}"/>` + topBadge();
+function arrowH(len, col) { return arrow(-len / 2, 0, len / 2, 0, { color: col, width: 10, head: 24, progress: 1 }); }
+function quizScene(t, qText, items) {
+  let o = paperBg();
+  const title1 = qText.replace(/\n/g, ' ');
+  o += g(badge('3たくクイズ：' + title1, { fill: C.accent, color: '#fff', size: 30, pad: 24 }), { x: 960, y: 126, s: back(clamp((t - 0.2) / 0.5)) });
+  const cols = [C.redUi, C.ochre, C.blueUi];
+  items.forEach(([num, head, sub], idx) => {
+    const k = back(clamp((t - cue(idx + 1)) / 0.5));
+    if (k <= 0.01) return;
+    const col = cols[idx % 3];
+    o += g(
+      card(530, 480, { fill: '#fff', stroke: col, sw: 4.5, rx: 30 }) +
+      `<circle cx="0" cy="-130" r="56" fill="${col}"/>` +
+      ctext(0, -126, num, { size: 58, w: 900, fill: '#fff' }) +
+      ctext(0, 20, head, { size: 32, w: 900, fill: C.ink }) +
+      ctext(0, 110, sub, { size: 24, w: 700, fill: C.muted }),
+      { x: 360 + idx * 600, y: 470, s: k }
+    );
+  });
+  const thinkStart = cueE(3) + 0.15;
+  if (t >= thinkStart) o += countdownBar(960, 775, 760, 22, clamp(1 - (t - thinkStart) / 3.2), { color: C.ochre, bg: C.line });
+  return o;
+}
 
-function kimoCourageIcon(x, y, s = 1) {
-  return `<g transform="translate(${x} ${y}) scale(${s})">
-    <circle cx="0" cy="0" r="24" fill="${C.goldSoft}" stroke="${C.ochre}" stroke-width="4"/>
-    <path d="M 0 12 C -12 4 -14 -7 -6 -10 C -2 -11 0 -6 0 -4 C 0 -6 2 -11 6 -10 C 14 -7 12 4 0 12 Z" fill="${C.redUi}"/>
-    <path d="M -28 -14 L -20 -8 M 28 -14 L 20 -8 M -28 14 L -20 8 M 28 14 L 20 8" stroke="${C.redUi}" stroke-width="3.5" stroke-linecap="round"/>
+const DEEP_TOPIC = 'きもをつぶす';
+
+function liverFactorySvg(x, y, t, sc = 1) {
+  const g1 = (t * 60) % 360;
+  return `<g transform="translate(${x} ${y}) scale(${sc})">
+    <path d="M-110 -15 C-110 -78 20 -95 96 -52 C125 -34 115 24 62 34 C12 44 -20 75 -76 62 C-108 54 -110 22 -110 -15 Z" fill="#c85a48" stroke="${C.ink}" stroke-width="5"/>
+    <g transform="translate(-32 -10) rotate(${g1.toFixed(1)})">
+      <circle cx="0" cy="0" r="24" fill="#fff3e0" stroke="${C.ochre}" stroke-width="5" stroke-dasharray="10 6"/>
+      <circle cx="0" cy="0" r="8" fill="${C.ochre}"/>
+    </g>
+    <g transform="translate(36 -22) rotate(${(-g1 * 1.2).toFixed(1)})">
+      <circle cx="0" cy="0" r="18" fill="#e6f5ee" stroke="${C.accent}" stroke-width="4.5" stroke-dasharray="8 5"/>
+      <circle cx="0" cy="0" r="6" fill="${C.accent}"/>
+    </g>
+    <text x="0" y="96" text-anchor="middle" font-size="22" font-weight="900" fill="${C.redUi}">500種以上の働きをする化学工場！</text>
   </g>`;
 }
 
-function onigiriIcon(x, y, s = 1) {
-  return `<g transform="translate(${x} ${y}) scale(${s})">
-    <path d="M 0 -22 C 12 -22 26 4 24 18 C 22 24 -22 24 -24 18 C -26 4 -12 -22 0 -22 Z" fill="#fffaf0" stroke="#4a3529" stroke-width="3.5"/>
-    <rect x="-12" y="4" width="24" height="18" rx="3" fill="#2c2420"/>
-  </g>`;
-}
-
-function hungryTummyIcon(x, y, s = 1) {
-  return `<g transform="translate(${x} ${y}) scale(${s})">
-    <circle cx="0" cy="2" r="21" fill="${C.goldSoft}" stroke="#4a3529" stroke-width="3.5"/>
-    <path d="M -12 2 Q -6 -6 0 2 Q 6 10 12 2" fill="none" stroke="${C.ochre}" stroke-width="4" stroke-linecap="round"/>
-  </g>`;
-}
-
-function lanternBraveIcon(x, y, s = 1) {
-  return `<g transform="translate(${x} ${y}) scale(${s})">
-    <rect x="-14" y="-14" width="28" height="32" rx="10" fill="${C.gold}" stroke="#4a3529" stroke-width="3.5"/>
-    <rect x="-10" y="-20" width="20" height="7" rx="2" fill="#4a3529"/>
-    <rect x="-10" y="17" width="20" height="6" rx="2" fill="#4a3529"/>
-    <line x1="-13" y1="-2" x2="13" y2="-2" stroke="${C.redUi}" stroke-width="2.5"/>
-    <line x1="-13" y1="8" x2="13" y2="8" stroke="${C.redUi}" stroke-width="2.5"/>
-  </g>`;
-}
-
-function calmAnchorIcon(x, y, s = 1) {
-  return `<g transform="translate(${x} ${y}) scale(${s})">
-    <circle cx="0" cy="0" r="24" fill="${C.greenSoft}" stroke="${C.accent}" stroke-width="4"/>
-    <circle cx="0" cy="0" r="10" fill="${C.accent}"/>
-    <circle cx="0" cy="0" r="4" fill="#fffaf0"/>
-  </g>`;
-}
-
-function deepBreathIcon(x, y, s = 1) {
-  return `<g transform="translate(${x} ${y}) scale(${s})">
-    <path d="M -24 -8 Q -6 -16 14 -8 Q 22 -4 16 2" fill="none" stroke="${C.blueUi}" stroke-width="4.5" stroke-linecap="round"/>
-    <path d="M -24 6 Q -4 0 18 8" fill="none" stroke="${C.accent}" stroke-width="4.5" stroke-linecap="round"/>
-    <circle cx="22" cy="-14" r="4" fill="${C.gold}"/>
-  </g>`;
-}
-
-// ---------- 2. 導入（hook） ----------
+// 1. フック
 SCENES.push({
   id: 'hook',
   draw(t) {
     let o = paperBg();
-    const kCard = back(clamp((t - 0.4) / 0.6));
-    o += g(
-      card(1180, 320, { fill: '#fff', stroke: C.line, sw: 4 }) +
-      g(badge('きょうの からだことば', { fill: C.ochre, color: '#fff', size: 32, pad: 28 }), { x: 0, y: -120 }) +
-      text(-45, 14, '肝（きも）をつぶす', { size: 58, w: 900, fill: C.accent, ls: 0.04 }) +
-      text(0, 108, 'からだのどこがつぶれちゃうの？', { size: 34, w: 700, fill: C.redUi }),
-      { x: 960, y: 315, s: Math.max(kCard, 0.001) }
-    );
-    const kMotif = back(clamp((t - cue(1)) / 0.55));
-    if (kMotif > 0.01) {
-      o += g(kimoCourageIcon(0, 4, 1.15), { x: 1480, y: 315, s: kMotif });
-      o += g(bubble(130, 100, '？', { size: 60, fill: C.goldSoft, color: C.accent }), { x: 1620, y: 205, s: kMotif });
+    o += g(badge(DEEP_TOPIC, { fill: C.accent, color: '#fff', size: 32, pad: 24 }), { x: 960, y: 126, s: back(clamp(t / 0.5)) });
+    o += g(card(1160, 445, { fill: '#fffcf4', stroke: C.line, sw: 4, rx: 34 }), { x: 960, y: 465, s: back(clamp((t - 0.2) / 0.5)) });
+    o += liverFactorySvg(710, 465, t, 1.15);
+    if (t >= cue(1) - 0.1) {
+      const k = back(clamp((t - cue(1) + 0.1) / 0.5));
+      o += g(
+        card(455, 275, { fill: '#fff', stroke: C.redUi, sw: 4, rx: 24 }) +
+        ctext(0, -68, '「肝」ってどこ？', { size: 28, w: 900, fill: C.ink }) +
+        ctext(0, -10, '勇気が宿る場所！？', { size: 33, w: 900, fill: C.redUi }) +
+        ctext(0, 56, '昔の人の知恵＆', { size: 23, w: 800, fill: C.accent }) +
+        ctext(0, 96, '500種の仕事をする肝臓！', { size: 22, w: 700, fill: C.muted }),
+        { x: 1230, y: 465, s: k }
+      );
     }
-    o += kidShow('B', t, 220, 815, { s: 0.48, start: cue(2) - 0.35, side: 'right' });
+    o += kidShow('S', t, 1680, 1020, { s: 0.58, start: cue(2) - 0.3, n: 0 });
     return o;
   }
 });
 
-// ---------- 3. 3たくクイズ（guess） ----------
+// 2. 3たくクイズ
 SCENES.push({
   id: 'guess',
   draw(t) {
-    let o = paperBg();
-    o += pop(badge('3たくクイズ：「きもを つぶす」は どんな とき？', { fill: C.accent, size: 33, pad: 34 }), t, 0.2, 960, 165);
-    const choices = [
-      { n: '1', title: 'おにぎりをぎゅっと握る', sub: 'おいしく ぎゅぎゅっ？', icon: onigiriIcon(0, -48, 0.98) },
-      { n: '2', title: '心がぎゅっとするほど驚く', sub: 'すごく びっくり！', icon: kimoCourageIcon(0, -48, 0.98) },
-      { n: '3', title: 'おなかがぐーっと鳴った', sub: 'はらぺこ サイン？', icon: hungryTummyIcon(0, -48, 0.98) },
-    ];
-    choices.forEach((c, i) => {
-      const cx = 420 + i * 540, cy = 475;
-      const st = cue(i + 1) - 0.15;
-      const k = back(clamp((t - st) / 0.48));
-      if (k <= 0.01) return;
-      const active = curLine() === i + 1;
-      const body = card(480, 345, { fill: '#fff', stroke: active ? C.ochre : C.line, sw: active ? 7 : 3 }) +
-        `<circle cx="-185" cy="-120" r="34" fill="${active ? C.ochre : C.accent}"/>` +
-        text(-185, -118, c.n, { size: 38, w: 900, fill: '#fff' }) +
-        c.icon +
-        text(0, 62, c.title, { size: 24, w: 900, fill: C.ink }) +
-        text(0, 118, c.sub, { size: 24, w: 700, fill: C.muted });
-      o += g(body, { x: cx, y: cy, s: k });
-    });
-    const tEnd = cueE(3), tWait = cue(4) - tEnd;
-    if (t >= tEnd && t < cue(4) && tWait > 0.2) {
-      const remain = clamp(1 - (t - tEnd) / 3.2);
-      o += countdownBar(960, 720, 720, 26, remain, { color: C.ochre });
-    }
-    return o;
+    return quizScene(t, '昔の日本の人たちは、おなかの奥の「肝」に何が宿ると考えた？', [
+      ['1', 'ごはんをためる大きな倉庫', 'おいしい食べ物を入れる場所？'],
+      ['2', '勇気や度胸など強い心', '心のど真ん中の大切な場所！'],
+      ['3', '楽しい夢を作る工場', '夜に夢をうみだすところ？'],
+    ]);
   }
 });
 
-// ---------- 4. 由来：勇気が宿ると考えた「肝」が縮むほど驚く（origin） ----------
+// 3. ヒミツ1（origin）
 SCENES.push({
   id: 'origin',
   draw(t) {
     let o = paperBg();
-    o += pop(badge('昔の人は、おなかの「肝（肝臓）」に勇気があると考えたよ！', { fill: C.blueUi, size: 30, pad: 28 }), t, 0.2, 960, 152);
-
-    const k1 = back(clamp((t - 0.45) / 0.55));
-    if (k1 > 0.01) {
-      const body = card(690, 380, { fill: C.blueSoft, stroke: C.blueUi, sw: 5 }) +
-        g(badge('勇気の場所「肝（きも）」！', { fill: C.blueUi, size: 26, pad: 22 }), { x: 0, y: -136 }) +
-        kimoCourageIcon(0, -14, 1.42) +
-        text(0, 92, '驚くほどギュッとドキッとする！', { size: 28, w: 900, fill: C.ink }) +
-        text(0, 140, 'だいじな きも が つぶれそう な くらい びっくり！', { size: 21, w: 700, fill: C.muted });
-      o += g(body, { x: 520, y: 425, s: k1 });
+    o += g(badge('ヒミツ1：昔の人が「勇気と度胸」を信じた肝（きも）！', { fill: C.ochre, color: '#fff', size: 29, pad: 22 }), { x: 960, y: 126, s: back(clamp(t / 0.5)) });
+    o += g(
+      card(540, 445, { fill: '#fffdf7', stroke: C.ochre, sw: 4, rx: 28 }) +
+      g(badge('昔の人の考え', { fill: C.ochre, color: '#fff', size: 24, pad: 18 }), { x: 0, y: -175 }) +
+      ctext(0, -52, '肝臓・胆のう ＝ 「肝」', { size: 30, w: 900, fill: C.ochre }) +
+      ctext(0, 18, 'おなかの奥のいちばん大事な場所', { size: 24, w: 800, fill: C.ink }) +
+      ctext(0, 62, 'ここに「勇気・度胸」が宿る！', { size: 25, w: 900, fill: C.redUi }) +
+      ctext(0, 130, '心の強さのシンボルだったんだ', { size: 21, w: 700, fill: C.muted }),
+      { x: 645, y: 475, s: back(clamp((t - 0.15) / 0.5)) }
+    );
+    if (t >= cue(1) - 0.1) {
+      const k = back(clamp((t - cue(1) + 0.1) / 0.5));
+      o += g(arrowH(86, C.redUi), { x: 960, y: 475, s: k });
+      o += g(
+        card(540, 445, { fill: '#fff6f2', stroke: C.redUi, sw: 4, rx: 28 }) +
+        g(badge('ことわざ「肝を潰す」', { fill: C.redUi, color: '#fff', size: 24, pad: 18 }), { x: 0, y: -175 }) +
+        ctext(0, -52, 'その肝がつぶれるほど…', { size: 29, w: 900, fill: C.redUi }) +
+        ctext(0, 18, 'ドッキーン！と大ショック！', { size: 28, w: 900, fill: C.ink }) +
+        ctext(0, 66, 'びっくり仰天する大迫力の表現', { size: 24, w: 800, fill: C.ink }) +
+        ctext(0, 130, '平安・江戸時代から続く言い回し', { size: 21, w: 700, fill: C.muted }),
+        { x: 1275, y: 475, s: k }
+      );
     }
-
-    const k2 = back(clamp((t - cue(2) + 0.15) / 0.55));
-    if (k2 > 0.01) {
-      const body = card(690, 380, { fill: C.greenSoft, stroke: C.accent, sw: 5 }) +
-        g(badge('大驚きのたとえだよ！', { fill: C.accent, size: 26, pad: 22 }), { x: 0, y: -136 }) +
-        calmAnchorIcon(0, -14, 1.42) +
-        text(0, 92, '「すごくびっくり！」の表現！', { size: 29, w: 900, fill: C.ink }) +
-        text(0, 140, 'ゆうき の ばしょ が びくっと する ほど おどろく たとえ だよ', { size: 20, w: 700, fill: C.muted });
-      o += g(body, { x: 1380, y: 425, s: k2 });
-    }
-
-    o += kidShow('K', t, 1710, 995, { s: 0.48, start: cue(3) - 0.35, side: 'left', size: 30 });
+    o += kidShow('K', t, 220, 1020, { s: 0.56, start: cue(3) - 0.3, n: 0 });
     return o;
   }
 });
 
-// ---------- 5. 深掘り：「きもだめし」も勇気を試す遊び（courage） ----------
+// 4. ヒミツ2（science）
 SCENES.push({
-  id: 'courage',
+  id: 'science',
   draw(t) {
     let o = paperBg();
-    o += pop(badge('「きもだめし」も同じ「肝」！勇気を試す遊びなんだよ', { fill: C.accent, size: 31, pad: 30 }), t, 0.2, 960, 152);
-
-    const k1 = back(clamp((t - 0.45) / 0.55));
-    if (k1 > 0.01) {
-      const body = card(690, 380, { fill: '#fff', stroke: C.ochre, sw: 5 }) +
-        g(badge('① 暗い道を歩く「きもだめし」', { fill: C.ochre, color: '#fff', size: 25, pad: 20 }), { x: 0, y: -136 }) +
-        lanternBraveIcon(0, -14, 1.42) +
-        text(0, 92, '自分の勇気を試す遊びだよ！', { size: 29, w: 900, fill: C.ink }) +
-        text(0, 140, 'きも＝ゆうき を ためす から「きもだめし」なんだね', { size: 21, w: 700, fill: C.muted });
-      o += g(body, { x: 520, y: 425, s: k1 });
-    }
-
-    const k2 = back(clamp((t - cue(1) + 0.15) / 0.55));
-    if (k2 > 0.01) {
-      const body = card(690, 380, { fill: C.blueSoft, stroke: C.blueUi, sw: 5 }) +
-        g(badge('② ドキドキを乗りこえる勇気！', { fill: C.blueUi, size: 25, pad: 20 }), { x: 0, y: -136 }) +
-        calmAnchorIcon(0, -14, 1.42) +
-        text(0, 92, 'チャレンジすると強くなれる！', { size: 29, w: 900, fill: C.ink }) +
-        text(0, 140, 'こわい こと に ちょうせん する の も すてきな ゆうき だね', { size: 20, w: 700, fill: C.muted });
-      o += g(body, { x: 1380, y: 425, s: k2 });
-    }
-
-    o += kidShow('S', t, 1740, 1005, { s: 0.48, start: cue(2) - 0.35, side: 'left', size: 30 });
+    o += g(badge('ヒミツ2：500種類以上の仕事をする「体の化学工場」！', { fill: C.accent, color: '#fff', size: 30, pad: 24 }), { x: 960, y: 126, s: back(clamp(t / 0.5)) });
+    o += g(
+      card(1160, 445, { fill: '#f4fbf7', stroke: C.accent, sw: 4, rx: 32 }) +
+      ctext(0, -162, '現代の医学でもスゴい！肝臓の3大スーパーパワー', { size: 28, w: 900, fill: C.accent }) +
+      g(card(330, 225, { fill: '#fff', stroke: C.ochre, sw: 3.5, rx: 20 }) +
+        ctext(0, -48, '① エネルギー貯蔵', { size: 25, w: 900, fill: C.ochre }) +
+        ctext(0, 16, '栄養をためて必要なとき', { size: 21, w: 800, fill: C.ink }) +
+        ctext(0, 56, '全身にエネルギーを送る！', { size: 21, w: 800, fill: C.ink }), { x: -370, y: 24 }) +
+      g(card(330, 225, { fill: '#fff', stroke: C.blueUi, sw: 3.5, rx: 20 }) +
+        ctext(0, -48, '② 解毒（げどく）', { size: 25, w: 900, fill: C.blueUi }) +
+        ctext(0, 16, '体に入った悪い物質を', { size: 21, w: 800, fill: C.ink }) +
+        ctext(0, 56, '無害に変えて守ってくれる', { size: 21, w: 800, fill: C.ink }), { x: 0, y: 24 }) +
+      g(card(330, 225, { fill: '#fff', stroke: C.redUi, sw: 3.5, rx: 20 }) +
+        ctext(0, -48, '③ すごい再生力！', { size: 25, w: 900, fill: C.redUi }) +
+        ctext(0, 16, '一部が傷ついても自分で', { size: 21, w: 800, fill: C.ink }) +
+        ctext(0, 56, '元に戻るタフな臓器！', { size: 21, w: 800, fill: C.ink }), { x: 370, y: 24 }),
+      { x: 960, y: 475, s: back(clamp((t - 0.15) / 0.5)) }
+    );
+    o += kidShow('B', t, 1680, 1020, { s: 0.56, start: cue(2) - 0.3, n: 0 });
     return o;
   }
 });
 
-// ---------- 6. はかせのまめちしき（trivia） ----------
+// 5. まめちしき（trivia）
 SCENES.push({
   id: 'trivia',
   draw(t) {
     let o = paperBg();
-    o += pop(badge('はかせの まめちしき（おうちのかたも「へえ！」）', { fill: C.ochre, color: '#fff', size: 36, pad: 34 }), t, 0.2, 960, 162);
-
-    const k1 = back(clamp((t - 0.5) / 0.55));
-    if (k1 > 0.01) {
-      const body = card(690, 400, { fill: '#fff', stroke: C.accent, sw: 5 }) +
-        g(badge('「肝がすわる」＝どっしり落ち着く', { fill: C.accent, size: 24, pad: 18 }), { x: 0, y: -145 }) +
-        calmAnchorIcon(0, -16, 1.42) +
-        text(0, 92, '大事なポイントも「ここが肝！」', { size: 28, w: 900, fill: C.ink }) +
-        text(0, 142, 'おちついた ひと や たいせつな ポイント にも つかうよ', { size: 20, w: 700, fill: C.muted });
-      o += g(body, { x: 520, y: 470, s: k1 });
-    }
-
-    const k2 = back(clamp((t - cue(2) + 0.15) / 0.55));
-    if (k2 > 0.01) {
-      const body = card(690, 400, { fill: '#fff', stroke: C.blueUi, sw: 5 }) +
-        g(badge('おなかに大切な心がある考え！', { fill: C.blueUi, size: 25, pad: 20 }), { x: 0, y: -145 }) +
-        deepBreathIcon(0, -16, 1.42) +
-        text(0, 92, '昔の人のすてきな体の見方！', { size: 29, w: 900, fill: C.ink }) +
-        text(0, 142, 'むかし は おなか に こころ や ゆうき が あると おもったよ', { size: 20, w: 700, fill: C.muted });
-      o += g(body, { x: 1380, y: 470, s: k2 });
-    }
+    o += g(badge('はかせの まめちしき：「肝」がつく すごい仲間たち！', { fill: C.blueUi, color: '#fff', size: 30, pad: 24 }), { x: 960, y: 126, s: back(clamp(t / 0.5)) });
+    o += g(
+      card(1160, 430, { fill: '#f4f9ff', stroke: C.blueUi, sw: 4, rx: 30 }) +
+      ctext(0, -155, '大事なことも、度胸も、全部「肝（きも）」で表すよ！', { size: 28, w: 900, fill: C.blueUi }) +
+      g(card(330, 225, { fill: '#fff', stroke: C.redUi, sw: 3.5, rx: 20 }) +
+        ctext(0, -48, '肝心（かんじん）', { size: 28, w: 900, fill: C.redUi }) +
+        ctext(0, 18, '肝と心＝いちばん大事！', { size: 21, w: 800, fill: C.ink }) +
+        ctext(0, 68, '「ここが肝心かなめ」', { size: 20, w: 700, fill: C.muted }), { x: -370, y: 24 }) +
+      g(card(330, 225, { fill: '#fff', stroke: C.accent, sw: 3.5, rx: 20 }) +
+        ctext(0, -48, '肝が据わる', { size: 28, w: 900, fill: C.accent }) +
+        ctext(0, 18, 'ピンチでも堂々と落ち着く', { size: 21, w: 800, fill: C.ink }) +
+        ctext(0, 68, '頼もしい度胸の表現！', { size: 20, w: 700, fill: C.muted }), { x: 0, y: 24 }) +
+      g(card(330, 225, { fill: '#fff', stroke: C.blueUi, sw: 3.5, rx: 20 }) +
+        ctext(0, -48, '肝を冷やす', { size: 28, w: 900, fill: C.blueUi }) +
+        ctext(0, 18, 'ヒヤッと危ない思いをする', { size: 21, w: 800, fill: C.ink }) +
+        ctext(0, 68, '冷や汗が出るドキドキ', { size: 20, w: 700, fill: C.muted }), { x: 370, y: 24 }),
+      { x: 960, y: 475, s: back(clamp((t - 0.15) / 0.5)) }
+    );
+    o += pop(owl(t, { holdBook: true }), t, 0.3, 1715, 1020, { s: 0.72 });
     return o;
   }
 });
 
-// ---------- 7. 正解とチャレンジ（answer） ----------
+// 6. せいかい＆チャレンジ（answer）
 SCENES.push({
   id: 'answer',
   draw(t) {
     let o = paperBg();
-    const t2 = cue(1) - 0.2;
-    const o1 = clamp((t2 - t) / 0.45);
-    if (o1 > 0.01) {
-      let p1 = '';
-      p1 += text(380, 215, 'せいかい！', { size: 54, w: 900, fill: C.redUi });
-      p1 += g(
-        card(1360, 185, { fill: '#fff', stroke: C.green, sw: 6 }) +
-        `<circle cx="-565" cy="0" r="56" fill="${C.green}"/>` +
-        text(-565, 4, '2', { size: 58, w: 900, fill: '#fff' }) +
-        kimoCourageIcon(-425, 0, 0.88) +
-        text(70, 4, '「こころが ぎゅっと するほど すごく びっくり」でした！', { size: 29, w: 900, fill: C.ink }),
-        { x: 960, y: 360 }
+    o += g(badge('せいかいは 2ばん！', { fill: C.redUi, color: '#fff', size: 36, pad: 28 }), { x: 960, y: 126, s: back(clamp(t / 0.5)) });
+    o += g(
+      card(1160, 220, { fill: '#fff8ec', stroke: C.redUi, sw: 5, rx: 30 }) +
+      ctext(0, -34, '② 勇気や度胸など、強い心が宿る大切な場所！', { size: 36, w: 900, fill: C.redUi }) +
+      ctext(0, 38, '昔の人の直感と500種の働きをする肝臓の科学がピッタリ一致！', { size: 24, w: 800, fill: C.ink }),
+      { x: 960, y: 315, s: back(clamp((t - 0.15) / 0.5)) }
+    );
+    if (t >= cue(1) - 0.1) {
+      o += g(
+        card(1160, 235, { fill: '#f3fbf7', stroke: C.accent, sw: 4.5, rx: 30 }) +
+        g(badge('きょうの チャレンジ！', { fill: C.accent, color: '#fff', size: 26, pad: 20 }), { x: 0, y: -115 }) +
+        ctext(0, -14, '大事なポイントを見つけたら「ここが肝心！」と印をつけよう！', { size: 30, w: 900, fill: C.ink }) +
+        ctext(0, 52, '一番大切なコツをギュッとつかむ習慣で、なんでもぐんぐん上達するよ！', { size: 23, w: 700, fill: C.accent }),
+        { x: 960, y: 605, s: back(clamp((t - cue(1) + 0.1) / 0.5)) }
       );
-      p1 += chipsRow([
-        ['肝＝勇気の宿る場所', C.accent],
-        ['きもだめしも同じ由来', C.blueUi],
-        ['深呼吸で落ち着こう', C.ochre],
-      ], t, 960, 565, { size: 28, gap: 22, start: 0.7, step: 0.35 });
-      o += `<g opacity="${o1}">${p1}</g>`;
     }
-
-    const o2 = clamp((t - t2) / 0.45);
-    if (o2 > 0.01) {
-      let p2 = '';
-      p2 += g(badge('きょうの チャレンジ！', { fill: C.ochre, color: '#fff', size: 42, pad: 36 }), { x: 960, y: 155 });
-      p2 += text(960, 226, 'ドキドキ したら、おなかに てを あてて 深呼吸 しよう！', { size: 32, w: 700, fill: C.muted });
-
-      const k1 = back(clamp((t - cue(1) + 0.1) / 0.5));
-      if (k1 > 0.01) {
-        const c1 = card(640, 355, { fill: '#fff', stroke: C.accent, sw: 5 }) +
-          deepBreathIcon(0, -56, 1.32) +
-          text(0, 62, '① おなかに手をあてて深呼吸！', { size: 29, w: 900, fill: C.ink }) +
-          text(0, 118, 'すーっと すって ゆっくり はいて みようね', { size: 22, w: 700, fill: C.muted });
-        p2 += g(c1, { x: 580, y: 500, s: k1 });
-      }
-      const k2 = back(clamp((t - cue(2) + 0.1) / 0.5));
-      if (k2 > 0.01) {
-        const c2 = card(640, 355, { fill: '#fff', stroke: C.blueUi, sw: 5 }) +
-          calmAnchorIcon(0, -56, 1.32) +
-          text(0, 62, '② 勇気の場所がポカポカに！', { size: 29, w: 900, fill: C.ink }) +
-          text(0, 118, 'おちついて また げんき が わいて くるよ！', { size: 22, w: 700, fill: C.muted });
-        p2 += g(c2, { x: 1340, y: 500, s: k2 });
-      }
-      p2 += kidShow('S', t, 145, 800, { s: 0.40, start: cue(1), bubble: false, pose: 'cheer' });
-      p2 += kidShow('B', t, 1775, 805, { s: 0.42, start: cue(2), bubble: false, pose: 'wave' });
-      o += `<g opacity="${o2}">${p2}</g>`;
-    }
+    o += kidShow('S', t, 200, 1025, { s: 0.55, start: 0.3, n: 0, bubble: false });
+    o += kidShow('B', t, 1720, 1025, { s: 0.55, start: 0.5, n: 1, bubble: false });
     return o;
   }
 });
 
-// ---------- 8. おわり（end） ----------
+// ---------- 8. エンディング（end） ----------
 SCENES.push({
   id: 'end',
   draw(t) {
@@ -268,7 +203,7 @@ SCENES.push({
       text(393, -76, 'ず か ん', { size: 28, w: 900, fill: '#cce7dc', ls: 0.16 }) +
       text(0, 0, 'みぢかなことば図鑑', { size: 108, w: 900, fill: '#fff' }),
       t, 0.3, 960, 355);
-    out += g(badge(TOPIC, { fill: '#fffaf0', color: C.accent, size: 34, pad: 32 }), { x: 960, y: 458, o: prog(t, 0.7, 0.4) });
+    out += g(badge('きもをつぶす', { fill: '#fffaf0', color: C.accent, size: 34, pad: 30 }), { x: 960, y: 458, o: prog(t, 0.7, 0.4) });
     out += g(text(0, 0, 'ことばの ふしぎ、いっしょに のぞこう！', { size: 44, w: 700, fill: '#e8f5ef' }), { x: 960, y: 552, o: prog(t, 0.9, 0.5) });
     out += g(text(0, 0, 'さんこうしりょう・しゅってんは がいようらんに まとめています', { size: 30, w: 700, fill: '#cce7dc' }), { x: 960, y: 685, o: prog(t, 1.6, 0.5) });
     const [kL, kR] = END_SWAP ? ['B', 'S'] : ['S', 'B'];
@@ -279,7 +214,7 @@ SCENES.push({
     out += talkBubble(kL, 210, headTop(kL) - 110, 185, headTop(kL) - 8) + talkBubble(kR, 635, face(kR), 430, face(kR));
     out += `<rect width="1920" height="1080" fill="#000" opacity="${prog(t, D - 1.0, 1.0)}"/>`;
     return out;
-  },
+  }
 });
 
 // ---------- 描く ----------
@@ -294,6 +229,8 @@ function show(i, t) {
   svg.innerHTML = DEFS + sc.draw(t) + (edge < 1 ? `<rect width="1920" height="1080" fill="${C.paper}" opacity="${1 - edge}"/>` : '');
   const L = SL().find(l => l.who === 'N' && l.text && t >= l.start - 0.15 && t < l.end + 0.35);
   capEl.textContent = L ? L.text : '';
+  const capMax = L ? Math.max(...L.text.split('\n').map(x => x.length)) : 0;
+  capEl.style.fontSize = capMax > 28 ? Math.floor(1552 / (capMax * 1.04)) + 'px' : '';
   capEl.className = sc.night ? 'night' : '';
   capEl.style.opacity = L ? String(win(t, L.start - 0.15, L.end + 0.35, 0.15)) : '0';
 }
