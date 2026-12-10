@@ -1,231 +1,193 @@
-// ------------------------------------------------------------
-// かけっこ の ひみつ
-// ------------------------------------------------------------
 const paperBg = () => `<rect width="1920" height="1080" fill="${C.paper}"/>` + topBadge();
-
-function runRaceIcon(x, y, s = 1) {
-  return `<g transform="translate(${x} ${y}) scale(${s})">
-    <circle cx="4" cy="-13" r="5" fill="${C.gold}" stroke="#4a3529" stroke-width="2.4"/>
-    <path d="M 2 -8 L -2 2 L -12 12 M -2 2 L 10 10 M -10 -4 L 2 -4 L 12 -8" fill="none" stroke="${C.redUi}" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/>
-  </g>`;
-}
-function playFriendsIcon(x, y, s = 1) {
-  return `<g transform="translate(${x} ${y}) scale(${s})">
-    <circle cx="-9" cy="-4" r="7" fill="${C.goldSoft}" stroke="#4a3529" stroke-width="2.4"/>
-    <circle cx="9" cy="-4" r="7" fill="${C.goldSoft}" stroke="#4a3529" stroke-width="2.4"/>
-    <path d="M -16 14 Q -9 4 -2 14 M 2 14 Q 9 4 16 14" fill="none" stroke="${C.accent}" stroke-width="3.4" stroke-linecap="round"/>
-  </g>`;
-}
-function childMiniIcon(x, y, s = 1) {
-  return `<g transform="translate(${x} ${y}) scale(${s})">
-    <circle cx="0" cy="-6" r="8" fill="${C.goldSoft}" stroke="#4a3529" stroke-width="2.6"/>
-    <path d="M -10 14 Q 0 2 10 14 Z" fill="${C.blueUi}" stroke="#4a3529" stroke-width="2.4"/>
-  </g>`;
-}
-function shoeRunIcon(x, y, s = 1) {
-  return `<g transform="translate(${x} ${y}) scale(${s})">
-    <path d="M -18 10 L -16 -6 L -4 -6 L 4 2 L 18 4 L 18 10 Z" fill="${C.blueUi}" stroke="#4a3529" stroke-width="2.6" stroke-linejoin="round"/>
-  </g>`;
+function arrowH(len, col) { return arrow(-len / 2, 0, len / 2, 0, { color: col, width: 10, head: 24, progress: 1 }); }
+function quizScene(t, qText, items) {
+  let o = paperBg();
+  const title1 = qText.replace(/\n/g, ' ');
+  o += g(badge('3たくクイズ：' + title1, { fill: C.accent, color: '#fff', size: 30, pad: 24 }), { x: 960, y: 126, s: back(clamp((t - 0.2) / 0.5)) });
+  const cols = [C.redUi, C.ochre, C.blueUi];
+  items.forEach(([num, head, sub], idx) => {
+    const k = back(clamp((t - cue(idx + 1)) / 0.5));
+    if (k <= 0.01) return;
+    const col = cols[idx % 3];
+    o += g(
+      card(530, 480, { fill: '#fff', stroke: col, sw: 4.5, rx: 30 }) +
+      `<circle cx="0" cy="-130" r="56" fill="${col}"/>` +
+      ctext(0, -126, num, { size: 58, w: 900, fill: '#fff' }) +
+      ctext(0, 20, head, { size: 32, w: 900, fill: C.ink }) +
+      ctext(0, 110, sub, { size: 24, w: 700, fill: C.muted }),
+      { x: 360 + idx * 600, y: 470, s: k }
+    );
+  });
+  const thinkStart = cueE(3) + 0.15;
+  if (t >= thinkStart) o += countdownBar(960, 775, 760, 22, clamp(1 - (t - thinkStart) / 3.2), { color: C.ochre, bg: C.line });
+  return o;
 }
 
-// ---------- 2. 導入（hook） ----------
+const DEEP_TOPIC = 'かけっこのゆらい';
+
+function trackLoopSvg(x, y, t, sc = 1) {
+  const a = -t * 2.2;
+  const rx = 102, ry = 54;
+  const px = Math.cos(a) * rx;
+  const py = Math.sin(a) * ry - 6;
+  return `<g transform="translate(${x} ${y}) scale(${sc})">
+    <ellipse cx="0" cy="-6" rx="116" ry="68" fill="#e87a5d" stroke="${C.ink}" stroke-width="4.5"/>
+    <ellipse cx="0" cy="-6" rx="84" ry="40" fill="#74bd7d" stroke="${C.ink}" stroke-width="3.5"/>
+    <ellipse cx="0" cy="-6" rx="102" ry="54" fill="none" stroke="#fff" stroke-width="3" stroke-dasharray="10 8"/>
+    <path d="M40 -66 A106 60 0 0 0 -46 -64" fill="none" stroke="${C.blueUi}" stroke-width="6" stroke-linecap="round"/>
+    <polygon points="-38,-74 -58,-62 -36,-54" fill="${C.blueUi}"/>
+    <circle cx="${px.toFixed(1)}" cy="${py.toFixed(1)}" r="13" fill="#ffd230" stroke="${C.ink}" stroke-width="3.5"/>
+    <text x="0" y="-2" text-anchor="middle" font-size="22" font-weight="900" fill="#fff">左回り！</text>
+    <text x="0" y="96" text-anchor="middle" font-size="20" font-weight="900" fill="${C.redUi}">世界のトラックは全部「反時計回り」！</text>
+  </g>`;
+}
+
+// 1. フック
 SCENES.push({
   id: 'hook',
   draw(t) {
     let o = paperBg();
-    const kCard = back(clamp((t - 0.4) / 0.6));
-    o += g(
-      card(1180, 320, { fill: '#fff', stroke: C.line, sw: 4 }) +
-      g(badge('きょうの ことば', { fill: C.ochre, color: '#fff', size: 32, pad: 28 }), { x: 0, y: -120 }) +
-      text(-45, 14, 'かけっこ の ひみつ', { size: 56, w: 900, fill: C.accent, ls: 0.04 }) +
-      text(0, 108, 'どうして最後に「っこ」がつくの？', { size: 34, w: 700, fill: C.redUi }),
-      { x: 960, y: 315, s: Math.max(kCard, 0.001) }
-    );
-    const kMotif = back(clamp((t - cue(1)) / 0.55));
-    if (kMotif > 0.01) {
-      o += g(runRaceIcon(0, 2, 1.15), { x: 1480, y: 315, s: kMotif });
-      o += g(bubble(130, 100, '？', { size: 60, fill: C.goldSoft, color: C.accent }), { x: 1620, y: 205, s: kMotif });
+    o += g(badge(DEEP_TOPIC, { fill: C.accent, color: '#fff', size: 32, pad: 24 }), { x: 960, y: 126, s: back(clamp(t / 0.5)) });
+    o += g(card(1160, 445, { fill: '#fffcf4', stroke: C.line, sw: 4, rx: 34 }), { x: 960, y: 465, s: back(clamp((t - 0.2) / 0.5)) });
+    o += trackLoopSvg(705, 475, t, 1.0);
+    if (t >= cue(1) - 0.1) {
+      const k = back(clamp((t - cue(1) + 0.1) / 0.5));
+      o += g(
+        card(455, 275, { fill: '#fff', stroke: C.redUi, sw: 4, rx: 24 }) +
+        ctext(0, -68, 'なぜ運動会も五輪も', { size: 26, w: 900, fill: C.ink }) +
+        ctext(0, -10, '全部「左回り」！？', { size: 31, w: 900, fill: C.redUi }) +
+        ctext(0, 56, '江戸ことば「くらべっこ」＆', { size: 23, w: 800, fill: C.accent }) +
+        ctext(0, 96, '心臓重心と利き足の科学！', { size: 22, w: 700, fill: C.muted }),
+        { x: 1230, y: 465, s: k }
+      );
     }
-    o += kidShow('S', t, 1720, 845, { s: 0.48, start: cue(2) - 0.35, side: 'left', size: 28 });
+    o += kidShow('S', t, 1680, 1020, { s: 0.58, start: cue(2) - 0.3, n: 0 });
     return o;
   }
 });
 
-// ---------- 3. 3たくクイズ（guess） ----------
+// 2. 3たくクイズ
 SCENES.push({
   id: 'guess',
   draw(t) {
-    let o = paperBg();
-    o += pop(badge('3たくクイズ：「かけっこ」の「っこ」は どんな 言葉？', { fill: C.accent, size: 30, pad: 28 }), t, 0.2, 960, 165);
-    const choices = [
-      { n: '1', title: '小さな子どもの「こ」', sub: 'こども の こと？', icon: childMiniIcon(0, -48, 0.98) },
-      { n: '2', title: 'みんなで競いあう「っこ」', sub: '「駆ける」＋「競べっこ」！', icon: runRaceIcon(0, -48, 0.98) },
-      { n: '3', title: '靴の音「こっこっ」', sub: 'あしおと から？', icon: shoeRunIcon(0, -48, 0.98) }
-    ];
-    choices.forEach((c, i) => {
-      const cx = 420 + i * 540, cy = 475;
-      const st = cue(i + 1) - 0.15;
-      const k = back(clamp((t - st) / 0.48));
-      if (k <= 0.01) return;
-      const active = curLine() === i + 1;
-      const body = card(480, 345, { fill: '#fff', stroke: active ? C.ochre : C.line, sw: active ? 7 : 3 }) +
-        `<circle cx="-185" cy="-120" r="34" fill="${active ? C.ochre : C.accent}"/>` +
-        text(-185, -118, c.n, { size: 38, w: 900, fill: '#fff' }) +
-        c.icon +
-        text(0, 62, c.title, { size: 25, w: 900, fill: C.ink }) +
-        text(0, 118, c.sub, { size: 24, w: 700, fill: C.muted });
-      o += g(body, { x: cx, y: cy, s: k });
-    });
-    const tEnd = cueE(3), tWait = cue(4) - tEnd;
-    if (t >= tEnd && t < cue(4) && tWait > 0.2) {
-      const remain = clamp(1 - (t - tEnd) / 3.2);
-      o += countdownBar(960, 720, 720, 26, remain, { color: C.ochre });
-    }
-    return o;
+    return quizScene(t, 'かけっこのトラックが世界中で「左回り」に決まっている理由は？', [
+      ['1', '太陽がいつも右から照らす', 'まぶしさを避けるため？'],
+      ['2', '心臓の位置や利き足で楽', '人間は左に曲がりやすい！'],
+      ['3', '大昔の王様が左利きだった', '歴史の気まぐれから？'],
+    ]);
   }
 });
 
-// ---------- 4. 由来・しくみ（origin） ----------
+// 3. ヒミツ1：江戸ことば「くらべっこ」（origin）
 SCENES.push({
   id: 'origin',
   draw(t) {
     let o = paperBg();
-    o += pop(badge('「駆ける（走る）」＋「競べっこ（競い合う）」＝かけっこ！', { fill: C.blueUi, size: 30, pad: 26 }), t, 0.2, 960, 152);
-    const k1 = back(clamp((t - 0.45) / 0.55));
-    if (k1 > 0.01) {
-      const body = card(690, 380, { fill: C.blueSoft, stroke: C.blueUi, sw: 5 }) +
-        g(badge('「かける」＝元気よく走る！', { fill: C.blueUi, size: 23, pad: 18 }), { x: 0, y: -136 }) +
-        runRaceIcon(0, -14, 1.48) +
-        text(0, 92, '「かけくらべ」がギュッと短縮', { size: 27, w: 900, fill: C.ink }) +
-        text(0, 140, 'だれが はやいか みんなで 楽しく はしる あそび だよ', { size: 19, w: 700, fill: C.muted });
-      o += g(body, { x: 520, y: 425, s: k1 });
+    o += g(badge('ヒミツ 1：「駆ける」＋「くらべっこ」の江戸ことば！', { fill: C.ochre, color: '#fff', size: 28, pad: 22 }), { x: 960, y: 126, s: back(clamp(t / 0.5)) });
+    o += g(
+      card(500, 410, { fill: '#fffcf2', stroke: C.ochre, sw: 4, rx: 28 }) +
+      g(badge('「っこ」の楽しい仲間！', { fill: C.ochre, color: '#fff', size: 22, pad: 14 }), { x: 0, y: -175 }) +
+      ctext(0, -56, '駆ける ＋ くらべっこ', { size: 32, w: 900, fill: C.ochre }) +
+      ctext(0, 16, '「にらめっこ」「鬼ごっこ」と同じ！', { size: 25, w: 800, fill: C.ink }) +
+      ctext(0, 62, 'みんなで楽しく競い合う江戸ことば', { size: 25, w: 900, fill: C.accent }) +
+      ctext(0, 120, '短く呼びやすくなって「かけっこ」に！', { size: 23, w: 800, fill: C.muted }),
+      { x: 520, y: 470, s: back(clamp((t - 0.2) / 0.5)) }
+    );
+    if (t >= cue(1) - 0.1) {
+      o += g(arrowH(110, C.redUi), { x: 865, y: 470, s: back(clamp((t - cue(1) + 0.1) / 0.4)) });
+      o += g(
+        card(540, 410, { fill: '#fff7f0', stroke: C.redUi, sw: 4.5, rx: 28 }) +
+        g(badge('1912年 世界ルール統一！', { fill: C.redUi, color: '#fff', size: 22, pad: 14 }), { x: 0, y: -175 }) +
+        ctext(0, -56, '最初は右回りの大会もあった！', { size: 28, w: 900, fill: C.ink }) +
+        ctext(0, 8, 'でも「左回りのほうが走りやすい！」', { size: 28, w: 900, fill: C.redUi }) +
+        ctext(0, 74, '1912年に国際陸連が正式決定し', { size: 24, w: 800, fill: C.ink }) +
+        ctext(0, 118, '世界のトラックが全部左回りになったよ！', { size: 24, w: 900, fill: C.accent }),
+        { x: 1220, y: 470, s: back(clamp((t - cue(1) + 0.1) / 0.5)) }
+      );
     }
-    const k2 = back(clamp((t - cue(2) + 0.15) / 0.55));
-    if (k2 > 0.01) {
-      const body = card(690, 380, { fill: C.greenSoft, stroke: C.accent, sw: 5 }) +
-        g(badge('「っこ」＝みんなでやり合う印', { fill: C.accent, size: 23, pad: 18 }), { x: 0, y: -136 }) +
-        playFriendsIcon(0, -14, 1.48) +
-        text(0, 92, 'にらめっこ・おにごっこ・はんぶんこ', { size: 27, w: 900, fill: C.ink }) +
-        text(0, 140, 'なかま と いっしょに やる とき に つく 親しみ の 言葉！', { size: 19, w: 700, fill: C.muted });
-      o += g(body, { x: 1380, y: 425, s: k2 });
-    }
-    o += kidShow('B', t, 220, 1005, { s: 0.48, start: cue(3) - 0.35, side: 'right', size: 28 });
+    o += kidShow('B', t, 1715, 1020, { s: 0.56, start: cue(3) - 0.2, n: 0 });
     return o;
   }
 });
 
-// ---------- 5. 深掘り（friends） ----------
+// 4. ヒミツ2：心臓重心＆利き足（science）
 SCENES.push({
-  id: 'friends',
+  id: 'science',
   draw(t) {
     let o = paperBg();
-    o += pop(badge('「っこ」がつくとみんな仲よし！楽しい遊びの仲間', { fill: C.accent, size: 30, pad: 28 }), t, 0.2, 960, 152);
-    const k1 = back(clamp((t - 0.45) / 0.55));
-    if (k1 > 0.01) {
-      const body = card(690, 380, { fill: '#fff', stroke: C.ochre, sw: 5 }) +
-        g(badge('① にらめっこ・おにごっこ', { fill: C.ochre, color: '#fff', size: 23, pad: 18 }), { x: 0, y: -136 }) +
-        playFriendsIcon(0, -14, 1.48) +
-        text(0, 92, '「互いにしあう」楽しい響き！', { size: 27, w: 900, fill: C.ink }) +
-        text(0, 140, 'ことば を 聞く だけ で わくわく あそびたく なっちゃうね', { size: 19, w: 700, fill: C.muted });
-      o += g(body, { x: 520, y: 425, s: k1 });
+    o += g(badge('ヒミツ 2：心臓の位置＆右足の蹴り出しバイオメカニクス！', { fill: C.blueUi, color: '#fff', size: 27, pad: 22 }), { x: 960, y: 126, s: back(clamp(t / 0.5)) });
+    o += g(
+      card(540, 420, { fill: '#f2f7ff', stroke: C.blueUi, sw: 4.5, rx: 28 }) +
+      g(badge('理由① 心臓と重心のバランス', { fill: C.blueUi, color: '#fff', size: 22, pad: 14 }), { x: 0, y: -180 }) +
+      ctext(0, -64, '心臓は少し左側にある！', { size: 30, w: 900, fill: C.redUi }) +
+      ctext(0, 6, '体の重心がわずかに左へ傾きやすく', { size: 25, w: 900, fill: C.ink }) +
+      ctext(0, 58, '左カーブで遠心力に対抗しやすい！', { size: 25, w: 900, fill: C.blueUi }) +
+      ctext(0, 114, '内臓の配置まで走りに影響するんだね', { size: 22, w: 800, fill: C.muted }),
+      { x: 560, y: 475, s: back(clamp((t - 0.2) / 0.5)) }
+    );
+    if (t >= cue(1) - 0.1) {
+      o += g(
+        card(620, 420, { fill: '#f3fbf7', stroke: C.accent, sw: 4.5, rx: 28 }) +
+        g(badge('理由② 軸足（左）＆蹴り足（右）', { fill: C.accent, color: '#fff', size: 22, pad: 14 }), { x: 0, y: -180 }) +
+        ctext(0, -64, '右足で外側からグッと蹴り出す！', { size: 29, w: 900, fill: C.accent }) +
+        ctext(0, 6, '多くの人は左足で体を支え（軸足）', { size: 25, w: 900, fill: C.ink }) +
+        ctext(0, 58, '強い右足で外側を蹴ると自然に左へ！', { size: 25, w: 900, fill: C.redUi }) +
+        ctext(0, 114, 'だから左回りが一番速くて安全なんだ！', { size: 24, w: 800, fill: C.blueUi }),
+        { x: 1230, y: 475, s: back(clamp((t - cue(1) + 0.1) / 0.5)) }
+      );
     }
-    const k2 = back(clamp((t - cue(1) + 0.15) / 0.55));
-    if (k2 > 0.01) {
-      const body = card(690, 380, { fill: C.blueSoft, stroke: C.blueUi, sw: 5 }) +
-        g(badge('② かけっこが速くなるコツ', { fill: C.blueUi, size: 23, pad: 18 }), { x: 0, y: -136 }) +
-        runRaceIcon(0, -14, 1.48) +
-        text(0, 92, 'うでを大きく振って前を見よう！', { size: 27, w: 900, fill: C.ink }) +
-        text(0, 140, 'かっても まけても 全力 で はしる と かっこいいよ！', { size: 19, w: 700, fill: C.muted });
-      o += g(body, { x: 1380, y: 425, s: k2 });
-    }
-    o += kidShow('K', t, 1735, 995, { s: 0.48, start: cue(2) - 0.35, side: 'left', size: 28 });
+    o += kidShow('K', t, 1715, 1020, { s: 0.56, start: cue(2) - 0.2, n: 0 });
     return o;
   }
 });
 
-// ---------- 6. はかせのまめちしき（trivia） ----------
+// 5. はかせのまめちしき（trivia）
 SCENES.push({
   id: 'trivia',
   draw(t) {
     let o = paperBg();
-    o += pop(badge('はかせの まめちしき（おうちのかたも「へえ！」）', { fill: C.ochre, color: '#fff', size: 36, pad: 34 }), t, 0.2, 960, 162);
-    const k1 = back(clamp((t - 0.5) / 0.55));
-    if (k1 > 0.01) {
-      const body = card(690, 400, { fill: '#fff', stroke: C.accent, sw: 5 }) +
-        g(badge('「はんぶんこ」「おそろいっこ」', { fill: C.accent, size: 23, pad: 18 }), { x: 0, y: -145 }) +
-        playFriendsIcon(0, -16, 1.48) +
-        text(0, 92, '分け合うときにも「こ・っこ」！', { size: 26, w: 900, fill: C.ink }) +
-        text(0, 142, '江戸時代 から つづく 日本語 の やさしい 言い回し なんだよ', { size: 19, w: 700, fill: C.muted });
-      o += g(body, { x: 520, y: 470, s: k1 });
-    }
-    const k2 = back(clamp((t - cue(2) + 0.15) / 0.55));
-    if (k2 > 0.01) {
-      const body = card(690, 400, { fill: '#fff', stroke: C.blueUi, sw: 5 }) +
-        g(badge('「かけあし」の「かけ」も同じ', { fill: C.blueUi, size: 23, pad: 18 }), { x: 0, y: -145 }) +
-        runRaceIcon(0, -16, 1.48) +
-        text(0, 92, '「駆ける（かける）」がルーツ！', { size: 26, w: 900, fill: C.ink }) +
-        text(0, 142, 'うま が ぴゅーっと 走る すがた から きた 言葉 なんだね', { size: 19, w: 700, fill: C.muted });
-      o += g(body, { x: 1380, y: 470, s: k2 });
-    }
+    o += g(badge('はかせの まめちしき：野球もスケートも全部「左回り」！', { fill: C.accent, color: '#fff', size: 28, pad: 22 }), { x: 960, y: 126, s: back(clamp(t / 0.5)) });
+    o += g(
+      card(1100, 430, { fill: '#f3fbf7', stroke: C.accent, sw: 4, rx: 30 }) +
+      ctext(0, -135, '陸上・野球のベース・スピードスケート・競輪もぜんぶ左回り！', { size: 29, w: 900, fill: C.accent }) +
+      ctext(0, -52, '実際の実験でも、右回りより左回りのほうがタイムが縮む人が多いんだ！', { size: 25, w: 800, fill: C.ink }) +
+      ctext(0, 22, 'さらには遊園地のメリーゴーランドも左回りが多いと言われているよ！', { size: 25, w: 900, fill: C.blueUi }) +
+      ctext(0, 106, 'かけっこのルールには、江戸の楽しい言葉と人体のバランス科学が生きているね！', { size: 24, w: 700, fill: C.muted }),
+      { x: 960, y: 475, s: back(clamp((t - 0.15) / 0.5)) }
+    );
+    o += pop(owl(t, { holdBook: true }), t, 0.3, 1715, 1020, { s: 0.72 });
     return o;
   }
 });
 
-// ---------- 7. 正解とチャレンジ（answer） ----------
+// 6. せいかい＆チャレンジ（answer）
 SCENES.push({
   id: 'answer',
   draw(t) {
     let o = paperBg();
-    const t2 = cue(1) - 0.2;
-    const o1 = clamp((t2 - t) / 0.45);
-    if (o1 > 0.01) {
-      let p1 = '';
-      p1 += text(380, 215, 'せいかい！', { size: 54, w: 900, fill: C.redUi });
-      p1 += g(
-        card(1360, 185, { fill: '#fff', stroke: C.green, sw: 6 }) +
-        `<circle cx="-565" cy="0" r="56" fill="${C.green}"/>` +
-        text(-565, 4, '2', { size: 58, w: 900, fill: '#fff' }) +
-        runRaceIcon(-425, 0, 0.88) +
-        text(70, 4, '「みんなでくらべあう『くらべっこ』の『っこ』」でした！', { size: 28, w: 900, fill: C.ink }),
-        { x: 960, y: 360 }
+    o += g(badge('せいかいは 2ばん！', { fill: C.redUi, color: '#fff', size: 36, pad: 28 }), { x: 960, y: 126, s: back(clamp(t / 0.5)) });
+    o += g(
+      card(1160, 220, { fill: '#fff8ec', stroke: C.redUi, sw: 5, rx: 30 }) +
+      ctext(0, -34, '② 心臓の位置や利き足で、人間は左に曲がりやすいから！', { size: 33, w: 900, fill: C.redUi }) +
+      ctext(0, 38, '江戸ことば「くらべっこ」＋心臓重心＆右足の蹴り出しバイオメカニクス！', { size: 24, w: 800, fill: C.ink }),
+      { x: 960, y: 315, s: back(clamp((t - 0.15) / 0.5)) }
+    );
+    if (t >= cue(1) - 0.1) {
+      o += g(
+        card(1160, 235, { fill: '#f3fbf7', stroke: C.accent, sw: 4.5, rx: 30 }) +
+        g(badge('きょうの チャレンジ！', { fill: C.accent, color: '#fff', size: 26, pad: 20 }), { x: 0, y: -115 }) +
+        ctext(0, -14, '広い公園で左回りと右回りを軽く走って比べてみよう！', { size: 29, w: 900, fill: C.ink }) +
+        ctext(0, 52, 'どちらのカーブが体を傾けやすくてスムーズか、自分の体で体感してね！', { size: 23, w: 700, fill: C.accent }),
+        { x: 960, y: 605, s: back(clamp((t - cue(1) + 0.1) / 0.5)) }
       );
-      p1 += chipsRow([
-        ['駆ける＋競べっこ', C.redUi],
-        ['「っこ」＝やり合う印', C.accent],
-        ['にらめっこ・鬼ごっこ仲間', C.blueUi]
-      ], t, 960, 565, { size: 28, gap: 22, start: 0.7, step: 0.35 });
-      o += `<g opacity="${o1}">${p1}</g>`;
     }
-    const o2 = clamp((t - t2) / 0.45);
-    if (o2 > 0.01) {
-      let p2 = '';
-      p2 += g(badge('きょうの チャレンジ！', { fill: C.ochre, color: '#fff', size: 42, pad: 36 }), { x: 960, y: 155 });
-      p2 += text(960, 226, 'さいごに「っこ」が つく たのしい 言葉を、おうちの ひとと 3つ いいあって みよう！', { size: 30, w: 700, fill: C.muted });
-      const k1 = back(clamp((t - cue(1) + 0.1) / 0.5));
-      if (k1 > 0.01) {
-        const c1 = card(640, 355, { fill: '#fff', stroke: C.accent, sw: 5 }) +
-          playFriendsIcon(0, -56, 1.32) +
-          text(0, 62, '① 「っこ」の言葉を3つ言おう！', { size: 28, w: 900, fill: C.ink }) +
-          text(0, 118, 'かけっこ・にらめっこ・おにごっこ・おしくらまんじゅう…', { size: 20, w: 700, fill: C.muted });
-        p2 += g(c1, { x: 580, y: 500, s: k1 });
-      }
-      const k2 = back(clamp((t - cue(2) + 0.1) / 0.5));
-      if (k2 > 0.01) {
-        const c2 = card(640, 355, { fill: '#fff', stroke: C.blueUi, sw: 5 }) +
-          runRaceIcon(0, -56, 1.32) +
-          text(0, 62, '② 腕を振って楽しく走ろう！', { size: 28, w: 900, fill: C.ink }) +
-          text(0, 118, 'こうえん で 「ようい、どん！」 と げんき に はしってみよう！', { size: 20, w: 700, fill: C.muted });
-        p2 += g(c2, { x: 1340, y: 500, s: k2 });
-      }
-      p2 += kidShow('S', t, 145, 800, { s: 0.40, start: cue(1), bubble: false, pose: 'cheer' });
-      p2 += kidShow('B', t, 1775, 805, { s: 0.42, start: cue(2), bubble: false, pose: 'wave' });
-      o += `<g opacity="${o2}">${p2}</g>`;
-    }
+    o += kidShow('S', t, 200, 1025, { s: 0.55, start: 0.3, n: 0, bubble: false });
+    o += kidShow('B', t, 1720, 1025, { s: 0.55, start: 0.5, n: 1, bubble: false });
     return o;
   }
 });
 
-// ---------- 8. おわり（end） ----------
+// ---------- 8. エンディング（end） ----------
 SCENES.push({
   id: 'end',
   draw(t) {
@@ -235,7 +197,7 @@ SCENES.push({
       text(393, -76, 'ず か ん', { size: 28, w: 900, fill: '#cce7dc', ls: 0.16 }) +
       text(0, 0, 'みぢかなことば図鑑', { size: 108, w: 900, fill: '#fff' }),
       t, 0.3, 960, 355);
-    out += g(badge(TOPIC, { fill: '#fffaf0', color: C.accent, size: 34, pad: 32 }), { x: 960, y: 458, o: prog(t, 0.7, 0.4) });
+    out += g(badge('かけっこのゆらい', { fill: '#fffaf0', color: C.accent, size: 34, pad: 30 }), { x: 960, y: 458, o: prog(t, 0.7, 0.4) });
     out += g(text(0, 0, 'ことばの ふしぎ、いっしょに のぞこう！', { size: 44, w: 700, fill: '#e8f5ef' }), { x: 960, y: 552, o: prog(t, 0.9, 0.5) });
     out += g(text(0, 0, 'さんこうしりょう・しゅってんは がいようらんに まとめています', { size: 30, w: 700, fill: '#cce7dc' }), { x: 960, y: 685, o: prog(t, 1.6, 0.5) });
     const [kL, kR] = END_SWAP ? ['B', 'S'] : ['S', 'B'];
@@ -246,7 +208,7 @@ SCENES.push({
     out += talkBubble(kL, 210, headTop(kL) - 110, 185, headTop(kL) - 8) + talkBubble(kR, 635, face(kR), 430, face(kR));
     out += `<rect width="1920" height="1080" fill="#000" opacity="${prog(t, D - 1.0, 1.0)}"/>`;
     return out;
-  },
+  }
 });
 
 // ---------- 描く ----------
@@ -261,6 +223,8 @@ function show(i, t) {
   svg.innerHTML = DEFS + sc.draw(t) + (edge < 1 ? `<rect width="1920" height="1080" fill="${C.paper}" opacity="${1 - edge}"/>` : '');
   const L = SL().find(l => l.who === 'N' && l.text && t >= l.start - 0.15 && t < l.end + 0.35);
   capEl.textContent = L ? L.text : '';
+  const capMax = L ? Math.max(...L.text.split('\n').map(x => x.length)) : 0;
+  capEl.style.fontSize = capMax > 28 ? Math.floor(1552 / (capMax * 1.04)) + 'px' : '';
   capEl.className = sc.night ? 'night' : '';
   capEl.style.opacity = L ? String(win(t, L.start - 0.15, L.end + 0.35, 0.15)) : '0';
 }
