@@ -1,59 +1,43 @@
 // ------------------------------------------------------------
-// けん玉
+// けんだま の ひみつ（深掘り図解版：仏ビルボケ→広島日月ボール・ひざの物理）
 // ------------------------------------------------------------
 const paperBg = () => `<rect width="1920" height="1080" fill="${C.paper}"/>` + topBadge();
 
-function kendamaIcon(x, y, s = 1) {
+// フランスのビルボケ（皿なし）イラスト
+function bilboquetSvg(x, y, s = 1) {
   return `<g transform="translate(${x} ${y}) scale(${s})">
-    <path d="M -6 -28 L 0 -38 L 6 -28 L 8 34 H -8 Z" fill="#e5c088" stroke="#4a3529" stroke-width="3.8" stroke-linejoin="round"/>
-    <ellipse cx="-24" cy="-6" rx="12" ry="8" fill="#d9a66b" stroke="#4a3529" stroke-width="3.5"/>
-    <ellipse cx="24" cy="-6" rx="10" ry="7" fill="#d9a66b" stroke="#4a3529" stroke-width="3.5"/>
-    <line x1="-14" y1="-6" x2="16" y2="-6" stroke="#4a3529" stroke-width="5"/>
-    <circle cx="24" cy="-22" r="14" fill="${C.redUi}" stroke="#4a3529" stroke-width="3.8"/>
-    <path d="M 0 18 Q 22 30 24 -8" fill="none" stroke="#4a3529" stroke-width="2.5" stroke-dasharray="4 3"/>
+    <path d="M -8 58 L -6 -22 L 0 -58 L 6 -22 L 8 58 Z" fill="#c99e63" stroke="#755226" stroke-width="3.5" stroke-linejoin="round"/>
+    <path d="M 6 0 Q 34 42 48 6" fill="none" stroke="#8c7a62" stroke-width="3"/>
+    <circle cx="48" cy="-14" r="24" fill="#d95d39" stroke="#7a2c17" stroke-width="3.5"/>
   </g>`;
 }
 
-function boyKenIcon(x, y, s = 1) {
+// 日本のけん玉（3つの皿つき）大イラスト
+function kendamaBigSvg(x, y, s = 1, t = 0) {
+  const dy = Math.sin(t * 3) * 8;
   return `<g transform="translate(${x} ${y}) scale(${s})">
-    <circle cx="0" cy="-6" r="24" fill="#fde3c8" stroke="#4a3529" stroke-width="4"/>
-    <path d="M -22 -14 Q 0 -34 22 -14 Z" fill="#4a3529"/>
-    <circle cx="-8" cy="-4" r="3.5" fill="#1e1d19"/><circle cx="8" cy="-4" r="3.5" fill="#1e1d19"/>
-    <path d="M -7 7 Q 0 14 7 7" fill="none" stroke="#4a3529" stroke-width="3.5" stroke-linecap="round"/>
-    <rect x="-20" y="18" width="40" height="16" rx="6" fill="${C.blueUi}" stroke="#4a3529" stroke-width="3.5"/>
+    <path d="M -9 64 L -7 -16 L 0 -56 L 7 -16 L 9 64 Z" fill="#e0bc84" stroke="#7a5628" stroke-width="3.5" stroke-linejoin="round"/>
+    <!-- 大皿・小皿 -->
+    <rect x="-46" y="-12" width="92" height="14" rx="5" fill="#e0bc84" stroke="#7a5628" stroke-width="3.5"/>
+    <ellipse cx="-48" cy="-5" rx="14" ry="22" fill="#d1a666" stroke="#7a5628" stroke-width="3.5"/>
+    <ellipse cx="48" cy="-5" rx="11" ry="18" fill="#d1a666" stroke="#7a5628" stroke-width="3.5"/>
+    <path d="M 0 18 Q 36 56 58 ${(12 + dy).toFixed(1)}" fill="none" stroke="#8c7a62" stroke-width="3"/>
+    <circle cx="58" cy="${(-14 + dy).toFixed(1)}" r="26" fill="${C.redUi}" stroke="#7a2c17" stroke-width="3.5"/>
+    <circle cx="50" cy="${(-22 + dy).toFixed(1)}" r="6" fill="#fff" opacity="0.45"/>
   </g>`;
 }
 
-function hopscotchIcon(x, y, s = 1) {
+function qCraftIcon(x, y, s = 1) { return kendamaBigSvg(x - 10, y, s * 0.72, 0); }
+function qNinjaIcon(x, y, s = 1) {
   return `<g transform="translate(${x} ${y}) scale(${s})">
-    <circle cx="-22" cy="14" r="12" fill="${C.blueSoft}" stroke="${C.blueUi}" stroke-width="3.5"/>
-    <circle cx="0" cy="-6" r="12" fill="${C.greenSoft}" stroke="${C.accent}" stroke-width="3.5"/>
-    <circle cx="22" cy="14" r="12" fill="${C.goldSoft}" stroke="${C.ochre}" stroke-width="3.5"/>
-    <path d="M -18 2 Q -8 -24 0 -18 Q 8 -24 18 2" fill="none" stroke="${C.redUi}" stroke-width="3.5" stroke-dasharray="5 4"/>
+    <polygon points="0,-42 12,-12 42,0 12,12 0,42 -12,12 -42,0 -12,-12" fill="#47505c" stroke="#1e2226" stroke-width="3.5"/>
+    <circle cx="0" cy="0" r="8" fill="#fff"/>
   </g>`;
 }
-
-function shipRouteIcon(x, y, s = 1) {
+function qCircusIcon(x, y, s = 1) {
   return `<g transform="translate(${x} ${y}) scale(${s})">
-    <path d="M -32 10 H 32 L 22 26 H -22 Z" fill="${C.ochre}" stroke="#4a3529" stroke-width="3.8" stroke-linejoin="round"/>
-    <line x1="0" y1="10" x2="0" y2="-26" stroke="#4a3529" stroke-width="4"/>
-    <polygon points="0,-24 26,-4 0,-4" fill="#fffdf8" stroke="#4a3529" stroke-width="3.5" stroke-linejoin="round"/>
-    <path d="M -36 30 Q -18 24 0 30 T 36 30" fill="none" stroke="${C.blueUi}" stroke-width="4" stroke-linecap="round"/>
-  </g>`;
-}
-
-function sunMoonIcon(x, y, s = 1) {
-  return `<g transform="translate(${x} ${y}) scale(${s})">
-    <circle cx="-18" cy="0" r="18" fill="${C.redUi}" stroke="#4a3529" stroke-width="3.8"/>
-    <path d="M 22 -18 A 18 18 0 1 0 22 18 A 12 12 0 1 1 22 -18 Z" fill="${C.gold}" stroke="#4a3529" stroke-width="3.5"/>
-  </g>`;
-}
-
-function kneeBounceIcon(x, y, s = 1) {
-  return `<g transform="translate(${x} ${y}) scale(${s})">
-    <circle cx="0" cy="-22" r="12" fill="#fde3c8" stroke="#4a3529" stroke-width="3.5"/>
-    <path d="M 0 -10 V 10 L -14 22 L -6 34 M 0 10 L 14 22 L 6 34" fill="none" stroke="${C.accent}" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
-    <path d="M 24 -12 V 12 M 18 6 L 24 12 L 30 6 M 18 -6 L 24 -12 L 30 -6" fill="none" stroke="${C.redUi}" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+    <polygon points="-48,28 0,-40 48,28" fill="${C.redUi}" stroke="#7a2c17" stroke-width="4" stroke-linejoin="round"/>
+    <polygon points="-18,28 0,-40 18,28" fill="#fffaf0"/>
   </g>`;
 }
 
@@ -62,118 +46,130 @@ SCENES.push({
   id: 'hook',
   draw(t) {
     let o = paperBg();
-    const kCard = back(clamp((t - 0.4) / 0.6));
+    const kCard = back(clamp((t - 0.3) / 0.55));
     o += g(
-      card(1180, 320, { fill: '#fff', stroke: C.line, sw: 4 }) +
-      g(badge('きょうの みぢかなことば', { fill: C.ochre, color: '#fff', size: 32, pad: 28 }), { x: 0, y: -120 }) +
-      text(-45, 14, 'けん玉', { size: 78, w: 900, fill: C.accent, ls: 0.08 }) +
-      text(0, 108, 'じつは 外国から やってきた あそびなの？', { size: 34, w: 700, fill: C.redUi }),
-      { x: 960, y: 315, s: Math.max(kCard, 0.001) }
+      card(1260, 210, { fill: '#fff', stroke: C.line, sw: 4 }) +
+      g(badge('きょうの あそび・れきし', { fill: C.ochre, color: '#fff', size: 28, pad: 24 }), { x: 0, y: -96 }) +
+      text(0, 6, 'けんだま の ひみつ', { size: 58, w: 900, fill: C.accent, ls: 0.05 }) +
+      text(0, 72, 'じつは400年前・フランスの王さまの遊びだった！？', { size: 32, w: 800, fill: C.redUi }),
+      { x: 960, y: 205, s: Math.max(kCard, 0.001) }
     );
-    const kMotif = back(clamp((t - cue(1)) / 0.55));
-    if (kMotif > 0.01) {
-      o += g(kendamaIcon(0, 4, 1.08), { x: 1480, y: 315, s: kMotif });
-      o += g(bubble(130, 100, '？', { size: 60, fill: C.goldSoft, color: C.accent }), { x: 1620, y: 205, s: kMotif });
-    }
-    o += kidShow('K', t, 1740, 815, { s: 0.48, start: cue(2) - 0.35, side: 'left' });
+
+    const kStage = eo(prog(t, 0.5, 0.6));
+    o += g(
+      card(1420, 410, { fill: '#fdf6ea', stroke: '#ebd9be', sw: 4, rx: 32 }) +
+      bilboquetSvg(-370, -4, 1.45) +
+      ctext(-355, 134, '16世紀フランス「ビルボケ」（皿なし！）', { size: 24, w: 900, fill: C.blueUi }) +
+      arrow(-165, -8, 155, -8, { color: C.redUi, width: 11, head: 26, progress: eo(prog(t, 1.0, 1.0)) }) +
+      g(badge('日本で皿を大発明！', { fill: C.redUi, color: '#fff', size: 24, pad: 18 }), { x: -5, y: -72 }) +
+      kendamaBigSvg(340, -4, 1.45, t) +
+      ctext(360, 134, '日本の「けん玉」→ 世界へ大ブーム！', { size: 24, w: 900, fill: C.accent }),
+      { x: 960, y: 555, o: kStage }
+    );
+
+    const kQ = back(clamp((t - cue(1)) / 0.5));
+    if (kQ > 0.01) o += g(bubble(132, 102, '？', { size: 62, fill: C.goldSoft, color: C.accent }), { x: 1640, y: 200, s: kQ });
+    o += kidShow('B', t, 1735, 845, { s: 0.48, start: cue(2) - 0.35, side: 'left', size: 26 });
     return o;
   }
 });
 
-// ---------- 3. 3たくクイズ（guess） ----------
+// ---------- 3. 3たくクイズ（guess：正解1番！） ----------
 SCENES.push({
   id: 'guess',
   draw(t) {
     let o = paperBg();
-    o += pop(badge('3たくクイズ：「けんだま」の なまえの ゆらいは？', { fill: C.accent, size: 34, pad: 34 }), t, 0.2, 960, 165);
+    o += g(badge('3たくクイズ：左右に皿がついた今の「けん玉」を発明したのは？', { fill: C.accent, color: '#fff', size: 33, pad: 26 }), { x: 960, y: 120, s: back(clamp((t - 0.2) / 0.5)) });
     const choices = [
-      { n: '1', title: 'けんちゃんが 発明した', sub: 'おとこのこの 名前？', icon: boyKenIcon(0, -48, 0.98) },
-      { n: '2', title: 'けんけん しながら遊ぶ', sub: 'ぴょんぴょん けんけんぱ？', icon: hopscotchIcon(0, -48, 0.98) },
-      { n: '3', title: 'つるぎの「剣」と「玉」', sub: 'とがった先 と 丸い玉！', icon: kendamaIcon(0, -48, 0.96) },
+      { n: '1', icon: qCraftIcon, title: '大正時代・広島の職人さん', sub: '子ども向けに改造「日月ボール」！？', col: C.redUi },
+      { n: '2', icon: qNinjaIcon, title: '戦国時代の忍者', sub: '手裏剣の練習用だった？', col: C.blueUi },
+      { n: '3', icon: qCircusIcon, title: 'アメリカのサーカス団', sub: 'ショーのために考えた？', col: C.ochre },
     ];
-    choices.forEach((c, i) => {
-      const cx = 420 + i * 540, cy = 475;
-      const st = cue(i + 1) - 0.15;
-      const k = back(clamp((t - st) / 0.48));
+    choices.forEach((ch, idx) => {
+      const k = back(clamp((t - cue(idx + 1)) / 0.5));
       if (k <= 0.01) return;
-      const active = curLine() === i + 1;
-      const body = card(480, 345, { fill: '#fff', stroke: active ? C.ochre : C.line, sw: active ? 7 : 3 }) +
-        `<circle cx="-185" cy="-120" r="34" fill="${active ? C.ochre : C.accent}"/>` +
-        text(-185, -118, c.n, { size: 38, w: 900, fill: '#fff' }) +
-        c.icon +
-        text(0, 62, c.title, { size: 28, w: 900, fill: C.ink }) +
-        text(0, 118, c.sub, { size: 24, w: 700, fill: C.muted });
-      o += g(body, { x: cx, y: cy, s: k });
+      o += g(
+        card(530, 500, { fill: '#fff', stroke: ch.col, sw: 4.5, rx: 30 }) +
+        `<circle cx="-200" cy="-190" r="38" fill="${ch.col}"/>` +
+        ctext(-200, -188, ch.n, { size: 40, w: 900, fill: '#fff' }) +
+        ch.icon(0, -35, 1.38) +
+        ctext(0, 128, ch.title, { size: 27, w: 900, fill: C.ink }) +
+        ctext(0, 186, ch.sub, { size: 22, w: 700, fill: C.muted }),
+        { x: 360 + idx * 600, y: 470, s: k }
+      );
     });
-    const tEnd = cueE(3), tWait = cue(4) - tEnd;
-    if (t >= tEnd && t < cue(4) && tWait > 0.2) {
-      const remain = clamp(1 - (t - tEnd) / 3.2);
-      o += countdownBar(960, 720, 720, 26, remain, { color: C.ochre });
-    }
+    const thinkStart = cueE(3) + 0.15;
+    if (t >= thinkStart) o += countdownBar(960, 775, 760, 22, clamp(1 - (t - thinkStart) / 3.2), { color: C.ochre, bg: C.line });
     return o;
   }
 });
 
-// ---------- 4. 由来：剣（つるぎ）と玉（origin） ----------
+// ---------- 4. ヒミツ①：仏ビルボケ→長崎→広島で皿を発明（origin） ----------
 SCENES.push({
   id: 'origin',
   draw(t) {
     let o = paperBg();
-    o += pop(badge('とがった「剣（けん）」に まるい「玉（たま）」を さす！', { fill: C.blueUi, size: 34, pad: 34 }), t, 0.2, 960, 152);
+    o += g(badge('ヒミツ①：フランス → 長崎 → 大正・広島で大変身！', { fill: C.blueUi, color: '#fff', size: 33, pad: 26 }), { x: 960, y: 126, s: back(clamp((t - 0.15) / 0.45)) });
 
-    const k1 = back(clamp((t - 0.45) / 0.55));
-    if (k1 > 0.01) {
-      const body = card(690, 380, { fill: C.blueSoft, stroke: C.blueUi, sw: 5 }) +
-        g(badge('剣（つるぎ）＋ 玉（たま）', { fill: C.blueUi, size: 28, pad: 24 }), { x: 0, y: -136 }) +
-        kendamaIcon(0, -14, 1.35) +
-        text(0, 92, 'あなの あいた 玉を さすから「剣玉」！', { size: 28, w: 900, fill: C.ink }) +
-        text(0, 140, 'かっこいい どうぐ の 名前が はいって いたんだね', { size: 22, w: 700, fill: C.muted });
-      o += g(body, { x: 520, y: 425, s: k1 });
-    }
-
-    const k2 = back(clamp((t - cue(2) + 0.15) / 0.55));
-    if (k2 > 0.01) {
-      const body = card(690, 380, { fill: C.greenSoft, stroke: C.accent, sw: 5 }) +
-        g(badge('3つの おさら が 大かつやく！', { fill: C.accent, size: 27, pad: 24 }), { x: 0, y: -136 }) +
-        g(badge('大皿 ／ 小皿 ／ 中皿 ＋ 剣先', { fill: C.ochre, color: '#fff', size: 25, pad: 20 }), { x: 0, y: -18 }) +
-        text(0, 92, 'いろんな わざ が できる しくみ！', { size: 30, w: 900, fill: C.ink }) +
-        text(0, 140, 'もしかめ や とめけん など 楽しい わざが いっぱい', { size: 22, w: 700, fill: C.muted });
-      o += g(body, { x: 1380, y: 425, s: k2 });
-    }
-
-    o += kidShow('B', t, 1710, 995, { s: 0.48, start: cue(3) - 0.35, side: 'left', size: 35 });
+    const steps = [
+      { x: 345, start: cue(0), fill: C.blueSoft, stroke: C.blueUi, tag: '① 16世紀・フランス', tagCol: C.blueUi, title: '王さまの「ビルボケ」', sub: '皿なし！棒にさすだけの難ゲーム', draw: bilboquetSvg(-14, 0, 1.15) },
+      { x: 960, start: cue(1), fill: '#fff8ec', stroke: C.ochre, tag: '② 江戸時代・長崎', tagCol: C.ochre, title: '海をこえて日本へ！', sub: 'おとなの座敷あそびとして流行', draw: `<path d="M -56 12 Q -36 36 36 36 L 56 12 Z" fill="#8b5a2b" stroke="#4a2e1a" stroke-width="3.5"/><polygon points="0,-46 -32,8 28,8" fill="#fffaf0" stroke="${C.ochre}" stroke-width="3.5"/>` },
+      { x: 1575, start: cue(2), fill: '#fdeef3', stroke: C.redUi, tag: '③ 1919年・広島県', tagCol: C.redUi, title: '「日月ボール」誕生！', sub: '左右に皿をつけて今のけん玉に！', draw: kendamaBigSvg(-14, 0, 1.1, t) },
+    ];
+    steps.forEach((st, i) => {
+      const k = back(clamp((t - st.start) / 0.5));
+      if (k <= 0.01) return;
+      o += g(
+        card(510, 480, { fill: st.fill, stroke: st.stroke, sw: 4.5, rx: 28 }) +
+        g(badge(st.tag, { fill: st.tagCol, color: '#fff', size: 26, pad: 20 }), { x: 0, y: -175 }) +
+        g(st.draw, { x: 0, y: -16, s: 1.1 }) +
+        ctext(0, 118, st.title, { size: 30, w: 900, fill: C.ink }) +
+        ctext(0, 172, st.sub, { size: 23, w: 700, fill: C.muted }),
+        { x: st.x, y: 480, s: k }
+      );
+      if (i < 2) {
+        const ka = prog(t, steps[i + 1].start - 0.1, 0.45);
+        if (ka > 0.02) o += arrow(st.x + 265, 480, steps[i + 1].x - 265, 480, { color: st.tagCol, width: 10, head: 24, progress: ka });
+      }
+    });
+    o += kidShow('K', t, 200, 845, { s: 0.46, start: cue(3) - 0.3, side: 'right', size: 26 });
     return o;
   }
 });
 
-// ---------- 5. 深掘り：フランスから日本へ進化（history） ----------
+// ---------- 5. ヒミツ②：ひざクッションの物理！（physics） ----------
 SCENES.push({
-  id: 'history',
+  id: 'physics',
   draw(t) {
     let o = paperBg();
-    o += pop(badge('フランスの「ビルボケ」が にほんで 3つざらに しんか！', { fill: C.accent, size: 34, pad: 34 }), t, 0.2, 960, 152);
+    o += g(badge('ヒミツ②：急にうまくなる物理のコツ「ひざのクッション」！', { fill: C.accent, color: '#fff', size: 33, pad: 26 }), { x: 960, y: 126, s: back(clamp((t - 0.15) / 0.45)) });
 
-    const k1 = back(clamp((t - 0.45) / 0.55));
-    if (k1 > 0.01) {
-      const body = card(690, 380, { fill: '#fff', stroke: C.ochre, sw: 5 }) +
-        g(badge('① ヨーロッパ → 長崎へ！', { fill: C.ochre, color: '#fff', size: 27, pad: 24 }), { x: 0, y: -136 }) +
-        shipRouteIcon(0, -14, 1.32) +
-        text(0, 92, '江戸時代に 海を わたって きたよ', { size: 29, w: 900, fill: C.ink }) +
-        text(0, 140, 'フランスの あそび「ビルボケ」が もと に なったんだ', { size: 22, w: 700, fill: C.muted });
-      o += g(body, { x: 520, y: 425, s: k1 });
+    const kL = back(clamp((t - cue(0)) / 0.5));
+    o += g(
+      card(730, 500, { fill: '#fff3f0', stroke: C.redUi, sw: 4.5, rx: 30 }) +
+      g(badge('× 腕だけでヒョイッと上げる', { fill: C.redUi, color: '#fff', size: 28, pad: 22 }), { x: 0, y: -190 }) +
+      `<path d="M -90 22 Q 0 -92 90 12" fill="none" stroke="${C.redUi}" stroke-width="6" stroke-dasharray="10 8"/>
+       <circle cx="0" cy="-34" r="32" fill="${C.redUi}" stroke="#7a2c17" stroke-width="4"/>
+       <path d="M -38 -64 A 46 46 0 0 1 38 -64" fill="none" stroke="${C.ochre}" stroke-width="5" stroke-linecap="round"/>` +
+      ctext(0, 128, '玉がグルグル回って穴がズレ＆はね返る！', { size: 28, w: 900, fill: C.redUi }) +
+      ctext(0, 184, 'お皿に当たってもポーンと飛び出しやすいんだ', { size: 23, w: 700, fill: C.muted }),
+      { x: 520, y: 480, s: Math.max(kL, 0.001) }
+    );
+
+    const kR = back(clamp((t - cue(1) + 0.2) / 0.5));
+    if (kR > 0.01) {
+      o += g(
+        card(730, 500, { fill: '#eef7f1', stroke: C.accent, sw: 4.5, rx: 30 }) +
+        g(badge('◎ ひざを使ってまっすぐ＆衝撃吸収！', { fill: C.accent, color: '#fff', size: 27, pad: 20 }), { x: 0, y: -190 }) +
+        arrow(-80, 32, -80, -76, { color: C.accent, width: 10, head: 22 }) +
+        arrow(80, -76, 80, 32, { color: C.blueUi, width: 10, head: 22 }) +
+        `<circle cx="0" cy="-24" r="34" fill="${C.accent}" stroke="#226b54" stroke-width="4"/>` +
+        ctext(0, 128, '真上に上げて、ひざを沈めてピタッと吸収！', { size: 28, w: 900, fill: C.accent }) +
+        ctext(0, 184, '衝撃を逃がすから玉が吸い付くように止まるよ', { size: 23, w: 700, fill: C.muted }),
+        { x: 1400, y: 480, s: kR }
+      );
     }
-
-    const k2 = back(clamp((t - cue(1) + 0.15) / 0.55));
-    if (k2 > 0.01) {
-      const body = card(690, 380, { fill: C.blueSoft, stroke: C.blueUi, sw: 5 }) +
-        g(badge('② 日本の 職人が パワーアップ', { fill: C.blueUi, size: 26, pad: 22 }), { x: 0, y: -136 }) +
-        kendamaIcon(0, -14, 1.35) +
-        text(0, 92, '3つの おさら を つけて 大しんか！', { size: 29, w: 900, fill: C.ink }) +
-        text(0, 140, 'せかい の あそび が にほん で 生まれ変わったんだね', { size: 22, w: 700, fill: C.muted });
-      o += g(body, { x: 1380, y: 425, s: k2 });
-    }
-
-    o += kidShow('S', t, 220, 1005, { s: 0.48, start: cue(2) - 0.35, side: 'right', size: 33 });
+    o += kidShow('S', t, 1735, 845, { s: 0.46, start: cue(2) - 0.3, side: 'left', size: 26 });
     return o;
   }
 });
@@ -183,88 +179,88 @@ SCENES.push({
   id: 'trivia',
   draw(t) {
     let o = paperBg();
-    o += pop(badge('はかせの まめちしき（おうちのかたも「へえ！」）', { fill: C.ochre, color: '#fff', size: 36, pad: 34 }), t, 0.2, 960, 162);
+    o += g(badge('はかせの まめちしき：世界へ逆輸出！「KENDAMA」ワールドカップ！', { fill: C.ochre, color: '#fff', size: 31, pad: 24 }), { x: 960, y: 126, s: back(clamp((t - 0.15) / 0.45)) });
 
-    const k1 = back(clamp((t - 0.5) / 0.55));
-    if (k1 > 0.01) {
-      const body = card(690, 400, { fill: '#fff', stroke: C.accent, sw: 5 }) +
-        g(badge('広島生まれの「日月（にちげつ）ボール」', { fill: C.accent, size: 24, pad: 20 }), { x: 0, y: -145 }) +
-        sunMoonIcon(0, -16, 1.38) +
-        text(0, 92, '100年ほど まえに 今の かたちに！', { size: 29, w: 900, fill: C.ink }) +
-        text(0, 142, '玉＝お日さま、お皿＝三日月 に みたてた 名前だよ', { size: 22, w: 700, fill: C.muted });
-      o += g(body, { x: 520, y: 470, s: k1 });
-    }
+    const k1 = back(clamp((t - cue(0)) / 0.5));
+    o += g(
+      card(730, 500, { fill: C.blueSoft, stroke: C.blueUi, sw: 4.5, rx: 30 }) +
+      g(badge('① フランス→日本→世界じゅうへ！', { fill: C.blueUi, color: '#fff', size: 28, pad: 22 }), { x: 0, y: -190 }) +
+      `<circle cx="0" cy="-28" r="64" fill="#4f9dc7" stroke="#2c6c91" stroke-width="4"/>
+       <path d="M -36 -32 Q -10 -48 18 -24 Q 10 4 -24 2 Z M 18 10 Q 38 0 44 24 Q 20 38 10 20 Z" fill="#6ec267"/>` +
+      ctext(0, 98, '英語でもそのまま「KENDAMA」！', { size: 32, w: 900, fill: C.blueUi }) +
+      ctext(0, 154, 'スケボーみたいにクールなストリート競技に進化', { size: 24, w: 700, fill: C.muted }),
+      { x: 520, y: 480, s: Math.max(k1, 0.001) }
+    );
 
-    const k2 = back(clamp((t - cue(2) + 0.15) / 0.55));
+    const k2 = back(clamp((t - cue(1)) / 0.5));
     if (k2 > 0.01) {
-      const body = card(690, 400, { fill: '#fff', stroke: C.blueUi, sw: 5 }) +
-        g(badge('世界中で「KENDAMA」大会！', { fill: C.blueUi, size: 26, pad: 22 }), { x: 0, y: -145 }) +
-        g(badge('KENDAMA（せかいの 共通語！）', { fill: C.ochre, color: '#fff', size: 25, pad: 20 }), { x: 0, y: -22 }) +
-        text(0, 92, '外国から来て、また 世界へ 人気に！', { size: 28, w: 900, fill: C.ink }) +
-        text(0, 142, 'いまでは 世界中の ひとが 楽しむ スポーツ だよ', { size: 22, w: 700, fill: C.muted });
-      o += g(body, { x: 1380, y: 470, s: k2 });
+      o += g(
+        card(730, 500, { fill: '#fff8ec', stroke: C.ochre, sw: 4.5, rx: 30 }) +
+        g(badge('② 毎年・広島県廿日市市で世界大会！', { fill: C.ochre, color: '#fff', size: 27, pad: 20 }), { x: 0, y: -190 }) +
+        kendamaBigSvg(-16, -24, 1.35, t) +
+        ctext(0, 128, '発祥の地・広島に世界中の名人が大集合！', { size: 29, w: 900, fill: C.ink }) +
+        ctext(0, 184, '工夫を重ねた日本のおもちゃが世界をつなぐね', { size: 23, w: 700, fill: C.muted }),
+        { x: 1400, y: 480, s: k2 }
+      );
     }
     return o;
   }
 });
 
-// ---------- 7. 正解とチャレンジ（answer） ----------
+// ---------- 7. 正解＆チャレンジ（answer：正解1番！） ----------
 SCENES.push({
   id: 'answer',
   draw(t) {
     let o = paperBg();
-    const t2 = cue(1) - 0.2;
-    const o1 = clamp((t2 - t) / 0.45);
-    if (o1 > 0.01) {
-      let p1 = '';
-      p1 += text(380, 215, 'せいかい！', { size: 54, w: 900, fill: C.redUi });
-      p1 += g(
-        card(1360, 185, { fill: '#fff', stroke: C.green, sw: 6 }) +
-        `<circle cx="-565" cy="0" r="56" fill="${C.green}"/>` +
-        text(-565, 4, '3', { size: 58, w: 900, fill: '#fff' }) +
-        kendamaIcon(-425, 0, 0.85) +
-        text(70, 4, '「つるぎの『けん』と まるい『たま』」でした！', { size: 35, w: 900, fill: C.ink }),
-        { x: 960, y: 360 }
+    const kChallenge = prog(t, cue(1) - 0.15, 0.45);
+    if (kChallenge < 0.99) {
+      const aO = 1 - kChallenge;
+      const k1 = back(clamp((t - 0.2) / 0.55));
+      o += g(
+        text(-420, -185, 'せいかい！', { size: 54, w: 900, fill: C.redUi, anchor: 'start' }) +
+        card(1360, 230, { fill: '#fff', stroke: C.accent, sw: 5.5, rx: 30 }) +
+        `<circle cx="-540" cy="0" r="64" fill="${C.redUi}"/>` +
+        ctext(-540, 2, '1', { size: 68, w: 900, fill: '#fff' }) +
+        qCraftIcon(-345, 0, 1.0) +
+        text(-170, -18, '大正時代に広島県の職人さんが改造して発明', { size: 38, w: 900, fill: C.ink, anchor: 'start' }) +
+        text(-170, 44, '仏ビルボケに左右の皿をつけて世界へ羽ばたいた！', { size: 27, w: 700, fill: C.accent, anchor: 'start' }),
+        { x: 960, y: 380, s: Math.max(k1, 0.001), o: aO }
       );
-      p1 += chipsRow([
-        ['剣と玉が名前の由来', C.accent],
-        ['フランスから日本へ進化', C.blueUi],
-        ['世界中でKENDAMA人気', C.ochre],
-      ], t, 960, 565, { size: 30, gap: 24, start: 0.7, step: 0.35 });
-      o += `<g opacity="${o1}">${p1}</g>`;
+      o += g(chipsRow([
+        ['ルーツは仏ビルボケ', C.blueUi],
+        ['大正・広島で皿を発明', C.redUi],
+        ['ひざクッションの物理', C.accent],
+      ], t, 960, 625, { size: 32, gap: 28, start: 0.9, step: 0.45 }), { o: aO });
     }
-
-    const o2 = clamp((t - t2) / 0.45);
-    if (o2 > 0.01) {
-      let p2 = '';
-      p2 += g(badge('きょうの チャレンジ！', { fill: C.ochre, color: '#fff', size: 42, pad: 36 }), { x: 960, y: 155 });
-      p2 += text(960, 226, 'けんだまは ひざを やわらかく つかって のせてみよう！', { size: 32, w: 700, fill: C.muted });
-
-      const k1 = back(clamp((t - cue(1) + 0.1) / 0.5));
-      if (k1 > 0.01) {
-        const c1 = card(640, 355, { fill: '#fff', stroke: C.accent, sw: 5 }) +
-          kneeBounceIcon(0, -56, 1.25) +
-          text(0, 62, '① ひざを やわらかく使う', { size: 31, w: 900, fill: C.ink }) +
-          text(0, 118, 'て だけじゃなく ひざの バネ が コツ だよ！', { size: 23, w: 700, fill: C.muted });
-        p2 += g(c1, { x: 580, y: 500, s: k1 });
-      }
-      const k2 = back(clamp((t - cue(2) + 0.1) / 0.5));
-      if (k2 > 0.01) {
-        const c2 = card(640, 355, { fill: '#fff', stroke: C.blueUi, sw: 5 }) +
-          kendamaIcon(0, -56, 1.25) +
-          text(0, 62, '② カコン！と大皿キャッチ', { size: 31, w: 900, fill: C.ink }) +
-          text(0, 118, 'のった ときの うれしさは さいこう だよ！', { size: 23, w: 700, fill: C.muted });
-        p2 += g(c2, { x: 1340, y: 500, s: k2 });
-      }
-      p2 += kidShow('S', t, 145, 800, { s: 0.40, start: cue(1), bubble: false, pose: 'cheer' });
-      p2 += kidShow('B', t, 1775, 805, { s: 0.42, start: cue(2), bubble: false, pose: 'wave' });
-      o += `<g opacity="${o2}">${p2}</g>`;
+    if (kChallenge > 0.01) {
+      const kL = back(clamp((t - cue(1)) / 0.5));
+      const kR = back(clamp((t - cue(2)) / 0.5));
+      o += g(
+        g(badge('きょうの チャレンジ！ ひざクッション実験をしよう', { fill: C.ochre, color: '#fff', size: 36, pad: 30 }), { x: 960, y: 126 }) +
+        g(
+          card(720, 455, { fill: '#fff', stroke: C.accent, sw: 4.5, rx: 28 }) +
+          g(badge('①「腕だけ」vs「ひざを使う」比べ！', { fill: C.accent, color: '#fff', size: 27, pad: 20 }), { x: 0, y: -172 }) +
+          kendamaBigSvg(-16, -12, 1.3, t) +
+          ctext(0, 152, 'けん玉や紙コップ＋丸めた紙玉でも試せるよ！', { size: 25, w: 800, fill: C.ink }),
+          { x: 525, y: 475, s: Math.max(kL, 0.001) }
+        ) +
+        (kR > 0.01 ? g(
+          card(720, 455, { fill: '#fff', stroke: C.redUi, sw: 4.5, rx: 28 }) +
+          g(badge('② キャッチの瞬間にひざをスッと沈める！', { fill: C.redUi, color: '#fff', size: 26, pad: 18 }), { x: 0, y: -172 }) +
+          arrow(0, -64, 0, 56, { color: C.redUi, width: 12, head: 26 }) +
+          ctext(0, 152, '玉がピタッと止まる物理の気持ちよさを体感！', { size: 25, w: 800, fill: C.redUi }),
+          { x: 1395, y: 475, s: kR }
+        ) : '') +
+        g(rabbit(t, { pose: 'cheer', eyes: 'smile', mouth: 'open', hop: 0.4 }), { x: 120, y: 845, s: 0.45 }) +
+        g(shiba(t, { pose: 'wave', eyes: 'smile', mouth: 'open', hop: 0.4 }), { x: 1805, y: 845, s: 0.44 }),
+        { o: kChallenge }
+      );
     }
     return o;
   }
 });
 
-// ---------- 8. おわり（end） ----------
+// ---------- 8. エンディング（end） ----------
 SCENES.push({
   id: 'end',
   draw(t) {
@@ -274,7 +270,7 @@ SCENES.push({
       text(393, -76, 'ず か ん', { size: 28, w: 900, fill: '#cce7dc', ls: 0.16 }) +
       text(0, 0, 'みぢかなことば図鑑', { size: 108, w: 900, fill: '#fff' }),
       t, 0.3, 960, 355);
-    out += g(badge(TOPIC, { fill: '#fffaf0', color: C.accent, size: 34, pad: 32 }), { x: 960, y: 458, o: prog(t, 0.7, 0.4) });
+    out += g(badge('けんだま の ひみつ', { fill: '#fffaf0', color: C.accent, size: 34, pad: 30 }), { x: 960, y: 458, o: prog(t, 0.7, 0.4) });
     out += g(text(0, 0, 'ことばの ふしぎ、いっしょに のぞこう！', { size: 44, w: 700, fill: '#e8f5ef' }), { x: 960, y: 552, o: prog(t, 0.9, 0.5) });
     out += g(text(0, 0, 'さんこうしりょう・しゅってんは がいようらんに まとめています', { size: 30, w: 700, fill: '#cce7dc' }), { x: 960, y: 685, o: prog(t, 1.6, 0.5) });
     const [kL, kR] = END_SWAP ? ['B', 'S'] : ['S', 'B'];
@@ -285,7 +281,7 @@ SCENES.push({
     out += talkBubble(kL, 210, headTop(kL) - 110, 185, headTop(kL) - 8) + talkBubble(kR, 635, face(kR), 430, face(kR));
     out += `<rect width="1920" height="1080" fill="#000" opacity="${prog(t, D - 1.0, 1.0)}"/>`;
     return out;
-  },
+  }
 });
 
 // ---------- 描く ----------
@@ -300,6 +296,8 @@ function show(i, t) {
   svg.innerHTML = DEFS + sc.draw(t) + (edge < 1 ? `<rect width="1920" height="1080" fill="${C.paper}" opacity="${1 - edge}"/>` : '');
   const L = SL().find(l => l.who === 'N' && l.text && t >= l.start - 0.15 && t < l.end + 0.35);
   capEl.textContent = L ? L.text : '';
+  const capMax = L ? Math.max(...L.text.split('\n').map(x => x.length)) : 0;
+  capEl.style.fontSize = capMax > 28 ? Math.floor(1552 / (capMax * 1.04)) + 'px' : '';
   capEl.className = sc.night ? 'night' : '';
   capEl.style.opacity = L ? String(win(t, L.start - 0.15, L.end + 0.35, 0.15)) : '0';
 }

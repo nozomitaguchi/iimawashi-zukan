@@ -1,55 +1,47 @@
 // ------------------------------------------------------------
-// 心が広い
+// こころがひろい（深掘り図解版：コップvs広い器・太っ腹vsビッグハート・6秒ルール）
 // ------------------------------------------------------------
 const paperBg = () => `<rect width="1920" height="1080" fill="${C.paper}"/>` + topBadge();
 
-function wideOceanIcon(x, y, s = 1) {
+// せまいコップ（あふれそう）vs 広い器（ゆったり）比較イラスト
+function cupVsSeaSvg(x, y, t, s = 1) {
+  const dropY = -72 + ((t * 50) % 44);
   return `<g transform="translate(${x} ${y}) scale(${s})">
-    <circle cx="0" cy="0" r="34" fill="${C.blueSoft}" stroke="#4a3529" stroke-width="4"/>
-    <circle cx="14" cy="-14" r="9" fill="${C.gold}"/>
-    <path d="M -32 8 Q -16 -2 0 8 T 32 8 V 22 Q 0 38 -32 22 Z" fill="${C.blueUi}" stroke="#4a3529" stroke-width="3"/>
-    <path d="M -20 18 Q -8 12 4 18 T 24 18" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round"/>
+    <!-- 左：せまいコップ -->
+    <g transform="translate(-165 10)">
+      <path d="M -32 -42 L -24 44 L 24 44 L 32 -42 Z" fill="#fff" stroke="${C.redUi}" stroke-width="4.5"/>
+      <path d="M -30 -34 L -23 42 L 23 42 L 30 -34 Z" fill="#9cd0f5"/>
+      <circle cx="0" cy="${dropY.toFixed(1)}" r="7" fill="${C.blueUi}"/>
+      <path d="M -36 -38 Q -46 -26 -42 -12 M 36 -38 Q 46 -26 42 -12" fill="none" stroke="${C.blueUi}" stroke-width="4.5" stroke-linecap="round"/>
+      <text x="0" y="76" font-size="20" font-weight="900" fill="${C.redUi}" text-anchor="middle">せまい器（すぐあふれる）</text>
+    </g>
+    <!-- 右：広い器 -->
+    <g transform="translate(155 10)">
+      <path d="M -98 -32 C -94 34 -46 48 0 48 C 46 48 94 34 98 -32 Z" fill="#fff" stroke="${C.accent}" stroke-width="5"/>
+      <path d="M -86 0 C -82 32 -40 44 0 44 C 40 44 82 32 86 0 Z" fill="#9cd0f5"/>
+      <circle cx="0" cy="${dropY.toFixed(1)}" r="7" fill="${C.blueUi}"/>
+      <text x="0" y="76" font-size="20" font-weight="900" fill="${C.accent}" text-anchor="middle">広い器（ゆったり受け止める）</text>
+    </g>
   </g>`;
 }
 
-function bigHouseIcon(x, y, s = 1) {
+function heartBigSvg(x, y, s = 1) {
   return `<g transform="translate(${x} ${y}) scale(${s})">
-    <polygon points="-36,0 0,-30 36,0" fill="${C.redUi}" stroke="#4a3529" stroke-width="4" stroke-linejoin="round"/>
-    <rect x="-28" y="0" width="56" height="32" rx="4" fill="#fffdf8" stroke="#4a3529" stroke-width="4"/>
-    <rect x="-8" y="10" width="16" height="22" rx="3" fill="${C.ochre}" stroke="#4a3529" stroke-width="3"/>
+    <path d="M 0 36 C -48 4 -56 -36 -26 -46 C -10 -52 0 -36 0 -28 C 0 -36 10 -52 26 -46 C 56 -36 48 4 0 36 Z" fill="${C.redUi}" stroke="#8f2d14" stroke-width="4"/>
   </g>`;
 }
 
-function broomIcon(x, y, s = 1) {
+function qHeadIcon(x, y, s = 1) {
   return `<g transform="translate(${x} ${y}) scale(${s})">
-    <line x1="-18" y1="-32" x2="10" y2="10" stroke="${C.ochre}" stroke-width="6" stroke-linecap="round"/>
-    <path d="M -2 6 L 26 2 L 34 30 L 0 34 Z" fill="${C.gold}" stroke="#4a3529" stroke-width="4" stroke-linejoin="round"/>
-    <line x1="12" y1="14" x2="18" y2="30" stroke="#4a3529" stroke-width="3"/>
+    <circle cx="0" cy="-4" r="36" fill="#f6d6bd" stroke="${C.blueUi}" stroke-width="4"/>
+    <circle cx="-12" cy="-8" r="4" fill="#1e1d19"/><circle cx="12" cy="-8" r="4" fill="#1e1d19"/>
   </g>`;
 }
-
-function tinyCupOverflowIcon(x, y, s = 1) {
+function qHeartIcon(x, y, s = 1) { return heartBigSvg(x, y + 4, s * 0.95); }
+function qBellyIcon(x, y, s = 1) {
   return `<g transform="translate(${x} ${y}) scale(${s})">
-    <path d="M -18 -10 H 18 L 14 28 H -14 Z" fill="#fffdf8" stroke="#4a3529" stroke-width="4" stroke-linejoin="round"/>
-    <path d="M -18 -10 Q -28 -6 -26 10 M 18 -10 Q 28 -6 26 10" fill="none" stroke="${C.blueUi}" stroke-width="5" stroke-linecap="round"/>
-    <circle cx="0" cy="-24" r="6" fill="${C.blueUi}"/>
-  </g>`;
-}
-
-function kindSmileIcon(x, y, s = 1) {
-  return `<g transform="translate(${x} ${y}) scale(${s})">
-    <circle cx="0" cy="0" r="30" fill="#fde3c8" stroke="#4a3529" stroke-width="4"/>
-    <path d="M -14 -6 Q -9 -12 -4 -6 M 4 -6 Q 9 -12 14 -6" fill="none" stroke="#4a3529" stroke-width="3.8" stroke-linecap="round"/>
-    <path d="M -10 8 Q 0 18 10 8" fill="none" stroke="#4a3529" stroke-width="3.8" stroke-linecap="round"/>
-    <path d="M 22 -26 C 22 -34 32 -34 32 -26 C 32 -18 27 -14 27 -14 C 27 -14 22 -18 22 -26 Z" fill="${C.redUi}"/>
-  </g>`;
-}
-
-function bigBowlIcon(x, y, s = 1) {
-  return `<g transform="translate(${x} ${y}) scale(${s})">
-    <path d="M -38 -6 H 38 Q 34 28 0 28 Q -34 28 -38 -6 Z" fill="${C.ochre}" stroke="#4a3529" stroke-width="4" stroke-linejoin="round"/>
-    <ellipse cx="0" cy="-6" rx="38" ry="10" fill="#fff5e0" stroke="#4a3529" stroke-width="4"/>
-    <rect x="-14" y="26" width="28" height="8" rx="3" fill="${C.ochre}" stroke="#4a3529" stroke-width="3.5"/>
+    <ellipse cx="0" cy="4" rx="44" ry="34" fill="#faecd0" stroke="${C.ochre}" stroke-width="4.5"/>
+    <text x="0" y="8" font-size="22" font-weight="900" fill="${C.ochre}" text-anchor="middle" dominant-baseline="middle">おなか</text>
   </g>`;
 }
 
@@ -58,20 +50,25 @@ SCENES.push({
   id: 'hook',
   draw(t) {
     let o = paperBg();
-    const kCard = back(clamp((t - 0.4) / 0.6));
+    const kCard = back(clamp((t - 0.3) / 0.55));
     o += g(
-      card(1180, 320, { fill: '#fff', stroke: C.line, sw: 4 }) +
-      g(badge('きょうの いいまわし', { fill: C.ochre, color: '#fff', size: 32, pad: 28 }), { x: 0, y: -120 }) +
-      text(-45, 14, '心が広い', { size: 78, w: 900, fill: C.accent, ls: 0.06 }) +
-      text(0, 108, 'こころの中が どれくらい 広いの？', { size: 34, w: 700, fill: C.redUi }),
-      { x: 960, y: 315, s: Math.max(kCard, 0.001) }
+      card(1260, 210, { fill: '#fff', stroke: C.line, sw: 4 }) +
+      g(badge('きょうの かんようく・のうかがく', { fill: C.ochre, color: '#fff', size: 28, pad: 24 }), { x: 0, y: -96 }) +
+      text(0, 6, '心が広い', { size: 58, w: 900, fill: C.accent, ls: 0.05 }) +
+      text(0, 72, '怒りのピークはたった6秒ってホント！？', { size: 32, w: 800, fill: C.redUi }),
+      { x: 960, y: 205, s: Math.max(kCard, 0.001) }
     );
-    const kMotif = back(clamp((t - cue(1)) / 0.55));
-    if (kMotif > 0.01) {
-      o += g(wideOceanIcon(0, 4, 1.08), { x: 1480, y: 315, s: kMotif });
-      o += g(bubble(130, 100, '？', { size: 60, fill: C.goldSoft, color: C.accent }), { x: 1620, y: 205, s: kMotif });
-    }
-    o += kidShow('K', t, 1740, 815, { s: 0.48, start: cue(2) - 0.35, side: 'left' });
+
+    const kStage = eo(prog(t, 0.5, 0.6));
+    o += g(
+      card(1420, 410, { fill: '#fdf6ea', stroke: '#ebd9be', sw: 4, rx: 32 }) +
+      cupVsSeaSvg(0, -10, t, 1.55),
+      { x: 960, y: 555, o: kStage }
+    );
+
+    const kQ = back(clamp((t - cue(1)) / 0.5));
+    if (kQ > 0.01) o += g(bubble(132, 102, '？', { size: 62, fill: C.goldSoft, color: C.accent }), { x: 1640, y: 200, s: kQ });
+    o += kidShow('B', t, 1735, 845, { s: 0.48, start: cue(2) - 0.35, side: 'left', size: 26 });
     return o;
   }
 });
@@ -81,186 +78,173 @@ SCENES.push({
   id: 'guess',
   draw(t) {
     let o = paperBg();
-    o += pop(badge('3たくクイズ：「こころが ひろい」ひとは どんな ひと？', { fill: C.accent, size: 34, pad: 34 }), t, 0.2, 960, 165);
+    o += g(badge('3たくクイズ：「心が広い」の英語では、体のどこが大きいと言う？', { fill: C.accent, color: '#fff', size: 32, pad: 24 }), { x: 960, y: 120, s: back(clamp((t - 0.2) / 0.5)) });
     const choices = [
-      { n: '1', title: 'とても大きな家に住む', sub: 'おしろ みたいな おうち？', icon: bigHouseIcon(0, -48, 0.98) },
-      { n: '2', title: 'おへやの掃除がとても速い', sub: 'ササッと ピカピカ？', icon: broomIcon(0, -48, 0.98) },
-      { n: '3', title: '怒らず やさしく ゆるせる', sub: '「いいよ！」と 笑顔！', icon: kindSmileIcon(0, -48, 0.98) },
+      { n: '1', icon: qHeadIcon, title: '大きな頭（ビッグ・ヘッド）', sub: 'かしこくて頭が大きい？', col: C.blueUi },
+      { n: '2', icon: qHeartIcon, title: '大きな心臓（ビッグ・ハート）', sub: '大きなハートで包む！？', col: C.redUi },
+      { n: '3', icon: qBellyIcon, title: '大きなお腹（ビッグ・ベリー）', sub: '日本の「太っ腹」と同じ？', col: C.ochre },
     ];
-    choices.forEach((c, i) => {
-      const cx = 420 + i * 540, cy = 475;
-      const st = cue(i + 1) - 0.15;
-      const k = back(clamp((t - st) / 0.48));
+    choices.forEach((ch, idx) => {
+      const k = back(clamp((t - cue(idx + 1)) / 0.5));
       if (k <= 0.01) return;
-      const active = curLine() === i + 1;
-      const body = card(480, 345, { fill: '#fff', stroke: active ? C.ochre : C.line, sw: active ? 7 : 3 }) +
-        `<circle cx="-185" cy="-120" r="34" fill="${active ? C.ochre : C.accent}"/>` +
-        text(-185, -118, c.n, { size: 38, w: 900, fill: '#fff' }) +
-        c.icon +
-        text(0, 62, c.title, { size: 28, w: 900, fill: C.ink }) +
-        text(0, 118, c.sub, { size: 24, w: 700, fill: C.muted });
-      o += g(body, { x: cx, y: cy, s: k });
+      o += g(
+        card(530, 500, { fill: '#fff', stroke: ch.col, sw: 4.5, rx: 30 }) +
+        `<circle cx="-200" cy="-190" r="38" fill="${ch.col}"/>` +
+        ctext(-200, -188, ch.n, { size: 40, w: 900, fill: '#fff' }) +
+        ch.icon(0, -35, 1.38) +
+        ctext(0, 128, ch.title, { size: 26, w: 900, fill: C.ink }) +
+        ctext(0, 186, ch.sub, { size: 23, w: 700, fill: C.muted }),
+        { x: 360 + idx * 600, y: 470, s: k }
+      );
     });
-    const tEnd = cueE(3), tWait = cue(4) - tEnd;
-    if (t >= tEnd && t < cue(4) && tWait > 0.2) {
-      const remain = clamp(1 - (t - tEnd) / 3.2);
-      o += countdownBar(960, 720, 720, 26, remain, { color: C.ochre });
-    }
+    const thinkStart = cueE(3) + 0.15;
+    if (t >= thinkStart) o += countdownBar(960, 775, 760, 22, clamp(1 - (t - thinkStart) / 3.2), { color: C.ochre, bg: C.line });
     return o;
   }
 });
 
-// ---------- 4. 由来：小さなコップ vs 大きな海（origin） ----------
+// ---------- 4. ヒミツ①：せまいコップ vs 広い器（origin） ----------
 SCENES.push({
   id: 'origin',
   draw(t) {
     let o = paperBg();
-    o += pop(badge('ちがいや しっぱいを 大きな うみみたいに うけとめる！', { fill: C.blueUi, size: 34, pad: 34 }), t, 0.2, 960, 152);
+    o += g(badge('ヒミツ①：見えない心を「器の広さ」にたとえる理由！', { fill: C.blueUi, color: '#fff', size: 33, pad: 26 }), { x: 960, y: 126, s: back(clamp((t - 0.15) / 0.45)) });
 
-    const k1 = back(clamp((t - 0.45) / 0.55));
-    if (k1 > 0.01) {
-      const body = card(690, 380, { fill: C.blueSoft, stroke: C.blueUi, sw: 5 }) +
-        g(badge('ちいさな コップ だと…', { fill: C.blueUi, size: 28, pad: 24 }), { x: 0, y: -136 }) +
-        tinyCupOverflowIcon(0, -14, 1.32) +
-        text(0, 92, 'すこし 入っただけで あふれちゃう', { size: 29, w: 900, fill: C.ink }) +
-        text(0, 140, 'ちいさな ことで イライラ しちゃう イメージだよ', { size: 22, w: 700, fill: C.muted });
-      o += g(body, { x: 520, y: 425, s: k1 });
-    }
-
-    const k2 = back(clamp((t - cue(2) + 0.15) / 0.55));
-    if (k2 > 0.01) {
-      const body = card(690, 380, { fill: C.greenSoft, stroke: C.accent, sw: 5 }) +
-        g(badge('おおきな うみ みたい！', { fill: C.accent, size: 28, pad: 24 }), { x: 0, y: -136 }) +
-        wideOceanIcon(0, -14, 1.32) +
-        text(0, 92, 'どんな ことも ゆったり 受けとめる！', { size: 29, w: 900, fill: C.ink }) +
-        text(0, 140, 'やさしく ゆるせる ひとを「心が広い」と言うよ', { size: 22, w: 700, fill: C.muted });
-      o += g(body, { x: 1380, y: 425, s: k2 });
-    }
-
-    o += kidShow('S', t, 1710, 995, { s: 0.48, start: cue(3) - 0.35, side: 'left', size: 34 });
+    const kL = back(clamp((t - cue(0)) / 0.5));
+    o += g(
+      card(1420, 490, { fill: '#fff', stroke: C.accent, sw: 4.5, rx: 30 }) +
+      cupVsSeaSvg(0, -30, t, 1.65) +
+      ctext(0, 175, '余裕のある大きな器なら、ちょっとした失敗もやさしく許せるんだね！', { size: 30, w: 900, fill: C.accent }),
+      { x: 960, y: 480, s: Math.max(kL, 0.001) }
+    );
+    o += kidShow('S', t, 200, 845, { s: 0.46, start: cue(3) - 0.3, side: 'right', size: 26 });
     return o;
   }
 });
 
-// ---------- 5. 深掘り：相手の気持ちを考えるコツ（ocean） ----------
+// ---------- 5. ヒミツ②：日本は「太っ腹（お腹）」vs 英語は「ビッグハート（心臓）」（world） ----------
 SCENES.push({
-  id: 'ocean',
+  id: 'world',
   draw(t) {
     let o = paperBg();
-    o += pop(badge('がまん じゃなく、あいての きもちを かんがえるのが コツ！', { fill: C.accent, size: 33, pad: 32 }), t, 0.2, 960, 152);
+    o += g(badge('ヒミツ②：国でちがう「心の場所」！日本はお腹、英語は心臓！', { fill: C.accent, color: '#fff', size: 32, pad: 24 }), { x: 960, y: 126, s: back(clamp((t - 0.15) / 0.45)) });
 
-    const k1 = back(clamp((t - 0.45) / 0.55));
-    if (k1 > 0.01) {
-      const body = card(690, 380, { fill: '#fff', stroke: C.ochre, sw: 5 }) +
-        g(badge('① ぶつかった ときも', { fill: C.ochre, color: '#fff', size: 27, pad: 24 }), { x: 0, y: -136 }) +
-        kindSmileIcon(0, -14, 1.32) +
-        text(0, 92, '「だいじょうぶ？」と 声をかける！', { size: 29, w: 900, fill: C.ink }) +
-        text(0, 140, 'それだけで こころ が ぐーんと ひろく なるよ', { size: 23, w: 700, fill: C.muted });
-      o += g(body, { x: 520, y: 425, s: k1 });
+    const kL = back(clamp((t - cue(0)) / 0.5));
+    o += g(
+      card(730, 500, { fill: '#fff8ec', stroke: C.ochre, sw: 4.5, rx: 30 }) +
+      g(badge('日本：心は「おなか（腹）」にある！', { fill: C.ochre, color: '#fff', size: 27, pad: 20 }), { x: 0, y: -190 }) +
+      qBellyIcon(0, -28, 1.5) +
+      ctext(0, 118, '「太っ腹」「腹が立つ」「腹を割る」！', { size: 30, w: 900, fill: C.ochre }) +
+      ctext(0, 176, '昔の武士はおなかの大きさで度量をあらわしたよ', { size: 23, w: 700, fill: C.muted }),
+      { x: 520, y: 480, s: Math.max(kL, 0.001) }
+    );
+
+    const kR = back(clamp((t - cue(1) + 0.2) / 0.5));
+    if (kR > 0.01) {
+      o += g(
+        card(730, 500, { fill: '#fdeef3', stroke: C.redUi, sw: 4.5, rx: 30 }) +
+        g(badge('英語圏：心は「心臓（ハート）」にある！', { fill: C.redUi, color: '#fff', size: 27, pad: 20 }), { x: 0, y: -190 }) +
+        heartBigSvg(0, -24, 1.55) +
+        ctext(0, 118, '「Big-hearted（大きな心臓）」＝心が広い！', { size: 29, w: 900, fill: C.redUi }) +
+        ctext(0, 176, '国が違っても「大きな器で包む」発想は同じだね', { size: 23, w: 700, fill: C.muted }),
+        { x: 1400, y: 480, s: kR }
+      );
     }
-
-    const k2 = back(clamp((t - cue(1) + 0.15) / 0.55));
-    if (k2 > 0.01) {
-      const body = card(690, 380, { fill: C.blueSoft, stroke: C.blueUi, sw: 5 }) +
-        g(badge('② 相手の きもちを 想像しよう', { fill: C.blueUi, size: 26, pad: 22 }), { x: 0, y: -136 }) +
-        wideOceanIcon(0, -14, 1.32) +
-        text(0, 92, '「わざと じゃないかも」と 考える', { size: 29, w: 900, fill: C.ink }) +
-        text(0, 140, 'やさしい 気持ちで みんなが にっこり できるね', { size: 23, w: 700, fill: C.muted });
-      o += g(body, { x: 1380, y: 425, s: k2 });
-    }
-
-    o += kidShow('B', t, 220, 1005, { s: 0.48, start: cue(2) - 0.35, side: 'right', size: 34 });
+    o += kidShow('B', t, 1735, 845, { s: 0.46, start: cue(2) - 0.3, side: 'left', size: 27 });
     return o;
   }
 });
 
-// ---------- 6. はかせのまめちしき（trivia） ----------
+// ---------- 6. はかせのまめちしき（trivia：6秒ルール！） ----------
 SCENES.push({
   id: 'trivia',
   draw(t) {
     let o = paperBg();
-    o += pop(badge('はかせの まめちしき（おうちのかたも「へえ！」）', { fill: C.ochre, color: '#fff', size: 36, pad: 34 }), t, 0.2, 960, 162);
+    o += g(badge('はかせの まめちしき：怒りのピークはたった「6秒」！脳のブレーキ！', { fill: C.ochre, color: '#fff', size: 31, pad: 24 }), { x: 960, y: 126, s: back(clamp((t - 0.15) / 0.45)) });
 
-    const k1 = back(clamp((t - 0.5) / 0.55));
-    if (k1 > 0.01) {
-      const body = card(690, 400, { fill: '#fff', stroke: C.accent, sw: 5 }) +
-        g(badge('「器（うつわ）が大きい」', { fill: C.accent, size: 26, pad: 22 }), { x: 0, y: -145 }) +
-        bigBowlIcon(0, -16, 1.32) +
-        text(0, 92, 'たっぷり 入る 大きな いれもの！', { size: 29, w: 900, fill: C.ink }) +
-        text(0, 142, 'こころの 広さを おわん に たとえた ほめことば だよ', { size: 22, w: 700, fill: C.muted });
-      o += g(body, { x: 520, y: 470, s: k1 });
-    }
+    const k1 = back(clamp((t - cue(0)) / 0.5));
+    o += g(
+      card(730, 500, { fill: '#fdeef3', stroke: C.redUi, sw: 4.5, rx: 30 }) +
+      g(badge('① カッとなるピークはたった 6秒！', { fill: C.redUi, color: '#fff', size: 28, pad: 22 }), { x: 0, y: -190 }) +
+      `<circle cx="0" cy="-24" r="76" fill="#fff" stroke="${C.redUi}" stroke-width="6"/>` +
+      ctext(0, -20, '6秒', { size: 54, w: 900, fill: C.redUi }) +
+      ctext(0, 128, '脳の怒りスイッチが暴れるのは最初の6秒だけ！', { size: 28, w: 900, fill: C.ink }) +
+      ctext(0, 184, 'すぐ言い返さず6秒数えるのがプロのワザだよ', { size: 23, w: 700, fill: C.muted }),
+      { x: 520, y: 480, s: Math.max(k1, 0.001) }
+    );
 
-    const k2 = back(clamp((t - cue(2) + 0.15) / 0.55));
+    const k2 = back(clamp((t - cue(1)) / 0.5));
     if (k2 > 0.01) {
-      const body = card(690, 400, { fill: '#fff', stroke: C.blueUi, sw: 5 }) +
-        g(badge('はんたい「心が狭い」', { fill: C.blueUi, size: 26, pad: 22 }), { x: 0, y: -145 }) +
-        g(badge('心が広い ⇔ 心が狭い ／ 器が大きい', { fill: C.ochre, color: '#fff', size: 25, pad: 20 }), { x: 0, y: -22 }) +
-        text(0, 92, 'こころを 場所や 器 に たとえる！', { size: 29, w: 900, fill: C.ink }) +
-        text(0, 142, '目に見えない 心を イメージ しやすく する 知恵だね', { size: 22, w: 700, fill: C.muted });
-      o += g(body, { x: 1380, y: 470, s: k2 });
+      o += g(
+        card(730, 500, { fill: '#eef7f1', stroke: C.accent, sw: 4.5, rx: 30 }) +
+        g(badge('② 6秒深呼吸で「広い器」にもどる！', { fill: C.accent, color: '#fff', size: 27, pad: 20 }), { x: 0, y: -190 }) +
+        `<rect x="-250" y="-76" width="500" height="114" rx="22" fill="#fff" stroke="${C.accent}" stroke-width="4"/>` +
+        ctext(0, -30, 'すーっ（3秒）→ はーっ（3秒）', { size: 29, w: 900, fill: C.accent }) +
+        ctext(0, 18, '→ 脳の理性ブレーキがON！', { size: 27, w: 900, fill: C.blueUi }) +
+        ctext(0, 128, '誰でも心の器をぐっと広げられる科学の魔法！', { size: 28, w: 900, fill: C.accent }) +
+        ctext(0, 184, 'やさしい気持ちを育てる一生もののテクニックだね', { size: 23, w: 700, fill: C.muted }),
+        { x: 1400, y: 480, s: k2 }
+      );
     }
     return o;
   }
 });
 
-// ---------- 7. 正解とチャレンジ（answer） ----------
+// ---------- 7. 正解＆チャレンジ（answer） ----------
 SCENES.push({
   id: 'answer',
   draw(t) {
     let o = paperBg();
-    const t2 = cue(1) - 0.2;
-    const o1 = clamp((t2 - t) / 0.45);
-    if (o1 > 0.01) {
-      let p1 = '';
-      p1 += text(380, 215, 'せいかい！', { size: 54, w: 900, fill: C.redUi });
-      p1 += g(
-        card(1360, 185, { fill: '#fff', stroke: C.green, sw: 6 }) +
-        `<circle cx="-565" cy="0" r="56" fill="${C.green}"/>` +
-        text(-565, 4, '3', { size: 58, w: 900, fill: '#fff' }) +
-        kindSmileIcon(-425, 0, 0.85) +
-        text(70, 4, '「ちいさな ことで おこらず やさしく ゆるせる」でした！', { size: 32, w: 900, fill: C.ink }),
-        { x: 960, y: 360 }
+    const kChallenge = prog(t, cue(1) - 0.15, 0.45);
+    if (kChallenge < 0.99) {
+      const aO = 1 - kChallenge;
+      const k1 = back(clamp((t - 0.2) / 0.55));
+      o += g(
+        text(-420, -185, 'せいかい！', { size: 54, w: 900, fill: C.redUi, anchor: 'start' }) +
+        card(1360, 230, { fill: '#fff', stroke: C.accent, sw: 5.5, rx: 30 }) +
+        `<circle cx="-540" cy="0" r="64" fill="${C.redUi}"/>` +
+        ctext(-540, 2, '2', { size: 68, w: 900, fill: '#fff' }) +
+        qHeartIcon(-345, 0, 1.0) +
+        text(-170, -18, '大きな心臓「ビッグ・ハート（Big-hearted）」', { size: 39, w: 900, fill: C.ink, anchor: 'start' }) +
+        text(-170, 44, '日本は「太っ腹」、世界は「大きなハート」！', { size: 28, w: 700, fill: C.accent, anchor: 'start' }),
+        { x: 960, y: 380, s: Math.max(k1, 0.001), o: aO }
       );
-      p1 += chipsRow([
-        ['大きな海みたいに受けとめる', C.accent],
-        ['相手の気持ちを考える', C.blueUi],
-        ['器が大きいも仲間', C.ochre],
-      ], t, 960, 565, { size: 30, gap: 24, start: 0.7, step: 0.35 });
-      o += `<g opacity="${o1}">${p1}</g>`;
+      o += g(chipsRow([
+        ['せまい器 vs 広い器', C.blueUi],
+        ['太っ腹 vs ビッグハート', C.ochre],
+        ['怒りのピークは6秒', C.redUi],
+      ], t, 960, 625, { size: 32, gap: 28, start: 0.9, step: 0.45 }), { o: aO });
     }
-
-    const o2 = clamp((t - t2) / 0.45);
-    if (o2 > 0.01) {
-      let p2 = '';
-      p2 += g(badge('きょうの チャレンジ！', { fill: C.ochre, color: '#fff', size: 42, pad: 36 }), { x: 960, y: 155 });
-      p2 += text(960, 226, 'ちいさな ミスに「だいじょうぶ！」と やさしく いってみよう！', { size: 32, w: 700, fill: C.muted });
-
-      const k1 = back(clamp((t - cue(1) + 0.1) / 0.5));
-      if (k1 > 0.01) {
-        const c1 = card(640, 355, { fill: '#fff', stroke: C.accent, sw: 5 }) +
-          kindSmileIcon(0, -56, 1.25) +
-          text(0, 62, '①「だいじょうぶ！」と言おう', { size: 30, w: 900, fill: C.ink }) +
-          text(0, 118, 'ニコッと ゆるせたら とっても すてき だよ！', { size: 23, w: 700, fill: C.muted });
-        p2 += g(c1, { x: 580, y: 500, s: k1 });
-      }
-      const k2 = back(clamp((t - cue(2) + 0.1) / 0.5));
-      if (k2 > 0.01) {
-        const c2 = card(640, 355, { fill: '#fff', stroke: C.blueUi, sw: 5 }) +
-          wideOceanIcon(0, -56, 1.25) +
-          text(0, 62, '② 心の海が ぐーんと広がる', { size: 30, w: 900, fill: C.ink }) +
-          text(0, 118, 'じぶん の こころ も ぽかぽか きもちいいよ！', { size: 23, w: 700, fill: C.muted });
-        p2 += g(c2, { x: 1340, y: 500, s: k2 });
-      }
-      p2 += kidShow('S', t, 145, 800, { s: 0.40, start: cue(1), bubble: false, pose: 'cheer' });
-      p2 += kidShow('B', t, 1775, 805, { s: 0.42, start: cue(2), bubble: false, pose: 'wave' });
-      o += `<g opacity="${o2}">${p2}</g>`;
+    if (kChallenge > 0.01) {
+      const kL = back(clamp((t - cue(1)) / 0.5));
+      const kR = back(clamp((t - cue(2)) / 0.5));
+      o += g(
+        g(badge('きょうの チャレンジ！ 6秒深呼吸を試してみよう', { fill: C.ochre, color: '#fff', size: 36, pad: 30 }), { x: 960, y: 126 }) +
+        g(
+          card(720, 455, { fill: '#fff', stroke: C.accent, sw: 4.5, rx: 28 }) +
+          g(badge('① イラッとしたら「6秒深呼吸」！', { fill: C.accent, color: '#fff', size: 27, pad: 20 }), { x: 0, y: -172 }) +
+          `<circle cx="0" cy="-14" r="76" fill="#eef7f1" stroke="${C.accent}" stroke-width="6"/>` +
+          ctext(0, -10, '1..2..3..6!', { size: 34, w: 900, fill: C.accent }) +
+          ctext(0, 152, 'ゆっくり息を吐くだけで気持ちがスッと落ち着くよ', { size: 25, w: 800, fill: C.ink }),
+          { x: 525, y: 475, s: Math.max(kL, 0.001) }
+        ) +
+        (kR > 0.01 ? g(
+          card(720, 455, { fill: '#fff', stroke: C.redUi, sw: 4.5, rx: 28 }) +
+          g(badge('②「まあいいか！」を口ぐせにしよう', { fill: C.redUi, color: '#fff', size: 27, pad: 20 }), { x: 0, y: -172 }) +
+          heartBigSvg(0, -14, 1.45) +
+          ctext(0, 152, 'ビッグハートな優しい1日を過ごしてみてね！', { size: 25, w: 800, fill: C.redUi }),
+          { x: 1395, y: 475, s: kR }
+        ) : '') +
+        g(rabbit(t, { pose: 'cheer', eyes: 'smile', mouth: 'open', hop: 0.4 }), { x: 120, y: 845, s: 0.45 }) +
+        g(shiba(t, { pose: 'wave', eyes: 'smile', mouth: 'open', hop: 0.4 }), { x: 1805, y: 845, s: 0.44 }),
+        { o: kChallenge }
+      );
     }
     return o;
   }
 });
 
-// ---------- 8. おわり（end） ----------
+// ---------- 8. エンディング（end） ----------
 SCENES.push({
   id: 'end',
   draw(t) {
@@ -270,7 +254,7 @@ SCENES.push({
       text(393, -76, 'ず か ん', { size: 28, w: 900, fill: '#cce7dc', ls: 0.16 }) +
       text(0, 0, 'みぢかなことば図鑑', { size: 108, w: 900, fill: '#fff' }),
       t, 0.3, 960, 355);
-    out += g(badge(TOPIC, { fill: '#fffaf0', color: C.accent, size: 34, pad: 32 }), { x: 960, y: 458, o: prog(t, 0.7, 0.4) });
+    out += g(badge('こころがひろい', { fill: '#fffaf0', color: C.accent, size: 34, pad: 30 }), { x: 960, y: 458, o: prog(t, 0.7, 0.4) });
     out += g(text(0, 0, 'ことばの ふしぎ、いっしょに のぞこう！', { size: 44, w: 700, fill: '#e8f5ef' }), { x: 960, y: 552, o: prog(t, 0.9, 0.5) });
     out += g(text(0, 0, 'さんこうしりょう・しゅってんは がいようらんに まとめています', { size: 30, w: 700, fill: '#cce7dc' }), { x: 960, y: 685, o: prog(t, 1.6, 0.5) });
     const [kL, kR] = END_SWAP ? ['B', 'S'] : ['S', 'B'];
@@ -281,7 +265,7 @@ SCENES.push({
     out += talkBubble(kL, 210, headTop(kL) - 110, 185, headTop(kL) - 8) + talkBubble(kR, 635, face(kR), 430, face(kR));
     out += `<rect width="1920" height="1080" fill="#000" opacity="${prog(t, D - 1.0, 1.0)}"/>`;
     return out;
-  },
+  }
 });
 
 // ---------- 描く ----------
@@ -296,6 +280,8 @@ function show(i, t) {
   svg.innerHTML = DEFS + sc.draw(t) + (edge < 1 ? `<rect width="1920" height="1080" fill="${C.paper}" opacity="${1 - edge}"/>` : '');
   const L = SL().find(l => l.who === 'N' && l.text && t >= l.start - 0.15 && t < l.end + 0.35);
   capEl.textContent = L ? L.text : '';
+  const capMax = L ? Math.max(...L.text.split('\n').map(x => x.length)) : 0;
+  capEl.style.fontSize = capMax > 28 ? Math.floor(1552 / (capMax * 1.04)) + 'px' : '';
   capEl.className = sc.night ? 'night' : '';
   capEl.style.opacity = L ? String(win(t, L.start - 0.15, L.end + 0.35, 0.15)) : '0';
 }
