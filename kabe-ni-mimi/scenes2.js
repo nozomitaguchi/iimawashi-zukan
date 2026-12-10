@@ -1,40 +1,49 @@
 // ------------------------------------------------------------
-// 壁に耳あり障子に目あり
+// かべにみみあり（深掘り図解版：和室断面・音波と障子の影・現代SNS）
 // ------------------------------------------------------------
 const paperBg = () => `<rect width="1920" height="1080" fill="${C.paper}"/>` + topBadge();
 
-function soundWallIcon(x, y, s = 1) {
+// 障子（しょうじ）イラスト（shadow: 影あり, hole: 小さな穴＆目あり）
+function shojiPanelSvg(x, y, s = 1, { shadow = true, hole = false } = {}) {
+  let grid = '';
+  for (let gx = -56; gx <= 56; gx += 28) grid += `<line x1="${gx}" y1="-68" x2="${gx}" y2="68" stroke="#b38c5c" stroke-width="3"/>`;
+  for (let gy = -68; gy <= 68; gy += 34) grid += `<line x1="-56" y1="${gy}" x2="56" y2="${gy}" stroke="#b38c5c" stroke-width="3"/>`;
+  const sh = shadow ? `<ellipse cx="-8" cy="-10" rx="22" ry="26" fill="#4a4035" opacity="0.22"/><path d="M -38 66 Q -8 12 22 66 Z" fill="#4a4035" opacity="0.22"/>` : '';
+  const hl = hole ? `<circle cx="14" cy="-16" r="14" fill="#2b2620"/><ellipse cx="14" cy="-16" rx="9" ry="5" fill="#fff"/><circle cx="14" cy="-16" r="3.5" fill="${C.blueUi}"/>` : '';
   return `<g transform="translate(${x} ${y}) scale(${s})">
-    <rect x="-4" y="-20" width="8" height="40" rx="2" fill="${C.ochre}" stroke="#4a3529" stroke-width="2.8"/>
-    <path d="M -20 -8 Q -12 0 -20 8 M -13 -14 Q -4 0 -13 14" fill="none" stroke="${C.blueUi}" stroke-width="3" stroke-linecap="round"/>
-    <path d="M 10 -10 Q 18 0 10 10 M 16 -16 Q 26 0 16 16" fill="none" stroke="${C.redUi}" stroke-width="3" stroke-linecap="round"/>
+    <rect x="-64" y="-76" width="128" height="152" rx="6" fill="#fcf8ed" stroke="#855a2c" stroke-width="7"/>
+    ${sh}${grid}${hl}
   </g>`;
 }
-function shojiPeekIcon(x, y, s = 1) {
+
+// 薄い壁＋通り抜ける音波イラスト
+function wallSoundSvg(x, y, t, s = 1) {
+  const pulse = (t * 2.2) % 1;
   return `<g transform="translate(${x} ${y}) scale(${s})">
-    <rect x="-18" y="-20" width="36" height="40" rx="3" fill="#fff" stroke="#4a3529" stroke-width="3"/>
-    <line x1="-18" y1="-6" x2="18" y2="-6" stroke="${C.ochre}" stroke-width="2.4"/>
-    <line x1="-18" y1="8" x2="18" y2="8" stroke="${C.ochre}" stroke-width="2.4"/>
-    <line x1="0" y1="-20" x2="0" y2="20" stroke="${C.ochre}" stroke-width="2.4"/>
-    <circle cx="9" cy="1" r="4" fill="${C.accent}"/>
+    <rect x="-12" y="-78" width="24" height="156" rx="4" fill="#d9c6a3" stroke="#8c724c" stroke-width="4"/>
+    <circle cx="-68" cy="0" r="24" fill="#f6d6bd" stroke="#6b4b32" stroke-width="3.5"/>
+    <path d="M -34 -18 Q -22 0 -34 18 M -20 -28 Q -4 0 -20 28" fill="none" stroke="${C.redUi}" stroke-width="4.5" stroke-linecap="round"/>
+    <path d="M ${(18 + pulse * 14).toFixed(1)} -22 Q ${(34 + pulse * 14).toFixed(1)} 0 ${(18 + pulse * 14).toFixed(1)} 22 M ${(36 + pulse * 14).toFixed(1)} -34 Q ${(56 + pulse * 14).toFixed(1)} 0 ${(36 + pulse * 14).toFixed(1)} 34" fill="none" stroke="${C.blueUi}" stroke-width="4.5" stroke-linecap="round"/>
+    <!-- 耳マーク -->
+    <path d="M 86 -20 C 108 -20 108 18 90 22 C 80 24 78 12 84 6" fill="none" stroke="${C.accent}" stroke-width="6" stroke-linecap="round"/>
   </g>`;
 }
-function kindWordIcon(x, y, s = 1) {
+
+function qRainIcon(x, y, s = 1) {
   return `<g transform="translate(${x} ${y}) scale(${s})">
-    <rect x="-20" y="-14" width="40" height="26" rx="12" fill="${C.greenSoft}" stroke="${C.accent}" stroke-width="3"/>
-    <path d="M 0 6 C -8 0 -9 -7 -3 -8 C -1 -8 0 -5 0 -5 C 0 -5 1 -8 3 -8 C 9 -7 8 0 0 6 Z" fill="${C.redUi}"/>
+    ${shojiPanelSvg(-10, 4, 0.55, { shadow: false })}
+    <path d="M 28 -32 L 18 -12 M 46 -28 L 36 -8 M 36 4 L 26 24" stroke="${C.blueUi}" stroke-width="5" stroke-linecap="round"/>
   </g>`;
 }
-function wallDrawIcon(x, y, s = 1) {
+function qLightIcon(x, y, s = 1) {
   return `<g transform="translate(${x} ${y}) scale(${s})">
-    <rect x="-18" y="-16" width="36" height="32" rx="4" fill="${C.goldSoft}" stroke="#4a3529" stroke-width="3"/>
-    <circle cx="0" cy="0" r="8" fill="${C.gold}" stroke="#4a3529" stroke-width="2.4"/>
+    ${shojiPanelSvg(0, 0, 0.62, { shadow: true, hole: true })}
   </g>`;
 }
-function shojiHoleIcon(x, y, s = 1) {
+function qMuteIcon(x, y, s = 1) {
   return `<g transform="translate(${x} ${y}) scale(${s})">
-    <rect x="-18" y="-18" width="36" height="36" rx="3" fill="#fff" stroke="#4a3529" stroke-width="3"/>
-    <polygon points="-6,-6 8,-2 4,10 -8,6" fill="${C.ink}"/>
+    <rect x="-32" y="-42" width="64" height="84" rx="8" fill="#8f8a82" stroke="#4a4845" stroke-width="4"/>
+    <line x1="-42" y1="-34" x2="42" y2="34" stroke="${C.ochre}" stroke-width="6" stroke-linecap="round"/>
   </g>`;
 }
 
@@ -43,20 +52,32 @@ SCENES.push({
   id: 'hook',
   draw(t) {
     let o = paperBg();
-    const kCard = back(clamp((t - 0.4) / 0.6));
+    const kCard = back(clamp((t - 0.3) / 0.55));
     o += g(
-      card(1180, 320, { fill: '#fff', stroke: C.line, sw: 4 }) +
-      g(badge('きょうの ことわざ', { fill: C.ochre, color: '#fff', size: 32, pad: 28 }), { x: 0, y: -120 }) +
-      text(-45, 14, '壁に耳あり障子に目あり', { size: 52, w: 900, fill: C.accent, ls: 0.04 }) +
-      text(0, 108, '秘密はどうしてバレちゃうのかな？', { size: 34, w: 700, fill: C.redUi }),
-      { x: 960, y: 315, s: Math.max(kCard, 0.001) }
+      card(1260, 210, { fill: '#fff', stroke: C.line, sw: 4 }) +
+      g(badge('きょうの ことわざ・くらし', { fill: C.ochre, color: '#fff', size: 28, pad: 24 }), { x: 0, y: -96 }) +
+      text(0, 6, '壁に耳あり 障子に目あり', { size: 54, w: 900, fill: C.accent, ls: 0.04 }) +
+      text(0, 72, '昔の日本の家は 音も影も丸見えだった！？', { size: 32, w: 800, fill: C.redUi }),
+      { x: 960, y: 205, s: Math.max(kCard, 0.001) }
     );
-    const kMotif = back(clamp((t - cue(1)) / 0.55));
-    if (kMotif > 0.01) {
-      o += g(soundWallIcon(0, 2, 1.15), { x: 1480, y: 315, s: kMotif });
-      o += g(bubble(130, 100, '？', { size: 60, fill: C.goldSoft, color: C.accent }), { x: 1620, y: 205, s: kMotif });
-    }
-    o += kidShow('B', t, 1720, 845, { s: 0.48, start: cue(2) - 0.35, side: 'left', size: 28 });
+
+    const kStage = eo(prog(t, 0.5, 0.6));
+    o += g(
+      card(1420, 410, { fill: '#fdf6ea', stroke: '#ebd9be', sw: 4, rx: 32 }) +
+      g(card(580, 320, { fill: '#fff', stroke: C.blueUi, sw: 3.5, rx: 24 }) +
+        wallSoundSvg(0, -14, t, 1.15) +
+        ctext(0, 110, '薄い土壁 ＝ 話し声が筒抜け！', { size: 26, w: 900, fill: C.blueUi }),
+        { x: -335, y: 10 }) +
+      g(card(580, 320, { fill: '#fff', stroke: C.redUi, sw: 3.5, rx: 24 }) +
+        shojiPanelSvg(0, -18, 1.05, { shadow: true, hole: true }) +
+        ctext(0, 110, '和紙1枚の障子 ＝ 影や穴から見える！', { size: 26, w: 900, fill: C.redUi }),
+        { x: 335, y: 10 }),
+      { x: 960, y: 555, o: kStage }
+    );
+
+    const kQ = back(clamp((t - cue(1)) / 0.5));
+    if (kQ > 0.01) o += g(bubble(132, 102, '？', { size: 62, fill: C.goldSoft, color: C.accent }), { x: 1640, y: 200, s: kQ });
+    o += kidShow('B', t, 1735, 845, { s: 0.48, start: cue(2) - 0.35, side: 'left', size: 26 });
     return o;
   }
 });
@@ -66,89 +87,101 @@ SCENES.push({
   id: 'guess',
   draw(t) {
     let o = paperBg();
-    o += pop(badge('3たくクイズ：「かべに みみあり しょうじに めあり」は どんな おしえ？', { fill: C.accent, size: 30, pad: 28 }), t, 0.2, 960, 165);
+    o += g(badge('3たくクイズ：昔の家の「しょうじ」の特徴はどれ？', { fill: C.accent, color: '#fff', size: 36, pad: 30 }), { x: 960, y: 120, s: back(clamp((t - 0.2) / 0.5)) });
     const choices = [
-      { n: '1', title: '壁に耳の絵をかこう', sub: 'おへや を デコレーション？', icon: wallDrawIcon(0, -48, 0.98) },
-      { n: '2', title: '障子に穴をあけて遊ぶ', sub: 'びりびり やぶっちゃう？', icon: shojiHoleIcon(0, -48, 0.98) },
-      { n: '3', title: '秘密はバレやすいから注意', sub: 'おと や ようす が つたわる！', icon: soundWallIcon(0, -48, 0.98) }
+      { n: '1', icon: qRainIcon, title: '水をはじいて雨に強い', sub: '雨の日に窓として使う？', col: C.blueUi },
+      { n: '2', icon: qLightIcon, title: '光を通すが影や穴から見える', sub: '和紙1枚でできている！？', col: C.redUi },
+      { n: '3', icon: qMuteIcon, title: '分厚くて声が聞こえない', sub: '防音ばっちりの仕切り？', col: C.ochre },
     ];
-    choices.forEach((c, i) => {
-      const cx = 420 + i * 540, cy = 475;
-      const st = cue(i + 1) - 0.15;
-      const k = back(clamp((t - st) / 0.48));
+    choices.forEach((ch, idx) => {
+      const k = back(clamp((t - cue(idx + 1)) / 0.5));
       if (k <= 0.01) return;
-      const active = curLine() === i + 1;
-      const body = card(480, 345, { fill: '#fff', stroke: active ? C.ochre : C.line, sw: active ? 7 : 3 }) +
-        `<circle cx="-185" cy="-120" r="34" fill="${active ? C.ochre : C.accent}"/>` +
-        text(-185, -118, c.n, { size: 38, w: 900, fill: '#fff' }) +
-        c.icon +
-        text(0, 62, c.title, { size: 25, w: 900, fill: C.ink }) +
-        text(0, 118, c.sub, { size: 24, w: 700, fill: C.muted });
-      o += g(body, { x: cx, y: cy, s: k });
+      o += g(
+        card(530, 500, { fill: '#fff', stroke: ch.col, sw: 4.5, rx: 30 }) +
+        `<circle cx="-200" cy="-190" r="38" fill="${ch.col}"/>` +
+        ctext(-200, -188, ch.n, { size: 40, w: 900, fill: '#fff' }) +
+        ch.icon(0, -35, 1.38) +
+        ctext(0, 128, ch.title, { size: 27, w: 900, fill: C.ink }) +
+        ctext(0, 186, ch.sub, { size: 24, w: 700, fill: C.muted }),
+        { x: 360 + idx * 600, y: 470, s: k }
+      );
     });
-    const tEnd = cueE(3), tWait = cue(4) - tEnd;
-    if (t >= tEnd && t < cue(4) && tWait > 0.2) {
-      const remain = clamp(1 - (t - tEnd) / 3.2);
-      o += countdownBar(960, 720, 720, 26, remain, { color: C.ochre });
-    }
+    const thinkStart = cueE(3) + 0.15;
+    if (t >= thinkStart) o += countdownBar(960, 775, 760, 22, clamp(1 - (t - thinkStart) / 3.2), { color: C.ochre, bg: C.line });
     return o;
   }
 });
 
-// ---------- 4. 由来・しくみ（origin） ----------
+// ---------- 4. ヒミツ①：日本家屋の風通し×薄い仕切り（origin） ----------
 SCENES.push({
   id: 'origin',
   draw(t) {
     let o = paperBg();
-    o += pop(badge('音や様子は壁や障子の向こうへ意外と伝わる！', { fill: C.blueUi, size: 30, pad: 26 }), t, 0.2, 960, 152);
-    const k1 = back(clamp((t - 0.45) / 0.55));
-    if (k1 > 0.01) {
-      const body = card(690, 380, { fill: C.blueSoft, stroke: C.blueUi, sw: 5 }) +
-        g(badge('声の波は壁の向こうへ！', { fill: C.blueUi, size: 23, pad: 18 }), { x: 0, y: -136 }) +
-        soundWallIcon(0, -14, 1.48) +
-        text(0, 92, 'ドアのすき間や壁を伝わる音', { size: 27, w: 900, fill: C.ink }) +
-        text(0, 140, 'だれも いない と おもっても となり の へや に とどくんだ', { size: 19, w: 700, fill: C.muted });
-      o += g(body, { x: 520, y: 425, s: k1 });
+    o += g(badge('ヒミツ①：日本の夏を乗り切る「風通し構造」が生んだことわざ！', { fill: C.blueUi, color: '#fff', size: 33, pad: 26 }), { x: 960, y: 112, s: back(clamp((t - 0.15) / 0.45)) });
+
+    const kL = back(clamp((t - cue(0)) / 0.5));
+    o += g(
+      card(730, 510, { fill: C.blueSoft, stroke: C.blueUi, sw: 4.5, rx: 30 }) +
+      g(badge('①「壁に耳あり」＝薄い土壁とふすま', { fill: C.blueUi, color: '#fff', size: 27, pad: 20 }), { x: 0, y: -195 }) +
+      wallSoundSvg(0, -16, t, 1.45) +
+      ctext(0, 130, '風通しのいい家は、声もスッと抜ける！', { size: 30, w: 900, fill: C.ink }) +
+      ctext(0, 186, 'となりの部屋へ秘密の声が届きやすかったんだ', { size: 23, w: 700, fill: C.muted }),
+      { x: 520, y: 475, s: Math.max(kL, 0.001) }
+    );
+
+    const kR = back(clamp((t - cue(2) + 0.2) / 0.5));
+    if (kR > 0.01) {
+      o += g(
+        card(730, 510, { fill: '#fdeef3', stroke: C.redUi, sw: 4.5, rx: 30 }) +
+        g(badge('②「障子に目あり」＝和紙1枚の明るさ', { fill: C.redUi, color: '#fff', size: 27, pad: 20 }), { x: 0, y: -195 }) +
+        shojiPanelSvg(0, -20, 1.3, { shadow: true, hole: true }) +
+        ctext(0, 130, '光を通すかわり、影や穴からのぞけた！', { size: 30, w: 900, fill: C.redUi }) +
+        ctext(0, 186, '指でツンと開けた小さな穴から丸見えだったよ', { size: 23, w: 700, fill: C.muted }),
+        { x: 1400, y: 475, s: kR }
+      );
     }
-    const k2 = back(clamp((t - cue(2) + 0.15) / 0.55));
-    if (k2 > 0.01) {
-      const body = card(690, 380, { fill: C.greenSoft, stroke: C.accent, sw: 5 }) +
-        g(badge('障子の向こうからも見える！', { fill: C.accent, size: 23, pad: 18 }), { x: 0, y: -136 }) +
-        shojiPeekIcon(0, -14, 1.48) +
-        text(0, 92, '薄い紙やすき間から気づかれる', { size: 27, w: 900, fill: C.ink }) +
-        text(0, 140, 'ひみつ は いがい な ばしょ から バレて しまう もの なんだね', { size: 19, w: 700, fill: C.muted });
-      o += g(body, { x: 1380, y: 425, s: k2 });
-    }
-    o += kidShow('S', t, 220, 1005, { s: 0.48, start: cue(3) - 0.35, side: 'right', size: 28 });
+    o += kidShow('S', t, 200, 845, { s: 0.46, start: cue(3) - 0.3, side: 'right', size: 27 });
     return o;
   }
 });
 
-// ---------- 5. 深掘り（soundwave） ----------
+// ---------- 5. ヒミツ②：現代のSNS・公共の場でも同じ！（modern） ----------
 SCENES.push({
-  id: 'soundwave',
+  id: 'modern',
   draw(t) {
     let o = paperBg();
-    o += pop(badge('聞かれても安心なやさしい言葉を使おう！', { fill: C.accent, size: 30, pad: 28 }), t, 0.2, 960, 152);
-    const k1 = back(clamp((t - 0.45) / 0.55));
-    if (k1 > 0.01) {
-      const body = card(690, 380, { fill: '#fff', stroke: C.ochre, sw: 5 }) +
-        g(badge('① ないしょ話は場所を考えて', { fill: C.ochre, color: '#fff', size: 23, pad: 18 }), { x: 0, y: -136 }) +
-        soundWallIcon(0, -14, 1.48) +
-        text(0, 92, 'ゆだん大敵のたとえ！', { size: 27, w: 900, fill: C.ink }) +
-        text(0, 140, 'サプライズ の はなし も きこえない ばしょ で そうっと ね', { size: 19, w: 700, fill: C.muted });
-      o += g(body, { x: 520, y: 425, s: k1 });
+    o += g(badge('ヒミツ②：スマホ・SNSの時代でもそのまま使える一生の教訓！', { fill: C.accent, color: '#fff', size: 33, pad: 26 }), { x: 960, y: 112, s: back(clamp((t - 0.15) / 0.45)) });
+
+    const kL = back(clamp((t - cue(0)) / 0.5));
+    o += g(
+      card(730, 510, { fill: '#fff8ec', stroke: C.ochre, sw: 4.5, rx: 30 }) +
+      g(badge('昔：薄い壁・障子の向こう側', { fill: C.ochre, color: '#fff', size: 28, pad: 22 }), { x: 0, y: -195 }) +
+      shojiPanelSvg(-105, -20, 0.9, { shadow: true, hole: true }) +
+      wallSoundSvg(115, -18, t, 0.95) +
+      ctext(0, 130, '「ここだけの話」は外へもれやすい！', { size: 30, w: 900, fill: C.ink }) +
+      ctext(0, 186, '誰もいないと思っても油断しちゃダメだよ', { size: 23, w: 700, fill: C.muted }),
+      { x: 520, y: 475, s: Math.max(kL, 0.001) }
+    );
+
+    const kR = back(clamp((t - cue(1) + 0.2) / 0.5));
+    if (kR > 0.01) {
+      o += g(
+        card(730, 510, { fill: '#eef7f1', stroke: C.accent, sw: 4.5, rx: 30 }) +
+        g(badge('いま：電車・お店・スマホのSNS！', { fill: C.accent, color: '#fff', size: 28, pad: 22 }), { x: 0, y: -195 }) +
+        // スマホ＋拡散マーク
+        `<g transform="translate(0 -20) scale(1.25)">
+          <rect x="-42" y="-58" width="84" height="116" rx="14" fill="#2b2f33"/>
+          <rect x="-34" y="-44" width="68" height="86" rx="6" fill="#e8f5ee"/>
+          <rect x="-24" y="-28" width="48" height="14" rx="7" fill="${C.accent}"/>
+          <rect x="-24" y="-6" width="38" height="14" rx="7" fill="${C.blueUi}"/>
+          <path d="M 52 -32 Q 74 -16 52 0 M 66 -44 Q 96 -16 66 12" fill="none" stroke="${C.redUi}" stroke-width="5" stroke-linecap="round"/>
+        </g>` +
+        ctext(0, 130, '文字や声はあっという間に広がっちゃう！', { size: 30, w: 900, fill: C.accent }) +
+        ctext(0, 186, '誰に聞かれても胸をはれる言葉を使いたいね', { size: 23, w: 700, fill: C.muted }),
+        { x: 1400, y: 475, s: kR }
+      );
     }
-    const k2 = back(clamp((t - cue(1) + 0.15) / 0.55));
-    if (k2 > 0.01) {
-      const body = card(690, 380, { fill: C.blueSoft, stroke: C.blueUi, sw: 5 }) +
-        g(badge('② 悪口はどこでも言わない！', { fill: C.blueUi, size: 23, pad: 18 }), { x: 0, y: -136 }) +
-        kindWordIcon(0, -14, 1.48) +
-        text(0, 92, 'だれが聞いてもニコニコできる言葉', { size: 27, w: 900, fill: C.ink }) +
-        text(0, 140, 'あいて が うれしく なる ほめことば を どんどん つかおう！', { size: 19, w: 700, fill: C.muted });
-      o += g(body, { x: 1380, y: 425, s: k2 });
-    }
-    o += kidShow('K', t, 1735, 995, { s: 0.48, start: cue(2) - 0.35, side: 'left', size: 28 });
+    o += kidShow('K', t, 1735, 845, { s: 0.46, start: cue(2) - 0.3, side: 'left', size: 26 });
     return o;
   }
 });
@@ -158,84 +191,89 @@ SCENES.push({
   id: 'trivia',
   draw(t) {
     let o = paperBg();
-    o += pop(badge('はかせの まめちしき（おうちのかたも「へえ！」）', { fill: C.ochre, color: '#fff', size: 36, pad: 34 }), t, 0.2, 960, 162);
-    const k1 = back(clamp((t - 0.5) / 0.55));
-    if (k1 > 0.01) {
-      const body = card(690, 400, { fill: '#fff', stroke: C.accent, sw: 5 }) +
-        g(badge('昔の日本の家は紙と木が中心', { fill: C.accent, size: 23, pad: 18 }), { x: 0, y: -145 }) +
-        shojiPeekIcon(0, -16, 1.48) +
-        text(0, 92, 'ふすま・障子で声がよく通った', { size: 26, w: 900, fill: C.ink }) +
-        text(0, 142, 'せいかつ の なか の たいけん から うまれた ことわざ だよ', { size: 19, w: 700, fill: C.muted });
-      o += g(body, { x: 520, y: 470, s: k1 });
-    }
-    const k2 = back(clamp((t - cue(2) + 0.15) / 0.55));
+    o += g(badge('はかせの まめちしき：世界共通のことわざ＆障子の語源！', { fill: C.ochre, color: '#fff', size: 34, pad: 28 }), { x: 960, y: 112, s: back(clamp((t - 0.15) / 0.45)) });
+
+    const k1 = back(clamp((t - cue(0)) / 0.5));
+    o += g(
+      card(730, 510, { fill: C.blueSoft, stroke: C.blueUi, sw: 4.5, rx: 30 }) +
+      g(badge('① 英語にもそっくりな言葉が！', { fill: C.blueUi, color: '#fff', size: 28, pad: 22 }), { x: 0, y: -195 }) +
+      `<circle cx="0" cy="-24" r="68" fill="#4f9dc7" stroke="#2c6c91" stroke-width="4"/>
+       <path d="M -38 -28 Q -10 -46 18 -20 Q 10 8 -26 6 Z M 18 14 Q 38 4 46 28 Q 22 42 10 24 Z" fill="#6ec267"/>` +
+      ctext(0, 96, '「Walls have ears」（壁には耳がある）', { size: 29, w: 900, fill: C.blueUi }) +
+      ctext(0, 152, '国がちがっても人の悩みは同じなんだね！', { size: 24, w: 700, fill: C.muted }),
+      { x: 520, y: 475, s: Math.max(k1, 0.001) }
+    );
+
+    const k2 = back(clamp((t - cue(1)) / 0.5));
     if (k2 > 0.01) {
-      const body = card(690, 400, { fill: '#fff', stroke: C.blueUi, sw: 5 }) +
-        g(badge('英語にもそっくりなことわざ！', { fill: C.blueUi, size: 23, pad: 18 }), { x: 0, y: -145 }) +
-        soundWallIcon(0, -16, 1.48) +
-        text(0, 92, '「壁には耳がある」は世界共通！', { size: 26, w: 900, fill: C.ink }) +
-        text(0, 142, 'がいこく でも おなじ イメージ で つかわれているんだね', { size: 19, w: 700, fill: C.muted });
-      o += g(body, { x: 1380, y: 470, s: k2 });
+      o += g(
+        card(730, 510, { fill: '#fff8ec', stroke: C.ochre, sw: 4.5, rx: 30 }) +
+        g(badge('②「障子」は「さえぎる仕切り」の意味', { fill: C.ochre, color: '#fff', size: 27, pad: 20 }), { x: 0, y: -195 }) +
+        shojiPanelSvg(0, -24, 1.15, { shadow: false }) +
+        ctext(0, 118, '昔はふすまもまとめて「障子」と呼んだよ', { size: 29, w: 900, fill: C.ink }) +
+        ctext(0, 174, '光を通す和紙の「明かり障子」が今の障子に！', { size: 23, w: 700, fill: C.muted }),
+        { x: 1400, y: 475, s: k2 }
+      );
     }
     return o;
   }
 });
 
-// ---------- 7. 正解とチャレンジ（answer） ----------
+// ---------- 7. 正解＆チャレンジ（answer） ----------
 SCENES.push({
   id: 'answer',
   draw(t) {
     let o = paperBg();
-    const t2 = cue(1) - 0.2;
-    const o1 = clamp((t2 - t) / 0.45);
-    if (o1 > 0.01) {
-      let p1 = '';
-      p1 += text(380, 215, 'せいかい！', { size: 54, w: 900, fill: C.redUi });
-      p1 += g(
-        card(1360, 185, { fill: '#fff', stroke: C.green, sw: 6 }) +
-        `<circle cx="-565" cy="0" r="56" fill="${C.green}"/>` +
-        text(-565, 4, '3', { size: 58, w: 900, fill: '#fff' }) +
-        soundWallIcon(-425, 0, 0.88) +
-        text(70, 4, '「秘密は意外なところからバレやすいから気をつけよう」でした！', { size: 28, w: 900, fill: C.ink }),
-        { x: 960, y: 360 }
+    const kChallenge = prog(t, cue(1) - 0.15, 0.45);
+    if (kChallenge < 0.99) {
+      const aO = 1 - kChallenge;
+      const k1 = back(clamp((t - 0.2) / 0.55));
+      o += g(
+        text(-420, -185, 'せいかい！', { size: 54, w: 900, fill: C.redUi, anchor: 'start' }) +
+        card(1360, 230, { fill: '#fff', stroke: C.accent, sw: 5.5, rx: 30 }) +
+        `<circle cx="-540" cy="0" r="64" fill="${C.redUi}"/>` +
+        ctext(-540, 2, '2', { size: 68, w: 900, fill: '#fff' }) +
+        qLightIcon(-345, 0, 1.0) +
+        text(-170, -18, '光を通すかわり影や穴から見えやすい', { size: 40, w: 900, fill: C.ink, anchor: 'start' }) +
+        text(-170, 44, '日本の風通し建築から生まれたことわざ！', { size: 28, w: 700, fill: C.accent, anchor: 'start' }),
+        { x: 960, y: 380, s: Math.max(k1, 0.001), o: aO }
       );
-      p1 += chipsRow([
-        ['音は壁の向こうへ伝わる', C.accent],
-        ['英語にも同じ表現', C.blueUi],
-        ['聞かれても嬉しい言葉を', C.ochre]
-      ], t, 960, 565, { size: 28, gap: 22, start: 0.7, step: 0.35 });
-      o += `<g opacity="${o1}">${p1}</g>`;
+      o += g(chipsRow([
+        ['薄い壁は声が通る', C.blueUi],
+        ['和紙1枚の障子', C.redUi],
+        ['英語にも同じことわざ', C.accent],
+      ], t, 960, 625, { size: 32, gap: 28, start: 0.9, step: 0.45 }), { o: aO });
     }
-    const o2 = clamp((t - t2) / 0.45);
-    if (o2 > 0.01) {
-      let p2 = '';
-      p2 += g(badge('きょうの チャレンジ！', { fill: C.ochre, color: '#fff', size: 42, pad: 36 }), { x: 960, y: 155 });
-      p2 += text(960, 226, 'だれが きいても にっこり できる やさしい ことばを つかってみよう！', { size: 30, w: 700, fill: C.muted });
-      const k1 = back(clamp((t - cue(1) + 0.1) / 0.5));
-      if (k1 > 0.01) {
-        const c1 = card(640, 355, { fill: '#fff', stroke: C.accent, sw: 5 }) +
-          kindWordIcon(0, -56, 1.32) +
-          text(0, 62, '① やさしいほめ言葉を使おう！', { size: 28, w: 900, fill: C.ink }) +
-          text(0, 118, '「すごいね！」「ありがとう！」なら とどいても うれしいね', { size: 20, w: 700, fill: C.muted });
-        p2 += g(c1, { x: 580, y: 500, s: k1 });
-      }
-      const k2 = back(clamp((t - cue(2) + 0.1) / 0.5));
-      if (k2 > 0.01) {
-        const c2 = card(640, 355, { fill: '#fff', stroke: C.blueUi, sw: 5 }) +
-          soundWallIcon(0, -56, 1.32) +
-          text(0, 62, '② サプライズは静かな場所で！', { size: 28, w: 900, fill: C.ink }) +
-          text(0, 118, 'おと の なみ が つたわる しくみ を おぼえておこう！', { size: 20, w: 700, fill: C.muted });
-        p2 += g(c2, { x: 1340, y: 500, s: k2 });
-      }
-      p2 += kidShow('S', t, 145, 800, { s: 0.40, start: cue(1), bubble: false, pose: 'cheer' });
-      p2 += kidShow('B', t, 1775, 805, { s: 0.42, start: cue(2), bubble: false, pose: 'wave' });
-      o += `<g opacity="${o2}">${p2}</g>`;
+    if (kChallenge > 0.01) {
+      const kL = back(clamp((t - cue(1)) / 0.5));
+      const kR = back(clamp((t - cue(2)) / 0.5));
+      o += g(
+        g(badge('きょうの チャレンジ！ 音の伝わり実験をしよう', { fill: C.ochre, color: '#fff', size: 36, pad: 30 }), { x: 960, y: 118 }) +
+        g(
+          card(720, 460, { fill: '#fff', stroke: C.accent, sw: 4.5, rx: 28 }) +
+          g(badge('① ドア閉め vs ドア開け 実験！', { fill: C.accent, color: '#fff', size: 28, pad: 22 }), { x: 0, y: -175 }) +
+          wallSoundSvg(0, -14, t, 1.35) +
+          ctext(0, 152, 'となりの部屋へどれだけ声が届くか試そう！', { size: 26, w: 800, fill: C.ink }),
+          { x: 525, y: 470, s: Math.max(kL, 0.001) }
+        ) +
+        (kR > 0.01 ? g(
+          card(720, 460, { fill: '#fff', stroke: C.redUi, sw: 4.5, rx: 28 }) +
+          g(badge('② 聞かれてうれしい言葉を使おう！', { fill: C.redUi, color: '#fff', size: 28, pad: 22 }), { x: 0, y: -175 }) +
+          `<circle cx="0" cy="-16" r="64" fill="#fdebf0" stroke="${C.redUi}" stroke-width="4"/>` +
+          ctext(0, -14, 'ありがとう！', { size: 28, w: 900, fill: C.redUi }) +
+          ctext(0, 152, 'だれが聞いていても安心な言葉をえらぼうね！', { size: 26, w: 800, fill: C.redUi }),
+          { x: 1395, y: 470, s: kR }
+        ) : '') +
+        g(rabbit(t, { pose: 'cheer', eyes: 'smile', mouth: 'open', hop: 0.4 }), { x: 120, y: 845, s: 0.45 }) +
+        g(shiba(t, { pose: 'wave', eyes: 'smile', mouth: 'open', hop: 0.4 }), { x: 1805, y: 845, s: 0.44 }),
+        { o: kChallenge }
+      );
     }
     return o;
   }
 });
 
-// ---------- 8. おわり（end） ----------
+// ---------- 8. エンディング（end） ----------
 SCENES.push({
   id: 'end',
   draw(t) {
@@ -245,7 +283,7 @@ SCENES.push({
       text(393, -76, 'ず か ん', { size: 28, w: 900, fill: '#cce7dc', ls: 0.16 }) +
       text(0, 0, 'みぢかなことば図鑑', { size: 108, w: 900, fill: '#fff' }),
       t, 0.3, 960, 355);
-    out += g(badge(TOPIC, { fill: '#fffaf0', color: C.accent, size: 34, pad: 32 }), { x: 960, y: 458, o: prog(t, 0.7, 0.4) });
+    out += g(badge('かべにみみあり', { fill: '#fffaf0', color: C.accent, size: 34, pad: 30 }), { x: 960, y: 458, o: prog(t, 0.7, 0.4) });
     out += g(text(0, 0, 'ことばの ふしぎ、いっしょに のぞこう！', { size: 44, w: 700, fill: '#e8f5ef' }), { x: 960, y: 552, o: prog(t, 0.9, 0.5) });
     out += g(text(0, 0, 'さんこうしりょう・しゅってんは がいようらんに まとめています', { size: 30, w: 700, fill: '#cce7dc' }), { x: 960, y: 685, o: prog(t, 1.6, 0.5) });
     const [kL, kR] = END_SWAP ? ['B', 'S'] : ['S', 'B'];
@@ -256,7 +294,7 @@ SCENES.push({
     out += talkBubble(kL, 210, headTop(kL) - 110, 185, headTop(kL) - 8) + talkBubble(kR, 635, face(kR), 430, face(kR));
     out += `<rect width="1920" height="1080" fill="#000" opacity="${prog(t, D - 1.0, 1.0)}"/>`;
     return out;
-  },
+  }
 });
 
 // ---------- 描く ----------
@@ -271,6 +309,8 @@ function show(i, t) {
   svg.innerHTML = DEFS + sc.draw(t) + (edge < 1 ? `<rect width="1920" height="1080" fill="${C.paper}" opacity="${1 - edge}"/>` : '');
   const L = SL().find(l => l.who === 'N' && l.text && t >= l.start - 0.15 && t < l.end + 0.35);
   capEl.textContent = L ? L.text : '';
+  const capMax = L ? Math.max(...L.text.split('\n').map(x => x.length)) : 0;
+  capEl.style.fontSize = capMax > 28 ? Math.floor(1552 / (capMax * 1.04)) + 'px' : '';
   capEl.className = sc.night ? 'night' : '';
   capEl.style.opacity = L ? String(win(t, L.start - 0.15, L.end + 0.35, 0.15)) : '0';
 }

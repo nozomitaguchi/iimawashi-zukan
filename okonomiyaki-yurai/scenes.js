@@ -733,26 +733,23 @@ SCENES.push({
 SCENES.push({
   id: 'end',
   draw(t) {
-    let o = `<rect width="1920" height="1080" fill="${C.accent}"/>`;
-    
-    const k = eo(prog(t, 0.15, 0.8));
-    o += g(
-      rubyText(0, -120, 'みぢかなことば', '', { size: 86, fill: '#fff', w: 900, ls: 0.06 }) +
-      rubyText(355, -120, '図鑑', 'ずかん', { size: 86, rubySize: 28, fill: '#fff', rubyFill: '#cde8dd', w: 900, ls: 0.06 }),
-      { x: 785, y: 495, o: k }
-    );
-    const kSub = prog(t, 1.0, 0.7);
-    o += g(
-      badge('おこのみやき の ひみつ', { fill: '#226b54', color: '#fff', size: 32, pad: 26 }) +
-      text(0, 88, 'ことばの ふしぎ、いっしょに のぞこう！', { size: 42, w: 700, fill: '#e8f5ee' }) +
-      text(0, 198, 'さんこうしりょう・しゅってんは がいようらんに まとめています', { size: 24, w: 500, fill: '#b9dfd0' }),
-      { x: 960, y: 500, o: kSub }
-    );
-    const kCh = eo(prog(t, 1.3, 0.7));
-    o += g(rabbit(t, { pose: 'wave', eyes: 'smile', mouth: 'smile' }), { x: 245, y: 1090, s: 0.76, o: kCh });
-    o += g(shiba(t, { pose: 'cheer', eyes: 'smile', mouth: 'open' }), { x: 475, y: 1090, s: 0.72, o: kCh });
-    o += g(owl(t, { holdBook: true, eyes: 'smile', mouth: 'smile' }), { x: 1690, y: 1090, s: 0.78, o: kCh });
-    return o;
+    const D = sceneDur(NOW.i);
+    let out = `<rect width="1920" height="1080" fill="${C.accent}"/>`;
+    out += pop(
+      text(393, -76, 'ず か ん', { size: 28, w: 900, fill: '#cce7dc', ls: 0.16 }) +
+      text(0, 0, 'みぢかなことば図鑑', { size: 108, w: 900, fill: '#fff' }),
+      t, 0.3, 960, 355);
+    out += g(badge('おこのみやき の ひみつ', { fill: '#fffaf0', color: C.accent, size: 34, pad: 30 }), { x: 960, y: 458, o: prog(t, 0.7, 0.4) });
+    out += g(text(0, 0, 'ことばの ふしぎ、いっしょに のぞこう！', { size: 44, w: 700, fill: '#e8f5ef' }), { x: 960, y: 552, o: prog(t, 0.9, 0.5) });
+    out += g(text(0, 0, 'さんこうしりょう・しゅってんは がいようらんに まとめています', { size: 30, w: 700, fill: '#cce7dc' }), { x: 960, y: 685, o: prog(t, 1.6, 0.5) });
+    const [kL, kR] = END_SWAP ? ['B', 'S'] : ['S', 'B'];
+    out += kidShow(kL, t, 175, 1060, { s: 0.56, start: 0.8, n: 0, bubble: false });
+    out += kidShow(kR, t, 365, 1060, { s: 0.56, start: 1.0, n: 1, bubble: false });
+    out += pop(owl(NOW.t, { holdBook: true }), t, 1.2, 1650, 1045, { s: 0.78 });
+    const headTop = w => 1060 - KID_HEAD[w][0] * 0.56, face = w => 1060 - KID_HEAD[w][2] * 0.56;
+    out += talkBubble(kL, 210, headTop(kL) - 110, 185, headTop(kL) - 8) + talkBubble(kR, 635, face(kR), 430, face(kR));
+    out += `<rect width="1920" height="1080" fill="#000" opacity="${prog(t, D - 1.0, 1.0)}"/>`;
+    return out;
   }
 });
 

@@ -1,68 +1,58 @@
 // ------------------------------------------------------------
-// じゃんけん
+// じゃんけん の ひみつ（深掘り図解版：江戸の虫拳・三すくみループ・世界伝播）
 // ------------------------------------------------------------
 const paperBg = () => `<rect width="1920" height="1080" fill="${C.paper}"/>` + topBadge();
 
-function rpsTriangleIcon(x, y, s = 1) {
-  return `<g transform="translate(${x} ${y}) scale(${s})">
-    <path d="M 0 -28 L 28 20 L -28 20 Z" fill="none" stroke="${C.ochre}" stroke-width="4" stroke-dasharray="6 4"/>
-    <circle cx="0" cy="-28" r="14" fill="#9ca3af" stroke="#4a3529" stroke-width="3.5"/>
-    <text x="0" y="-26" font-size="14" font-weight="900" fill="#fff" text-anchor="middle" dominant-baseline="middle">石</text>
-    <circle cx="28" cy="20" r="14" fill="${C.redUi}" stroke="#4a3529" stroke-width="3.5"/>
-    <text x="28" y="22" font-size="14" font-weight="900" fill="#fff" text-anchor="middle" dominant-baseline="middle">鋏</text>
-    <circle cx="-28" cy="20" r="14" fill="${C.blueUi}" stroke="#4a3529" stroke-width="3.5"/>
-    <text x="-28" y="22" font-size="14" font-weight="900" fill="#fff" text-anchor="middle" dominant-baseline="middle">紙</text>
+// 3すくみループ図解（mode: 'mushi' | 'janken'）
+function sansukumiSvg(x, y, mode = 'mushi', s = 1, t = 0) {
+  const rot = Math.sin(t * 2) * 2;
+  const items = mode === 'mushi' ? [
+    { cx: 0, cy: -108, col: C.accent, title: 'カエル', sub: '親指', emoji: `<circle cx="0" cy="-6" r="24" fill="#6ec267" stroke="#2c6329" stroke-width="3"/><circle cx="-10" cy="-24" r="8" fill="#6ec267" stroke="#2c6329" stroke-width="2.5"/><circle cx="10" cy="-24" r="8" fill="#6ec267" stroke="#2c6329" stroke-width="2.5"/><circle cx="-10" cy="-24" r="3" fill="#1e1d19"/><circle cx="10" cy="-24" r="3" fill="#1e1d19"/>` },
+    { cx: 118, cy: 76, col: C.ochre, title: 'ナメクジ', sub: '小指', emoji: `<ellipse cx="0" cy="4" rx="28" ry="12" fill="#d9b27c" stroke="#855a2c" stroke-width="3"/><path d="M 16 -4 L 24 -16 M 10 -4 L 14 -16" stroke="#855a2c" stroke-width="3" stroke-linecap="round"/>` },
+    { cx: -118, cy: 76, col: C.redUi, title: 'ヘビ', sub: '人差し指', emoji: `<path d="M -22 10 Q -8 -16 8 6 Q 20 18 24 -4" fill="none" stroke="${C.redUi}" stroke-width="10" stroke-linecap="round"/><circle cx="24" cy="-6" r="6" fill="${C.redUi}"/>` },
+  ] : [
+    { cx: 0, cy: -108, col: C.redUi, title: 'グー（石）', sub: 'かたい石', emoji: `<circle cx="0" cy="0" r="24" fill="#f6d6bd" stroke="#6b4b32" stroke-width="3.5"/><line x1="-12" y1="-2" x2="12" y2="-2" stroke="#6b4b32" stroke-width="3"/>` },
+    { cx: 118, cy: 76, col: C.blueUi, title: 'チョキ（鋏）', sub: '切るはさみ', emoji: `<circle cx="0" cy="10" r="18" fill="#f6d6bd" stroke="#6b4b32" stroke-width="3"/><path d="M -8 -4 L -16 -28 M 8 -4 L 16 -28" stroke="#6b4b32" stroke-width="7" stroke-linecap="round"/>` },
+    { cx: -118, cy: 76, col: C.accent, title: 'パー（紙）', sub: '包む紙', emoji: `<circle cx="0" cy="10" r="18" fill="#f6d6bd" stroke="#6b4b32" stroke-width="3"/><path d="M -18 -2 L -24 -22 M -8 -6 L -10 -28 M 2 -6 L 4 -28 M 12 -4 L 18 -24" stroke="#6b4b32" stroke-width="5.5" stroke-linecap="round"/>` },
+  ];
+  let nodes = '';
+  for (const it of items) {
+    nodes += `<g transform="translate(${it.cx} ${it.cy})">
+      <circle cx="0" cy="0" r="56" fill="#fff" stroke="${it.col}" stroke-width="5"/>
+      <g transform="translate(0 -8) scale(0.9)">${it.emoji}</g>
+      <text x="0" y="34" font-size="18" font-weight="900" fill="${it.col}" text-anchor="middle">${it.title}</text>
+    </g>`;
+  }
+  return `<g transform="translate(${x} ${y}) rotate(${rot.toFixed(1)}) scale(${s})">
+    ${arrow(46, -64, 92, 18, { color: C.accent, width: 8, head: 18 })}
+    ${arrow(52, 82, -52, 82, { color: C.ochre, width: 8, head: 18 })}
+    ${arrow(-92, 18, -46, -64, { color: C.redUi, width: 8, head: 18 })}
+    ${nodes}
+    <text x="0" y="14" font-size="22" font-weight="900" fill="${C.ink}" text-anchor="middle">三すくみ！</text>
   </g>`;
 }
 
-function threeAnimalsIcon(x, y, s = 1) {
+function qTigerIcon(x, y, s = 1) {
   return `<g transform="translate(${x} ${y}) scale(${s})">
-    <circle cx="-22" cy="8" r="16" fill="#c08a58" stroke="#4a3529" stroke-width="3.5"/>
-    <circle cx="-30" cy="-6" r="6" fill="#c08a58" stroke="#4a3529" stroke-width="3"/>
-    <circle cx="-14" cy="-6" r="6" fill="#c08a58" stroke="#4a3529" stroke-width="3"/>
-    <circle cx="20" cy="8" r="16" fill="#fffdf8" stroke="#4a3529" stroke-width="3.5"/>
-    <ellipse cx="14" cy="-14" rx="4.5" ry="12" fill="#fffdf8" stroke="#4a3529" stroke-width="3"/>
-    <ellipse cx="26" cy="-14" rx="4.5" ry="12" fill="#fffdf8" stroke="#4a3529" stroke-width="3"/>
+    <circle cx="0" cy="0" r="38" fill="#f2b84b" stroke="#8c5814" stroke-width="4"/>
+    <path d="M -14 -32 L -10 -16 M 0 -36 L 0 -18 M 14 -32 L 10 -16" stroke="#3b260c" stroke-width="5" stroke-linecap="round"/>
+    <circle cx="-13" cy="-2" r="4.5" fill="#1e1d19"/><circle cx="13" cy="-2" r="4.5" fill="#1e1d19"/>
+    <path d="M -10 14 Q 0 22 10 14" fill="none" stroke="#3b260c" stroke-width="3.5"/>
   </g>`;
 }
-
-function threeFruitsIcon(x, y, s = 1) {
+function qFrogMiniIcon(x, y, s = 1) {
   return `<g transform="translate(${x} ${y}) scale(${s})">
-    <circle cx="-18" cy="10" r="16" fill="${C.redUi}" stroke="#4a3529" stroke-width="3.5"/>
-    <path d="M 4 24 Q 26 16 26 -16 Q 16 -2 4 12 Z" fill="${C.gold}" stroke="#4a3529" stroke-width="3.5"/>
-    <circle cx="-18" cy="-8" r="4" fill="${C.accent}"/>
+    <ellipse cx="0" cy="6" rx="38" ry="28" fill="#6ec267" stroke="#2c6329" stroke-width="4"/>
+    <circle cx="-18" cy="-20" r="13" fill="#6ec267" stroke="#2c6329" stroke-width="3.5"/>
+    <circle cx="18" cy="-20" r="13" fill="#6ec267" stroke="#2c6329" stroke-width="3.5"/>
+    <circle cx="-18" cy="-20" r="5" fill="#1e1d19"/><circle cx="18" cy="-20" r="5" fill="#1e1d19"/>
+    <path d="M -14 4 Q 0 14 14 4" fill="none" stroke="#2c6329" stroke-width="3.5" stroke-linecap="round"/>
   </g>`;
 }
-
-function rpsHandsIcon(x, y, s = 1) {
+function qHawkIcon(x, y, s = 1) {
   return `<g transform="translate(${x} ${y}) scale(${s})">
-    <circle cx="-28" cy="6" r="16" fill="${C.goldSoft}" stroke="#4a3529" stroke-width="3.5"/>
-    <text x="-28" y="8" font-size="16" font-weight="900" fill="${C.ink}" text-anchor="middle" dominant-baseline="middle">グ</text>
-    <circle cx="0" cy="-14" r="16" fill="#fde2e2" stroke="#4a3529" stroke-width="3.5"/>
-    <text x="0" y="-12" font-size="16" font-weight="900" fill="${C.redUi}" text-anchor="middle" dominant-baseline="middle">チ</text>
-    <circle cx="28" cy="6" r="16" fill="${C.blueSoft}" stroke="#4a3529" stroke-width="3.5"/>
-    <text x="28" y="8" font-size="16" font-weight="900" fill="${C.blueUi}" text-anchor="middle" dominant-baseline="middle">パ</text>
-  </g>`;
-}
-
-function mushikenIcon(x, y, s = 1) {
-  return `<g transform="translate(${x} ${y}) scale(${s})">
-    <path d="M 0 -28 L 28 20 L -28 20 Z" fill="none" stroke="${C.accent}" stroke-width="4" stroke-dasharray="6 4"/>
-    <circle cx="0" cy="-28" r="14" fill="${C.accent}" stroke="#4a3529" stroke-width="3.5"/>
-    <text x="0" y="-26" font-size="13" font-weight="900" fill="#fff" text-anchor="middle" dominant-baseline="middle">蛙</text>
-    <circle cx="28" cy="20" r="14" fill="${C.ochre}" stroke="#4a3529" stroke-width="3.5"/>
-    <text x="28" y="22" font-size="13" font-weight="900" fill="#fff" text-anchor="middle" dominant-baseline="middle">蛇</text>
-    <circle cx="-28" cy="20" r="14" fill="${C.blueUi}" stroke="#4a3529" stroke-width="3.5"/>
-    <text x="-28" y="22" font-size="12" font-weight="900" fill="#fff" text-anchor="middle" dominant-baseline="middle">蝸</text>
-  </g>`;
-}
-
-function scrollHistoryIcon(x, y, s = 1) {
-  return `<g transform="translate(${x} ${y}) scale(${s})">
-    <rect x="-38" y="-24" width="76" height="48" rx="6" fill="#fff5e0" stroke="#4a3529" stroke-width="4"/>
-    <rect x="-46" y="-30" width="10" height="60" rx="4" fill="${C.ochre}" stroke="#4a3529" stroke-width="3.5"/>
-    <rect x="36" y="-30" width="10" height="60" rx="4" fill="${C.ochre}" stroke="#4a3529" stroke-width="3.5"/>
-    <text x="0" y="3" font-size="24" font-weight="900" fill="${C.ink}" text-anchor="middle" dominant-baseline="middle">石拳</text>
+    <path d="M -52 6 Q -24 -32 0 -6 Q 24 -32 52 6 Q 22 -4 0 12 Q -22 -4 -52 6 Z" fill="#8f5d38" stroke="#4a2e1a" stroke-width="3.5"/>
+    <circle cx="0" cy="-10" r="11" fill="#fff" stroke="#4a2e1a" stroke-width="3"/>
   </g>`;
 }
 
@@ -71,20 +61,28 @@ SCENES.push({
   id: 'hook',
   draw(t) {
     let o = paperBg();
-    const kCard = back(clamp((t - 0.4) / 0.6));
+    const kCard = back(clamp((t - 0.3) / 0.55));
     o += g(
-      card(1180, 320, { fill: '#fff', stroke: C.line, sw: 4 }) +
-      g(badge('きょうの みぢかなことば', { fill: C.ochre, color: '#fff', size: 32, pad: 28 }), { x: 0, y: -120 }) +
-      text(-45, 14, 'じゃんけん', { size: 76, w: 900, fill: C.accent, ls: 0.06 }) +
-      text(0, 108, 'グー・チョキ・パーって なにの かたち？', { size: 34, w: 700, fill: C.redUi }),
-      { x: 960, y: 315, s: Math.max(kCard, 0.001) }
+      card(1260, 210, { fill: '#fff', stroke: C.line, sw: 4 }) +
+      g(badge('きょうの あそび・ことば', { fill: C.ochre, color: '#fff', size: 28, pad: 24 }), { x: 0, y: -96 }) +
+      text(0, 6, 'じゃんけん の ひみつ', { size: 58, w: 900, fill: C.accent, ls: 0.05 }) +
+      text(0, 72, '江戸時代は「カエル・ヘビ・ナメクジ」だった！？', { size: 32, w: 800, fill: C.redUi }),
+      { x: 960, y: 205, s: Math.max(kCard, 0.001) }
     );
-    const kMotif = back(clamp((t - cue(1)) / 0.55));
-    if (kMotif > 0.01) {
-      o += g(rpsHandsIcon(0, 4, 1.08), { x: 1480, y: 315, s: kMotif });
-      o += g(bubble(130, 100, '？', { size: 60, fill: C.goldSoft, color: C.accent }), { x: 1620, y: 205, s: kMotif });
-    }
-    o += kidShow('S', t, 1740, 795, { s: 0.48, start: cue(2) - 0.35, side: 'left' });
+
+    const kStage = eo(prog(t, 0.5, 0.6));
+    o += g(
+      card(1420, 410, { fill: '#fdf6ea', stroke: '#ebd9be', sw: 4, rx: 32 }) +
+      sansukumiSvg(-350, 8, 'mushi', 0.98, t) +
+      arrow(-115, 0, 115, 0, { color: C.redUi, width: 11, head: 26, progress: eo(prog(t, 1.0, 1.0)) }) +
+      g(badge('明治に合体！', { fill: C.redUi, color: '#fff', size: 24, pad: 18 }), { x: 0, y: -64 }) +
+      sansukumiSvg(350, 8, 'janken', 0.98, t),
+      { x: 960, y: 555, o: kStage }
+    );
+
+    const kQ = back(clamp((t - cue(1)) / 0.5));
+    if (kQ > 0.01) o += g(bubble(132, 102, '？', { size: 62, fill: C.goldSoft, color: C.accent }), { x: 1640, y: 200, s: kQ });
+    o += kidShow('B', t, 1735, 845, { s: 0.48, start: cue(2) - 0.35, side: 'left', size: 27 });
     return o;
   }
 });
@@ -94,95 +92,92 @@ SCENES.push({
   id: 'guess',
   draw(t) {
     let o = paperBg();
-    o += pop(badge('3たくクイズ：グー・チョキ・パーは なにの かたち？', { fill: C.accent, size: 34, pad: 34 }), t, 0.2, 960, 165);
+    o += g(badge('3たくクイズ：江戸の「虫拳」で、ヘビにも勝つナメクジが負ける相手は？', { fill: C.accent, color: '#fff', size: 33, pad: 26 }), { x: 960, y: 120, s: back(clamp((t - 0.2) / 0.5)) });
     const choices = [
-      { n: '1', title: 'いし・はさみ・かみ の勝負', sub: 'みぢかな 3つの もの！', icon: rpsTriangleIcon(0, -48, 0.98) },
-      { n: '2', title: 'くま・うさぎ・きつね', sub: 'もり の どうぶつ 3びき？', icon: threeAnimalsIcon(0, -48, 0.98) },
-      { n: '3', title: 'りんご・ばなな・ぶどう', sub: 'あまい くだもの 3つ？', icon: threeFruitsIcon(0, -48, 0.98) },
+      { n: '1', icon: qTigerIcon, title: 'なんでも食べる強い「トラ」', sub: 'いちばん強そうな動物？', col: C.ochre },
+      { n: '2', icon: qFrogMiniIcon, title: 'ヘビに食べられるはずの「カエル」', sub: 'ぐるっと回る三すくみ！？', col: C.redUi },
+      { n: '3', icon: qHawkIcon, title: '空からねらう「タカ」', sub: '空の王者だから強い？', col: C.blueUi },
     ];
-    choices.forEach((c, i) => {
-      const cx = 420 + i * 540, cy = 475;
-      const st = cue(i + 1) - 0.15;
-      const k = back(clamp((t - st) / 0.48));
+    choices.forEach((ch, idx) => {
+      const k = back(clamp((t - cue(idx + 1)) / 0.5));
       if (k <= 0.01) return;
-      const active = curLine() === i + 1;
-      const body = card(480, 345, { fill: '#fff', stroke: active ? C.ochre : C.line, sw: active ? 7 : 3 }) +
-        `<circle cx="-185" cy="-120" r="34" fill="${active ? C.ochre : C.accent}"/>` +
-        text(-185, -118, c.n, { size: 38, w: 900, fill: '#fff' }) +
-        c.icon +
-        text(0, 62, c.title, { size: 27, w: 900, fill: C.ink }) +
-        text(0, 118, c.sub, { size: 24, w: 700, fill: C.muted });
-      o += g(body, { x: cx, y: cy, s: k });
+      o += g(
+        card(530, 500, { fill: '#fff', stroke: ch.col, sw: 4.5, rx: 30 }) +
+        `<circle cx="-200" cy="-190" r="38" fill="${ch.col}"/>` +
+        ctext(-200, -188, ch.n, { size: 40, w: 900, fill: '#fff' }) +
+        ch.icon(0, -35, 1.4) +
+        ctext(0, 128, ch.title, { size: 26, w: 900, fill: C.ink }) +
+        ctext(0, 186, ch.sub, { size: 24, w: 700, fill: C.muted }),
+        { x: 360 + idx * 600, y: 470, s: k }
+      );
     });
-    const tEnd = cueE(3), tWait = cue(4) - tEnd;
-    if (t >= tEnd && t < cue(4) && tWait > 0.2) {
-      const remain = clamp(1 - (t - tEnd) / 3.2);
-      o += countdownBar(960, 720, 720, 26, remain, { color: C.ochre });
-    }
+    const thinkStart = cueE(3) + 0.15;
+    if (t >= thinkStart) o += countdownBar(960, 775, 760, 22, clamp(1 - (t - thinkStart) / 3.2), { color: C.ochre, bg: C.line });
     return o;
   }
 });
 
-// ---------- 4. 由来：石・はさみ・紙の三すくみ（origin） ----------
+// ---------- 4. ヒミツ①：江戸の虫拳 → 今のじゃんけんへ（origin） ----------
 SCENES.push({
   id: 'origin',
   draw(t) {
     let o = paperBg();
-    o += pop(badge('グー＝石、チョキ＝はさみ、パー＝紙 の 三すくみ！', { fill: C.blueUi, size: 34, pad: 34 }), t, 0.2, 960, 152);
+    o += g(badge('ヒミツ①：江戸の「虫拳」×「石・紙・はさみ」が合体！', { fill: C.blueUi, color: '#fff', size: 33, pad: 26 }), { x: 960, y: 126, s: back(clamp((t - 0.15) / 0.45)) });
 
-    const k1 = back(clamp((t - 0.45) / 0.55));
-    if (k1 > 0.01) {
-      const body = card(690, 380, { fill: C.blueSoft, stroke: C.blueUi, sw: 5 }) +
-        g(badge('ぐるぐる 勝ったり 負けたり！', { fill: C.blueUi, size: 27, pad: 24 }), { x: 0, y: -136 }) +
-        rpsTriangleIcon(0, -10, 1.38) +
-        text(0, 92, '石→はさみ→紙→石 の ループ！', { size: 29, w: 900, fill: C.ink }) +
-        text(0, 140, 'どれか 1つだけ 強い わけじゃ ないんだね', { size: 23, w: 700, fill: C.muted });
-      o += g(body, { x: 520, y: 425, s: k1 });
+    const kL = back(clamp((t - cue(0)) / 0.5));
+    o += g(
+      card(730, 510, { fill: '#eaf6e6', stroke: C.accent, sw: 4.5, rx: 30 }) +
+      g(badge('江戸時代：虫拳（むしけん）', { fill: C.accent, color: '#fff', size: 28, pad: 22 }), { x: 0, y: -195 }) +
+      sansukumiSvg(0, 12, 'mushi', 1.05, t) +
+      ctext(0, 206, '親指カエル・人差し指ヘビ・小指ナメクジ！', { size: 25, w: 800, fill: C.ink }),
+      { x: 520, y: 475, s: Math.max(kL, 0.001) }
+    );
+
+    const kR = back(clamp((t - cue(2) + 0.25) / 0.5));
+    if (kR > 0.01) {
+      o += g(
+        card(730, 510, { fill: '#fdeef3', stroke: C.redUi, sw: 4.5, rx: 30 }) +
+        g(badge('明治ごろ：今の「じゃんけん」完成！', { fill: C.redUi, color: '#fff', size: 28, pad: 22 }), { x: 0, y: -195 }) +
+        sansukumiSvg(0, 12, 'janken', 1.05, t) +
+        ctext(0, 206, '石・紙・はさみの形になって全国へ広がったよ', { size: 25, w: 800, fill: C.redUi }),
+        { x: 1400, y: 475, s: kR }
+      );
     }
-
-    const k2 = back(clamp((t - cue(2) + 0.15) / 0.55));
-    if (k2 > 0.01) {
-      const body = card(690, 380, { fill: C.greenSoft, stroke: C.accent, sw: 5 }) +
-        g(badge('だれでも 公平に 決められる！', { fill: C.accent, size: 27, pad: 24 }), { x: 0, y: -136 }) +
-        rpsHandsIcon(0, -14, 1.38) +
-        text(0, 92, 'てだけで すぐ できる すごい ルール', { size: 28, w: 900, fill: C.ink }) +
-        text(0, 140, '3つが じゅんかん する「三すくみ」の 知恵だよ', { size: 22, w: 700, fill: C.muted });
-      o += g(body, { x: 1380, y: 425, s: k2 });
-    }
-
-    o += kidShow('K', t, 1710, 1005, { s: 0.48, start: cue(3) - 0.35, side: 'left', size: 33 });
+    o += kidShow('K', t, 200, 845, { s: 0.46, start: cue(3) - 0.3, side: 'right', size: 26 });
     return o;
   }
 });
 
-// ---------- 5. 深掘り：石拳からじゃんけんへ（sansukumi） ----------
+// ---------- 5. ヒミツ②：最強が存在しない数学的公平さ「三すくみ」（math） ----------
 SCENES.push({
-  id: 'sansukumi',
+  id: 'math',
   draw(t) {
     let o = paperBg();
-    o += pop(badge('「けん」は むかし 中国から 伝わった 手の あそび！', { fill: C.accent, size: 34, pad: 34 }), t, 0.2, 960, 152);
+    o += g(badge('ヒミツ②：なぜケンカにならない？「三すくみ」のすごい数学！', { fill: C.accent, color: '#fff', size: 33, pad: 26 }), { x: 960, y: 126, s: back(clamp((t - 0.15) / 0.45)) });
 
-    const k1 = back(clamp((t - 0.45) / 0.55));
-    if (k1 > 0.01) {
-      const body = card(690, 380, { fill: '#fff', stroke: C.ochre, sw: 5 }) +
-        g(badge('①「じゃくけん（石拳）」説', { fill: C.ochre, color: '#fff', size: 26, pad: 22 }), { x: 0, y: -136 }) +
-        scrollHistoryIcon(0, -14, 1.32) +
-        text(0, 92, '石の「じゃく」＋ 手あそびの「けん」', { size: 28, w: 900, fill: C.ink }) +
-        text(0, 140, 'それが なまって「じゃんけん」に なった 説が有名！', { size: 22, w: 700, fill: C.muted });
-      o += g(body, { x: 520, y: 425, s: k1 });
+    const kL = back(clamp((t - cue(0)) / 0.5));
+    o += g(
+      card(730, 510, { fill: '#fff8ec', stroke: C.ochre, sw: 4.5, rx: 30 }) +
+      g(badge('最強が1つも存在しないループ！', { fill: C.ochre, color: '#fff', size: 28, pad: 22 }), { x: 0, y: -195 }) +
+      loopArrow(0, -18, 175, 86, { progress: eo(prog(t, cue(0), 1.0)), color: C.redUi, width: 11, segments: 3, gapDeg: 26 }) +
+      ctext(0, -18, 'グー ⇄ チョキ ⇄ パー', { size: 28, w: 900, fill: C.ink }) +
+      ctext(0, 130, 'どの手にも「勝つ相手」と「負ける相手」が1つずつ', { size: 26, w: 900, fill: C.ochre }) +
+      ctext(0, 186, 'だから絶対勝てるズルい手が存在しないんだね！', { size: 23, w: 700, fill: C.muted }),
+      { x: 520, y: 475, s: Math.max(kL, 0.001) }
+    );
+
+    const kR = back(clamp((t - cue(1) + 0.2) / 0.5));
+    if (kR > 0.01) {
+      o += g(
+        card(730, 510, { fill: '#eef7f1', stroke: C.accent, sw: 4.5, rx: 30 }) +
+        g(badge('子どもも大人もぴったり同じ確率！', { fill: C.accent, color: '#fff', size: 28, pad: 22 }), { x: 0, y: -195 }) +
+        g(scaleBalance(0, 0, 0, { width: 420, leftLabel: '子ども', rightLabel: '大人', leftColor: C.accent, rightColor: C.blueUi }), { x: 0, y: -74, s: 0.68 }) +
+        ctext(0, 130, '力の強さも年齢も関係ないフェアな決め方！', { size: 29, w: 900, fill: C.accent }) +
+        ctext(0, 186, '世界中の人が一瞬で納得できる大発明だよ', { size: 23, w: 700, fill: C.muted }),
+        { x: 1400, y: 475, s: kR }
+      );
     }
-
-    const k2 = back(clamp((t - cue(1) + 0.15) / 0.55));
-    if (k2 > 0.01) {
-      const body = card(690, 380, { fill: C.blueSoft, stroke: C.blueUi, sw: 5 }) +
-        g(badge('② むかしから ずっと 続く！', { fill: C.blueUi, size: 26, pad: 22 }), { x: 0, y: -136 }) +
-        rpsHandsIcon(0, -14, 1.35) +
-        text(0, 92, '江戸・明治 から いまの みんなへ！', { size: 29, w: 900, fill: C.ink }) +
-        text(0, 140, 'どうぐ も いらず どこでも 遊べるから 残ったんだね', { size: 22, w: 700, fill: C.muted });
-      o += g(body, { x: 1380, y: 425, s: k2 });
-    }
-
-    o += kidShow('B', t, 220, 1005, { s: 0.48, start: cue(2) - 0.35, side: 'right', size: 34 });
+    o += kidShow('S', t, 1735, 845, { s: 0.46, start: cue(2) - 0.3, side: 'left', size: 26 });
     return o;
   }
 });
@@ -192,88 +187,89 @@ SCENES.push({
   id: 'trivia',
   draw(t) {
     let o = paperBg();
-    o += pop(badge('はかせの まめちしき（おうちのかたも「へえ！」）', { fill: C.ochre, color: '#fff', size: 36, pad: 34 }), t, 0.2, 960, 162);
+    o += g(badge('はかせの まめちしき：「じゃんけん」の名前の由来＆世界へ！', { fill: C.ochre, color: '#fff', size: 33, pad: 26 }), { x: 960, y: 126, s: back(clamp((t - 0.15) / 0.45)) });
 
-    const k1 = back(clamp((t - 0.5) / 0.55));
-    if (k1 > 0.01) {
-      const body = card(690, 400, { fill: '#fff', stroke: C.accent, sw: 5 }) +
-        g(badge('江戸時代の大人気「虫拳（むしけん）」', { fill: C.accent, size: 25, pad: 20 }), { x: 0, y: -145 }) +
-        mushikenIcon(0, -12, 1.38) +
-        text(0, 92, 'カエル・ナメクジ・ヘビ の 勝負！', { size: 29, w: 900, fill: C.ink }) +
-        text(0, 142, 'おやゆび・こゆび・ひとさし指 で 出していたよ', { size: 22, w: 700, fill: C.muted });
-      o += g(body, { x: 520, y: 470, s: k1 });
-    }
+    const k1 = back(clamp((t - cue(0)) / 0.5));
+    o += g(
+      card(730, 510, { fill: '#fff8ec', stroke: C.ochre, sw: 4.5, rx: 30 }) +
+      g(badge('①「拳（けん）」＋長崎の「両拳」説', { fill: C.ochre, color: '#fff', size: 27, pad: 20 }), { x: 0, y: -195 }) +
+      `<rect x="-240" y="-65" width="480" height="110" rx="22" fill="#fff" stroke="${C.ochre}" stroke-width="4"/>` +
+      ctext(0, -10, 'りゃんけん → じゃんけん！', { size: 36, w: 900, fill: C.redUi }) +
+      ctext(0, 125, '中国から長崎へ伝わった手遊びが変化した説', { size: 27, w: 900, fill: C.ink }) +
+      ctext(0, 182, 'かけ声「じゃいけん」「いんじゃん」など地域差も！', { size: 23, w: 700, fill: C.muted }),
+      { x: 520, y: 475, s: Math.max(k1, 0.001) }
+    );
 
-    const k2 = back(clamp((t - cue(2) + 0.15) / 0.55));
+    const k2 = back(clamp((t - cue(2) + 0.3) / 0.5));
     if (k2 > 0.01) {
-      const body = card(690, 400, { fill: '#fff', stroke: C.blueUi, sw: 5 }) +
-        g(badge('せかいじゅう で 大人気！', { fill: C.blueUi, size: 26, pad: 22 }), { x: 0, y: -145 }) +
-        g(badge('Rock・Paper・Scissors（石・紙・はさみ）', { fill: C.ochre, color: '#fff', size: 24, pad: 20 }), { x: 0, y: -22 }) +
-        text(0, 92, '日本の じゃんけんが 世界へ 広がった！', { size: 28, w: 900, fill: C.ink }) +
-        text(0, 142, 'どこの 国 の おともだち とも すぐ 勝負 できるね', { size: 22, w: 700, fill: C.muted });
-      o += g(body, { x: 1380, y: 470, s: k2 });
+      o += g(
+        card(730, 510, { fill: C.blueSoft, stroke: C.blueUi, sw: 4.5, rx: 30 }) +
+        g(badge('② 日本から世界へ広がったルール！', { fill: C.blueUi, color: '#fff', size: 28, pad: 22 }), { x: 0, y: -195 }) +
+        `<circle cx="0" cy="-24" r="66" fill="#4f9dc7" stroke="#2c6c91" stroke-width="4"/>
+         <path d="M -38 -28 Q -10 -46 18 -20 Q 10 8 -26 6 Z M 18 14 Q 38 4 46 28 Q 22 42 10 24 Z" fill="#6ec267"/>` +
+        ctext(0, 96, 'Rock（石）・Paper（紙）・Scissors（鋏）', { size: 28, w: 900, fill: C.blueUi }) +
+        ctext(0, 154, '20世紀に日本から欧米へ伝わって世界標準に！', { size: 24, w: 700, fill: C.muted }),
+        { x: 1400, y: 475, s: k2 }
+      );
     }
     return o;
   }
 });
 
-// ---------- 7. 正解とチャレンジ（answer） ----------
+// ---------- 7. 正解＆チャレンジ（answer） ----------
 SCENES.push({
   id: 'answer',
   draw(t) {
     let o = paperBg();
-    const t2 = cue(1) - 0.2;
-    const o1 = clamp((t2 - t) / 0.45);
-    if (o1 > 0.01) {
-      let p1 = '';
-      p1 += text(380, 215, 'せいかい！', { size: 54, w: 900, fill: C.redUi });
-      p1 += g(
-        card(1360, 185, { fill: '#fff', stroke: C.green, sw: 6 }) +
-        `<circle cx="-565" cy="0" r="56" fill="${C.green}"/>` +
-        text(-565, 4, '1', { size: 58, w: 900, fill: '#fff' }) +
-        rpsTriangleIcon(-425, 0, 0.85) +
-        text(70, 4, '「いし・はさみ・かみ の 3つの 勝負」でした！', { size: 35, w: 900, fill: C.ink }),
-        { x: 960, y: 360 }
+    const kChallenge = prog(t, cue(1) - 0.15, 0.45);
+    if (kChallenge < 0.99) {
+      const aO = 1 - kChallenge;
+      const k1 = back(clamp((t - 0.2) / 0.55));
+      o += g(
+        text(-420, -185, 'せいかい！', { size: 54, w: 900, fill: C.redUi, anchor: 'start' }) +
+        card(1360, 230, { fill: '#fff', stroke: C.accent, sw: 5.5, rx: 30 }) +
+        `<circle cx="-540" cy="0" r="64" fill="${C.redUi}"/>` +
+        ctext(-540, 2, '2', { size: 68, w: 900, fill: '#fff' }) +
+        qFrogMiniIcon(-345, 0, 1.05) +
+        text(-170, -18, 'ヘビに食べられるはずの「カエル」', { size: 42, w: 900, fill: C.ink, anchor: 'start' }) +
+        text(-170, 44, 'ぐるっと回る「三すくみ」が公平さの秘密！', { size: 28, w: 700, fill: C.accent, anchor: 'start' }),
+        { x: 960, y: 380, s: Math.max(k1, 0.001), o: aO }
       );
-      p1 += chipsRow([
-        ['石・はさみ・紙の三すくみ', C.accent],
-        ['江戸の「虫拳」も仲間', C.blueUi],
-        ['世界中で遊ばれる！', C.ochre],
-      ], t, 960, 565, { size: 31, gap: 26, start: 0.7, step: 0.35 });
-      o += `<g opacity="${o1}">${p1}</g>`;
+      o += g(chipsRow([
+        ['江戸の虫拳がルーツ', C.accent],
+        ['最強がない三すくみ', C.redUi],
+        ['世界共通ルールへ', C.blueUi],
+      ], t, 960, 625, { size: 32, gap: 28, start: 0.9, step: 0.45 }), { o: aO });
     }
-
-    const o2 = clamp((t - t2) / 0.45);
-    if (o2 > 0.01) {
-      let p2 = '';
-      p2 += g(badge('きょうの チャレンジ！', { fill: C.ochre, color: '#fff', size: 42, pad: 36 }), { x: 960, y: 155 });
-      p2 += text(960, 226, 'おうちの ひとと 1かい、じゃんけん しょうぶを してみよう！', { size: 32, w: 700, fill: C.muted });
-
-      const k1 = back(clamp((t - cue(1) + 0.1) / 0.5));
-      if (k1 > 0.01) {
-        const c1 = card(640, 355, { fill: '#fff', stroke: C.accent, sw: 5 }) +
-          rpsHandsIcon(0, -56, 1.28) +
-          text(0, 62, '①「じゃんけんぽん！」で勝負', { size: 30, w: 900, fill: C.ink }) +
-          text(0, 118, 'グー・チョキ・パー の どれを 出そうかな？', { size: 23, w: 700, fill: C.muted });
-        p2 += g(c1, { x: 580, y: 500, s: k1 });
-      }
-      const k2 = back(clamp((t - cue(2) + 0.1) / 0.5));
-      if (k2 > 0.01) {
-        const c2 = card(640, 355, { fill: '#fff', stroke: C.blueUi, sw: 5 }) +
-          rpsTriangleIcon(0, -56, 1.28) +
-          text(0, 62, '② 石・はさみ・紙を思い出そう', { size: 29, w: 900, fill: C.ink }) +
-          text(0, 118, 'かちまけ の しくみ が もっと 楽しくなるよ！', { size: 23, w: 700, fill: C.muted });
-        p2 += g(c2, { x: 1340, y: 500, s: k2 });
-      }
-      p2 += kidShow('S', t, 145, 800, { s: 0.40, start: cue(1), bubble: false, pose: 'cheer' });
-      p2 += kidShow('B', t, 1775, 805, { s: 0.42, start: cue(2), bubble: false, pose: 'wave' });
-      o += `<g opacity="${o2}">${p2}</g>`;
+    if (kChallenge > 0.01) {
+      const kL = back(clamp((t - cue(1)) / 0.5));
+      const kR = back(clamp((t - cue(2)) / 0.5));
+      o += g(
+        g(badge('きょうの チャレンジ！ 江戸の「虫拳」で勝負しよう', { fill: C.ochre, color: '#fff', size: 36, pad: 30 }), { x: 960, y: 118 }) +
+        g(
+          card(720, 460, { fill: '#fff', stroke: C.accent, sw: 4.5, rx: 28 }) +
+          g(badge('① 3つの指で「虫拳」やってみよう！', { fill: C.accent, color: '#fff', size: 28, pad: 22 }), { x: 0, y: -175 }) +
+          sansukumiSvg(0, 6, 'mushi', 0.85, t) +
+          ctext(0, 168, '親指カエル・人差し指ヘビ・小指ナメクジ！', { size: 25, w: 800, fill: C.ink }),
+          { x: 525, y: 470, s: Math.max(kL, 0.001) }
+        ) +
+        (kR > 0.01 ? g(
+          card(720, 460, { fill: '#fff', stroke: C.redUi, sw: 4.5, rx: 28 }) +
+          g(badge('② 家族で「三すくみ」を体感！', { fill: C.redUi, color: '#fff', size: 28, pad: 22 }), { x: 0, y: -175 }) +
+          sansukumiSvg(0, 6, 'janken', 0.85, t) +
+          ctext(0, 168, 'どの手にも弱点があるから公平なんだね！', { size: 25, w: 800, fill: C.redUi }),
+          { x: 1395, y: 470, s: kR }
+        ) : '') +
+        g(rabbit(t, { pose: 'cheer', eyes: 'smile', mouth: 'open', hop: 0.4 }), { x: 120, y: 845, s: 0.45 }) +
+        g(shiba(t, { pose: 'wave', eyes: 'smile', mouth: 'open', hop: 0.4 }), { x: 1805, y: 845, s: 0.44 }),
+        { o: kChallenge }
+      );
     }
     return o;
   }
 });
 
-// ---------- 8. おわり（end） ----------
+// ---------- 8. エンディング（end） ----------
 SCENES.push({
   id: 'end',
   draw(t) {
@@ -283,7 +279,7 @@ SCENES.push({
       text(393, -76, 'ず か ん', { size: 28, w: 900, fill: '#cce7dc', ls: 0.16 }) +
       text(0, 0, 'みぢかなことば図鑑', { size: 108, w: 900, fill: '#fff' }),
       t, 0.3, 960, 355);
-    out += g(badge(TOPIC, { fill: '#fffaf0', color: C.accent, size: 34, pad: 32 }), { x: 960, y: 458, o: prog(t, 0.7, 0.4) });
+    out += g(badge('じゃんけん の ひみつ', { fill: '#fffaf0', color: C.accent, size: 34, pad: 30 }), { x: 960, y: 458, o: prog(t, 0.7, 0.4) });
     out += g(text(0, 0, 'ことばの ふしぎ、いっしょに のぞこう！', { size: 44, w: 700, fill: '#e8f5ef' }), { x: 960, y: 552, o: prog(t, 0.9, 0.5) });
     out += g(text(0, 0, 'さんこうしりょう・しゅってんは がいようらんに まとめています', { size: 30, w: 700, fill: '#cce7dc' }), { x: 960, y: 685, o: prog(t, 1.6, 0.5) });
     const [kL, kR] = END_SWAP ? ['B', 'S'] : ['S', 'B'];
@@ -294,7 +290,7 @@ SCENES.push({
     out += talkBubble(kL, 210, headTop(kL) - 110, 185, headTop(kL) - 8) + talkBubble(kR, 635, face(kR), 430, face(kR));
     out += `<rect width="1920" height="1080" fill="#000" opacity="${prog(t, D - 1.0, 1.0)}"/>`;
     return out;
-  },
+  }
 });
 
 // ---------- 描く ----------
@@ -309,6 +305,8 @@ function show(i, t) {
   svg.innerHTML = DEFS + sc.draw(t) + (edge < 1 ? `<rect width="1920" height="1080" fill="${C.paper}" opacity="${1 - edge}"/>` : '');
   const L = SL().find(l => l.who === 'N' && l.text && t >= l.start - 0.15 && t < l.end + 0.35);
   capEl.textContent = L ? L.text : '';
+  const capMax = L ? Math.max(...L.text.split('\n').map(x => x.length)) : 0;
+  capEl.style.fontSize = capMax > 28 ? Math.floor(1552 / (capMax * 1.04)) + 'px' : '';
   capEl.className = sc.night ? 'night' : '';
   capEl.style.opacity = L ? String(win(t, L.start - 0.15, L.end + 0.35, 0.15)) : '0';
 }
