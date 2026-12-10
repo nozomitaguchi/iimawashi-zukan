@@ -487,7 +487,7 @@ SCENES.push({
     o += g(
       card(1180, 320, { fill: '#fff', stroke: C.line, sw: 4 }) +
       g(badge('きょうの ことわざ', { fill: C.ochre, color: '#fff', size: 32, pad: 28 }), { x: 0, y: -120 }) +
-      text(-45, 14, 'かわいい子には旅をさせよ', { size: 52, w: 900, fill: C.accent, ls: 0.04 }) +
+      rubyText(-45, 22, 'かわいい子には旅をさせよ', 'かわいい こ には たび を させよ', { size: 52, rubySize: 24, fill: C.accent, ls: 0.04 }) +
       text(0, 108, 'どうして大切な子どもを旅に出すのかな？', { size: 34, w: 700, fill: C.redUi }),
       { x: 960, y: 315, s: Math.max(kCard, 0.001) }
     );
@@ -507,6 +507,13 @@ SCENES.push({
   draw(t) {
     let o = paperBg();
     o += pop(badge('3たくクイズ：どうして だいじな こに たびを させるの？', { fill: C.accent, size: 30, pad: 28 }), t, 0.2, 960, 165);
+    const introO = win(t, 0.35, cue(1) - 0.25, 0.3);
+    if (introO > 0) {
+      o += g(card(720, 310, { fill: '#fff', stroke: C.accentSoft, sw: 5 }) +
+        homeSafeIcon(-160, -10, 2.4) + text(0, -10, '→', { size: 62, w: 900, fill: C.accent }) +
+        backpackRoadIcon(160, -10, 2.4) + g(bubble(130, 100, '？', { size: 64, fill: C.goldSoft, color: C.redUi }), { x: 280, y: -110 }) +
+        text(0, 105, 'どうして たびに だすのかな？', { size: 34, w: 900, fill: C.muted }), { x: 960, y: 475, o: introO });
+    }
     const choices = [
       { n: '1', title: 'おみやげを買ってくる', sub: 'とおく の おみせ へ？', icon: souvenirIcon(0, -48, 0.98) },
       { n: '2', title: 'おうちがせまいから', sub: 'いっしょ に すめない？', icon: homeSafeIcon(0, -48, 0.98) },
@@ -550,7 +557,7 @@ SCENES.push({
         text(0, 140, 'おとな が なんでも たすけて くれる あたたかい ばしょ', { size: 19, w: 700, fill: C.muted });
       o += g(body, { x: 520, y: 425, s: k1 });
     }
-    const k2 = back(clamp((t - cue(2) + 0.15) / 0.55));
+    const k2 = back(clamp((t - cue(1) + 0.15) / 0.55));
     if (k2 > 0.01) {
       const body = card(690, 380, { fill: C.greenSoft, stroke: C.accent, sw: 5 }) +
         g(badge('一歩外へ出ると新しい発見！', { fill: C.accent, size: 23, pad: 18 }), { x: 0, y: -136 }) +
@@ -617,6 +624,7 @@ SCENES.push({
         text(0, 142, 'そと の せかい を しる こと が たくましさ に つながったよ', { size: 19, w: 700, fill: C.muted });
       o += g(body, { x: 1380, y: 470, s: k2 });
     }
+    o += pop(owl(t, { holdBook: true }), t, 0.4, 1745, 845, { s: 0.54 });
     return o;
   }
 });
@@ -711,6 +719,8 @@ function show(i, t) {
   svg.innerHTML = DEFS + sc.draw(t) + (edge < 1 ? `<rect width="1920" height="1080" fill="${C.paper}" opacity="${1 - edge}"/>` : '');
   const L = SL().find(l => l.who === 'N' && l.text && t >= l.start - 0.15 && t < l.end + 0.35);
   capEl.textContent = L ? L.text : '';
+  const capMax = L ? Math.max(...L.text.split('\n').map(x => x.length)) : 0;
+  capEl.style.fontSize = capMax > 28 ? Math.floor(1552 / (capMax * 1.04)) + 'px' : '';
   capEl.className = sc.night ? 'night' : '';
   capEl.style.opacity = L ? String(win(t, L.start - 0.15, L.end + 0.35, 0.15)) : '0';
 }
