@@ -1,71 +1,68 @@
 // ------------------------------------------------------------
-// たくあん の ひみつ
+// たくあん の ひみつ（深掘り図解版：寒風干し×米ぬか発酵・沢庵和尚・江戸の栄養）
 // ------------------------------------------------------------
 const paperBg = () => `<rect width="1920" height="1080" fill="${C.paper}"/>` + topBadge();
 
-function takuanPlateIcon(x, y, s = 1) {
+// 生の大根イラスト
+function daikonSvg(x, y, s = 1, dried = false) {
+  if (!dried) {
+    return `<g transform="translate(${x} ${y}) scale(${s})">
+      <path d="M -18 -58 Q -28 -86 -8 -84 Q 0 -96 8 -84 Q 28 -86 18 -58 Z" fill="#5da657" stroke="#387034" stroke-width="3"/>
+      <path d="M -22 -58 C -26 -14 -20 42 0 66 C 20 42 26 -14 22 -58 Z" fill="#fffdf6" stroke="#b8ae99" stroke-width="3.5"/>
+      <path d="M -12 -18 L 6 -18 M -8 10 L 10 10" stroke="#d9d1c0" stroke-width="3" stroke-linecap="round"/>
+    </g>`;
+  }
   return `<g transform="translate(${x} ${y}) scale(${s})">
-    <ellipse cx="0" cy="14" rx="48" ry="20" fill="${C.blueSoft}" stroke="${C.blueUi}" stroke-width="4"/>
-    <ellipse cx="-16" cy="4" rx="22" ry="13" fill="#f5cf47" stroke="#4a3529" stroke-width="4"/>
-    <ellipse cx="6" cy="-4" rx="22" ry="13" fill="#f7da65" stroke="#4a3529" stroke-width="4"/>
-    <ellipse cx="22" cy="8" rx="20" ry="12" fill="#f5cf47" stroke="#4a3529" stroke-width="4"/>
-    <ellipse cx="6" cy="-4" rx="12" ry="6" fill="#fff5b8" opacity="0.7"/>
+    <path d="M -14 -54 Q -22 -76 -6 -74 Q 0 -84 6 -74 Q 22 -76 14 -54 Z" fill="#7c9652" stroke="#4f6331" stroke-width="3"/>
+    <path d="M -14 -54 C -16 -10 -4 26 24 54 C 34 46 14 14 14 -54 Z" fill="#f3e6c3" stroke="#b39b66" stroke-width="3.5"/>
+    <path d="M -8 -22 L 8 -20 M -4 2 L 10 6 M 4 22 L 16 28" stroke="#c4ad7a" stroke-width="2.5" stroke-linecap="round"/>
   </g>`;
 }
 
-function monkIcon(x, y, s = 1) {
+// たくあんスライス大イラスト
+function takuanSlicesSvg(x, y, s = 1) {
   return `<g transform="translate(${x} ${y}) scale(${s})">
-    <circle cx="0" cy="-22" r="20" fill="${C.goldSoft}" stroke="#4a3529" stroke-width="4.5"/>
-    <path d="M -8 -24 Q -6 -28 -4 -24 M 4 -24 Q 6 -28 8 -24" fill="none" stroke="#4a3529" stroke-width="3" stroke-linecap="round"/>
-    <path d="M -6 -14 Q 0 -9 6 -14" fill="none" stroke="#4a3529" stroke-width="3" stroke-linecap="round"/>
-    <path d="M -30 38 C -30 4 30 4 30 38 Z" fill="#5c5652" stroke="#4a3529" stroke-width="4.5"/>
-    <path d="M -14 6 L 0 26 L 14 6" fill="none" stroke="${C.ochre}" stroke-width="6" stroke-linejoin="round"/>
+    <ellipse cx="-26" cy="14" rx="44" ry="26" fill="#f5ca45" stroke="#b8841a" stroke-width="4"/>
+    <ellipse cx="-26" cy="14" rx="34" ry="18" fill="#fae078"/>
+    <ellipse cx="26" cy="-4" rx="44" ry="26" fill="#f5ca45" stroke="#b8841a" stroke-width="4"/>
+    <ellipse cx="26" cy="-4" rx="34" ry="18" fill="#fae078"/>
+    <ellipse cx="4" cy="30" rx="44" ry="26" fill="#f2be35" stroke="#b8841a" stroke-width="4"/>
+    <ellipse cx="4" cy="30" rx="34" ry="18" fill="#fae078"/>
   </g>`;
 }
 
-function ankoBowlIcon(x, y, s = 1) {
+// 大根干しやぐら（寒風）
+function dryingRackSvg(x, y, t, s = 1) {
+  const sw = Math.sin(t * 2.5) * 4;
   return `<g transform="translate(${x} ${y}) scale(${s})">
-    <path d="M -36 0 C -34 -28 34 -28 36 0 Z" fill="#6b3e33" stroke="#4a3529" stroke-width="4"/>
-    <path d="M -42 0 H 42 C 38 30 22 38 0 38 C -22 38 -38 30 -42 0 Z" fill="${C.redSoft}" stroke="#4a3529" stroke-width="4.5"/>
+    <line x1="-110" y1="-48" x2="110" y2="-48" stroke="#7d5630" stroke-width="9" stroke-linecap="round"/>
+    <line x1="-95" y1="-56" x2="-95" y2="66" stroke="#7d5630" stroke-width="8" stroke-linecap="round"/>
+    <line x1="95" y1="-56" x2="95" y2="66" stroke="#7d5630" stroke-width="8" stroke-linecap="round"/>
+    <g transform="rotate(${sw.toFixed(1)} -50 -48)">${daikonSvg(-50, 12, 0.7, true)}</g>
+    <g transform="rotate(${(-sw).toFixed(1)} 0 -48)">${daikonSvg(0, 12, 0.7, true)}</g>
+    <g transform="rotate(${sw.toFixed(1)} 50 -48)">${daikonSvg(50, 12, 0.7, true)}</g>
+    <path d="M -135 -18 Q -105 -28 -82 -16 M -130 16 Q -100 6 -78 18" fill="none" stroke="${C.blueUi}" stroke-width="4.5" stroke-linecap="round"/>
   </g>`;
 }
 
-function antIcon(x, y, s = 1) {
+function qCarryIcon(x, y, s = 1) {
   return `<g transform="translate(${x} ${y}) scale(${s})">
-    <circle cx="-24" cy="4" r="14" fill="#4a3529"/>
-    <circle cx="0" cy="4" r="10" fill="#4a3529"/>
-    <circle cx="20" cy="-2" r="12" fill="#4a3529"/>
-    <circle cx="24" cy="-5" r="3" fill="#fff"/>
-    <path d="M 26 -12 L 36 -24 M 18 -14 L 24 -26" stroke="#4a3529" stroke-width="3.5" stroke-linecap="round"/>
-    <path d="M -16 14 L -24 28 M 0 12 L 0 28 M 12 10 L 22 26" stroke="#4a3529" stroke-width="4" stroke-linecap="round"/>
+    <rect x="-46" y="-8" width="92" height="54" rx="10" fill="#d9b482" stroke="#855a2c" stroke-width="3.5"/>
+    <line x1="-46" y1="8" x2="46" y2="8" stroke="#855a2c" stroke-width="4"/>
+    <line x1="-46" y1="28" x2="46" y2="28" stroke="#855a2c" stroke-width="4"/>
+    <path d="M 0 -46 L 0 -16 M -12 -32 L 0 -46 L 12 -32" fill="none" stroke="${C.blueUi}" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
   </g>`;
 }
-
-function sunDaikonIcon(x, y, s = 1) {
+function qCrunchIcon(x, y, s = 1) {
   return `<g transform="translate(${x} ${y}) scale(${s})">
-    <circle cx="26" cy="-28" r="14" fill="${C.yellow}" stroke="${C.ochre}" stroke-width="3.5"/>
-    <line x1="-44" y1="-16" x2="10" y2="-16" stroke="${C.ochre}" stroke-width="6" stroke-linecap="round"/>
-    <path d="M -28 -16 C -34 6 -30 28 -22 36 C -14 28 -10 6 -16 -16 Z" fill="#fffdf8" stroke="#4a3529" stroke-width="3.5"/>
-    <path d="M -4 -16 C -10 6 -6 28 2 36 C 10 28 14 6 8 -16 Z" fill="#fffdf8" stroke="#4a3529" stroke-width="3.5"/>
-    <path d="M -24 -24 Q -22 -34 -16 -26 M 0 -24 Q 2 -34 8 -26" fill="none" stroke="${C.accent}" stroke-width="4" stroke-linecap="round"/>
+    ${takuanSlicesSvg(0, 0, 0.95)}
+    <path d="M -52 -32 L -38 -22 M 54 -34 L 40 -22 M 0 -46 L 0 -32" stroke="${C.redUi}" stroke-width="4.5" stroke-linecap="round"/>
   </g>`;
 }
-
-function pickleBarrelIcon(x, y, s = 1) {
+function qSunIcon(x, y, s = 1) {
   return `<g transform="translate(${x} ${y}) scale(${s})">
-    <rect x="-34" y="-12" width="68" height="52" rx="8" fill="${C.goldSoft}" stroke="#4a3529" stroke-width="4.5"/>
-    <line x1="-34" y1="6" x2="34" y2="6" stroke="${C.ochre}" stroke-width="6"/>
-    <line x1="-34" y1="24" x2="34" y2="24" stroke="${C.ochre}" stroke-width="6"/>
-    <ellipse cx="0" cy="-24" rx="22" ry="15" fill="#9c9891" stroke="#4a3529" stroke-width="4.5"/>
-  </g>`;
-}
-
-function kuchinashiIcon(x, y, s = 1) {
-  return `<g transform="translate(${x} ${y}) scale(${s})">
-    <ellipse cx="0" cy="4" rx="22" ry="30" fill="#e5862a" stroke="#4a3529" stroke-width="4.5"/>
-    <line x1="-8" y1="-22" x2="-8" y2="30" stroke="#4a3529" stroke-width="2.5" opacity="0.5"/>
-    <line x1="8" y1="-22" x2="8" y2="30" stroke="#4a3529" stroke-width="2.5" opacity="0.5"/>
-    <path d="M -12 -24 L -18 -38 M 0 -26 L 0 -42 M 12 -24 L 18 -38" stroke="${C.accent}" stroke-width="5" stroke-linecap="round"/>
+    <circle cx="0" cy="-6" r="28" fill="#f5ca45" stroke="${C.ochre}" stroke-width="4"/>
+    <path d="M 0 -52 L 0 -40 M 0 28 L 0 40 M -46 -6 L -34 -6 M 34 -6 L 46 -6 M -32 -38 L -24 -30 M 24 -30 L 32 -38" stroke="${C.ochre}" stroke-width="4.5" stroke-linecap="round"/>
   </g>`;
 }
 
@@ -74,20 +71,32 @@ SCENES.push({
   id: 'hook',
   draw(t) {
     let o = paperBg();
-    const kCard = back(clamp((t - 0.4) / 0.6));
+    const kCard = back(clamp((t - 0.3) / 0.55));
     o += g(
-      card(1180, 320, { fill: '#fff', stroke: C.line, sw: 4 }) +
-      g(badge('きょうの ことば', { fill: C.ochre, color: '#fff', size: 32, pad: 28 }), { x: 0, y: -120 }) +
-      text(-45, 14, 'たくあん の ひみつ', { size: 74, w: 900, fill: C.accent, ls: 0.04 }) +
-      text(0, 108, 'どうして そんな ふしぎな なまえ なの？', { size: 34, w: 700, fill: C.redUi }),
-      { x: 960, y: 315, s: Math.max(kCard, 0.001) }
+      card(1260, 210, { fill: '#fff', stroke: C.line, sw: 4 }) +
+      g(badge('きょうの たべもの・ことば', { fill: C.ochre, color: '#fff', size: 28, pad: 24 }), { x: 0, y: -96 }) +
+      text(0, 6, 'たくあん の ひみつ', { size: 58, w: 900, fill: C.accent, ls: 0.05 }) +
+      text(0, 72, '生の大根をそのまま漬けても作れないってホント！？', { size: 32, w: 800, fill: C.redUi }),
+      { x: 960, y: 205, s: Math.max(kCard, 0.001) }
     );
-    const kMotif = back(clamp((t - cue(1)) / 0.55));
-    if (kMotif > 0.01) {
-      o += g(takuanPlateIcon(0, 6, 1.08), { x: 1480, y: 315, s: kMotif });
-      o += g(bubble(130, 100, '？', { size: 60, fill: C.goldSoft, color: C.accent }), { x: 1620, y: 205, s: kMotif });
-    }
-    o += kidShow('S', t, 1740, 855, { s: 0.48, start: cue(2) - 0.35, side: 'left' });
+
+    const kStage = eo(prog(t, 0.5, 0.6));
+    o += g(
+      card(1420, 410, { fill: '#fdf6ea', stroke: '#ebd9be', sw: 4, rx: 32 }) +
+      daikonSvg(-430, 0, 1.45, false) +
+      ctext(-430, 132, '生の大根（95%が水分！）', { size: 24, w: 900, fill: C.blueUi }) +
+      arrow(-305, 0, -145, 0, { color: C.blueUi, width: 10, head: 24, progress: eo(prog(t, 0.9, 0.7)) }) +
+      dryingRackSvg(0, 6, t, 1.15) +
+      ctext(0, 132, '冬の寒風で2週間干す！', { size: 25, w: 900, fill: C.ochre }) +
+      arrow(155, 0, 305, 0, { color: C.redUi, width: 10, head: 24, progress: eo(prog(t, 1.5, 0.7)) }) +
+      takuanSlicesSvg(445, 4, 1.35) +
+      ctext(445, 132, 'ポリポリ黄金たくあん！', { size: 25, w: 900, fill: C.accent }),
+      { x: 960, y: 555, o: kStage }
+    );
+
+    const kQ = back(clamp((t - cue(1)) / 0.5));
+    if (kQ > 0.01) o += g(bubble(132, 102, '？', { size: 62, fill: C.goldSoft, color: C.accent }), { x: 1640, y: 200, s: kQ });
+    o += kidShow('B', t, 1735, 845, { s: 0.48, start: cue(2) - 0.35, side: 'left', size: 27 });
     return o;
   }
 });
@@ -97,207 +106,228 @@ SCENES.push({
   id: 'guess',
   draw(t) {
     let o = paperBg();
-    o += pop(badge('3たくクイズ：「たくあん」の ゆらいで ゆうめいなのは？', { fill: C.accent, size: 35, pad: 34 }), t, 0.2, 960, 165);
+    o += g(badge('3たくクイズ：たくあんの前に大根を2週間「干す」一番のわけは？', { fill: C.accent, color: '#fff', size: 34, pad: 28 }), { x: 960, y: 120, s: back(clamp((t - 0.2) / 0.5)) });
     const choices = [
-      { n: '1', title: 'むかしの おぼうさん', sub: 'たくあん おしょう！', icon: monkIcon(0, -52, 0.96) },
-      { n: '2', title: 'たくさん あんこを いれた', sub: 'あまい おもち？', icon: ankoBowlIcon(0, -50, 0.98) },
-      { n: '3', title: 'たくましい あり が 運んだ', sub: 'ちからもち の あり？', icon: antIcon(0, -48, 1.02) },
+      { n: '1', icon: qCarryIcon, title: 'かるくして運びやすくするため', sub: 'おけに入れやすくする工夫？', col: C.blueUi },
+      { n: '2', icon: qCrunchIcon, title: '甘みを濃縮＆ポリポリ食感にするため', sub: '水分をぬくと大変身！？', col: C.redUi },
+      { n: '3', icon: qSunIcon, title: '太陽の光で黄色く染めるため', sub: '日焼けで黄金色になる？', col: C.ochre },
     ];
-    choices.forEach((c, i) => {
-      const cx = 420 + i * 540, cy = 475;
-      const st = cue(i + 1) - 0.15;
-      const k = back(clamp((t - st) / 0.48));
+    choices.forEach((ch, idx) => {
+      const k = back(clamp((t - cue(idx + 1)) / 0.5));
       if (k <= 0.01) return;
-      const active = curLine() === i + 1;
-      const body = card(480, 345, { fill: '#fff', stroke: active ? C.ochre : C.line, sw: active ? 7 : 3 }) +
-        `<circle cx="-185" cy="-120" r="34" fill="${active ? C.ochre : C.accent}"/>` +
-        text(-185, -118, c.n, { size: 38, w: 900, fill: '#fff' }) +
-        c.icon +
-        text(0, 62, c.title, { size: 30, w: 900, fill: C.ink }) +
-        text(0, 118, c.sub, { size: 24, w: 700, fill: C.muted });
-      o += g(body, { x: cx, y: cy, s: k });
+      o += g(
+        card(530, 500, { fill: '#fff', stroke: ch.col, sw: 4.5, rx: 30 }) +
+        `<circle cx="-200" cy="-190" r="38" fill="${ch.col}"/>` +
+        ctext(-200, -188, ch.n, { size: 40, w: 900, fill: '#fff' }) +
+        ch.icon(0, -35, 1.38) +
+        ctext(0, 128, ch.title, { size: 25, w: 900, fill: C.ink }) +
+        ctext(0, 186, ch.sub, { size: 24, w: 700, fill: C.muted }),
+        { x: 360 + idx * 600, y: 470, s: k }
+      );
     });
-    const tEnd = cueE(3), tWait = cue(4) - tEnd;
-    if (t >= tEnd && t < cue(4) && tWait > 0.2) {
-      const remain = clamp(1 - (t - tEnd) / 3.2);
-      o += countdownBar(960, 720, 720, 26, remain, { color: C.ochre });
-    }
+    const thinkStart = cueE(3) + 0.15;
+    if (t >= thinkStart) o += countdownBar(960, 775, 760, 22, clamp(1 - (t - thinkStart) / 3.2), { color: C.ochre, bg: C.line });
     return o;
   }
 });
 
-// ---------- 4. 由来：沢庵和尚＆諸説（origin） ----------
+// ---------- 4. ヒミツ①：水分95%→寒風干し→米ぬか乳酸発酵（origin） ----------
 SCENES.push({
   id: 'origin',
   draw(t) {
     let o = paperBg();
-    o += pop(badge('えどじだいの「沢庵（たくあん）和尚」と いろいろなおはなし！', { fill: C.blueUi, size: 33, pad: 34 }), t, 0.2, 960, 152);
+    o += g(badge('ヒミツ①：寒風干し × 米ぬか乳酸発酵のダブル科学！', { fill: C.blueUi, color: '#fff', size: 33, pad: 26 }), { x: 960, y: 112, s: back(clamp((t - 0.15) / 0.45)) });
 
-    const k1 = back(clamp((t - 0.45) / 0.55));
-    if (k1 > 0.01) {
-      const body = card(690, 380, { fill: C.blueSoft, stroke: C.blueUi, sw: 5 }) +
-        g(badge('ゆうめいな せつ：たくあん おしょう', { fill: C.blueUi, size: 26, pad: 22 }), { x: 0, y: -136 }) +
-        monkIcon(0, -14, 1.32) +
-        text(0, 92, 'おぼうさんの だいこんづけ が 大人気！', { size: 29, w: 900, fill: C.ink }) +
-        text(0, 140, 'その なまえから「たくあん」と よばれたと 言われるよ', { size: 22, w: 700, fill: C.muted });
-      o += g(body, { x: 520, y: 425, s: k1 });
-    }
-
-    const k2 = back(clamp((t - cue(2) + 0.15) / 0.55));
-    if (k2 > 0.01) {
-      const body = card(690, 380, { fill: C.greenSoft, stroke: C.accent, sw: 5 }) +
-        g(badge('ほか の せつ も あるよ！', { fill: C.accent, size: 28, pad: 24 }), { x: 0, y: -136 }) +
-        g(badge('たくわえづけ → たくあん', { fill: C.ochre, color: '#fff', size: 32, pad: 26 }), { x: 0, y: -22 }) +
-        text(0, 88, 'ふゆに たくわえる つけもの だから！', { size: 30, w: 900, fill: C.ink }) +
-        text(0, 136, 'いろいろ な ゆらい が つたわって いるんだね', { size: 23, w: 700, fill: C.muted });
-      o += g(body, { x: 1380, y: 425, s: k2 });
-    }
-
-    o += kidShow('K', t, 220, 1005, { s: 0.48, start: cue(3) - 0.35, side: 'right', size: 38 });
+    const steps = [
+      { x: 345, start: cue(0), fill: C.blueSoft, stroke: C.blueUi, tag: '① 生の大根は95%が水', tagCol: C.blueUi, title: 'そのままはぐにゃっ', sub: '水分が多すぎて日持ちしない', draw: daikonSvg(0, 0, 1.15, false) },
+      { x: 960, start: cue(1), fill: '#fff8ec', stroke: C.ochre, tag: '② 冬の寒風で干す！', tagCol: C.ochre, title: '甘み濃縮＆ポリポリ！', sub: '水が抜けて繊維がギュッと締まる', draw: dryingRackSvg(0, 8, t, 0.92) },
+      { x: 1575, start: cue(2), fill: '#eaf6e6', stroke: C.accent, tag: '③ 米ぬか＋塩で発酵', tagCol: C.accent, title: '乳酸菌でコクUP！', sub: '保存がきいて美味しい漬物に完成', draw: takuanSlicesSvg(0, 4, 1.15) },
+    ];
+    steps.forEach((st, i) => {
+      const k = back(clamp((t - st.start) / 0.5));
+      if (k <= 0.01) return;
+      o += g(
+        card(510, 480, { fill: st.fill, stroke: st.stroke, sw: 4.5, rx: 28 }) +
+        g(badge(st.tag, { fill: st.tagCol, color: '#fff', size: 26, pad: 20 }), { x: 0, y: -175 }) +
+        g(st.draw, { x: 0, y: -20, s: 1.1 }) +
+        ctext(0, 112, st.title, { size: 31, w: 900, fill: C.ink }) +
+        ctext(0, 168, st.sub, { size: 23, w: 700, fill: C.muted }),
+        { x: st.x, y: 470, s: k }
+      );
+      if (i < 2) {
+        const ka = prog(t, steps[i + 1].start - 0.1, 0.45);
+        if (ka > 0.02) o += arrow(st.x + 265, 470, steps[i + 1].x - 265, 470, { color: st.tagCol, width: 10, head: 24, progress: ka });
+      }
+    });
+    o += kidShow('K', t, 200, 845, { s: 0.46, start: cue(3) - 0.3, side: 'right', size: 27 });
     return o;
   }
 });
 
-// ---------- 5. お日さま＆保存の知恵（wisdom） ----------
+// ---------- 5. ヒミツ②：沢庵和尚と将軍・徳川家光の物語（history） ----------
 SCENES.push({
-  id: 'wisdom',
+  id: 'history',
   draw(t) {
     let o = paperBg();
-    o += pop(badge('おひさまに ほして ぎゅっ！ ながく ほぞん する ちえ', { fill: C.accent, size: 35, pad: 34 }), t, 0.2, 960, 152);
+    o += g(badge('ヒミツ②：沢庵和尚と3代将軍・徳川家光の名づけ物語！', { fill: C.accent, color: '#fff', size: 33, pad: 26 }), { x: 960, y: 112, s: back(clamp((t - 0.15) / 0.45)) });
 
-    const k1 = back(clamp((t - 0.45) / 0.55));
-    if (k1 > 0.01) {
-      const body = card(690, 380, { fill: '#fff', stroke: C.ochre, sw: 5 }) +
-        g(badge('① おひさまに ほす！', { fill: C.ochre, color: '#fff', size: 28, pad: 24 }), { x: 0, y: -136 }) +
-        sunDaikonIcon(0, -14, 1.32) +
-        text(0, 92, 'みずぶん が ぬけて あまみ が ぎゅっ！', { size: 29, w: 900, fill: C.ink }) +
-        text(0, 140, 'しんなり ほした だいこん が おいしさ の ひみつ', { size: 23, w: 700, fill: C.muted });
-      o += g(body, { x: 520, y: 425, s: k1 });
+    const kL = back(clamp((t - cue(0)) / 0.5));
+    o += g(
+      card(730, 510, { fill: '#fff8ec', stroke: C.ochre, sw: 4.5, rx: 30 }) +
+      g(badge('江戸時代のお坊さん「沢庵宗彭」', { fill: C.ochre, color: '#fff', size: 28, pad: 22 }), { x: 0, y: -195 }) +
+      // お寺の和尚さん＆お漬物おけ
+      `<g transform="translate(0 -24) scale(1.25)">
+        <circle cx="-68" cy="-16" r="28" fill="#f6d6bd" stroke="#6b4b32" stroke-width="3.5"/>
+        <path d="M -96 42 Q -68 6 -40 42 Z" fill="#5e5a54" stroke="#333" stroke-width="3"/>
+        <circle cx="-78" cy="-18" r="3" fill="#1e1d19"/><circle cx="-58" cy="-18" r="3" fill="#1e1d19"/>
+        <path d="M -76 -4 Q -68 4 -60 -4" fill="none" stroke="#6b4b32" stroke-width="3" stroke-linecap="round"/>
+        ${takuanSlicesSvg(58, 4, 0.85)}
+      </g>` +
+      ctext(0, 130, '将軍に「貯え漬け」をふるまって大好評！', { size: 30, w: 900, fill: C.ink }) +
+      ctext(0, 186, '3代将軍・徳川家光が夢中になったと伝わるよ', { size: 23, w: 700, fill: C.muted }),
+      { x: 520, y: 475, s: Math.max(kL, 0.001) }
+    );
+
+    const kR = back(clamp((t - cue(1) + 0.2) / 0.5));
+    if (kR > 0.01) {
+      o += g(
+        card(730, 510, { fill: '#eef7f1', stroke: C.accent, sw: 4.5, rx: 30 }) +
+        g(badge('「たくわえ」→「たくあん漬け」へ！', { fill: C.accent, color: '#fff', size: 28, pad: 22 }), { x: 0, y: -195 }) +
+        `<rect x="-250" y="-75" width="500" height="118" rx="22" fill="#fff" stroke="${C.accent}" stroke-width="4"/>` +
+        ctext(0, -30, '「たくわえ漬け ではなく', { size: 28, w: 800, fill: C.ink }) +
+        ctext(0, 14, '沢庵漬け と呼ぶがよい！」', { size: 32, w: 900, fill: C.redUi }) +
+        ctext(0, 130, '※お墓の丸い石が漬物石に似ていた説もあるよ', { size: 25, w: 800, fill: C.ink }) +
+        ctext(0, 186, 'お坊さんの名前が国民食になった珍しい言葉！', { size: 23, w: 700, fill: C.muted }),
+        { x: 1400, y: 475, s: kR }
+      );
     }
-
-    const k2 = back(clamp((t - cue(1) + 0.15) / 0.55));
-    if (k2 > 0.01) {
-      const body = card(690, 380, { fill: C.redSoft, stroke: C.redUi, sw: 5 }) +
-        g(badge('② ぬか と しお で つける！', { fill: C.redUi, size: 28, pad: 24 }), { x: 0, y: -136 }) +
-        pickleBarrelIcon(0, -12, 1.30) +
-        text(0, 92, 'ポリポリ おいしくて ながもち するよ！', { size: 30, w: 900, fill: C.ink }) +
-        text(0, 140, 'れいぞうこ が ない むかし の すごい ちえ だね', { size: 23, w: 700, fill: C.muted });
-      o += g(body, { x: 1380, y: 425, s: k2 });
-    }
-
-    o += kidShow('B', t, 1710, 995, { s: 0.48, start: cue(2) - 0.35, side: 'left', size: 38 });
+    o += kidShow('S', t, 1735, 845, { s: 0.46, start: cue(2) - 0.3, side: 'left', size: 26 });
     return o;
   }
 });
 
-// ---------- 6. はかせのまめちしき（trivia） ----------
+// ---------- 6. はかせのまめちしき（trivia：ビタミンB1＆クチナシの黄色） ----------
 SCENES.push({
   id: 'trivia',
   draw(t) {
     let o = paperBg();
-    o += pop(badge('はかせの まめちしき（おうちのかたも「へえ！」）', { fill: C.ochre, color: '#fff', size: 36, pad: 34 }), t, 0.2, 960, 162);
+    o += g(badge('はかせの まめちしき：江戸っ子を守った栄養＆黄色のヒミツ！', { fill: C.ochre, color: '#fff', size: 33, pad: 26 }), { x: 960, y: 112, s: back(clamp((t - 0.15) / 0.45)) });
 
-    const k1 = back(clamp((t - 0.5) / 0.55));
-    if (k1 > 0.01) {
-      const body = card(690, 400, { fill: '#fff', stroke: C.accent, sw: 5 }) +
-        g(badge('きいろい いろ は「くちなし」の み！', { fill: C.accent, size: 26, pad: 22 }), { x: 0, y: -145 }) +
-        kuchinashiIcon(0, -20, 1.32) +
-        text(0, 92, 'しぜん の しょくぶつ で きいろく したよ', { size: 29, w: 900, fill: C.ink }) +
-        text(0, 142, 'むかしから つづく やさしい いろづけ の 知恵 だね', { size: 23, w: 700, fill: C.muted });
-      o += g(body, { x: 520, y: 470, s: k1 });
-    }
+    const k1 = back(clamp((t - cue(0)) / 0.5));
+    o += g(
+      card(730, 510, { fill: '#eef7f1', stroke: C.accent, sw: 4.5, rx: 30 }) +
+      g(badge('① 米ぬかの「ビタミンB1」が命を救う！', { fill: C.accent, color: '#fff', size: 27, pad: 20 }), { x: 0, y: -195 }) +
+      `<g transform="translate(0 -24)">
+        <path d="M -84 22 C -84 62 84 62 84 22 Z" fill="#fffdf6" stroke="${C.accent}" stroke-width="4"/>
+        <ellipse cx="0" cy="18" rx="76" ry="24" fill="#fff"/>
+        <circle cx="0" cy="-34" r="36" fill="${C.redUi}"/>
+        <text x="0" y="-32" font-size="24" font-weight="900" fill="#fff" text-anchor="middle" dominant-baseline="middle">B1</text>
+      </g>` +
+      ctext(0, 132, '白米だけの江戸っ子を栄養不足からガード！', { size: 29, w: 900, fill: C.ink }) +
+      ctext(0, 188, '米ぬかの栄養が大根にしみこむすごい発酵食品', { size: 23, w: 700, fill: C.muted }),
+      { x: 520, y: 475, s: Math.max(k1, 0.001) }
+    );
 
-    const k2 = back(clamp((t - cue(1) + 0.15) / 0.55));
+    const k2 = back(clamp((t - cue(2) + 0.3) / 0.5));
     if (k2 > 0.01) {
-      const body = card(690, 400, { fill: '#fff', stroke: C.blueUi, sw: 5 }) +
-        g(badge('おしょうさんの まるい おはか！', { fill: C.blueUi, size: 26, pad: 22 }), { x: 0, y: -145 }) +
-        pickleBarrelIcon(0, -18, 1.25) +
-        text(0, 92, 'つけものいし みたいな まるい いし なんだって', { size: 27, w: 900, fill: C.ink }) +
-        text(0, 142, 'とうきょう の おてら に いまも のこって いるよ', { size: 23, w: 700, fill: C.muted });
-      o += g(body, { x: 1380, y: 470, s: k2 });
+      o += g(
+        card(730, 510, { fill: '#fff8ec', stroke: C.ochre, sw: 4.5, rx: 30 }) +
+        g(badge('② きれいな黄色のヒミツ', { fill: C.ochre, color: '#fff', size: 28, pad: 22 }), { x: 0, y: -195 }) +
+        takuanSlicesSvg(-95, -18, 1.15) +
+        `<g transform="translate(110 -18) scale(1.2)">
+          <ellipse cx="0" cy="0" rx="26" ry="34" fill="#e68c2e" stroke="#9e5311" stroke-width="3.5"/>
+          <path d="M -12 -34 L -16 -48 M 0 -36 L 0 -52 M 12 -34 L 16 -48" stroke="#5da657" stroke-width="4" stroke-linecap="round"/>
+          <text x="0" y="54" font-size="18" font-weight="900" fill="${C.ochre}" text-anchor="middle">クチナシの実</text>
+        </g>` +
+        ctext(0, 132, '長い熟成の黄金色 ＋ クチナシの自然色素！', { size: 29, w: 900, fill: C.ink }) +
+        ctext(0, 188, '見た目からもおいしさを引き出す昔の知恵だね', { size: 23, w: 700, fill: C.muted }),
+        { x: 1400, y: 475, s: k2 }
+      );
     }
     return o;
   }
 });
 
-// ---------- 7. 正解とチャレンジ（answer） ----------
+// ---------- 7. 正解＆チャレンジ（answer） ----------
 SCENES.push({
   id: 'answer',
   draw(t) {
     let o = paperBg();
-    const t2 = cue(1) - 0.2;
-    const o1 = clamp((t2 - t) / 0.45);
-    if (o1 > 0.01) {
-      let p1 = '';
-      p1 += text(380, 215, 'せいかい！', { size: 54, w: 900, fill: C.redUi });
-      p1 += g(
-        card(1360, 185, { fill: '#fff', stroke: C.green, sw: 6 }) +
-        `<circle cx="-565" cy="0" r="56" fill="${C.green}"/>` +
-        text(-565, 4, '1', { size: 58, w: 900, fill: '#fff' }) +
-        monkIcon(-425, 0, 0.82) +
-        text(70, 4, '「むかしの おぼうさんの なまえ」でした！', { size: 40, w: 900, fill: C.ink }),
-        { x: 960, y: 360 }
+    const kChallenge = prog(t, cue(1) - 0.15, 0.45);
+    if (kChallenge < 0.99) {
+      const aO = 1 - kChallenge;
+      const k1 = back(clamp((t - 0.2) / 0.55));
+      o += g(
+        text(-420, -185, 'せいかい！', { size: 54, w: 900, fill: C.redUi, anchor: 'start' }) +
+        card(1360, 230, { fill: '#fff', stroke: C.accent, sw: 5.5, rx: 30 }) +
+        `<circle cx="-540" cy="0" r="64" fill="${C.redUi}"/>` +
+        ctext(-540, 2, '2', { size: 68, w: 900, fill: '#fff' }) +
+        qCrunchIcon(-345, 0, 1.0) +
+        text(-170, -18, '水分をぬいて甘みとポリポリ食感を生むため', { size: 38, w: 900, fill: C.ink, anchor: 'start' }) +
+        text(-170, 44, '寒風干し×米ぬか発酵のダブルの知恵！', { size: 28, w: 700, fill: C.accent, anchor: 'start' }),
+        { x: 960, y: 380, s: Math.max(k1, 0.001), o: aO }
       );
-      p1 += chipsRow([
-        ['沢庵和尚の説が有名', C.accent],
-        ['干して甘みぎゅっ', C.blueUi],
-        ['くちなしで自然な黄色', C.ochre],
-      ], t, 960, 565, { size: 31, gap: 26, start: 0.7, step: 0.35 });
-      o += `<g opacity="${o1}">${p1}</g>`;
+      o += g(chipsRow([
+        ['水分95%→寒風干し', C.blueUi],
+        ['米ぬか乳酸発酵', C.accent],
+        ['沢庵和尚＆徳川家光', C.ochre],
+      ], t, 960, 625, { size: 32, gap: 28, start: 0.9, step: 0.45 }), { o: aO });
     }
-
-    const o2 = clamp((t - t2) / 0.45);
-    if (o2 > 0.01) {
-      let p2 = '';
-      p2 += g(badge('きょうの チャレンジ！', { fill: C.ochre, color: '#fff', size: 42, pad: 36 }), { x: 960, y: 155 });
-      p2 += text(960, 226, 'たくあんを たべる とき、ポリポリの おとを きいて みよう！', { size: 31, w: 700, fill: C.muted });
-
-      const k1 = back(clamp((t - cue(1) + 0.1) / 0.5));
-      if (k1 > 0.01) {
-        const c1 = card(640, 355, { fill: '#fff', stroke: C.accent, sw: 5 }) +
-          takuanPlateIcon(0, -56, 1.28) +
-          text(0, 62, '① ポリポリ♪ の おと を 楽しもう', { size: 30, w: 900, fill: C.ink }) +
-          text(0, 118, 'ほした だいこん ならではの いい はごたえ だよ', { size: 23, w: 700, fill: C.muted });
-        p2 += g(c1, { x: 580, y: 500, s: k1 });
-      }
-      const k2 = back(clamp((t - cue(2) + 0.1) / 0.5));
-      if (k2 > 0.01) {
-        const c2 = card(640, 355, { fill: '#fff', stroke: C.blueUi, sw: 5 }) +
-          sunDaikonIcon(0, -56, 1.22) +
-          text(0, 62, '② あまみ も じっくり あじわおう', { size: 30, w: 900, fill: C.ink }) +
-          text(0, 118, 'おひさま の ちから が ぎゅっと つまってるよ！', { size: 23, w: 700, fill: C.muted });
-        p2 += g(c2, { x: 1340, y: 500, s: k2 });
-      }
-      p2 += kidShow('S', t, 145, 800, { s: 0.40, start: cue(1), bubble: false, pose: 'cheer' });
-      p2 += kidShow('B', t, 1775, 805, { s: 0.42, start: cue(2), bubble: false, pose: 'wave' });
-      o += `<g opacity="${o2}">${p2}</g>`;
+    if (kChallenge > 0.01) {
+      const kL = back(clamp((t - cue(1)) / 0.5));
+      const kR = back(clamp((t - cue(2)) / 0.5));
+      o += g(
+        g(badge('きょうの チャレンジ！ たくあん探偵になろう', { fill: C.ochre, color: '#fff', size: 36, pad: 30 }), { x: 960, y: 118 }) +
+        g(
+          card(720, 460, { fill: '#fff', stroke: C.accent, sw: 4.5, rx: 28 }) +
+          g(badge('① 生大根 vs たくあん 食べくらべ！', { fill: C.accent, color: '#fff', size: 28, pad: 22 }), { x: 0, y: -175 }) +
+          daikonSvg(-155, 0, 1.25, false) +
+          ctext(0, 0, 'VS', { size: 38, w: 900, fill: C.ochre }) +
+          takuanSlicesSvg(155, 4, 1.2) +
+          ctext(0, 152, 'みずみずしさ vs ポリポリ濃い味をくらべよう！', { size: 26, w: 800, fill: C.ink }),
+          { x: 525, y: 470, s: Math.max(kL, 0.001) }
+        ) +
+        (kR > 0.01 ? g(
+          card(720, 460, { fill: '#fff', stroke: C.redUi, sw: 4.5, rx: 28 }) +
+          g(badge('② 干したしるし「皮のシワ」を探そう！', { fill: C.redUi, color: '#fff', size: 28, pad: 22 }), { x: 0, y: -175 }) +
+          daikonSvg(0, -4, 1.45, true) +
+          ctext(0, 152, 'まわりの小さなシワを見つけたら本物の干し大根！', { size: 25, w: 800, fill: C.redUi }),
+          { x: 1395, y: 470, s: kR }
+        ) : '') +
+        g(rabbit(t, { pose: 'cheer', eyes: 'smile', mouth: 'open', hop: 0.4 }), { x: 120, y: 845, s: 0.45 }) +
+        g(shiba(t, { pose: 'wave', eyes: 'smile', mouth: 'open', hop: 0.4 }), { x: 1805, y: 845, s: 0.44 }),
+        { o: kChallenge }
+      );
     }
     return o;
   }
 });
 
-// ---------- 8. おわり（end） ----------
+// ---------- 8. エンディング（end） ----------
 SCENES.push({
   id: 'end',
   draw(t) {
-    const D = sceneDur(NOW.i);
-    let out = `<rect width="1920" height="1080" fill="${C.accent}"/>`;
-    out += pop(
-      text(393, -76, 'ず か ん', { size: 28, w: 900, fill: '#cce7dc', ls: 0.16 }) +
-      text(0, 0, 'みぢかなことば図鑑', { size: 108, w: 900, fill: '#fff' }),
-      t, 0.3, 960, 355);
-    out += g(badge(TOPIC, { fill: '#fffaf0', color: C.accent, size: 34, pad: 32 }), { x: 960, y: 458, o: prog(t, 0.7, 0.4) });
-    out += g(text(0, 0, 'ことばの ふしぎ、いっしょに のぞこう！', { size: 44, w: 700, fill: '#e8f5ef' }), { x: 960, y: 552, o: prog(t, 0.9, 0.5) });
-    out += g(text(0, 0, 'さんこうしりょう・しゅってんは がいようらんに まとめています', { size: 30, w: 700, fill: '#cce7dc' }), { x: 960, y: 685, o: prog(t, 1.6, 0.5) });
-    const [kL, kR] = END_SWAP ? ['B', 'S'] : ['S', 'B'];
-    out += kidShow(kL, t, 175, 1060, { s: 0.56, start: 0.8, n: 0, bubble: false });
-    out += kidShow(kR, t, 365, 1060, { s: 0.56, start: 1.0, n: 1, bubble: false });
-    out += pop(owl(NOW.t, { holdBook: true }), t, 1.2, 1650, 1045, { s: 0.78 });
-    const headTop = w => 1060 - KID_HEAD[w][0] * 0.56, face = w => 1060 - KID_HEAD[w][2] * 0.56;
-    out += talkBubble(kL, 210, headTop(kL) - 110, 185, headTop(kL) - 8) + talkBubble(kR, 635, face(kR), 430, face(kR));
-    out += `<rect width="1920" height="1080" fill="#000" opacity="${prog(t, D - 1.0, 1.0)}"/>`;
-    return out;
-  },
+    let o = `<rect width="1920" height="1080" fill="${C.accent}"/>`;
+    
+    const k = eo(prog(t, 0.15, 0.8));
+    o += g(
+      rubyText(0, -120, 'みぢかなことば', '', { size: 86, fill: '#fff', w: 900, ls: 0.06 }) +
+      rubyText(355, -120, '図鑑', 'ずかん', { size: 86, rubySize: 28, fill: '#fff', rubyFill: '#cde8dd', w: 900, ls: 0.06 }),
+      { x: 785, y: 495, o: k }
+    );
+    const kSub = prog(t, 1.0, 0.7);
+    o += g(
+      badge('たくあん の ひみつ', { fill: '#226b54', color: '#fff', size: 32, pad: 26 }) +
+      text(0, 88, 'ことばの ふしぎ、いっしょに のぞこう！', { size: 42, w: 700, fill: '#e8f5ee' }) +
+      text(0, 198, 'さんこうしりょう・しゅってんは がいようらんに まとめています', { size: 24, w: 500, fill: '#b9dfd0' }),
+      { x: 960, y: 500, o: kSub }
+    );
+    const kCh = eo(prog(t, 1.3, 0.7));
+    o += g(rabbit(t, { pose: 'wave', eyes: 'smile', mouth: 'smile' }), { x: 245, y: 1090, s: 0.76, o: kCh });
+    o += g(shiba(t, { pose: 'cheer', eyes: 'smile', mouth: 'open' }), { x: 475, y: 1090, s: 0.72, o: kCh });
+    o += g(owl(t, { holdBook: true, eyes: 'smile', mouth: 'smile' }), { x: 1690, y: 1090, s: 0.78, o: kCh });
+    return o;
+  }
 });
 
 // ---------- 描く ----------
@@ -312,6 +342,8 @@ function show(i, t) {
   svg.innerHTML = DEFS + sc.draw(t) + (edge < 1 ? `<rect width="1920" height="1080" fill="${C.paper}" opacity="${1 - edge}"/>` : '');
   const L = SL().find(l => l.who === 'N' && l.text && t >= l.start - 0.15 && t < l.end + 0.35);
   capEl.textContent = L ? L.text : '';
+  const capMax = L ? Math.max(...L.text.split('\n').map(x => x.length)) : 0;
+  capEl.style.fontSize = capMax > 28 ? Math.floor(1552 / (capMax * 1.04)) + 'px' : '';
   capEl.className = sc.night ? 'night' : '';
   capEl.style.opacity = L ? String(win(t, L.start - 0.15, L.end + 0.35, 0.15)) : '0';
 }

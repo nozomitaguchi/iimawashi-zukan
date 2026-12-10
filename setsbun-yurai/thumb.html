@@ -2,11 +2,10 @@
 <html lang="ja">
 <head>
 <meta charset="utf-8">
-<title>サムネイル｜節分（せつぶん）｜みぢかなことば図鑑</title>
+<title>サムネイル｜せつぶんのひみつ｜みぢかなことば図鑑</title>
 <style>
   html, body { margin: 0; padding: 0; background: #fffaf0; }
-  body { width: 1920px; height: 1080px; overflow: hidden; position: relative;
-         font-family: "Noto Sans CJK JP", "IPAGothic", sans-serif; }
+  body { width: 1920px; height: 1080px; overflow: hidden; position: relative; font-family: "Noto Sans CJK JP", "IPAGothic", sans-serif; }
   #stage { position: absolute; inset: 0; width: 1920px; height: 1080px; }
   #cap { position: absolute; left: 0; right: 0; bottom: 46px; display: flex; justify-content: center; pointer-events: none; }
 </style>
@@ -15,35 +14,35 @@
 <svg id="measure" width="0" height="0" style="position:absolute;visibility:hidden" xmlns="http://www.w3.org/2000/svg"></svg>
 <svg id="stage" viewBox="0 0 1920 1080" xmlns="http://www.w3.org/2000/svg"></svg>
 <div id="cap"><span></span></div>
-<script src="timeline.js"></script>
-<script src="scenes.js"></script>
-<script src="characters.js"></script>
+<script src="timeline.js"></script><script src="scenes.js"></script><script src="characters.js"></script>
 <script>
 function drawThumb() {
   let o = DEFS;
   o += `<rect width="1920" height="1080" fill="${C.paper}"/>`;
-  o += `<polygon points="1080,0 1920,0 1920,1080 860,1080" fill="${C.greenSoft}"/>`;
-  o += `<line x1="1080" y1="0" x2="860" y2="1080" stroke="${C.paper}" stroke-width="14"/>`;
+  o += `<polygon points="1040,0 1920,0 1920,1080 830,1080" fill="${C.goldSoft}"/>`;
+  o += `<line x1="1040" y1="0" x2="830" y2="1080" stroke="${C.paper}" stroke-width="14"/>`;
+  o += floatingBeans(1.5, 12, 9, 0.45);
 
-  o += beanBoxIcon(1395, 345, 2.0);
-  o += fourSeasonsIcon(1655, 345, 2.0);
-  o += g(badge('「季節を分ける日」だから年4回！', { fill: C.ochre, color: '#fff', size: 26, pad: 20 }), { x: 1520, y: 525 });
-  o += g(bubble(185, 145, '？', { size: 92 }), { x: 1790, y: 195 });
+  o += g(card(740, 390, { fill: '#fffdf8', stroke: '#dfb679', sw: 5, rx: 32 }), { x: 1445, y: 310 });
+  o += sproutBeanSvg(1245, 305, 1.45, 0);
+  o += ctext(1245, 430, '生豆はNG！', { size: 30, w: 900, fill: C.redUi });
+  o += arrow(1355, 315, 1490, 315, { color: C.accent, width: 10, head: 24 });
+  o += roastedBeanSvg(1625, 300, 1.35);
+  o += ctext(1625, 430, '炒り豆◎', { size: 30, w: 900, fill: C.accent });
+  o += g(badge('年4回あった＆芽が出ると危険！？', { fill: C.redUi, color: '#fff', size: 26, pad: 20 }), { x: 1455, y: 540 });
+  o += g(bubble(165, 130, '？', { size: 84 }), { x: 1810, y: 140 });
 
   const T = (y, inner, size) => `<text x="64" y="${y}" font-size="${size}" font-weight="900" letter-spacing="0.02em" fill="${C.ink}" stroke="#fffaf0" stroke-width="26" stroke-linejoin="round" paint-order="stroke" dominant-baseline="middle">${inner}</text>`;
-  o += `<text x="112" y="245" font-size="46" font-weight="900" letter-spacing="0.12em" fill="${C.accent}">みぢかな ことば の ひみつ</text>`;
-  o += T(390, `「<tspan fill="${C.accent}">節分</tspan>」って`, 96);
-  o += T(595, `実は1年に<tspan fill="${C.redUi}">4回</tspan>`, 92);
-  o += T(745, `あったって本当？`, 90);
+  o += `<text x="96" y="215" font-size="44" font-weight="900" letter-spacing="0.12em" fill="${C.accent}">みぢかな ことば の ひみつ</text>`;
+  o += T(365, `「<tspan fill="${C.redUi}">節分の豆</tspan>」`, 86);
+  o += T(535, `<tspan fill="${C.accent}">生</tspan>じゃ絶対ダメ`, 78);
+  o += T(705, `な理由って！？`, 82);
 
-  o += `<g transform="translate(1360 1085) scale(0.90)">${shiba(0.5, { pose: 'cheer', eyes: 'wide', mouth: 'open' })}</g>`;
-  o += `<g transform="translate(1690 1085) scale(0.98)">${rabbit(0.3, { pose: 'wave', eyes: 'smile', mouth: 'open', look: [-6, -8] })}</g>`;
+  o += `<g transform="translate(1310 1085) scale(0.86)">${shiba(0.5, { pose: 'cheer', eyes: 'wide', mouth: 'open' })}</g>`;
+  o += `<g transform="translate(1640 1085) scale(0.94)">${rabbit(0.3, { pose: 'wave', eyes: 'smile', mouth: 'open', look: [-6, -8] })}</g>`;
   o += g(badge('みぢかなことば図鑑', { fill: C.accent, size: 48, pad: 44 }), { x: 335, y: 950 });
-
   document.getElementById('stage').innerHTML = o;
   document.getElementById('cap').style.display = 'none';
 }
 drawThumb();
-</script>
-</body>
-</html>
+</script></body></html>
