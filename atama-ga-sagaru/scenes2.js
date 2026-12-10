@@ -1,264 +1,195 @@
-// ------------------------------------------------------------
-// 頭が下がる
-// ------------------------------------------------------------
 const paperBg = () => `<rect width="1920" height="1080" fill="${C.paper}"/>` + topBadge();
+function arrowH(len, col) { return arrow(-len / 2, 0, len / 2, 0, { color: col, width: 10, head: 24, progress: 1 }); }
+function quizScene(t, qText, items) {
+  let o = paperBg();
+  const title1 = qText.replace(/\n/g, ' ');
+  o += g(badge('3たくクイズ：' + title1, { fill: C.accent, color: '#fff', size: 30, pad: 24 }), { x: 960, y: 126, s: back(clamp((t - 0.2) / 0.5)) });
+  const cols = [C.redUi, C.ochre, C.blueUi];
+  items.forEach(([num, head, sub], idx) => {
+    const k = back(clamp((t - cue(idx + 1)) / 0.5));
+    if (k <= 0.01) return;
+    const col = cols[idx % 3];
+    o += g(
+      card(530, 480, { fill: '#fff', stroke: col, sw: 4.5, rx: 30 }) +
+      `<circle cx="0" cy="-130" r="56" fill="${col}"/>` +
+      ctext(0, -126, num, { size: 58, w: 900, fill: '#fff' }) +
+      ctext(0, 20, head, { size: 32, w: 900, fill: C.ink }) +
+      ctext(0, 110, sub, { size: 24, w: 700, fill: C.muted }),
+      { x: 360 + idx * 600, y: 470, s: k }
+    );
+  });
+  const thinkStart = cueE(3) + 0.15;
+  if (t >= thinkStart) o += countdownBar(960, 775, 760, 22, clamp(1 - (t - thinkStart) / 3.2), { color: C.ochre, bg: C.line });
+  return o;
+}
 
-function bowRespectIcon(x, y, s = 1) {
-  return `<g transform="translate(${x} ${y}) scale(${s})">
-    <circle cx="-6" cy="-4" r="14" fill="${C.goldSoft}" stroke="#4a3529" stroke-width="3.5"/>
-    <path d="M -20 22 C -18 8 10 8 16 22 Z" fill="${C.accent}" stroke="#4a3529" stroke-width="3.5" stroke-linejoin="round"/>
-    <path d="M 14 -16 Q 24 -8 18 4 M 14 2 L 18 5 L 22 0" fill="none" stroke="${C.redUi}" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+const DEEP_TOPIC = 'あたまがさがる';
+
+function bowAngleSvg(x, y, deg, label, sub, col) {
+  return `<g transform="translate(${x} ${y})">
+    <rect x="-155" y="-130" width="310" height="260" rx="22" fill="#fff" stroke="${col}" stroke-width="4"/>
+    <text x="0" y="-88" text-anchor="middle" font-size="25" font-weight="900" fill="${col}">${label}</text>
+    <g transform="translate(-10 42)">
+      <line x1="0" y1="0" x2="0" y2="54" stroke="${C.ink}" stroke-width="8" stroke-linecap="round"/>
+      <line x1="0" y1="-90" x2="0" y2="0" stroke="#ddd" stroke-width="4" stroke-dasharray="6 6"/>
+      <g transform="rotate(${deg})">
+        <line x1="0" y1="0" x2="0" y2="-62" stroke="${col}" stroke-width="10" stroke-linecap="round"/>
+        <circle cx="0" cy="-84" r="21" fill="${col}"/>
+      </g>
+      <text x="58" y="-36" font-size="30" font-weight="900" fill="${col}">${deg}°</text>
+    </g>
+    <text x="0" y="106" text-anchor="middle" font-size="20" font-weight="800" fill="${C.muted}">${sub}</text>
   </g>`;
 }
 
-function sleepyZzzIcon(x, y, s = 1) {
-  return `<g transform="translate(${x} ${y}) scale(${s})">
-    <circle cx="-6" cy="6" r="16" fill="${C.blueSoft}" stroke="#4a3529" stroke-width="3.5"/>
-    <path d="M -13 6 H -7 M -3 6 H 3" stroke="#4a3529" stroke-width="3" stroke-linecap="round"/>
-    <text x="16" y="-8" font-size="18" font-weight="900" fill="${C.blueUi}" text-anchor="middle">Z</text>
-    <text x="24" y="-20" font-size="13" font-weight="900" fill="${C.blueUi}" text-anchor="middle">z</text>
-  </g>`;
-}
-
-function shrinkArrowIcon(x, y, s = 1) {
-  return `<g transform="translate(${x} ${y}) scale(${s})">
-    <line x1="0" y1="-20" x2="0" y2="18" stroke="${C.ochre}" stroke-width="6" stroke-linecap="round"/>
-    <path d="M -12 6 L 0 20 L 12 6" fill="none" stroke="${C.ochre}" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
-  </g>`;
-}
-
-function thankHeartIcon(x, y, s = 1) {
-  return `<g transform="translate(${x} ${y}) scale(${s})">
-    <path d="M 0 20 C -24 5 -26 -15 -11 -19 C -4 -21 0 -13 0 -9 C 0 -13 4 -21 11 -19 C 26 -15 24 5 0 20 Z" fill="${C.redUi}" stroke="#4a3529" stroke-width="3.5" stroke-linejoin="round"/>
-    <path d="M -16 -24 L -12 -18 M 16 -24 L 12 -18 M 0 -28 V -22" stroke="${C.gold}" stroke-width="3.5" stroke-linecap="round"/>
-  </g>`;
-}
-
-function broomSparkleIcon(x, y, s = 1) {
-  return `<g transform="translate(${x} ${y}) scale(${s})">
-    <line x1="-14" y1="-22" x2="6" y2="8" stroke="${C.ochre}" stroke-width="5" stroke-linecap="round"/>
-    <polygon points="0,4 16,2 24,22 -4,24" fill="${C.gold}" stroke="#4a3529" stroke-width="3" stroke-linejoin="round"/>
-    <path d="M -22 6 L -14 6 M -18 2 L -18 10" stroke="${C.blueUi}" stroke-width="3" stroke-linecap="round"/>
-  </g>`;
-}
-
-function compareArrowIcon(x, y, s = 1) {
-  return `<g transform="translate(${x} ${y}) scale(${s})">
-    <circle cx="-16" cy="0" r="14" fill="${C.greenSoft}" stroke="${C.accent}" stroke-width="3.5"/>
-    <path d="M -16 -6 V 6 M -21 1 L -16 7 L -11 1" fill="none" stroke="${C.accent}" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
-    <circle cx="16" cy="0" r="14" fill="${C.blueSoft}" stroke="${C.blueUi}" stroke-width="3.5"/>
-    <path d="M 16 6 V -6 M 11 -1 L 16 -7 L 21 -1" fill="none" stroke="${C.blueUi}" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
-  </g>`;
-}
-
-// ---------- 2. 導入（hook） ----------
+// 1. フック
 SCENES.push({
   id: 'hook',
   draw(t) {
     let o = paperBg();
-    const kCard = back(clamp((t - 0.4) / 0.6));
-    o += g(
-      card(1180, 320, { fill: '#fff', stroke: C.line, sw: 4 }) +
-      g(badge('きょうの からだことば', { fill: C.ochre, color: '#fff', size: 32, pad: 28 }), { x: 0, y: -120 }) +
-      text(-45, 14, '頭が下がる', { size: 64, w: 900, fill: C.accent, ls: 0.05 }) +
-      text(0, 108, 'ねむくてカクンと下を向くこと？', { size: 34, w: 700, fill: C.redUi }),
-      { x: 960, y: 315, s: Math.max(kCard, 0.001) }
-    );
-    const kMotif = back(clamp((t - cue(1)) / 0.55));
-    if (kMotif > 0.01) {
-      o += g(bowRespectIcon(0, 4, 1.15), { x: 1480, y: 315, s: kMotif });
-      o += g(bubble(130, 100, '？', { size: 60, fill: C.goldSoft, color: C.accent }), { x: 1620, y: 205, s: kMotif });
+    o += g(badge(DEEP_TOPIC, { fill: C.accent, color: '#fff', size: 32, pad: 24 }), { x: 960, y: 126, s: back(clamp(t / 0.5)) });
+    o += g(card(1160, 445, { fill: '#fffcf4', stroke: C.line, sw: 4, rx: 34 }), { x: 960, y: 465, s: back(clamp((t - 0.2) / 0.5)) });
+    const deg = 15 + 25 * (0.5 + 0.5 * Math.sin(t * 2));
+    o += bowAngleSvg(710, 465, Math.round(deg), '自然とお辞儀！', '頭を下げてリスペクト', C.accent);
+    if (t >= cue(1) - 0.1) {
+      const k = back(clamp((t - cue(1) + 0.1) / 0.5));
+      o += g(
+        card(455, 275, { fill: '#fff', stroke: C.ochre, sw: 4, rx: 24 }) +
+        ctext(0, -68, 'なぜすごい人を見ると', { size: 27, w: 900, fill: C.ink }) +
+        ctext(0, -10, '頭が下がるの？', { size: 36, w: 900, fill: C.ochre }) +
+        ctext(0, 56, '大昔からの信頼の合図と', { size: 23, w: 800, fill: C.accent }) +
+        ctext(0, 96, 'お辞儀の角度のヒミツ！', { size: 22, w: 700, fill: C.muted }),
+        { x: 1230, y: 465, s: k }
+      );
     }
-    o += kidShow('S', t, 1740, 815, { s: 0.48, start: cue(2) - 0.35, side: 'left', size: 31 });
+    o += kidShow('B', t, 1680, 1020, { s: 0.58, start: cue(2) - 0.3, n: 0 });
     return o;
   }
 });
 
-// ---------- 3. 3たくクイズ（guess） ----------
+// 2. 3たくクイズ
 SCENES.push({
   id: 'guess',
   draw(t) {
-    let o = paperBg();
-    o += pop(badge('3たくクイズ：「あたまが さがる」は どんな きもち？', { fill: C.accent, size: 33, pad: 34 }), t, 0.2, 960, 165);
-    const choices = [
-      { n: '1', title: 'すごいなと尊敬して感心する', sub: 'ペコリと おじぎ！', icon: bowRespectIcon(0, -48, 0.98) },
-      { n: '2', title: 'ねむくていねむりしている', sub: 'カクン と すやすや？', icon: sleepyZzzIcon(0, -48, 0.98) },
-      { n: '3', title: '自分の背がちぢんでしまう', sub: 'ちいさく なっちゃう？', icon: shrinkArrowIcon(0, -48, 0.98) },
-    ];
-    choices.forEach((c, i) => {
-      const cx = 420 + i * 540, cy = 475;
-      const st = cue(i + 1) - 0.15;
-      const k = back(clamp((t - st) / 0.48));
-      if (k <= 0.01) return;
-      const active = curLine() === i + 1;
-      const body = card(480, 345, { fill: '#fff', stroke: active ? C.ochre : C.line, sw: active ? 7 : 3 }) +
-        `<circle cx="-185" cy="-120" r="34" fill="${active ? C.ochre : C.accent}"/>` +
-        text(-185, -118, c.n, { size: 38, w: 900, fill: '#fff' }) +
-        c.icon +
-        text(0, 62, c.title, { size: 24, w: 900, fill: C.ink }) +
-        text(0, 118, c.sub, { size: 24, w: 700, fill: C.muted });
-      o += g(body, { x: cx, y: cy, s: k });
-    });
-    const tEnd = cueE(3), tWait = cue(4) - tEnd;
-    if (t >= tEnd && t < cue(4) && tWait > 0.2) {
-      const remain = clamp(1 - (t - tEnd) / 3.2);
-      o += countdownBar(960, 720, 720, 26, remain, { color: C.ochre });
-    }
-    return o;
+    return quizScene(t, 'お辞儀で頭を下げる動作に込められた大昔からのメッセージは？', [
+      ['1', '相手のくつをチェック中', 'ピカピカかどうか見てる？'],
+      ['2', '急所の首を見せて信頼を示す', '「敵じゃない・尊敬してるよ！」'],
+      ['3', '頭が重たくて支えられない', 'つかれてガクッと下がった？'],
+    ]);
   }
 });
 
-// ---------- 4. 由来：心から尊敬してペコリとおじぎ（origin） ----------
+// 3. ヒミツ1（origin）
 SCENES.push({
   id: 'origin',
   draw(t) {
     let o = paperBg();
-    o += pop(badge('心から尊敬すると、自然にペコリとおじぎしたくなる！', { fill: C.blueUi, size: 31, pad: 30 }), t, 0.2, 960, 152);
-
-    const k1 = back(clamp((t - 0.45) / 0.55));
-    if (k1 > 0.01) {
-      const body = card(690, 380, { fill: C.blueSoft, stroke: C.blueUi, sw: 5 }) +
-        g(badge('自然にペコリとおじぎ！', { fill: C.blueUi, size: 26, pad: 22 }), { x: 0, y: -136 }) +
-        bowRespectIcon(0, -14, 1.42) +
-        text(0, 92, 'リスペクトの気持ちの表れ！', { size: 29, w: 900, fill: C.ink }) +
-        text(0, 140, 'ありがとう や すごいな と おもう と あたま が さがるね', { size: 20, w: 700, fill: C.muted });
-      o += g(body, { x: 520, y: 425, s: k1 });
+    o += g(badge('ヒミツ1：急所の首を見せる「敵意なし＆尊敬」の科学！', { fill: C.ochre, color: '#fff', size: 30, pad: 24 }), { x: 960, y: 126, s: back(clamp(t / 0.5)) });
+    o += g(
+      card(540, 445, { fill: '#fffdf7', stroke: C.ochre, sw: 4, rx: 28 }) +
+      g(badge('動物行動学のサイン', { fill: C.ochre, color: '#fff', size: 24, pad: 18 }), { x: 0, y: -175 }) +
+      ctext(0, -56, '急所の「首の後ろ」を', { size: 30, w: 900, fill: C.ink }) +
+      ctext(0, -4, '相手に見せるポーズ！', { size: 32, w: 900, fill: C.redUi }) +
+      ctext(0, 68, '戦う気ゼロ＝あなたを信頼！', { size: 24, w: 800, fill: C.accent }) +
+      ctext(0, 128, '犬やオオカミも信頼相手に頭を低く', { size: 21, w: 700, fill: C.muted }),
+      { x: 645, y: 475, s: back(clamp((t - 0.15) / 0.5)) }
+    );
+    if (t >= cue(1) - 0.1) {
+      const k = back(clamp((t - cue(1) + 0.1) / 0.5));
+      o += g(arrowH(86, C.accent), { x: 960, y: 475, s: k });
+      o += g(
+        card(540, 445, { fill: '#f3fbf7', stroke: C.accent, sw: 4, rx: 28 }) +
+        g(badge('ことわざ「頭が下がる」', { fill: C.accent, color: '#fff', size: 24, pad: 18 }), { x: 0, y: -175 }) +
+        ctext(0, -48, '立派な行いに心から感心！', { size: 30, w: 900, fill: C.accent }) +
+        ctext(0, 22, '思わず自然と頭が下がる', { size: 26, w: 800, fill: C.ink }) +
+        ctext(0, 68, '最大のリスペクト表現に！', { size: 26, w: 800, fill: C.ink }) +
+        ctext(0, 132, '世界中で通じる「敬意のボディ言語」', { size: 21, w: 700, fill: C.muted }),
+        { x: 1275, y: 475, s: k }
+      );
     }
-
-    const k2 = back(clamp((t - cue(2) + 0.15) / 0.55));
-    if (k2 > 0.01) {
-      const body = card(690, 380, { fill: C.greenSoft, stroke: C.accent, sw: 5 }) +
-        g(badge('相手を心からほめる言葉！', { fill: C.accent, size: 26, pad: 22 }), { x: 0, y: -136 }) +
-        thankHeartIcon(0, -14, 1.42) +
-        text(0, 92, '「立派だね！」と伝える言葉だよ', { size: 28, w: 900, fill: C.ink }) +
-        text(0, 140, 'りっぱな ひと を みて つかう すてきな ことば なんだね', { size: 21, w: 700, fill: C.muted });
-      o += g(body, { x: 1380, y: 425, s: k2 });
-    }
-
-    o += kidShow('B', t, 220, 995, { s: 0.48, start: cue(3) - 0.35, side: 'right', size: 32 });
+    o += kidShow('S', t, 220, 1020, { s: 0.56, start: cue(3) - 0.3, n: 0 });
     return o;
   }
 });
 
-// ---------- 5. 深掘り：がんばりに気づく心（respect） ----------
+// 4. ヒミツ2（culture）
 SCENES.push({
-  id: 'respect',
+  id: 'culture',
   draw(t) {
     let o = paperBg();
-    o += pop(badge('だれかの「がんばり」に気づける心も、とても立派！', { fill: C.accent, size: 32, pad: 30 }), t, 0.2, 960, 152);
-
-    const k1 = back(clamp((t - 0.45) / 0.55));
-    if (k1 > 0.01) {
-      const body = card(690, 380, { fill: '#fff', stroke: C.ochre, sw: 5 }) +
-        g(badge('① 毎日の見えないがんばり！', { fill: C.ochre, color: '#fff', size: 26, pad: 22 }), { x: 0, y: -136 }) +
-        broomSparkleIcon(0, -14, 1.42) +
-        text(0, 92, '早起きごはん・こっそり片づけ！', { size: 28, w: 900, fill: C.ink }) +
-        text(0, 140, 'まいにち みんな の ため に がんばる ひと が いるんだね', { size: 20, w: 700, fill: C.muted });
-      o += g(body, { x: 520, y: 425, s: k1 });
-    }
-
-    const k2 = back(clamp((t - cue(1) + 0.15) / 0.55));
-    if (k2 > 0.01) {
-      const body = card(690, 380, { fill: C.blueSoft, stroke: C.blueUi, sw: 5 }) +
-        g(badge('② 気づいて感謝を伝えよう！', { fill: C.blueUi, size: 25, pad: 20 }), { x: 0, y: -136 }) +
-        thankHeartIcon(0, -14, 1.42) +
-        text(0, 92, '「頭が下がるな！」と感謝しよう', { size: 28, w: 900, fill: C.ink }) +
-        text(0, 140, 'だれか の がんばり に きづける こころ も すてき だよ', { size: 21, w: 700, fill: C.muted });
-      o += g(body, { x: 1380, y: 425, s: k2 });
-    }
-
-    o += kidShow('K', t, 1710, 1005, { s: 0.48, start: cue(2) - 0.35, side: 'left', size: 30 });
+    o += g(badge('ヒミツ2：気持ちの深さが表れる「お辞儀の3つの角度」！', { fill: C.accent, color: '#fff', size: 30, pad: 24 }), { x: 960, y: 126, s: back(clamp(t / 0.5)) });
+    o += g(
+      card(1180, 445, { fill: '#fffcf4', stroke: C.accent, sw: 4, rx: 32 }) +
+      ctext(0, -172, '日本の礼法：心の深さで角度が変わるよ！', { size: 28, w: 900, fill: C.accent }) +
+      bowAngleSvg(-365, 22, 15, '会釈（えしゃく）', 'すれ違いの軽い挨拶', C.blueUi) +
+      bowAngleSvg(0, 22, 30, '敬礼（けいれい）', 'ていねいな挨拶・感謝', C.accent) +
+      bowAngleSvg(365, 22, 45, '最敬礼', '深い感謝・心からの敬意', C.redUi),
+      { x: 960, y: 475, s: back(clamp((t - 0.15) / 0.5)) }
+    );
+    o += kidShow('B', t, 1680, 1020, { s: 0.56, start: cue(2) - 0.3, n: 0 });
     return o;
   }
 });
 
-// ---------- 6. はかせのまめちしき（trivia） ----------
+// 5. まめちしき（trivia）
 SCENES.push({
   id: 'trivia',
   draw(t) {
     let o = paperBg();
-    o += pop(badge('はかせの まめちしき（おうちのかたも「へえ！」）', { fill: C.ochre, color: '#fff', size: 36, pad: 34 }), t, 0.2, 960, 162);
-
-    const k1 = back(clamp((t - 0.5) / 0.55));
-    if (k1 > 0.01) {
-      const body = card(690, 400, { fill: '#fff', stroke: C.accent, sw: 5 }) +
-        g(badge('「頭が上がらない」とのちがい！', { fill: C.accent, size: 25, pad: 20 }), { x: 0, y: -145 }) +
-        compareArrowIcon(0, -16, 1.42) +
-        text(0, 92, '似ているけど 意味がちがうよ！', { size: 28, w: 900, fill: C.ink }) +
-        text(0, 142, 'かなわない・おせわ に なって どきどき する きもち なんだね', { size: 20, w: 700, fill: C.muted });
-      o += g(body, { x: 520, y: 470, s: k1 });
+    o += g(badge('はかせの まめちしき：同じ意味の「脱帽」＆英語の「Hats off」！', { fill: C.blueUi, color: '#fff', size: 28, pad: 22 }), { x: 960, y: 126, s: back(clamp(t / 0.5)) });
+    o += g(
+      card(540, 430, { fill: '#f4f9ff', stroke: C.blueUi, sw: 4, rx: 28 }) +
+      g(badge('日本語：脱帽する', { fill: C.blueUi, color: '#fff', size: 24, pad: 18 }), { x: 0, y: -165 }) +
+      ctext(0, -48, '帽子をとって敬意を示す！', { size: 29, w: 900, fill: C.blueUi }) +
+      ctext(0, 24, '「かなわない・すごい！」と', { size: 25, w: 800, fill: C.ink }) +
+      ctext(0, 68, '相手をたたえる同じ仲間の言葉', { size: 25, w: 800, fill: C.ink }) +
+      ctext(0, 132, '頭を守る帽子をとる＝最大の信頼', { size: 21, w: 700, fill: C.muted }),
+      { x: 645, y: 475, s: back(clamp((t - 0.15) / 0.5)) }
+    );
+    if (t >= cue(1) - 0.1) {
+      o += g(
+        card(540, 430, { fill: '#fffaf0', stroke: C.ochre, sw: 4, rx: 28 }) +
+        g(badge('英語：Hats off to you!', { fill: C.ochre, color: '#fff', size: 24, pad: 18 }), { x: 0, y: -165 }) +
+        ctext(0, -48, 'あなたに脱帽です！', { size: 32, w: 900, fill: C.redUi }) +
+        ctext(0, 22, '中世の騎士がカブトを脱いで', { size: 24, w: 800, fill: C.ink }) +
+        ctext(0, 66, '相手を敬ったのがはじまり！', { size: 24, w: 800, fill: C.ink }) +
+        ctext(0, 132, '日本も西洋も頭・帽子でリスペクト', { size: 21, w: 700, fill: C.muted }),
+        { x: 1275, y: 475, s: back(clamp((t - cue(1) + 0.1) / 0.5)) }
+      );
     }
-
-    const k2 = back(clamp((t - cue(2) + 0.15) / 0.55));
-    if (k2 > 0.01) {
-      const body = card(690, 400, { fill: '#fff', stroke: C.blueUi, sw: 5 }) +
-        g(badge('ニュアンスの違いがおもしろい！', { fill: C.blueUi, size: 24, pad: 18 }), { x: 0, y: -145 }) +
-        bowRespectIcon(0, -16, 1.42) +
-        text(0, 92, '「頭が下がる」は純粋な尊敬！', { size: 28, w: 900, fill: C.ink }) +
-        text(0, 142, 'ちょっと の ちがい で いみ が かわる の が おもしろいね', { size: 20, w: 700, fill: C.muted });
-      o += g(body, { x: 1380, y: 470, s: k2 });
-    }
+    o += pop(owl(t, { holdBook: true }), t, 0.3, 1715, 1020, { s: 0.72 });
     return o;
   }
 });
 
-// ---------- 7. 正解とチャレンジ（answer） ----------
+// 6. せいかい＆チャレンジ（answer）
 SCENES.push({
   id: 'answer',
   draw(t) {
     let o = paperBg();
-    const t2 = cue(1) - 0.2;
-    const o1 = clamp((t2 - t) / 0.45);
-    if (o1 > 0.01) {
-      let p1 = '';
-      p1 += text(380, 215, 'せいかい！', { size: 54, w: 900, fill: C.redUi });
-      p1 += g(
-        card(1360, 185, { fill: '#fff', stroke: C.green, sw: 6 }) +
-        `<circle cx="-565" cy="0" r="56" fill="${C.green}"/>` +
-        text(-565, 4, '1', { size: 58, w: 900, fill: '#fff' }) +
-        bowRespectIcon(-425, 0, 0.88) +
-        text(70, 4, '「すごいなと そんけい して かんしん する」でした！', { size: 30, w: 900, fill: C.ink }),
-        { x: 960, y: 360 }
+    o += g(badge('せいかいは 2ばん！', { fill: C.redUi, color: '#fff', size: 36, pad: 28 }), { x: 960, y: 126, s: back(clamp(t / 0.5)) });
+    o += g(
+      card(1160, 220, { fill: '#fff8ec', stroke: C.redUi, sw: 5, rx: 30 }) +
+      ctext(0, -34, '② 急所の首を見せて「敵じゃない・尊敬してるよ！」と伝える', { size: 33, w: 900, fill: C.redUi }) +
+      ctext(0, 38, '世界共通の信頼ポーズ＋日本のお辞儀の角度15°・30°・45°！', { size: 24, w: 800, fill: C.ink }),
+      { x: 960, y: 315, s: back(clamp((t - 0.15) / 0.5)) }
+    );
+    if (t >= cue(1) - 0.1) {
+      o += g(
+        card(1160, 235, { fill: '#f3fbf7', stroke: C.accent, sw: 4.5, rx: 30 }) +
+        g(badge('きょうの チャレンジ！', { fill: C.accent, color: '#fff', size: 26, pad: 20 }), { x: 0, y: -115 }) +
+        ctext(0, -14, 'ありがとうを伝えるとき、ていねいに30度お辞儀してみよう！', { size: 30, w: 900, fill: C.ink }) +
+        ctext(0, 52, '言葉だけじゃなく体のリスペクトもそえると、相手の笑顔が輝くよ！', { size: 23, w: 700, fill: C.accent }),
+        { x: 960, y: 605, s: back(clamp((t - cue(1) + 0.1) / 0.5)) }
       );
-      p1 += chipsRow([
-        ['尊敬のペコリおじぎ', C.accent],
-        ['がんばりに気づく心', C.blueUi],
-        ['感謝を伝えよう', C.ochre],
-      ], t, 960, 565, { size: 30, gap: 24, start: 0.7, step: 0.35 });
-      o += `<g opacity="${o1}">${p1}</g>`;
     }
-
-    const o2 = clamp((t - t2) / 0.45);
-    if (o2 > 0.01) {
-      let p2 = '';
-      p2 += g(badge('きょうの チャレンジ！', { fill: C.ochre, color: '#fff', size: 42, pad: 36 }), { x: 960, y: 155 });
-      p2 += text(960, 226, 'まいにち がんばる かぞくに「ありがとう」と ペコリ しよう！', { size: 31, w: 700, fill: C.muted });
-
-      const k1 = back(clamp((t - cue(1) + 0.1) / 0.5));
-      if (k1 > 0.01) {
-        const c1 = card(640, 355, { fill: '#fff', stroke: C.accent, sw: 5 }) +
-          bowRespectIcon(0, -56, 1.32) +
-          text(0, 62, '① 家族にペコリと感謝！', { size: 30, w: 900, fill: C.ink }) +
-          text(0, 118, '「いつも ありがとう！」と ていねい に おじぎ しよう', { size: 22, w: 700, fill: C.muted });
-        p2 += g(c1, { x: 580, y: 500, s: k1 });
-      }
-      const k2 = back(clamp((t - cue(2) + 0.1) / 0.5));
-      if (k2 > 0.01) {
-        const c2 = card(640, 355, { fill: '#fff', stroke: C.blueUi, sw: 5 }) +
-          thankHeartIcon(0, -56, 1.32) +
-          text(0, 62, '② 心がポカポカになるよ！', { size: 30, w: 900, fill: C.ink }) +
-          text(0, 118, 'やさしい おじぎ と ことば で えがお に なるね！', { size: 22, w: 700, fill: C.muted });
-        p2 += g(c2, { x: 1340, y: 500, s: k2 });
-      }
-      p2 += kidShow('S', t, 145, 800, { s: 0.40, start: cue(1), bubble: false, pose: 'cheer' });
-      p2 += kidShow('B', t, 1775, 805, { s: 0.42, start: cue(2), bubble: false, pose: 'wave' });
-      o += `<g opacity="${o2}">${p2}</g>`;
-    }
+    o += kidShow('S', t, 200, 1025, { s: 0.55, start: 0.3, n: 0, bubble: false });
+    o += kidShow('B', t, 1720, 1025, { s: 0.55, start: 0.5, n: 1, bubble: false });
     return o;
   }
 });
 
-// ---------- 8. おわり（end） ----------
+// ---------- 8. エンディング（end） ----------
 SCENES.push({
   id: 'end',
   draw(t) {
@@ -268,7 +199,7 @@ SCENES.push({
       text(393, -76, 'ず か ん', { size: 28, w: 900, fill: '#cce7dc', ls: 0.16 }) +
       text(0, 0, 'みぢかなことば図鑑', { size: 108, w: 900, fill: '#fff' }),
       t, 0.3, 960, 355);
-    out += g(badge(TOPIC, { fill: '#fffaf0', color: C.accent, size: 34, pad: 32 }), { x: 960, y: 458, o: prog(t, 0.7, 0.4) });
+    out += g(badge('あたまがさがる', { fill: '#fffaf0', color: C.accent, size: 34, pad: 30 }), { x: 960, y: 458, o: prog(t, 0.7, 0.4) });
     out += g(text(0, 0, 'ことばの ふしぎ、いっしょに のぞこう！', { size: 44, w: 700, fill: '#e8f5ef' }), { x: 960, y: 552, o: prog(t, 0.9, 0.5) });
     out += g(text(0, 0, 'さんこうしりょう・しゅってんは がいようらんに まとめています', { size: 30, w: 700, fill: '#cce7dc' }), { x: 960, y: 685, o: prog(t, 1.6, 0.5) });
     const [kL, kR] = END_SWAP ? ['B', 'S'] : ['S', 'B'];
@@ -279,7 +210,7 @@ SCENES.push({
     out += talkBubble(kL, 210, headTop(kL) - 110, 185, headTop(kL) - 8) + talkBubble(kR, 635, face(kR), 430, face(kR));
     out += `<rect width="1920" height="1080" fill="#000" opacity="${prog(t, D - 1.0, 1.0)}"/>`;
     return out;
-  },
+  }
 });
 
 // ---------- 描く ----------
@@ -294,6 +225,8 @@ function show(i, t) {
   svg.innerHTML = DEFS + sc.draw(t) + (edge < 1 ? `<rect width="1920" height="1080" fill="${C.paper}" opacity="${1 - edge}"/>` : '');
   const L = SL().find(l => l.who === 'N' && l.text && t >= l.start - 0.15 && t < l.end + 0.35);
   capEl.textContent = L ? L.text : '';
+  const capMax = L ? Math.max(...L.text.split('\n').map(x => x.length)) : 0;
+  capEl.style.fontSize = capMax > 28 ? Math.floor(1552 / (capMax * 1.04)) + 'px' : '';
   capEl.className = sc.night ? 'night' : '';
   capEl.style.opacity = L ? String(win(t, L.start - 0.15, L.end + 0.35, 0.15)) : '0';
 }
