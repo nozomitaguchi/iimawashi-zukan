@@ -2,11 +2,9 @@
 <html lang="ja">
 <head>
 <meta charset="utf-8">
-<title>サムネイル｜春一番（はるいちばん）｜みぢかなことば図鑑</title>
 <style>
   html, body { margin: 0; padding: 0; background: #fffaf0; }
-  body { width: 1920px; height: 1080px; overflow: hidden; position: relative;
-         font-family: "Noto Sans CJK JP", "IPAGothic", sans-serif; }
+  body { width: 1920px; height: 1080px; overflow: hidden; position: relative; font-family: "Noto Sans CJK JP", "IPAGothic", sans-serif; }
   #stage { position: absolute; inset: 0; width: 1920px; height: 1080px; }
   #cap { position: absolute; left: 0; right: 0; bottom: 46px; display: flex; justify-content: center; pointer-events: none; }
 </style>
@@ -15,35 +13,42 @@
 <svg id="measure" width="0" height="0" style="position:absolute;visibility:hidden" xmlns="http://www.w3.org/2000/svg"></svg>
 <svg id="stage" viewBox="0 0 1920 1080" xmlns="http://www.w3.org/2000/svg"></svg>
 <div id="cap"><span></span></div>
-<script src="timeline.js"></script>
-<script src="scenes.js"></script>
-<script src="characters.js"></script>
+<script src="timeline.js"></script><script src="scenes.js"></script><script src="characters.js"></script>
 <script>
 function drawThumb() {
-  let o = DEFS;
-  o += `<rect width="1920" height="1080" fill="${C.paper}"/>`;
-  o += `<polygon points="1080,0 1920,0 1920,1080 860,1080" fill="${C.greenSoft}"/>`;
-  o += `<line x1="1080" y1="0" x2="860" y2="1080" stroke="${C.paper}" stroke-width="14"/>`;
-
-  o += springWindIcon(1395, 345, 2.0);
-  o += sakuraBlossomIcon(1655, 345, 2.0);
-  o += g(badge('立春のあとに初めてふく強い南風！', { fill: C.ochre, color: '#fff', size: 26, pad: 20 }), { x: 1520, y: 525 });
-  o += g(bubble(185, 145, '？', { size: 92 }), { x: 1790, y: 195 });
+  let o = `<rect width="1920" height="1080" fill="${C.paper}"/>`;
+  o += `<circle cx="150" cy="940" r="240" fill="${C.redUi}" opacity="0.11"/>`;
+  o += `<circle cx="1790" cy="140" r="210" fill="${C.blueUi}" opacity="0.11"/>`;
+  o += g(card(780, 490, { fill: '#fffcf4', stroke: '#e8e0cf', sw: 5, rx: 42 }), { x: 1455, y: 345 });
+  o += `<g transform="translate(1290 325) scale(0.95)">
+    <rect x="-150" y="-108" width="300" height="216" rx="22" fill="#e8f5ff" stroke="${C.blueUi}" stroke-width="4.5"/>
+    <circle cx="0" cy="-42" r="34" fill="#fff" stroke="${C.redUi}" stroke-width="4.5"/>
+    <text x="0" y="-33" text-anchor="middle" font-size="30" font-weight="900" fill="${C.redUi}">低</text>
+    <text x="72" y="-42" font-size="20" font-weight="900" fill="${C.blueUi}">日本海</text>
+    <path d="M-75 72 Q-42 18 -12 4 M0 78 Q12 22 6 4 M75 72 Q42 18 20 4" fill="none" stroke="${C.redUi}" stroke-width="7" stroke-linecap="round"/>
+    <text x="0" y="96" text-anchor="middle" font-size="21" font-weight="900" fill="${C.redUi}">南から強い暖風！</text>
+  </g>`;
+  o += `<g transform="translate(1635 325)">
+    <rect x="-150" y="-108" width="300" height="216" rx="24" fill="#fff" stroke="${C.redUi}" stroke-width="4.5"/>
+    <text x="0" y="-56" text-anchor="middle" font-size="27" font-weight="900" fill="${C.redUi}">命を守る警告だった！</text>
+    <text x="0" y="-2" text-anchor="middle" font-size="24" font-weight="900" fill="${C.ink}">長崎・壱岐の漁師由来</text>
+    <text x="0" y="38" text-anchor="middle" font-size="24" font-weight="900" fill="${C.blueUi}">×日本海低気圧の科学</text>
+    <text x="0" y="84" text-anchor="middle" font-size="22" font-weight="900" fill="${C.accent}">春二番・春三番も！</text>
+  </g>`;
+  o += g(badge('長崎の漁師の警告語源×日本海低気圧の科学！', { fill: C.redUi, color: '#fff', size: 23, pad: 18 }), { x: 1455, y: 540 });
+  o += g(bubble(165, 130, '？', { size: 84 }), { x: 1810, y: 140 });
 
   const T = (y, inner, size) => `<text x="64" y="${y}" font-size="${size}" font-weight="900" letter-spacing="0.02em" fill="${C.ink}" stroke="#fffaf0" stroke-width="26" stroke-linejoin="round" paint-order="stroke" dominant-baseline="middle">${inner}</text>`;
-  o += `<text x="112" y="245" font-size="46" font-weight="900" letter-spacing="0.12em" fill="${C.accent}">みぢかな ことば の ひみつ</text>`;
-  o += T(390, `「<tspan fill="${C.accent}">春一番</tspan>」って`, 96);
-  o += T(595, `1年で<tspan fill="${C.redUi}">一番強い</tspan>`, 94);
-  o += T(745, `風のことなの？`, 98);
+  o += `<text x="96" y="215" font-size="44" font-weight="900" letter-spacing="0.12em" fill="${C.accent}">みぢかな ことば の ひみつ</text>`;
+  o += T(365, `「<tspan fill="${C.accent}">春一番</tspan>」`, 92);
+  o += T(535, `実は漁師が命を守る`, 66);
+  o += T(705, `<tspan fill="${C.redUi}">嵐の警告</tspan>だった！？`, 76);
 
-  o += `<g transform="translate(1360 1085) scale(0.90)">${shiba(0.5, { pose: 'cheer', eyes: 'wide', mouth: 'open' })}</g>`;
-  o += `<g transform="translate(1690 1085) scale(0.98)">${rabbit(0.3, { pose: 'wave', eyes: 'smile', mouth: 'open', look: [-6, -8] })}</g>`;
+  o += `<g transform="translate(1310 1085) scale(0.86)">${shiba(0.5, { pose: 'cheer', eyes: 'wide', mouth: 'open' })}</g>`;
+  o += `<g transform="translate(1640 1085) scale(0.94)">${rabbit(0.3, { pose: 'wave', eyes: 'smile', mouth: 'open', look: [-6, -8] })}</g>`;
   o += g(badge('みぢかなことば図鑑', { fill: C.accent, size: 48, pad: 44 }), { x: 335, y: 950 });
-
   document.getElementById('stage').innerHTML = o;
   document.getElementById('cap').style.display = 'none';
 }
 drawThumb();
-</script>
-</body>
-</html>
+</script></body></html>

@@ -427,269 +427,190 @@ SCENES.push({
     return out;
   },
 });
-// ------------------------------------------------------------
-// はさみ
-// ------------------------------------------------------------
 const paperBg = () => `<rect width="1920" height="1080" fill="${C.paper}"/>` + topBadge();
+function arrowH(len, col) { return arrow(-len / 2, 0, len / 2, 0, { color: col, width: 10, head: 24, progress: 1 }); }
+function quizScene(t, qText, items) {
+  let o = paperBg();
+  const title1 = qText.replace(/\n/g, ' ');
+  o += g(badge('3たくクイズ：' + title1, { fill: C.accent, color: '#fff', size: 30, pad: 24 }), { x: 960, y: 126, s: back(clamp((t - 0.2) / 0.5)) });
+  const cols = [C.redUi, C.ochre, C.blueUi];
+  items.forEach(([num, head, sub], idx) => {
+    const k = back(clamp((t - cue(idx + 1)) / 0.5));
+    if (k <= 0.01) return;
+    const col = cols[idx % 3];
+    o += g(
+      card(530, 480, { fill: '#fff', stroke: col, sw: 4.5, rx: 30 }) +
+      `<circle cx="0" cy="-130" r="56" fill="${col}"/>` +
+      ctext(0, -126, num, { size: 58, w: 900, fill: '#fff' }) +
+      ctext(0, 20, head, { size: 32, w: 900, fill: C.ink }) +
+      ctext(0, 110, sub, { size: 24, w: 700, fill: C.muted }),
+      { x: 360 + idx * 600, y: 470, s: k }
+    );
+  });
+  const thinkStart = cueE(3) + 0.15;
+  if (t >= thinkStart) o += countdownBar(960, 775, 760, 22, clamp(1 - (t - thinkStart) / 3.2), { color: C.ochre, bg: C.line });
+  return o;
+}
 
-function scissorsIcon(x, y, s = 1) {
-  return `<g transform="translate(${x} ${y}) scale(${s})">
-    <line x1="-10" y1="8" x2="22" y2="-16" stroke="#6c757d" stroke-width="5" stroke-linecap="round"/>
-    <line x1="-10" y1="-8" x2="22" y2="16" stroke="#6c757d" stroke-width="5" stroke-linecap="round"/>
-    <circle cx="-15" cy="-12" r="8" fill="none" stroke="${C.redUi}" stroke-width="4"/>
-    <circle cx="-15" cy="12" r="8" fill="none" stroke="${C.blueUi}" stroke-width="4"/>
-    <circle cx="4" cy="0" r="3.5" fill="${C.gold}" stroke="#4a3529" stroke-width="2"/>
+const DEEP_TOPIC = 'はさみのゆらい';
+
+function scissorsLeverSvg(x, y, t, sc = 1) {
+  const open = 10 + 12 * (0.5 + 0.5 * Math.sin(t * 2.6));
+  return `<g transform="translate(${x} ${y}) scale(${sc})">
+    <g transform="rotate(${(-open).toFixed(1)})">
+      <path d="M-110 -10 L135 -10 L115 10 L-110 10 Z" fill="#d0dae3" stroke="${C.ink}" stroke-width="4"/>
+      <circle cx="-116" cy="-16" r="24" fill="none" stroke="${C.redUi}" stroke-width="10"/>
+    </g>
+    <g transform="rotate(${open.toFixed(1)})">
+      <path d="M-110 -10 L135 -10 L115 10 L-110 10 Z" fill="#e5edf5" stroke="${C.ink}" stroke-width="4"/>
+      <circle cx="-116" cy="16" r="24" fill="none" stroke="${C.redUi}" stroke-width="10"/>
+    </g>
+    <circle cx="0" cy="0" r="10" fill="${C.ochre}" stroke="${C.ink}" stroke-width="3.5"/>
+    <text x="-112" y="76" text-anchor="middle" font-size="20" font-weight="900" fill="${C.redUi}">力点</text>
+    <text x="0" y="76" text-anchor="middle" font-size="20" font-weight="900" fill="${C.ochre}">支点</text>
+    <text x="54" y="-56" text-anchor="middle" font-size="20" font-weight="900" fill="${C.blueUi}">ここが最強!</text>
   </g>`;
 }
 
-function paperEdgeIcon(x, y, s = 1) {
-  return `<g transform="translate(${x} ${y}) scale(${s})">
-    <rect x="-20" y="-20" width="40" height="40" rx="3" fill="#fffaf0" stroke="#4a3529" stroke-width="3"/>
-    <line x1="12" y1="-20" x2="12" y2="20" stroke="${C.redUi}" stroke-width="3.5" stroke-dasharray="5 4"/>
-  </g>`;
-}
-
-function leafPileIcon(x, y, s = 1) {
-  return `<g transform="translate(${x} ${y}) scale(${s})">
-    <path d="M -20 12 Q -10 -18 18 -14 Q 14 14 -20 12 Z" fill="${C.greenSoft}" stroke="${C.accent}" stroke-width="3.5"/>
-    <path d="M -18 10 L 10 -8" stroke="${C.accent}" stroke-width="2.5" stroke-linecap="round"/>
-  </g>`;
-}
-
-function uScissorsIcon(x, y, s = 1) {
-  return `<g transform="translate(${x} ${y}) scale(${s})">
-    <path d="M -20 0 C -20 -16 2 -16 20 -12" fill="none" stroke="#4a3529" stroke-width="4.5" stroke-linecap="round"/>
-    <path d="M -20 0 C -20 16 2 16 20 12" fill="none" stroke="#4a3529" stroke-width="4.5" stroke-linecap="round"/>
-    <path d="M 6 -13 L 22 -8 L 6 -6 Z" fill="#adb5bd" stroke="#4a3529" stroke-width="2"/>
-    <path d="M 6 13 L 22 8 L 6 6 Z" fill="#adb5bd" stroke="#4a3529" stroke-width="2"/>
-  </g>`;
-}
-
-function crabClawIcon(x, y, s = 1) {
-  return `<g transform="translate(${x} ${y}) scale(${s})">
-    <ellipse cx="0" cy="6" rx="18" ry="12" fill="${C.redUi}" stroke="#4a3529" stroke-width="3"/>
-    <path d="M -14 0 C -24 -10 -22 -22 -12 -18 C -8 -16 -12 -10 -8 -6" fill="${C.redUi}" stroke="#4a3529" stroke-width="3"/>
-    <path d="M 14 0 C 24 -10 22 -22 12 -18 C 8 -16 12 -10 8 -6" fill="${C.redUi}" stroke="#4a3529" stroke-width="3"/>
-    <circle cx="-6" cy="2" r="2.2" fill="#fff"/>
-    <circle cx="6" cy="2" r="2.2" fill="#fff"/>
-  </g>`;
-}
-
-function safePassIcon(x, y, s = 1) {
-  return `<g transform="translate(${x} ${y}) scale(${s})">
-    <rect x="-24" y="-14" width="48" height="28" rx="14" fill="${C.greenSoft}" stroke="${C.accent}" stroke-width="3.5"/>
-    <path d="M -12 0 H 12 M 4 -7 L 12 0 L 4 7" fill="none" stroke="${C.accent}" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
-  </g>`;
-}
-
-// ---------- 2. 導入（hook） ----------
+// 1. フック
 SCENES.push({
   id: 'hook',
   draw(t) {
     let o = paperBg();
-    const kCard = back(clamp((t - 0.4) / 0.6));
-    o += g(
-      card(1180, 320, { fill: '#fff', stroke: C.line, sw: 4 }) +
-      g(badge('きょうの せいかつことば', { fill: C.ochre, color: '#fff', size: 32, pad: 28 }), { x: 0, y: -120 }) +
-      text(-45, 14, 'はさみ', { size: 64, w: 900, fill: C.accent, ls: 0.06 }) +
-      text(0, 108, '切る道具なのになぜ「はさみ」？', { size: 34, w: 700, fill: C.redUi }),
-      { x: 960, y: 315, s: Math.max(kCard, 0.001) }
-    );
-    const kMotif = back(clamp((t - cue(1)) / 0.55));
-    if (kMotif > 0.01) {
-      o += g(scissorsIcon(0, 2, 1.15), { x: 1480, y: 315, s: kMotif });
-      o += g(bubble(130, 100, '？', { size: 60, fill: C.goldSoft, color: C.accent }), { x: 1620, y: 205, s: kMotif });
+    o += g(badge(DEEP_TOPIC, { fill: C.accent, color: '#fff', size: 32, pad: 24 }), { x: 960, y: 126, s: back(clamp(t / 0.5)) });
+    o += g(card(1160, 445, { fill: '#fffcf4', stroke: C.line, sw: 4, rx: 34 }), { x: 960, y: 465, s: back(clamp((t - 0.2) / 0.5)) });
+    o += scissorsLeverSvg(710, 465, t, 1.15);
+    if (t >= cue(1) - 0.1) {
+      const k = back(clamp((t - cue(1) + 0.1) / 0.5));
+      o += g(
+        card(455, 275, { fill: '#fff', stroke: C.blueUi, sw: 4, rx: 24 }) +
+        ctext(0, -68, '硬い紙がスパッと切れる', { size: 26, w: 900, fill: C.ink }) +
+        ctext(0, -10, 'てこの原理の秘密！', { size: 32, w: 900, fill: C.blueUi }) +
+        ctext(0, 56, '日本の握りばさみ歴史＆', { size: 23, w: 800, fill: C.accent }) +
+        ctext(0, 96, '刃の微妙な反りの科学！', { size: 22, w: 700, fill: C.muted }),
+        { x: 1230, y: 465, s: k }
+      );
     }
-    o += kidShow('S', t, 1740, 845, { s: 0.48, start: cue(2) - 0.35, side: 'left', size: 31 });
+    o += kidShow('S', t, 1680, 1020, { s: 0.58, start: cue(2) - 0.3, n: 0 });
     return o;
   }
 });
 
-// ---------- 3. 3たくクイズ（guess） ----------
+// 2. 3たくクイズ
 SCENES.push({
   id: 'guess',
   draw(t) {
-    let o = paperBg();
-    o += pop(badge('3たくクイズ：「はさみ」という なまえの わけは どれ？', { fill: C.accent, size: 32, pad: 32 }), t, 0.2, 960, 165);
-    const choices = [
-      { n: '1', title: '2枚の刃で紙を「挟む」', sub: 'うえ と した から ぎゅっ！', icon: scissorsIcon(0, -48, 0.98) },
-      { n: '2', title: '端っこだけを切る道具', sub: 'はしっこ せんよう？', icon: paperEdgeIcon(0, -48, 0.98) },
-      { n: '3', title: '葉っぱを集める道具', sub: 'はっぱ を あつめる？', icon: leafPileIcon(0, -48, 0.98) },
-    ];
-    choices.forEach((c, i) => {
-      const cx = 420 + i * 540, cy = 475;
-      const st = cue(i + 1) - 0.15;
-      const k = back(clamp((t - st) / 0.48));
-      if (k <= 0.01) return;
-      const active = curLine() === i + 1;
-      const body = card(480, 345, { fill: '#fff', stroke: active ? C.ochre : C.line, sw: active ? 7 : 3 }) +
-        `<circle cx="-185" cy="-120" r="34" fill="${active ? C.ochre : C.accent}"/>` +
-        text(-185, -118, c.n, { size: 38, w: 900, fill: '#fff' }) +
-        c.icon +
-        text(0, 62, c.title, { size: 25, w: 900, fill: C.ink }) +
-        text(0, 118, c.sub, { size: 24, w: 700, fill: C.muted });
-      o += g(body, { x: cx, y: cy, s: k });
-    });
-    const tEnd = cueE(3), tWait = cue(4) - tEnd;
-    if (t >= tEnd && t < cue(4) && tWait > 0.2) {
-      const remain = clamp(1 - (t - tEnd) / 3.2);
-      o += countdownBar(960, 720, 720, 26, remain, { color: C.ochre });
-    }
-    return o;
+    return quizScene(t, '硬いダンボールをはさみで切るとき、一番強い力が出る場所は？', [
+      ['1', '刃のいちばん先っぽ', '細くてピンポイントだから？'],
+      ['2', 'ネジに近い「刃の根元」', '支点に近いほどパワー倍増！'],
+      ['3', 'どこで切っても全部同じ', '刃の長さは関係ない？'],
+    ]);
   }
 });
 
-// ---------- 4. 由来：2枚の刃で上下から「挟む」しくみ（origin） ----------
+// 3. ヒミツ1（origin）
 SCENES.push({
   id: 'origin',
   draw(t) {
     let o = paperBg();
-    o += pop(badge('上下から2枚の刃で「挟む」力でスパッと切れるよ！', { fill: C.blueUi, size: 30, pad: 28 }), t, 0.2, 960, 152);
-
-    const k1 = back(clamp((t - 0.45) / 0.55));
-    if (k1 > 0.01) {
-      const body = card(690, 380, { fill: C.blueSoft, stroke: C.blueUi, sw: 5 }) +
-        g(badge('包丁は1枚、はさみは2枚の刃！', { fill: C.blueUi, size: 25, pad: 20 }), { x: 0, y: -136 }) +
-        scissorsIcon(0, -14, 1.42) +
-        text(0, 92, '上下からぎゅっと挟んで切る！', { size: 28, w: 900, fill: C.ink }) +
-        text(0, 140, '2まい の は が すれちがう ちから で スパッと きれるんだ', { size: 20, w: 700, fill: C.muted });
-      o += g(body, { x: 520, y: 425, s: k1 });
+    o += g(badge('ヒミツ1：「挟む」語源＆日本の伝統「握りばさみ」！', { fill: C.ochre, color: '#fff', size: 30, pad: 24 }), { x: 960, y: 126, s: back(clamp(t / 0.5)) });
+    o += g(
+      card(540, 445, { fill: '#fffdf7', stroke: C.ochre, sw: 4, rx: 28 }) +
+      g(badge('和ばさみ（握りばさみ）', { fill: C.ochre, color: '#fff', size: 24, pad: 18 }), { x: 0, y: -175 }) +
+      ctext(0, -52, 'U字型のバネでパチン！', { size: 29, w: 900, fill: C.ochre }) +
+      ctext(0, 18, '2枚の刃で「挟む」→ はさみ', { size: 25, w: 800, fill: C.ink }) +
+      ctext(0, 62, '裁縫や生け花で今も大活躍！', { size: 24, w: 800, fill: C.ink }) +
+      ctext(0, 130, '1本の金属を折り曲げた職人技', { size: 21, w: 700, fill: C.muted }),
+      { x: 645, y: 475, s: back(clamp((t - 0.15) / 0.5)) }
+    );
+    if (t >= cue(1) - 0.1) {
+      const k = back(clamp((t - cue(1) + 0.1) / 0.5));
+      o += g(arrowH(86, C.blueUi), { x: 960, y: 475, s: k });
+      o += g(
+        card(540, 445, { fill: '#f4f9ff', stroke: C.blueUi, sw: 4, rx: 28 }) +
+        g(badge('洋ばさみ（ねじ交差型）', { fill: C.blueUi, color: '#fff', size: 24, pad: 18 }), { x: 0, y: -175 }) +
+        ctext(0, -52, '幕末〜明治に全国へ広まる！', { size: 27, w: 900, fill: C.blueUi }) +
+        ctext(0, 18, '真ん中のネジを軸にして交差', { size: 25, w: 800, fill: C.ink }) +
+        ctext(0, 62, 'てこの力で厚紙もスパスパ！', { size: 25, w: 900, fill: C.redUi }) +
+        ctext(0, 130, '文房具の王さまに進化したよ', { size: 21, w: 700, fill: C.muted }),
+        { x: 1275, y: 475, s: k }
+      );
     }
-
-    const k2 = back(clamp((t - cue(2) + 0.15) / 0.55));
-    if (k2 > 0.01) {
-      const body = card(690, 380, { fill: C.greenSoft, stroke: C.accent, sw: 5 }) +
-        g(badge('「挟む」道具 →「はさみ」！', { fill: C.accent, size: 25, pad: 20 }), { x: 0, y: -136 }) +
-        crabClawIcon(0, -14, 1.42) +
-        text(0, 92, 'しくみがそのまま名前に！', { size: 28, w: 900, fill: C.ink }) +
-        text(0, 140, 'はさむ どうぐ だから そのまま「はさみ」と よぶように なったよ', { size: 19, w: 700, fill: C.muted });
-      o += g(body, { x: 1380, y: 425, s: k2 });
-    }
-
-    o += kidShow('B', t, 220, 1005, { s: 0.48, start: cue(3) - 0.35, side: 'right', size: 30 });
+    o += kidShow('B', t, 220, 1020, { s: 0.56, start: cue(3) - 0.3, n: 0 });
     return o;
   }
 });
 
-// ---------- 5. 深掘り：和ばさみ（U字）vs 洋ばさみ（X字）（blade） ----------
+// 4. ヒミツ2（physics）
 SCENES.push({
-  id: 'blade',
+  id: 'physics',
   draw(t) {
     let o = paperBg();
-    o += pop(badge('昔のU字「にぎりばさみ」と今のX字「洋ばさみ」！', { fill: C.accent, size: 30, pad: 28 }), t, 0.2, 960, 152);
-
-    const k1 = back(clamp((t - 0.45) / 0.55));
-    if (k1 > 0.01) {
-      const body = card(690, 380, { fill: '#fff', stroke: C.ochre, sw: 5 }) +
-        g(badge('① 昔の「にぎりばさみ」（Uの字）', { fill: C.ochre, color: '#fff', size: 24, pad: 18 }), { x: 0, y: -136 }) +
-        uScissorsIcon(0, -14, 1.42) +
-        text(0, 92, 'バネの力でパチッと切る和ばさみ！', { size: 27, w: 900, fill: C.ink }) +
-        text(0, 140, 'むかし の にほん では ユーのじ を て で にぎって つかったよ', { size: 19, w: 700, fill: C.muted });
-      o += g(body, { x: 520, y: 425, s: k1 });
-    }
-
-    const k2 = back(clamp((t - cue(1) + 0.15) / 0.55));
-    if (k2 > 0.01) {
-      const body = card(690, 380, { fill: C.blueSoft, stroke: C.blueUi, sw: 5 }) +
-        g(badge('② 今の「洋ばさみ」（Xの字）', { fill: C.blueUi, size: 25, pad: 20 }), { x: 0, y: -136 }) +
-        scissorsIcon(0, -14, 1.42) +
-        text(0, 92, 'ネジを支点に「てこ」の力で軽く！', { size: 27, w: 900, fill: C.ink }) +
-        text(0, 140, 'エックスのじ は てこ の ちえ で かるく スパッと きれるんだね', { size: 19, w: 700, fill: C.muted });
-      o += g(body, { x: 1380, y: 425, s: k2 });
-    }
-
-    o += kidShow('K', t, 1710, 995, { s: 0.48, start: cue(2) - 0.35, side: 'left', size: 30 });
+    o += g(badge('ヒミツ2：支点に近いほどパワー倍増「てこの原理」！', { fill: C.blueUi, color: '#fff', size: 30, pad: 24 }), { x: 960, y: 126, s: back(clamp(t / 0.5)) });
+    o += g(
+      card(1160, 445, { fill: '#f4f9ff', stroke: C.blueUi, sw: 4, rx: 32 }) +
+      ctext(0, -162, '支点（ネジ）と作用点（切る場所）の距離がカギ！', { size: 28, w: 900, fill: C.blueUi }) +
+      scissorsLeverSvg(-255, 22, t, 1.05) +
+      g(card(480, 260, { fill: '#fff', stroke: C.redUi, sw: 3.5, rx: 22 }) +
+        ctext(0, -76, '使い分けのプロワザ！', { size: 26, w: 900, fill: C.redUi }) +
+        ctext(0, -16, '◎ 刃の根元（支点に近い）', { size: 23, w: 900, fill: C.blueUi }) +
+        ctext(0, 22, '　→ 力が何倍にも！硬い紙向き', { size: 21, w: 800, fill: C.ink }) +
+        ctext(0, 68, '◎ 刃の先っぽ（支点から遠い）', { size: 23, w: 900, fill: C.accent }) +
+        ctext(0, 104, '　→ 細かく正確に切りたいとき向き', { size: 21, w: 800, fill: C.ink }), { x: 285, y: 20 }),
+      { x: 960, y: 475, s: back(clamp((t - 0.15) / 0.5)) }
+    );
+    o += kidShow('K', t, 1680, 1020, { s: 0.56, start: cue(2) - 0.3, n: 0 });
     return o;
   }
 });
 
-// ---------- 6. はかせのまめちしき（trivia） ----------
+// 5. まめちしき（trivia）
 SCENES.push({
   id: 'trivia',
   draw(t) {
     let o = paperBg();
-    o += pop(badge('はかせの まめちしき（おうちのかたも「へえ！」）', { fill: C.ochre, color: '#fff', size: 36, pad: 34 }), t, 0.2, 960, 162);
-
-    const k1 = back(clamp((t - 0.5) / 0.55));
-    if (k1 > 0.01) {
-      const body = card(690, 400, { fill: '#fff', stroke: C.accent, sw: 5 }) +
-        g(badge('カニのハサミも同じ由来！', { fill: C.accent, size: 26, pad: 22 }), { x: 0, y: -145 }) +
-        crabClawIcon(0, -16, 1.42) +
-        text(0, 92, 'ぎゅっと挟む形がそっくり！', { size: 28, w: 900, fill: C.ink }) +
-        text(0, 142, 'いきもの の ハサミ も おなじ しくみ から ついた なまえ だよ', { size: 20, w: 700, fill: C.muted });
-      o += g(body, { x: 520, y: 470, s: k1 });
-    }
-
-    const k2 = back(clamp((t - cue(2) + 0.15) / 0.55));
-    if (k2 > 0.01) {
-      const body = card(690, 400, { fill: '#fff', stroke: C.blueUi, sw: 5 }) +
-        g(badge('渡すときは刃先を自分に向けて！', { fill: C.blueUi, size: 24, pad: 18 }), { x: 0, y: -145 }) +
-        safePassIcon(0, -16, 1.42) +
-        text(0, 92, '安全に使って工作を楽しもう！', { size: 28, w: 900, fill: C.ink }) +
-        text(0, 142, 'あいて を きずつけない やさしい マナー を まもって つかおうね', { size: 19, w: 700, fill: C.muted });
-      o += g(body, { x: 1380, y: 470, s: k2 });
-    }
+    o += g(badge('はかせの まめちしき：刃がまっすぐじゃない！？曲線のヒミツ', { fill: C.accent, color: '#fff', size: 28, pad: 22 }), { x: 960, y: 126, s: back(clamp(t / 0.5)) });
+    o += g(
+      card(1100, 430, { fill: '#f3fbf7', stroke: C.accent, sw: 4, rx: 30 }) +
+      ctext(0, -135, 'よく見ると、はさみの刃はほんの少し「内側へ反っている」！', { size: 30, w: 900, fill: C.accent }) +
+      ctext(0, -52, 'まっすぐだと刃の間に隙間ができて、薄い紙がぐにゃっと曲がっちゃう！', { size: 25, w: 800, fill: C.ink }) +
+      ctext(0, 22, 'わずかな反りで2枚の刃が常に「1点」でピッタリ当たり、スパッと切れる！', { size: 26, w: 900, fill: C.redUi }) +
+      ctext(0, 106, '文房具1本にも、ミクロの曲線設計と物理の知恵が隠れているんだね！', { size: 24, w: 700, fill: C.muted }),
+      { x: 960, y: 475, s: back(clamp((t - 0.15) / 0.5)) }
+    );
+    o += pop(owl(t, { holdBook: true }), t, 0.3, 1715, 1020, { s: 0.72 });
     return o;
   }
 });
 
-// ---------- 7. 正解とチャレンジ（answer） ----------
+// 6. せいかい＆チャレンジ（answer）
 SCENES.push({
   id: 'answer',
   draw(t) {
     let o = paperBg();
-    const t2 = cue(1) - 0.2;
-    const o1 = clamp((t2 - t) / 0.45);
-    if (o1 > 0.01) {
-      let p1 = '';
-      p1 += text(380, 215, 'せいかい！', { size: 54, w: 900, fill: C.redUi });
-      p1 += g(
-        card(1360, 185, { fill: '#fff', stroke: C.green, sw: 6 }) +
-        `<circle cx="-565" cy="0" r="56" fill="${C.green}"/>` +
-        text(-565, 4, '1', { size: 58, w: 900, fill: '#fff' }) +
-        scissorsIcon(-425, 0, 0.88) +
-        text(70, 4, '「2まいの は で かみを『はさむ』から」でした！', { size: 31, w: 900, fill: C.ink }),
-        { x: 960, y: 360 }
+    o += g(badge('せいかいは 2ばん！', { fill: C.redUi, color: '#fff', size: 36, pad: 28 }), { x: 960, y: 126, s: back(clamp(t / 0.5)) });
+    o += g(
+      card(1160, 220, { fill: '#fff8ec', stroke: C.redUi, sw: 5, rx: 30 }) +
+      ctext(0, -34, '② 真ん中のネジ（支点）に近い「刃の根元」！', { size: 36, w: 900, fill: C.redUi }) +
+      ctext(0, 38, 'てこの原理で力が何倍にも増える＋刃のわずかな反りでスパッと切れる！', { size: 24, w: 800, fill: C.ink }),
+      { x: 960, y: 315, s: back(clamp((t - 0.15) / 0.5)) }
+    );
+    if (t >= cue(1) - 0.1) {
+      o += g(
+        card(1160, 235, { fill: '#f3fbf7', stroke: C.accent, sw: 4.5, rx: 30 }) +
+        g(badge('きょうの チャレンジ！', { fill: C.accent, color: '#fff', size: 26, pad: 20 }), { x: 0, y: -115 }) +
+        ctext(0, -14, '少し厚めの紙を、刃の先っぽと根元で切り比べて軽さを確かめよう！', { size: 29, w: 900, fill: C.ink }) +
+        ctext(0, 52, '支点に近づけるだけでパワーが変わるてこの物理を手で体感してみてね！', { size: 23, w: 700, fill: C.accent }),
+        { x: 960, y: 605, s: back(clamp((t - cue(1) + 0.1) / 0.5)) }
       );
-      p1 += chipsRow([
-        ['2枚の刃で挟んで切る', C.accent],
-        ['てこの原理の洋ばさみ', C.blueUi],
-        ['安全に渡すマナー', C.ochre],
-      ], t, 960, 565, { size: 28, gap: 22, start: 0.7, step: 0.35 });
-      o += `<g opacity="${o1}">${p1}</g>`;
     }
-
-    const o2 = clamp((t - t2) / 0.45);
-    if (o2 > 0.01) {
-      let p2 = '';
-      p2 += g(badge('きょうの チャレンジ！', { fill: C.ochre, color: '#fff', size: 42, pad: 36 }), { x: 960, y: 155 });
-      p2 += text(960, 226, 'はさみは もちてを あいてに むけて わたしてみよう！', { size: 30, w: 700, fill: C.muted });
-
-      const k1 = back(clamp((t - cue(1) + 0.1) / 0.5));
-      if (k1 > 0.01) {
-        const c1 = card(640, 355, { fill: '#fff', stroke: C.accent, sw: 5 }) +
-          safePassIcon(0, -56, 1.32) +
-          text(0, 62, '① 持ち手を相手に向けて渡そう！', { size: 28, w: 900, fill: C.ink }) +
-          text(0, 118, 'はさき は とじて じぶん の ほう に むける よ', { size: 22, w: 700, fill: C.muted });
-        p2 += g(c1, { x: 580, y: 500, s: k1 });
-      }
-      const k2 = back(clamp((t - cue(2) + 0.1) / 0.5));
-      if (k2 > 0.01) {
-        const c2 = card(640, 355, { fill: '#fff', stroke: C.blueUi, sw: 5 }) +
-          scissorsIcon(0, -56, 1.32) +
-          text(0, 62, '② 思いやりのマナーが身につく！', { size: 28, w: 900, fill: C.ink }) +
-          text(0, 118, 'かっこいい つかいかた で こうさく を たのしもう！', { size: 21, w: 700, fill: C.muted });
-        p2 += g(c2, { x: 1340, y: 500, s: k2 });
-      }
-      p2 += kidShow('S', t, 145, 800, { s: 0.40, start: cue(1), bubble: false, pose: 'cheer' });
-      p2 += kidShow('B', t, 1775, 805, { s: 0.42, start: cue(2), bubble: false, pose: 'wave' });
-      o += `<g opacity="${o2}">${p2}</g>`;
-    }
+    o += kidShow('S', t, 200, 1025, { s: 0.55, start: 0.3, n: 0, bubble: false });
+    o += kidShow('B', t, 1720, 1025, { s: 0.55, start: 0.5, n: 1, bubble: false });
     return o;
   }
 });
 
-// ---------- 8. おわり（end） ----------
+// ---------- 8. エンディング（end） ----------
 SCENES.push({
   id: 'end',
   draw(t) {
@@ -699,7 +620,7 @@ SCENES.push({
       text(393, -76, 'ず か ん', { size: 28, w: 900, fill: '#cce7dc', ls: 0.16 }) +
       text(0, 0, 'みぢかなことば図鑑', { size: 108, w: 900, fill: '#fff' }),
       t, 0.3, 960, 355);
-    out += g(badge(TOPIC, { fill: '#fffaf0', color: C.accent, size: 34, pad: 32 }), { x: 960, y: 458, o: prog(t, 0.7, 0.4) });
+    out += g(badge('はさみのゆらい', { fill: '#fffaf0', color: C.accent, size: 34, pad: 30 }), { x: 960, y: 458, o: prog(t, 0.7, 0.4) });
     out += g(text(0, 0, 'ことばの ふしぎ、いっしょに のぞこう！', { size: 44, w: 700, fill: '#e8f5ef' }), { x: 960, y: 552, o: prog(t, 0.9, 0.5) });
     out += g(text(0, 0, 'さんこうしりょう・しゅってんは がいようらんに まとめています', { size: 30, w: 700, fill: '#cce7dc' }), { x: 960, y: 685, o: prog(t, 1.6, 0.5) });
     const [kL, kR] = END_SWAP ? ['B', 'S'] : ['S', 'B'];
@@ -710,7 +631,7 @@ SCENES.push({
     out += talkBubble(kL, 210, headTop(kL) - 110, 185, headTop(kL) - 8) + talkBubble(kR, 635, face(kR), 430, face(kR));
     out += `<rect width="1920" height="1080" fill="#000" opacity="${prog(t, D - 1.0, 1.0)}"/>`;
     return out;
-  },
+  }
 });
 
 // ---------- 描く ----------
@@ -725,6 +646,8 @@ function show(i, t) {
   svg.innerHTML = DEFS + sc.draw(t) + (edge < 1 ? `<rect width="1920" height="1080" fill="${C.paper}" opacity="${1 - edge}"/>` : '');
   const L = SL().find(l => l.who === 'N' && l.text && t >= l.start - 0.15 && t < l.end + 0.35);
   capEl.textContent = L ? L.text : '';
+  const capMax = L ? Math.max(...L.text.split('\n').map(x => x.length)) : 0;
+  capEl.style.fontSize = capMax > 28 ? Math.floor(1552 / (capMax * 1.04)) + 'px' : '';
   capEl.className = sc.night ? 'night' : '';
   capEl.style.opacity = L ? String(win(t, L.start - 0.15, L.end + 0.35, 0.15)) : '0';
 }

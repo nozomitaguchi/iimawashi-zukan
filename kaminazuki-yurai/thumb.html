@@ -2,11 +2,9 @@
 <html lang="ja">
 <head>
 <meta charset="utf-8">
-<title>サムネイル｜神無月（かんなづき）｜みぢかなことば図鑑</title>
 <style>
   html, body { margin: 0; padding: 0; background: #fffaf0; }
-  body { width: 1920px; height: 1080px; overflow: hidden; position: relative;
-         font-family: "Noto Sans CJK JP", "IPAGothic", sans-serif; }
+  body { width: 1920px; height: 1080px; overflow: hidden; position: relative; font-family: "Noto Sans CJK JP", "IPAGothic", sans-serif; }
   #stage { position: absolute; inset: 0; width: 1920px; height: 1080px; }
   #cap { position: absolute; left: 0; right: 0; bottom: 46px; display: flex; justify-content: center; pointer-events: none; }
 </style>
@@ -15,35 +13,43 @@
 <svg id="measure" width="0" height="0" style="position:absolute;visibility:hidden" xmlns="http://www.w3.org/2000/svg"></svg>
 <svg id="stage" viewBox="0 0 1920 1080" xmlns="http://www.w3.org/2000/svg"></svg>
 <div id="cap"><span></span></div>
-<script src="timeline.js"></script>
-<script src="scenes.js"></script>
-<script src="characters.js"></script>
+<script src="timeline.js"></script><script src="scenes.js"></script><script src="characters.js"></script>
 <script>
 function drawThumb() {
-  let o = DEFS;
-  o += `<rect width="1920" height="1080" fill="${C.paper}"/>`;
-  o += `<polygon points="1080,0 1920,0 1920,1080 860,1080" fill="${C.greenSoft}"/>`;
-  o += `<line x1="1080" y1="0" x2="860" y2="1080" stroke="${C.paper}" stroke-width="14"/>`;
-
-  o += toriiGateIcon(1395, 345, 2.0);
-  o += izumoRopeIcon(1655, 345, 2.0);
-  o += g(badge('全国の神さまが出雲に大集合！？', { fill: C.ochre, color: '#fff', size: 27, pad: 22 }), { x: 1520, y: 525 });
-  o += g(bubble(185, 145, '？', { size: 92 }), { x: 1790, y: 195 });
+  let o = `<rect width="1920" height="1080" fill="${C.paper}"/>`;
+  o += `<circle cx="150" cy="940" r="240" fill="${C.redUi}" opacity="0.11"/>`;
+  o += `<circle cx="1790" cy="140" r="210" fill="${C.ochre}" opacity="0.12"/>`;
+  o += g(card(780, 490, { fill: '#fffcf4', stroke: '#e8e0cf', sw: 5, rx: 42 }), { x: 1455, y: 345 });
+  o += `<g transform="translate(1290 330) scale(0.95)">
+    <circle cx="0" cy="-10" r="96" fill="#ffe9b3" opacity="0.35"/>
+    <path d="M-114 -58 Q0 -80 114 -58 L104 -38 Q0 -56 -104 -38 Z" fill="${C.redUi}" stroke="${C.ink}" stroke-width="4.5"/>
+    <rect x="-88" y="-22" width="176" height="16" rx="5" fill="${C.redUi}" stroke="${C.ink}" stroke-width="4"/>
+    <rect x="-64" y="-44" width="22" height="118" rx="4" fill="${C.redUi}" stroke="${C.ink}" stroke-width="4.5"/>
+    <rect x="42" y="-44" width="22" height="118" rx="4" fill="${C.redUi}" stroke="${C.ink}" stroke-width="4.5"/>
+    <rect x="-18" y="-42" width="36" height="32" rx="5" fill="#fffaf0" stroke="${C.ochre}" stroke-width="3.5"/>
+    <text x="0" y="-20" text-anchor="middle" font-size="16" font-weight="900" fill="${C.ink}">出雲</text>
+  </g>`;
+  o += `<g transform="translate(1635 325)">
+    <rect x="-150" y="-110" width="300" height="220" rx="24" fill="#fff" stroke="${C.redUi}" stroke-width="4.5"/>
+    <text x="0" y="-56" text-anchor="middle" font-size="27" font-weight="900" fill="${C.redUi}">「無＝の」だった！</text>
+    <text x="0" y="-2" text-anchor="middle" font-size="24" font-weight="900" fill="${C.ink}">本来は「神の月」</text>
+    <text x="0" y="38" text-anchor="middle" font-size="24" font-weight="900" fill="${C.accent}">出雲だけは「神在月」</text>
+    <text x="0" y="84" text-anchor="middle" font-size="22" font-weight="900" fill="${C.blueUi}">6月水無月も同じ古語</text>
+  </g>`;
+  o += g(badge('古語「無＝の」の秘密×出雲大社の縁結び伝説！', { fill: C.redUi, color: '#fff', size: 23, pad: 18 }), { x: 1455, y: 540 });
+  o += g(bubble(165, 130, '？', { size: 84 }), { x: 1810, y: 140 });
 
   const T = (y, inner, size) => `<text x="64" y="${y}" font-size="${size}" font-weight="900" letter-spacing="0.02em" fill="${C.ink}" stroke="#fffaf0" stroke-width="26" stroke-linejoin="round" paint-order="stroke" dominant-baseline="middle">${inner}</text>`;
-  o += `<text x="112" y="245" font-size="46" font-weight="900" letter-spacing="0.12em" fill="${C.accent}">みぢかな ことば の ひみつ</text>`;
-  o += T(390, `「<tspan fill="${C.accent}">神無月</tspan>」って`, 96);
-  o += T(595, `本当に<tspan fill="${C.redUi}">神さま</tspan>が`, 94);
-  o += T(745, `いなくなるの？`, 98);
+  o += `<text x="96" y="215" font-size="44" font-weight="900" letter-spacing="0.12em" fill="${C.accent}">みぢかな ことば の ひみつ</text>`;
+  o += T(365, `「<tspan fill="${C.accent}">神無月</tspan>」`, 92);
+  o += T(535, `実は「神がいない」`, 66);
+  o += T(705, `<tspan fill="${C.redUi}">じゃなかった</tspan>！？`, 76);
 
-  o += `<g transform="translate(1360 1085) scale(0.90)">${shiba(0.5, { pose: 'cheer', eyes: 'wide', mouth: 'open' })}</g>`;
-  o += `<g transform="translate(1690 1085) scale(0.98)">${rabbit(0.3, { pose: 'wave', eyes: 'smile', mouth: 'open', look: [-6, -8] })}</g>`;
+  o += `<g transform="translate(1310 1085) scale(0.86)">${shiba(0.5, { pose: 'cheer', eyes: 'wide', mouth: 'open' })}</g>`;
+  o += `<g transform="translate(1640 1085) scale(0.94)">${rabbit(0.3, { pose: 'wave', eyes: 'smile', mouth: 'open', look: [-6, -8] })}</g>`;
   o += g(badge('みぢかなことば図鑑', { fill: C.accent, size: 48, pad: 44 }), { x: 335, y: 950 });
-
   document.getElementById('stage').innerHTML = o;
   document.getElementById('cap').style.display = 'none';
 }
 drawThumb();
-</script>
-</body>
-</html>
+</script></body></html>
