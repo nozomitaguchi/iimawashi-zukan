@@ -1,232 +1,186 @@
-// ------------------------------------------------------------
-// 善は急げ
-// ------------------------------------------------------------
 const paperBg = () => `<rect width="1920" height="1080" fill="${C.paper}"/>` + topBadge();
-
-function sparkHeartIcon(x, y, s = 1) {
-  return `<g transform="translate(${x} ${y}) scale(${s})">
-    <path d="M 0 13 C -14 3 -15 -9 -6 -12 C -1 -13 0 -7 0 -7 C 0 -7 1 -13 6 -12 C 15 -9 14 3 0 13 Z" fill="${C.redUi}" stroke="#4a3529" stroke-width="2.6"/>
-    <path d="M 0 -20 L 0 -15 M -16 -12 L -12 -9 M 16 -12 L 12 -9" stroke="${C.gold}" stroke-width="2.8" stroke-linecap="round"/>
-  </g>`;
-}
-function startDashIcon(x, y, s = 1) {
-  return `<g transform="translate(${x} ${y}) scale(${s})">
-    <path d="M -18 0 L 12 0" stroke="${C.accent}" stroke-width="4.2" stroke-linecap="round"/>
-    <polygon points="20,0 8,-9 8,9" fill="${C.accent}" stroke="#4a3529" stroke-width="2"/>
-    <path d="M -22 -8 L -14 -8 M -22 8 L -14 8" stroke="${C.gold}" stroke-width="3" stroke-linecap="round"/>
-  </g>`;
-}
-function trayIcon(x, y, s = 1) {
-  return `<g transform="translate(${x} ${y}) scale(${s})">
-    <rect x="-20" y="-4" width="40" height="10" rx="3" fill="${C.ochre}" stroke="#4a3529" stroke-width="2.6"/>
-    <line x1="-14" y1="6" x2="-14" y2="14" stroke="#4a3529" stroke-width="3"/>
-    <line x1="14" y1="6" x2="14" y2="14" stroke="#4a3529" stroke-width="3"/>
-  </g>`;
-}
-function fastPencilIcon(x, y, s = 1) {
-  return `<g transform="translate(${x} ${y}) scale(${s})">
-    <polygon points="-16,10 -12,-2 12,-14 18,-6 -6,12" fill="${C.gold}" stroke="#4a3529" stroke-width="2.6" stroke-linejoin="round"/>
-  </g>`;
+function arrowH(len, col) { return arrow(-len / 2, 0, len / 2, 0, { color: col, width: 10, head: 24, progress: 1 }); }
+function quizScene(t, qText, items) {
+  let o = paperBg();
+  const title1 = qText.replace(/\n/g, ' ');
+  o += g(badge('3たくクイズ：' + title1, { fill: C.accent, color: '#fff', size: 30, pad: 24 }), { x: 960, y: 126, s: back(clamp((t - 0.2) / 0.5)) });
+  const cols = [C.redUi, C.ochre, C.blueUi];
+  items.forEach(([num, head, sub], idx) => {
+    const k = back(clamp((t - cue(idx + 1)) / 0.5));
+    if (k <= 0.01) return;
+    const col = cols[idx % 3];
+    o += g(
+      card(530, 480, { fill: '#fff', stroke: col, sw: 4.5, rx: 30 }) +
+      `<circle cx="0" cy="-130" r="56" fill="${col}"/>` +
+      ctext(0, -126, num, { size: 58, w: 900, fill: '#fff' }) +
+      ctext(0, 20, head, { size: 32, w: 900, fill: C.ink }) +
+      ctext(0, 110, sub, { size: 24, w: 700, fill: C.muted }),
+      { x: 360 + idx * 600, y: 470, s: k }
+    );
+  });
+  const thinkStart = cueE(3) + 0.15;
+  if (t >= thinkStart) o += countdownBar(960, 775, 760, 22, clamp(1 - (t - thinkStart) / 3.2), { color: C.ochre, bg: C.line });
+  return o;
 }
 
-// ---------- 2. 導入（hook） ----------
+const DEEP_TOPIC = 'ぜんはいそげ';
+
+function brainSwitchSvg(x, y, t, sc = 1) {
+  const pulse = 0.6 + 0.4 * Math.sin(t * 4);
+  return `<g transform="translate(${x} ${y}) scale(${sc})">
+    <path d="M-76 16 C-96 -14 -82 -68 -40 -74 C-22 -96 22 -96 40 -74 C82 -68 96 -14 76 16 C82 54 44 74 12 64 L-12 64 C-44 74 -82 54 -76 16 Z" fill="#ffe6ec" stroke="${C.ink}" stroke-width="4.5"/>
+    <circle cx="0" cy="-6" r="28" fill="${C.redUi}" opacity="${pulse.toFixed(2)}"/>
+    <circle cx="0" cy="-6" r="14" fill="#fff"/>
+    <text x="0" y="-1" text-anchor="middle" font-size="14" font-weight="900" fill="${C.redUi}">ON</text>
+    <path d="M-125 -8 L-88 -8 M88 -8 L125 -8 M0 -116 L0 -88" stroke="${C.ochre}" stroke-width="5" stroke-linecap="round"/>
+    <text x="0" y="106" text-anchor="middle" font-size="20" font-weight="900" fill="${C.redUi}">動くと側坐核がONになる！</text>
+  </g>`;
+}
+
+// 1. フック
 SCENES.push({
   id: 'hook',
   draw(t) {
     let o = paperBg();
-    const kCard = back(clamp((t - 0.4) / 0.6));
-    o += g(
-      card(1180, 320, { fill: '#fff', stroke: C.line, sw: 4 }) +
-      g(badge('きょうの ことわざ', { fill: C.ochre, color: '#fff', size: 32, pad: 28 }), { x: 0, y: -120 }) +
-      text(-45, 14, '善は急げ', { size: 58, w: 900, fill: C.accent, ls: 0.04 }) +
-      text(0, 108, 'いいことはどうして急いだほうがいいの？', { size: 34, w: 700, fill: C.redUi }),
-      { x: 960, y: 315, s: Math.max(kCard, 0.001) }
-    );
-    const kMotif = back(clamp((t - cue(1)) / 0.55));
-    if (kMotif > 0.01) {
-      o += g(sparkHeartIcon(0, 2, 1.15), { x: 1480, y: 315, s: kMotif });
-      o += g(bubble(130, 100, '？', { size: 60, fill: C.goldSoft, color: C.accent }), { x: 1620, y: 205, s: kMotif });
+    o += g(badge(DEEP_TOPIC, { fill: C.accent, color: '#fff', size: 32, pad: 24 }), { x: 960, y: 126, s: back(clamp(t / 0.5)) });
+    o += g(card(1160, 445, { fill: '#fffcf4', stroke: C.line, sw: 4, rx: 34 }), { x: 960, y: 465, s: back(clamp((t - 0.2) / 0.5)) });
+    o += brainSwitchSvg(705, 470, t, 1.05);
+    if (t >= cue(1) - 0.1) {
+      const k = back(clamp((t - cue(1) + 0.1) / 0.5));
+      o += g(
+        card(455, 275, { fill: '#fff', stroke: C.redUi, sw: 4, rx: 24 }) +
+        ctext(0, -68, 'やる気を待ってもダメ！', { size: 26, w: 900, fill: C.ink }) +
+        ctext(0, -10, '動くとスイッチON！', { size: 31, w: 900, fill: C.redUi }) +
+        ctext(0, 56, '脳科学「作業興奮」の秘密＆', { size: 23, w: 800, fill: C.accent }) +
+        ctext(0, 96, '英語「鉄は熱いうちに打て」！', { size: 22, w: 700, fill: C.muted }),
+        { x: 1230, y: 465, s: k }
+      );
     }
-    o += kidShow('S', t, 1720, 845, { s: 0.48, start: cue(2) - 0.35, side: 'left', size: 28 });
+    o += kidShow('S', t, 1680, 1020, { s: 0.58, start: cue(2) - 0.3, n: 0 });
     return o;
   }
 });
 
-// ---------- 3. 3たくクイズ（guess） ----------
+// 2. 3たくクイズ
 SCENES.push({
   id: 'guess',
   draw(t) {
-    let o = paperBg();
-    o += pop(badge('3たくクイズ：「ぜんは いそげ」の「ぜん」は どんな こと？', { fill: C.accent, size: 30, pad: 28 }), t, 0.2, 960, 165);
-    const choices = [
-      { n: '1', title: 'ごはんをのせる「おぜん」', sub: 'ごはん を いそぐの？', icon: trayIcon(0, -48, 0.98) },
-      { n: '2', title: '全部の宿題を1分でやる', sub: 'ぜんぶ いそぐ こと？', icon: fastPencilIcon(0, -48, 0.98) },
-      { n: '3', title: 'よいことや大切な行い', sub: '「善」＝よいこと！', icon: sparkHeartIcon(0, -48, 0.98) }
-    ];
-    choices.forEach((c, i) => {
-      const cx = 420 + i * 540, cy = 475;
-      const st = cue(i + 1) - 0.15;
-      const k = back(clamp((t - st) / 0.48));
-      if (k <= 0.01) return;
-      const active = curLine() === i + 1;
-      const body = card(480, 345, { fill: '#fff', stroke: active ? C.ochre : C.line, sw: active ? 7 : 3 }) +
-        `<circle cx="-185" cy="-120" r="34" fill="${active ? C.ochre : C.accent}"/>` +
-        text(-185, -118, c.n, { size: 38, w: 900, fill: '#fff' }) +
-        c.icon +
-        text(0, 62, c.title, { size: 25, w: 900, fill: C.ink }) +
-        text(0, 118, c.sub, { size: 24, w: 700, fill: C.muted });
-      o += g(body, { x: cx, y: cy, s: k });
-    });
-    const tEnd = cueE(3), tWait = cue(4) - tEnd;
-    if (t >= tEnd && t < cue(4) && tWait > 0.2) {
-      const remain = clamp(1 - (t - tEnd) / 3.2);
-      o += countdownBar(960, 720, 720, 26, remain, { color: C.ochre });
-    }
-    return o;
+    return quizScene(t, '脳科学で見ると、人間の「やる気」はいつスイッチが入る？', [
+      ['1', 'じっと1時間考えたあと', '頭で考えれば湧いてくる？'],
+      ['2', 'まず少し行動を始めたあと', '動いてからやる気が出る！'],
+      ['3', '夜に眠る直前だけ', '寝る前しか出ない？'],
+    ]);
   }
 });
 
-// ---------- 4. 由来・しくみ（origin） ----------
+// 3. ヒミツ1：ことわざの由来（origin）
 SCENES.push({
   id: 'origin',
   draw(t) {
     let o = paperBg();
-    o += pop(badge('「善（よいこと）」は やる気が熱いうちに すぐスタート！', { fill: C.blueUi, size: 30, pad: 26 }), t, 0.2, 960, 152);
-    const k1 = back(clamp((t - 0.45) / 0.55));
-    if (k1 > 0.01) {
-      const body = card(690, 380, { fill: C.blueSoft, stroke: C.blueUi, sw: 5 }) +
-        g(badge('「善」＝よい行い・親切', { fill: C.blueUi, size: 23, pad: 18 }), { x: 0, y: -136 }) +
-        sparkHeartIcon(0, -14, 1.48) +
-        text(0, 92, '手伝い・挨拶・新しい挑戦！', { size: 27, w: 900, fill: C.ink }) +
-        text(0, 140, 'おもいついた とき が いちばん パワー が わいて いるよ', { size: 19, w: 700, fill: C.muted });
-      o += g(body, { x: 520, y: 425, s: k1 });
+    o += g(badge('ヒミツ 1：室町〜江戸から伝わる「即行動」の知恵！', { fill: C.ochre, color: '#fff', size: 29, pad: 22 }), { x: 960, y: 126, s: back(clamp(t / 0.5)) });
+    o += g(
+      card(500, 410, { fill: '#fffcf2', stroke: C.ochre, sw: 4, rx: 28 }) +
+      g(badge('後回しにすると…', { fill: C.ochre, color: '#fff', size: 22, pad: 14 }), { x: 0, y: -175 }) +
+      ctext(0, -56, '「あとでやろう」', { size: 34, w: 900, fill: C.ochre }) +
+      ctext(0, 16, '時間がたつと気持ちが冷めて', { size: 25, w: 800, fill: C.ink }) +
+      ctext(0, 62, 'めんどうになったり忘れたり！', { size: 25, w: 900, fill: C.redUi }) +
+      ctext(0, 120, '人間のクセを昔の人もしっかり観察', { size: 22, w: 700, fill: C.muted }),
+      { x: 520, y: 470, s: back(clamp((t - 0.2) / 0.5)) }
+    );
+    if (t >= cue(1) - 0.1) {
+      o += g(arrowH(110, C.accent), { x: 865, y: 470, s: back(clamp((t - cue(1) + 0.1) / 0.4)) });
+      o += g(
+        card(540, 410, { fill: '#f3fbf7', stroke: C.accent, sw: 4.5, rx: 28 }) +
+        g(badge('「善は急げ」の本当の力！', { fill: C.accent, color: '#fff', size: 22, pad: 14 }), { x: 0, y: -175 }) +
+        ctext(0, -56, '思い立ったら今すぐ一歩！', { size: 30, w: 900, fill: C.accent }) +
+        ctext(0, 16, '良いことはためらわず実行すると', { size: 25, w: 800, fill: C.ink }) +
+        ctext(0, 62, 'チャンスをつかみ結果も変わる！', { size: 25, w: 900, fill: C.ink }) +
+        ctext(0, 120, '実は脳の仕組みにもドンピシャだった！', { size: 23, w: 900, fill: C.redUi }),
+        { x: 1220, y: 470, s: back(clamp((t - cue(1) + 0.1) / 0.5)) }
+      );
     }
-    const k2 = back(clamp((t - cue(2) + 0.15) / 0.55));
-    if (k2 > 0.01) {
-      const body = card(690, 380, { fill: C.greenSoft, stroke: C.accent, sw: 5 }) +
-        g(badge('「急げ」＝迷わず一歩目を！', { fill: C.accent, size: 23, pad: 18 }), { x: 0, y: -136 }) +
-        startDashIcon(0, -14, 1.48) +
-        text(0, 92, 'あとまわしにするとチャンス逃す', { size: 27, w: 900, fill: C.ink }) +
-        text(0, 140, 'あせる んじゃ なく 「すぐ スタート する」 の が コツ！', { size: 19, w: 700, fill: C.muted });
-      o += g(body, { x: 1380, y: 425, s: k2 });
-    }
-    o += kidShow('K', t, 220, 1005, { s: 0.48, start: cue(3) - 0.35, side: 'right', size: 28 });
+    o += kidShow('K', t, 1715, 1020, { s: 0.56, start: cue(3) - 0.2, n: 0 });
     return o;
   }
 });
 
-// ---------- 5. 深掘り（action） ----------
+// 4. ヒミツ2：作業興奮（brain）
 SCENES.push({
-  id: 'action',
+  id: 'brain',
   draw(t) {
     let o = paperBg();
-    o += pop(badge('「あとでやろう」vs「いまやろう」でこんなに違う！', { fill: C.accent, size: 30, pad: 28 }), t, 0.2, 960, 152);
-    const k1 = back(clamp((t - 0.45) / 0.55));
-    if (k1 > 0.01) {
-      const body = card(690, 380, { fill: '#fff', stroke: C.ochre, sw: 5 }) +
-        g(badge('① 「ありがとう・ごめんね」はすぐ！', { fill: C.ochre, color: '#fff', size: 23, pad: 18 }), { x: 0, y: -136 }) +
-        sparkHeartIcon(0, -14, 1.48) +
-        text(0, 92, '早いほど相手の心にぽかぽか届く', { size: 27, w: 900, fill: C.ink }) +
-        text(0, 140, 'きもち が あたたかい うち に つたえる と 仲よし に なれるよ', { size: 19, w: 700, fill: C.muted });
-      o += g(body, { x: 520, y: 425, s: k1 });
+    o += g(badge('ヒミツ 2：動くとやる気が出る脳科学「作業興奮」！', { fill: C.redUi, color: '#fff', size: 29, pad: 22 }), { x: 960, y: 126, s: back(clamp(t / 0.5)) });
+    o += g(
+      card(540, 420, { fill: '#fff7f0', stroke: C.redUi, sw: 4.5, rx: 28 }) +
+      g(badge('脳のやる気スイッチ「側坐核」', { fill: C.redUi, color: '#fff', size: 21, pad: 14 }), { x: 0, y: -180 }) +
+      brainSwitchSvg(0, 30, t, 0.92),
+      { x: 560, y: 475, s: back(clamp((t - 0.2) / 0.5)) }
+    );
+    if (t >= cue(1) - 0.1) {
+      o += g(
+        card(620, 420, { fill: '#f3fbf7', stroke: C.accent, sw: 4.5, rx: 28 }) +
+        g(badge('1分だけ始める魔法の順番', { fill: C.accent, color: '#fff', size: 22, pad: 14 }), { x: 0, y: -180 }) +
+        ctext(0, -76, '× やる気が出る → 行動する（実は逆！）', { size: 24, w: 900, fill: C.muted }) +
+        ctext(0, -14, '◎ まず1分動く → 側坐核がオン！', { size: 27, w: 900, fill: C.redUi }) +
+        ctext(0, 48, '◎ 集中力とやる気が後から湧き出る！', { size: 25, w: 900, fill: C.accent }) +
+        ctext(0, 114, '心理学者クレペリンが発見した', { size: 23, w: 800, fill: C.ink }) +
+        ctext(0, 148, '「作業興奮」という脳の法則だよ！', { size: 23, w: 800, fill: C.blueUi }),
+        { x: 1230, y: 475, s: back(clamp((t - cue(1) + 0.1) / 0.5)) }
+      );
     }
-    const k2 = back(clamp((t - cue(1) + 0.15) / 0.55));
-    if (k2 > 0.01) {
-      const body = card(690, 380, { fill: C.blueSoft, stroke: C.blueUi, sw: 5 }) +
-        g(badge('② 1分だけやってみる魔法', { fill: C.blueUi, size: 23, pad: 18 }), { x: 0, y: -136 }) +
-        startDashIcon(0, -14, 1.48) +
-        text(0, 92, '最初の一歩が出ればスイスイ進む', { size: 27, w: 900, fill: C.ink }) +
-        text(0, 140, 'かたづけ も れんしゅう も まず 1つ だけ 動かしてみよう', { size: 19, w: 700, fill: C.muted });
-      o += g(body, { x: 1380, y: 425, s: k2 });
-    }
-    o += kidShow('B', t, 1735, 995, { s: 0.48, start: cue(2) - 0.35, side: 'left', size: 28 });
+    o += kidShow('B', t, 1715, 1020, { s: 0.56, start: cue(2) - 0.2, n: 0 });
     return o;
   }
 });
 
-// ---------- 6. はかせのまめちしき（trivia） ----------
+// 5. はかせのまめちしき（trivia）
 SCENES.push({
   id: 'trivia',
   draw(t) {
     let o = paperBg();
-    o += pop(badge('はかせの まめちしき（おうちのかたも「へえ！」）', { fill: C.ochre, color: '#fff', size: 36, pad: 34 }), t, 0.2, 960, 162);
-    const k1 = back(clamp((t - 0.5) / 0.55));
-    if (k1 > 0.01) {
-      const body = card(690, 400, { fill: '#fff', stroke: C.accent, sw: 5 }) +
-        g(badge('似たことわざ「鉄は熱いうちに打て」', { fill: C.accent, size: 23, pad: 18 }), { x: 0, y: -145 }) +
-        startDashIcon(0, -16, 1.48) +
-        text(0, 92, '熱意があるうちに鍛えよう！', { size: 26, w: 900, fill: C.ink }) +
-        text(0, 142, 'せかい にも おなじ ように すぐ 行動 する だいじさ の 言葉 が あるよ', { size: 19, w: 700, fill: C.muted });
-      o += g(body, { x: 520, y: 470, s: k1 });
-    }
-    const k2 = back(clamp((t - cue(2) + 0.15) / 0.55));
-    if (k2 > 0.01) {
-      const body = card(690, 400, { fill: '#fff', stroke: C.blueUi, sw: 5 }) +
-        g(badge('「急いては事を仕損じる」との違い', { fill: C.blueUi, size: 23, pad: 18 }), { x: 0, y: -145 }) +
-        sparkHeartIcon(0, -16, 1.48) +
-        text(0, 92, 'スタートは早く・作業は丁寧に！', { size: 26, w: 900, fill: C.ink }) +
-        text(0, 142, 'ふたつ の ことわざ を 組み合わせる と さいきょう だね！', { size: 19, w: 700, fill: C.muted });
-      o += g(body, { x: 1380, y: 470, s: k2 });
-    }
+    o += g(badge('はかせの まめちしき：英語「鉄は熱いうちに打て」！', { fill: C.accent, color: '#fff', size: 28, pad: 22 }), { x: 960, y: 126, s: back(clamp(t / 0.5)) });
+    o += g(
+      card(1100, 430, { fill: '#f3fbf7', stroke: C.accent, sw: 4, rx: 30 }) +
+      ctext(0, -135, '英語で同じ意味のことわざは「鉄は熱いうちに打て」！', { size: 30, w: 900, fill: C.accent }) +
+      ctext(0, -52, '鍛冶屋が真っ赤に熱した鉄はすぐ形を変えられるけど、冷めるとカチカチに！', { size: 24, w: 800, fill: C.ink }) +
+      ctext(0, 22, '日本の「善は急げ」も世界の鍛冶屋の知恵も、タイミングが命！', { size: 25, w: 900, fill: C.redUi }) +
+      ctext(0, 106, '昔の知恵と最新の脳科学がピタッと一致する、頼もしいことわざだね！', { size: 24, w: 700, fill: C.muted }),
+      { x: 960, y: 475, s: back(clamp((t - 0.15) / 0.5)) }
+    );
+    o += pop(owl(t, { holdBook: true }), t, 0.3, 1715, 1020, { s: 0.72 });
     return o;
   }
 });
 
-// ---------- 7. 正解とチャレンジ（answer） ----------
+// 6. せいかい＆チャレンジ（answer）
 SCENES.push({
   id: 'answer',
   draw(t) {
     let o = paperBg();
-    const t2 = cue(1) - 0.2;
-    const o1 = clamp((t2 - t) / 0.45);
-    if (o1 > 0.01) {
-      let p1 = '';
-      p1 += text(380, 215, 'せいかい！', { size: 54, w: 900, fill: C.redUi });
-      p1 += g(
-        card(1360, 185, { fill: '#fff', stroke: C.green, sw: 6 }) +
-        `<circle cx="-565" cy="0" r="56" fill="${C.green}"/>` +
-        text(-565, 4, '3', { size: 58, w: 900, fill: '#fff' }) +
-        sparkHeartIcon(-425, 0, 0.88) +
-        text(70, 4, '「よいことや、やったほうがいいと思ったこと」でした！', { size: 28, w: 900, fill: C.ink }),
-        { x: 960, y: 360 }
+    o += g(badge('せいかいは 2ばん！', { fill: C.redUi, color: '#fff', size: 36, pad: 28 }), { x: 960, y: 126, s: back(clamp(t / 0.5)) });
+    o += g(
+      card(1160, 220, { fill: '#fff8ec', stroke: C.redUi, sw: 5, rx: 30 }) +
+      ctext(0, -34, '② まず少しでも行動をはじめたあと！', { size: 34, w: 900, fill: C.redUi }) +
+      ctext(0, 38, '動いてからやる気が出る「作業興奮」＋英語「鉄は熱いうちに打て」！', { size: 24, w: 800, fill: C.ink }),
+      { x: 960, y: 315, s: back(clamp((t - 0.15) / 0.5)) }
+    );
+    if (t >= cue(1) - 0.1) {
+      o += g(
+        card(1160, 235, { fill: '#f3fbf7', stroke: C.accent, sw: 4.5, rx: 30 }) +
+        g(badge('きょうの チャレンジ！', { fill: C.accent, color: '#fff', size: 26, pad: 20 }), { x: 0, y: -115 }) +
+        ctext(0, -14, '宿題やお片づけは「まず1分だけやる」と決めて始めてみよう！', { size: 29, w: 900, fill: C.ink }) +
+        ctext(0, 52, '脳のスイッチがオンになってスイスイ進む魔法を体感してみてね！', { size: 23, w: 700, fill: C.accent }),
+        { x: 960, y: 605, s: back(clamp((t - cue(1) + 0.1) / 0.5)) }
       );
-      p1 += chipsRow([
-        ['善＝よい行い', C.accent],
-        ['迷わずすぐ一歩', C.redUi],
-        ['スタート早く作業丁寧', C.blueUi]
-      ], t, 960, 565, { size: 28, gap: 22, start: 0.7, step: 0.35 });
-      o += `<g opacity="${o1}">${p1}</g>`;
     }
-    const o2 = clamp((t - t2) / 0.45);
-    if (o2 > 0.01) {
-      let p2 = '';
-      p2 += g(badge('きょうの チャレンジ！', { fill: C.ochre, color: '#fff', size: 42, pad: 36 }), { x: 960, y: 155 });
-      p2 += text(960, 226, '「これ いいな！」と おもった おてつだいや あいさつを、きょう すぐ 1つ やってみよう！', { size: 30, w: 700, fill: C.muted });
-      const k1 = back(clamp((t - cue(1) + 0.1) / 0.5));
-      if (k1 > 0.01) {
-        const c1 = card(640, 355, { fill: '#fff', stroke: C.accent, sw: 5 }) +
-          sparkHeartIcon(0, -56, 1.32) +
-          text(0, 62, '① すぐできる親切を1つ！', { size: 28, w: 900, fill: C.ink }) +
-          text(0, 118, 'くつ を そろえる・ありがとう を いう など なんでも OK！', { size: 20, w: 700, fill: C.muted });
-        p2 += g(c1, { x: 580, y: 500, s: k1 });
-      }
-      const k2 = back(clamp((t - cue(2) + 0.1) / 0.5));
-      if (k2 > 0.01) {
-        const c2 = card(640, 355, { fill: '#fff', stroke: C.blueUi, sw: 5 }) +
-          startDashIcon(0, -56, 1.32) +
-          text(0, 62, '② まず1分だけスタート！', { size: 28, w: 900, fill: C.ink }) +
-          text(0, 118, 'さいしょ の 1歩 が でる と びっくり する ほど 気持ちいいよ！', { size: 20, w: 700, fill: C.muted });
-        p2 += g(c2, { x: 1340, y: 500, s: k2 });
-      }
-      p2 += kidShow('S', t, 145, 800, { s: 0.40, start: cue(1), bubble: false, pose: 'cheer' });
-      p2 += kidShow('B', t, 1775, 805, { s: 0.42, start: cue(2), bubble: false, pose: 'wave' });
-      o += `<g opacity="${o2}">${p2}</g>`;
-    }
+    o += kidShow('S', t, 200, 1025, { s: 0.55, start: 0.3, n: 0, bubble: false });
+    o += kidShow('B', t, 1720, 1025, { s: 0.55, start: 0.5, n: 1, bubble: false });
     return o;
   }
 });
 
-// ---------- 8. おわり（end） ----------
+// ---------- 8. エンディング（end） ----------
 SCENES.push({
   id: 'end',
   draw(t) {
@@ -236,7 +190,7 @@ SCENES.push({
       text(393, -76, 'ず か ん', { size: 28, w: 900, fill: '#cce7dc', ls: 0.16 }) +
       text(0, 0, 'みぢかなことば図鑑', { size: 108, w: 900, fill: '#fff' }),
       t, 0.3, 960, 355);
-    out += g(badge(TOPIC, { fill: '#fffaf0', color: C.accent, size: 34, pad: 32 }), { x: 960, y: 458, o: prog(t, 0.7, 0.4) });
+    out += g(badge('ぜんはいそげ', { fill: '#fffaf0', color: C.accent, size: 34, pad: 30 }), { x: 960, y: 458, o: prog(t, 0.7, 0.4) });
     out += g(text(0, 0, 'ことばの ふしぎ、いっしょに のぞこう！', { size: 44, w: 700, fill: '#e8f5ef' }), { x: 960, y: 552, o: prog(t, 0.9, 0.5) });
     out += g(text(0, 0, 'さんこうしりょう・しゅってんは がいようらんに まとめています', { size: 30, w: 700, fill: '#cce7dc' }), { x: 960, y: 685, o: prog(t, 1.6, 0.5) });
     const [kL, kR] = END_SWAP ? ['B', 'S'] : ['S', 'B'];
@@ -247,7 +201,7 @@ SCENES.push({
     out += talkBubble(kL, 210, headTop(kL) - 110, 185, headTop(kL) - 8) + talkBubble(kR, 635, face(kR), 430, face(kR));
     out += `<rect width="1920" height="1080" fill="#000" opacity="${prog(t, D - 1.0, 1.0)}"/>`;
     return out;
-  },
+  }
 });
 
 // ---------- 描く ----------
@@ -262,6 +216,8 @@ function show(i, t) {
   svg.innerHTML = DEFS + sc.draw(t) + (edge < 1 ? `<rect width="1920" height="1080" fill="${C.paper}" opacity="${1 - edge}"/>` : '');
   const L = SL().find(l => l.who === 'N' && l.text && t >= l.start - 0.15 && t < l.end + 0.35);
   capEl.textContent = L ? L.text : '';
+  const capMax = L ? Math.max(...L.text.split('\n').map(x => x.length)) : 0;
+  capEl.style.fontSize = capMax > 28 ? Math.floor(1552 / (capMax * 1.04)) + 'px' : '';
   capEl.className = sc.night ? 'night' : '';
   capEl.style.opacity = L ? String(win(t, L.start - 0.15, L.end + 0.35, 0.15)) : '0';
 }
