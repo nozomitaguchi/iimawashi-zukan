@@ -427,71 +427,61 @@ SCENES.push({
   },
 });
 // ------------------------------------------------------------
-// 稲妻（いなずま）
+// いなずま の ひみつ（深掘り図解版：雷の窒素固定・稲の妻語源・安全ルール）
 // ------------------------------------------------------------
 const paperBg = () => `<rect width="1920" height="1080" fill="${C.paper}"/>` + topBadge();
 
-function lightningRiceIcon(x, y, s = 1) {
+// 雷雲→稲妻→田んぼ（天然肥料）サイクル図解
+function lightningCycleSvg(x, y, t, s = 1) {
+  const flash = 0.65 + 0.35 * Math.abs(Math.sin(t * 4.5));
   return `<g transform="translate(${x} ${y}) scale(${s})">
-    <polygon points="8,-34 -12,-2 2,-2 -10,32 22,-8 6,-8" fill="${C.gold}" stroke="#4a3529" stroke-width="3.5" stroke-linejoin="round"/>
-    <path d="M -28 28 Q -24 2 -14 -16" fill="none" stroke="${C.accent}" stroke-width="4.5" stroke-linecap="round"/>
-    <ellipse cx="-22" cy="-6" rx="5.5" ry="3.2" fill="${C.gold}" stroke="#4a3529" stroke-width="2" transform="rotate(-35 -22 -6)"/>
-    <ellipse cx="-16" cy="-14" rx="5.5" ry="3.2" fill="${C.gold}" stroke="#4a3529" stroke-width="2" transform="rotate(-30 -16 -14)"/>
-    <ellipse cx="-26" cy="4" rx="5.5" ry="3.2" fill="${C.gold}" stroke="#4a3529" stroke-width="2" transform="rotate(-40 -26 4)"/>
+    <rect x="-310" y="-175" width="620" height="350" rx="28" fill="#23334d" stroke="#53729e" stroke-width="4"/>
+    <!-- 雷雲 -->
+    <ellipse cx="-20" cy="-108" rx="115" ry="38" fill="#5b6d8a"/>
+    <ellipse cx="55" cy="-100" rx="85" ry="32" fill="#4f617d"/>
+    <!-- イナズマ -->
+    <polygon points="10,-80 -32,-12 4,-12 -24,62 42,-28 6,-28 38,-80" fill="#ffd94a" opacity="${flash.toFixed(2)}"/>
+    <!-- 空気の窒素→肥料ラベル -->
+    <rect x="-280" y="-44" width="215" height="62" rx="14" fill="#324a6e" stroke="#85bfe0" stroke-width="3"/>
+    <text x="-172" y="-18" font-size="20" font-weight="900" fill="#a8d8f7" text-anchor="middle">空気の約8割＝窒素</text>
+    <text x="-172" y="6" font-size="17" font-weight="700" fill="#fff" text-anchor="middle">雷の電気で変身！</text>
+    <rect x="65" y="-44" width="215" height="62" rx="14" fill="#2b5c49" stroke="#7fd4ae" stroke-width="3"/>
+    <text x="172" y="-18" font-size="20" font-weight="900" fill="#9ff0ca" text-anchor="middle">天然の肥料（硝酸）</text>
+    <text x="172" y="6" font-size="17" font-weight="700" fill="#fff" text-anchor="middle">雨と一緒に田んぼへ！</text>
+    <!-- 田んぼと黄金の稲穂 -->
+    <rect x="-290" y="95" width="580" height="64" rx="16" fill="#4f8f54"/>
+    <path d="M -210 112 Q -195 62 -170 74 M -120 112 Q -105 62 -80 74 M -30 112 Q -15 62 10 74 M 60 112 Q 75 62 100 74 M 150 112 Q 165 62 190 74" fill="none" stroke="#f5ca45" stroke-width="7" stroke-linecap="round"/>
   </g>`;
 }
 
-function shinyLeafIcon(x, y, s = 1) {
+// 黄金の稲穂イラスト
+function riceEarSvg(x, y, s = 1) {
   return `<g transform="translate(${x} ${y}) scale(${s})">
-    <path d="M -24 24 Q -6 -16 26 -22 Q 16 14 -24 24 Z" fill="${C.accent}" stroke="#4a3529" stroke-width="3.5" stroke-linejoin="round"/>
-    <path d="M -18 18 L 12 -10" stroke="#e8f5ef" stroke-width="3" stroke-linecap="round"/>
-    <path d="M -14 -20 V -10 M -19 -15 H -9 M 20 8 V 18 M 15 13 H 25" stroke="${C.gold}" stroke-width="3.5" stroke-linecap="round"/>
+    <path d="M -22 52 Q -14 -24 28 -48" fill="none" stroke="#c99527" stroke-width="7" stroke-linecap="round"/>
+    <ellipse cx="4" cy="-26" rx="14" ry="8" transform="rotate(-35 4 -26)" fill="#f5ca45" stroke="#a67717" stroke-width="2.5"/>
+    <ellipse cx="22" cy="-38" rx="14" ry="8" transform="rotate(-20 22 -38)" fill="#f5ca45" stroke="#a67717" stroke-width="2.5"/>
+    <ellipse cx="28" cy="-16" rx="14" ry="8" transform="rotate(15 28 -16)" fill="#f5ca45" stroke="#a67717" stroke-width="2.5"/>
+    <ellipse cx="-6" cy="-4" rx="14" ry="8" transform="rotate(-40 -6 -4)" fill="#f5ca45" stroke="#a67717" stroke-width="2.5"/>
+    <ellipse cx="14" cy="4" rx="14" ry="8" transform="rotate(10 14 4)" fill="#f5ca45" stroke="#a67717" stroke-width="2.5"/>
   </g>`;
 }
 
-function grasshopperIcon(x, y, s = 1) {
+function qSoundGrowIcon(x, y, s = 1) {
   return `<g transform="translate(${x} ${y}) scale(${s})">
-    <ellipse cx="0" cy="4" rx="26" ry="11" fill="${C.accent}" stroke="#4a3529" stroke-width="3.5"/>
-    <circle cx="-22" cy="-2" r="9" fill="${C.accent}" stroke="#4a3529" stroke-width="3"/>
-    <circle cx="-25" cy="-4" r="2.2" fill="#fff"/>
-    <path d="M -26 -10 L -34 -20 M -20 -11 L -24 -22" stroke="#4a3529" stroke-width="2.5" stroke-linecap="round"/>
-    <path d="M 4 4 L 18 -14 L 26 20 M -6 10 L -14 22" fill="none" stroke="#4a3529" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+    ${riceEarSvg(16, 4, 0.85)}
+    <path d="M -42 -14 Q -24 0 -42 14 M -26 -24 Q -4 0 -26 24" fill="none" stroke="${C.blueUi}" stroke-width="5" stroke-linecap="round"/>
   </g>`;
 }
-
-function goldenRiceIcon(x, y, s = 1) {
+function qFertilizerIcon(x, y, s = 1) {
   return `<g transform="translate(${x} ${y}) scale(${s})">
-    <path d="M -16 30 Q -14 -4 8 -22" fill="none" stroke="${C.ochre}" stroke-width="4.5" stroke-linecap="round"/>
-    <path d="M 4 30 Q 6 0 24 -16" fill="none" stroke="${C.ochre}" stroke-width="4.5" stroke-linecap="round"/>
-    <ellipse cx="-2" cy="-14" rx="7" ry="4" fill="${C.gold}" stroke="#4a3529" stroke-width="2.2" transform="rotate(-30 -2 -14)"/>
-    <ellipse cx="8" cy="-20" rx="7" ry="4" fill="${C.gold}" stroke="#4a3529" stroke-width="2.2" transform="rotate(-25 8 -20)"/>
-    <ellipse cx="-8" cy="-4" rx="7" ry="4" fill="${C.gold}" stroke="#4a3529" stroke-width="2.2" transform="rotate(-35 -8 -4)"/>
-    <ellipse cx="16" cy="-8" rx="7" ry="4" fill="${C.gold}" stroke="#4a3529" stroke-width="2.2" transform="rotate(-30 16 -8)"/>
-    <ellipse cx="24" cy="-15" rx="7" ry="4" fill="${C.gold}" stroke="#4a3529" stroke-width="2.2" transform="rotate(-25 24 -15)"/>
-    <ellipse cx="10" cy="4" rx="7" ry="4" fill="${C.gold}" stroke="#4a3529" stroke-width="2.2" transform="rotate(-35 10 4)"/>
+    <polygon points="0,-46 -22,-4 2,-4 -14,38 26,-16 2,-16 20,-46" fill="#f5ca45" stroke="#b58318" stroke-width="3"/>
+    <circle cx="-36" cy="14" r="10" fill="#4f9dc7"/><circle cx="34" cy="18" r="10" fill="#5da657"/>
   </g>`;
 }
-
-function partnerHeartIcon(x, y, s = 1) {
+function qNightSunIcon(x, y, s = 1) {
   return `<g transform="translate(${x} ${y}) scale(${s})">
-    <path d="M 0 24 C -28 6 -34 -18 -14 -24 C -4 -27 0 -16 0 -12 C 0 -16 4 -27 14 -24 C 34 -18 28 6 0 24 Z" fill="#f7a098" stroke="#4a3529" stroke-width="3.5" stroke-linejoin="round"/>
-    <polygon points="3,-12 -6,0 1,0 -5,14 9,-2 2,-2" fill="${C.gold}" stroke="#4a3529" stroke-width="2" stroke-linejoin="round"/>
-  </g>`;
-}
-
-function rainNutrientIcon(x, y, s = 1) {
-  return `<g transform="translate(${x} ${y}) scale(${s})">
-    <path d="M -22 -6 C -22 -20 -6 -24 2 -14 C 12 -24 28 -16 24 -2 Z" fill="${C.blueSoft}" stroke="${C.blueUi}" stroke-width="3.5" stroke-linejoin="round"/>
-    <path d="M -14 6 L -18 18 M 0 6 L -4 18 M 14 6 L 10 18" stroke="${C.blueUi}" stroke-width="4" stroke-linecap="round"/>
-    <path d="M -26 26 H 26" stroke="${C.accent}" stroke-width="6" stroke-linecap="round"/>
-  </g>`;
-}
-
-function riceBowlIcon(x, y, s = 1) {
-  return `<g transform="translate(${x} ${y}) scale(${s})">
-    <path d="M -26 0 C -22 -22 22 -22 26 0 Z" fill="#fff" stroke="#4a3529" stroke-width="3.5"/>
-    <path d="M -30 0 H 30 C 26 22 14 26 0 26 C -14 26 -26 22 -30 0 Z" fill="${C.blueUi}" stroke="#4a3529" stroke-width="3.5" stroke-linejoin="round"/>
-    <rect x="-12" y="24" width="24" height="6" rx="2" fill="${C.blueUi}" stroke="#4a3529" stroke-width="3"/>
+    <circle cx="0" cy="-4" r="36" fill="#23334d"/>
+    <polygon points="4,-28 -14,2 2,2 -10,28 18,-6 2,-6 14,-28" fill="#ffd94a"/>
   </g>`;
 }
 
@@ -500,20 +490,31 @@ SCENES.push({
   id: 'hook',
   draw(t) {
     let o = paperBg();
-    const kCard = back(clamp((t - 0.4) / 0.6));
+    const kCard = back(clamp((t - 0.3) / 0.55));
     o += g(
-      card(1180, 320, { fill: '#fff', stroke: C.line, sw: 4 }) +
-      g(badge('きょうの きせつことば', { fill: C.ochre, color: '#fff', size: 32, pad: 28 }), { x: 0, y: -120 }) +
-      text(-45, 14, '稲妻（いなずま）', { size: 62, w: 900, fill: C.accent, ls: 0.04 }) +
-      text(0, 108, 'どうして「稲」と「妻」がつくの？', { size: 34, w: 700, fill: C.redUi }),
-      { x: 960, y: 315, s: Math.max(kCard, 0.001) }
+      card(1260, 210, { fill: '#fff', stroke: C.line, sw: 4 }) +
+      g(badge('きょうの しぜん・ことば', { fill: C.ochre, color: '#fff', size: 28, pad: 24 }), { x: 0, y: -96 }) +
+      text(0, 6, 'いなずま（稲妻）の ひみつ', { size: 54, w: 900, fill: C.accent, ls: 0.04 }) +
+      text(0, 72, '雷が鳴るとお米が育つって、科学的にホント！？', { size: 32, w: 800, fill: C.redUi }),
+      { x: 960, y: 205, s: Math.max(kCard, 0.001) }
     );
-    const kMotif = back(clamp((t - cue(1)) / 0.55));
-    if (kMotif > 0.01) {
-      o += g(lightningRiceIcon(0, 4, 1.12), { x: 1480, y: 315, s: kMotif });
-      o += g(bubble(130, 100, '？', { size: 60, fill: C.goldSoft, color: C.accent }), { x: 1620, y: 205, s: kMotif });
-    }
-    o += kidShow('K', t, 1740, 815, { s: 0.48, start: cue(2) - 0.35, side: 'left' });
+
+    const kStage = eo(prog(t, 0.5, 0.6));
+    o += g(
+      card(1420, 410, { fill: '#23334d', stroke: '#53729e', sw: 5, rx: 32 }) +
+      `<polygon points="-370,-120 -420,-20 -376,-20 -408,76 -324,-38 -368,-38 -332,-120" fill="#ffd94a"/>` +
+      ctext(-360, 128, '秋の空にピカッと雷！', { size: 26, w: 900, fill: '#ffd97a' }) +
+      arrow(-195, -10, 195, -10, { color: '#7fd4ae', width: 11, head: 26, progress: eo(prog(t, 1.0, 1.0)) }) +
+      g(badge('昔の言い伝えが科学で大正解！', { fill: C.redUi, color: '#fff', size: 24, pad: 18 }), { x: 0, y: -74 }) +
+      riceEarSvg(340, -14, 1.65) +
+      riceEarSvg(430, -4, 1.4) +
+      ctext(380, 128, '田んぼのお米がぐんぐん豊作に！', { size: 25, w: 900, fill: '#9ff0ca' }),
+      { x: 960, y: 555, o: kStage }
+    );
+
+    const kQ = back(clamp((t - cue(1)) / 0.5));
+    if (kQ > 0.01) o += g(bubble(132, 102, '？', { size: 62, fill: C.goldSoft, color: C.accent }), { x: 1640, y: 200, s: kQ });
+    o += kidShow('S', t, 1735, 845, { s: 0.48, start: cue(2) - 0.35, side: 'left', size: 27 });
     return o;
   }
 });
@@ -523,95 +524,90 @@ SCENES.push({
   id: 'guess',
   draw(t) {
     let o = paperBg();
-    o += pop(badge('3たくクイズ：「いなずま」に「いね」がつく わけは？', { fill: C.accent, size: 34, pad: 34 }), t, 0.2, 960, 165);
+    o += g(badge('3たくクイズ：雷が多い年にお米がよく育つ科学的なわけは？', { fill: C.accent, color: '#fff', size: 34, pad: 28 }), { x: 960, y: 120, s: back(clamp((t - 0.2) / 0.5)) });
     const choices = [
-      { n: '1', title: '稲の葉っぱがピカピカ光る', sub: 'はっぱが きらきら ひかる？', icon: shinyLeafIcon(0, -48, 0.98) },
-      { n: '2', title: 'イナゴが空を飛ぶから', sub: 'たんぼの むしが とぶ？', icon: grasshopperIcon(0, -48, 0.98) },
-      { n: '3', title: '光るとお米がよく育つと思った', sub: '稲穂が ぐんぐん みのる！', icon: goldenRiceIcon(0, -48, 0.98) },
+      { n: '1', icon: qSoundGrowIcon, title: '雷の大きな音で稲が伸びる', sub: 'ドーンとびっくりして成長？', col: C.blueUi },
+      { n: '2', icon: qFertilizerIcon, title: '空気が「天然の肥料」に変わる', sub: '雷の電気×雨で田んぼへ！？', col: C.redUi },
+      { n: '3', icon: qNightSunIcon, title: '雷の光で夜も光合成する', sub: 'ピカッと太陽のかわり？', col: C.ochre },
     ];
-    choices.forEach((c, i) => {
-      const cx = 420 + i * 540, cy = 475;
-      const st = cue(i + 1) - 0.15;
-      const k = back(clamp((t - st) / 0.48));
+    choices.forEach((ch, idx) => {
+      const k = back(clamp((t - cue(idx + 1)) / 0.5));
       if (k <= 0.01) return;
-      const active = curLine() === i + 1;
-      const body = card(480, 345, { fill: '#fff', stroke: active ? C.ochre : C.line, sw: active ? 7 : 3 }) +
-        `<circle cx="-185" cy="-120" r="34" fill="${active ? C.ochre : C.accent}"/>` +
-        text(-185, -118, c.n, { size: 38, w: 900, fill: '#fff' }) +
-        c.icon +
-        text(0, 62, c.title, { size: 24, w: 900, fill: C.ink }) +
-        text(0, 118, c.sub, { size: 24, w: 700, fill: C.muted });
-      o += g(body, { x: cx, y: cy, s: k });
+      o += g(
+        card(530, 500, { fill: '#fff', stroke: ch.col, sw: 4.5, rx: 30 }) +
+        `<circle cx="-200" cy="-190" r="38" fill="${ch.col}"/>` +
+        ctext(-200, -188, ch.n, { size: 40, w: 900, fill: '#fff' }) +
+        ch.icon(0, -35, 1.4) +
+        ctext(0, 128, ch.title, { size: 26, w: 900, fill: C.ink }) +
+        ctext(0, 186, ch.sub, { size: 24, w: 700, fill: C.muted }),
+        { x: 360 + idx * 600, y: 470, s: k }
+      );
     });
-    const tEnd = cueE(3), tWait = cue(4) - tEnd;
-    if (t >= tEnd && t < cue(4) && tWait > 0.2) {
-      const remain = clamp(1 - (t - tEnd) / 3.2);
-      o += countdownBar(960, 720, 720, 26, remain, { color: C.ochre });
-    }
+    const thinkStart = cueE(3) + 0.15;
+    if (t >= thinkStart) o += countdownBar(960, 775, 760, 22, clamp(1 - (t - thinkStart) / 3.2), { color: C.ochre, bg: C.line });
     return o;
   }
 });
 
-// ---------- 4. 由来：夏の終わりの雷と稲の成長（origin） ----------
+// ---------- 4. ヒミツ①：雷の電気で窒素固定（origin） ----------
 SCENES.push({
   id: 'origin',
   draw(t) {
     let o = paperBg();
-    o += pop(badge('雷が増える夏〜秋は、ちょうど稲の穂が出る時期！', { fill: C.blueUi, size: 34, pad: 34 }), t, 0.2, 960, 152);
+    o += g(badge('ヒミツ①：雷のすごい電気で空気の窒素が「天然の肥料」に変身！', { fill: C.blueUi, color: '#fff', size: 32, pad: 24 }), { x: 960, y: 126, s: back(clamp((t - 0.15) / 0.45)) });
 
-    const k1 = back(clamp((t - 0.45) / 0.55));
-    if (k1 > 0.01) {
-      const body = card(690, 380, { fill: C.blueSoft, stroke: C.blueUi, sw: 5 }) +
-        g(badge('夏の終わり〜秋の雷', { fill: C.blueUi, size: 28, pad: 24 }), { x: 0, y: -136 }) +
-        lightningRiceIcon(0, -14, 1.38) +
-        text(0, 92, 'ピカッと光る日が増えて 稲が育つ！', { size: 27, w: 900, fill: C.ink }) +
-        text(0, 140, 'ちょうど たんぼの いねに ほが でる じき だったんだ', { size: 21, w: 700, fill: C.muted });
-      o += g(body, { x: 520, y: 425, s: k1 });
+    const kOrb = back(clamp((t - cue(0)) / 0.5));
+    o += g(lightningCycleSvg(0, 0, t, 1.18), { x: 600, y: 480, s: Math.max(kOrb, 0.001) });
+
+    const kR = back(clamp((t - cue(1)) / 0.5));
+    if (kR > 0.01) {
+      o += g(
+        card(680, 440, { fill: '#fff', stroke: C.accent, sw: 4.5, rx: 28 }) +
+        g(badge('空の化学工場「窒素固定」', { fill: C.accent, color: '#fff', size: 28, pad: 22 }), { x: 0, y: -165 }) +
+        ctext(0, -56, '① 空気の約8割は「窒素（ちっそ）」', { size: 29, w: 900, fill: C.blueUi }) +
+        ctext(0, 16, '② 雷の電気で「硝酸イオン（肥料）」に変身！', { size: 28, w: 900, fill: C.redUi }) +
+        ctext(0, 88, '③ 雨にとけて田んぼへ降りそそぐ！', { size: 29, w: 900, fill: C.accent }) +
+        ctext(0, 154, 'だから雷の多い年は本当にお米がよく育つんだ！', { size: 23, w: 700, fill: C.muted }),
+        { x: 1410, y: 480, s: kR }
+      );
     }
-
-    const k2 = back(clamp((t - cue(2) + 0.15) / 0.55));
-    if (k2 > 0.01) {
-      const body = card(690, 380, { fill: C.greenSoft, stroke: C.accent, sw: 5 }) +
-        g(badge('稲を育てるパートナー！', { fill: C.accent, size: 27, pad: 24 }), { x: 0, y: -136 }) +
-        goldenRiceIcon(0, -14, 1.38) +
-        text(0, 92, '「稲の妻（パートナー）」→ 稲妻！', { size: 28, w: 900, fill: C.ink }) +
-        text(0, 140, 'ひかりが おこめを そだてる と かんがえたんだね', { size: 22, w: 700, fill: C.muted });
-      o += g(body, { x: 1380, y: 425, s: k2 });
-    }
-
-    o += kidShow('B', t, 1710, 995, { s: 0.48, start: cue(3) - 0.35, side: 'left', size: 32 });
+    o += kidShow('K', t, 200, 845, { s: 0.46, start: cue(3) - 0.3, side: 'right', size: 26 });
     return o;
   }
 });
 
-// ---------- 5. 深掘り：昔の「つま」はパートナー（rice） ----------
+// ---------- 5. ヒミツ②：昔の観察力が生んだ語源「稲のつま」（etymology） ----------
 SCENES.push({
-  id: 'rice',
+  id: 'etymology',
   draw(t) {
     let o = paperBg();
-    o += pop(badge('昔の「つま」は、大切なパートナー・つれあい のこと！', { fill: C.accent, size: 32, pad: 30 }), t, 0.2, 960, 152);
+    o += g(badge('ヒミツ②：現代化学を知らない昔の人が見抜いた「稲のつま」！', { fill: C.accent, color: '#fff', size: 32, pad: 24 }), { x: 960, y: 126, s: back(clamp((t - 0.15) / 0.45)) });
 
-    const k1 = back(clamp((t - 0.45) / 0.55));
-    if (k1 > 0.01) {
-      const body = card(690, 380, { fill: '#fff', stroke: C.ochre, sw: 5 }) +
-        g(badge('① 稲と光のパートナー', { fill: C.ochre, color: '#fff', size: 27, pad: 24 }), { x: 0, y: -136 }) +
-        partnerHeartIcon(0, -14, 1.38) +
-        text(0, 92, 'おたがいに 大切な つれあい！', { size: 29, w: 900, fill: C.ink }) +
-        text(0, 140, 'むかしは おくさん だけでなく だいじな なかま を「つま」', { size: 20, w: 700, fill: C.muted });
-      o += g(body, { x: 520, y: 425, s: k1 });
+    const kL = back(clamp((t - cue(0)) / 0.5));
+    o += g(
+      card(730, 500, { fill: '#fff8ec', stroke: C.ochre, sw: 4.5, rx: 30 }) +
+      g(badge('① 古語「つま」＝大切なパートナー', { fill: C.ochre, color: '#fff', size: 28, pad: 22 }), { x: 0, y: -190 }) +
+      `<rect x="-250" y="-70" width="500" height="114" rx="22" fill="#fff" stroke="${C.ochre}" stroke-width="4"/>` +
+      ctext(0, -28, '稲（いね）＋ 夫・妻（つま＝パートナー）', { size: 27, w: 900, fill: C.ink }) +
+      ctext(0, 18, '→ 稲を実らせる「いなづま（稲妻）」！', { size: 30, w: 900, fill: C.redUi }) +
+      ctext(0, 128, '昔は夫も妻もまとめて「つま」と呼んだよ', { size: 28, w: 900, fill: C.ink }) +
+      ctext(0, 184, '雷と稲が結ばれてお米が実ると考えたんだね', { size: 23, w: 700, fill: C.muted }),
+      { x: 520, y: 480, s: Math.max(kL, 0.001) }
+    );
+
+    const kR = back(clamp((t - cue(1) + 0.2) / 0.5));
+    if (kR > 0.01) {
+      o += g(
+        card(730, 500, { fill: '#eef7f1', stroke: C.accent, sw: 4.5, rx: 30 }) +
+        g(badge('② 観察だけで科学の大正解へ！', { fill: C.accent, color: '#fff', size: 28, pad: 22 }), { x: 0, y: -190 }) +
+        riceEarSvg(-95, -24, 1.3) +
+        `<polygon points="78,-78 46,-18 76,-18 54,40 112,-34 80,-34 104,-78" fill="#f5ca45" stroke="#b58318" stroke-width="3"/>` +
+        ctext(0, 128, '何百年もの田んぼ観察が生んだすごい言葉！', { size: 29, w: 900, fill: C.accent }) +
+        ctext(0, 184, '身近な漢字には昔の人の発見が詰まっているよ', { size: 23, w: 700, fill: C.muted }),
+        { x: 1400, y: 480, s: kR }
+      );
     }
-
-    const k2 = back(clamp((t - cue(1) + 0.15) / 0.55));
-    if (k2 > 0.01) {
-      const body = card(690, 380, { fill: C.blueSoft, stroke: C.blueUi, sw: 5 }) +
-        g(badge('② ありがたい自然の恵み', { fill: C.blueUi, size: 27, pad: 24 }), { x: 0, y: -136 }) +
-        goldenRiceIcon(0, -14, 1.38) +
-        text(0, 92, 'こわい雷にも 感謝の気持ち！', { size: 29, w: 900, fill: C.ink }) +
-        text(0, 140, 'おこめ を そだてて くれる たいせつな しぜん なんだね', { size: 21, w: 700, fill: C.muted });
-      o += g(body, { x: 1380, y: 425, s: k2 });
-    }
-
-    o += kidShow('S', t, 220, 1005, { s: 0.48, start: cue(2) - 0.35, side: 'right', size: 33 });
+    o += kidShow('B', t, 1735, 845, { s: 0.46, start: cue(2) - 0.3, side: 'left', size: 27 });
     return o;
   }
 });
@@ -621,88 +617,92 @@ SCENES.push({
   id: 'trivia',
   draw(t) {
     let o = paperBg();
-    o += pop(badge('はかせの まめちしき（おうちのかたも「へえ！」）', { fill: C.ochre, color: '#fff', size: 36, pad: 34 }), t, 0.2, 960, 162);
+    o += g(badge('はかせの まめちしき：「かみなり」の語源＆安全な避難ルール！', { fill: C.ochre, color: '#fff', size: 32, pad: 24 }), { x: 960, y: 126, s: back(clamp((t - 0.15) / 0.45)) });
 
-    const k1 = back(clamp((t - 0.5) / 0.55));
-    if (k1 > 0.01) {
-      const body = card(690, 400, { fill: '#fff', stroke: C.blueUi, sw: 5 }) +
-        g(badge('雷と雨が 田んぼをうるおす！', { fill: C.blueUi, size: 26, pad: 22 }), { x: 0, y: -145 }) +
-        rainNutrientIcon(0, -16, 1.42) +
-        text(0, 92, '雷の電気で 植物の栄養もできる！', { size: 28, w: 900, fill: C.ink }) +
-        text(0, 142, 'あめ と いっしょ に たんぼ へ えいよう が とどくんだ', { size: 21, w: 700, fill: C.muted });
-      o += g(body, { x: 520, y: 470, s: k1 });
-    }
+    const k1 = back(clamp((t - cue(0)) / 0.5));
+    o += g(
+      card(730, 500, { fill: '#fff8ec', stroke: C.ochre, sw: 4.5, rx: 30 }) +
+      g(badge('①「かみなり」＝「神鳴り（神が鳴る）」', { fill: C.ochre, color: '#fff', size: 27, pad: 20 }), { x: 0, y: -190 }) +
+      `<circle cx="0" cy="-28" r="56" fill="#d95d39" stroke="#7a2c17" stroke-width="5"/>
+       <circle cx="0" cy="-28" r="42" fill="#f7e7c8"/>
+       <circle cx="-12" cy="-28" r="7" fill="#1e1d19"/><circle cx="12" cy="-28" r="7" fill="#1e1d19"/>` +
+      ctext(0, 118, '雲の上で雷神さまが太鼓をドンドン！', { size: 30, w: 900, fill: C.ink }) +
+      ctext(0, 176, '自然の大きな力を神さまの姿にたとえたんだね', { size: 23, w: 700, fill: C.muted }),
+      { x: 520, y: 480, s: Math.max(k1, 0.001) }
+    );
 
-    const k2 = back(clamp((t - cue(2) + 0.15) / 0.55));
+    const k2 = back(clamp((t - cue(2) + 0.3) / 0.5));
     if (k2 > 0.01) {
-      const body = card(690, 400, { fill: '#fff', stroke: C.accent, sw: 5 }) +
-        g(badge('昔の観察 × 科学のつながり', { fill: C.accent, size: 26, pad: 22 }), { x: 0, y: -145 }) +
-        lightningRiceIcon(0, -16, 1.38) +
-        text(0, 92, '昔の人の気づきは すごかった！', { size: 28, w: 900, fill: C.ink }) +
-        text(0, 142, 'しぜん を よく みる ちから が ことば に のこって いるね', { size: 21, w: 700, fill: C.muted });
-      o += g(body, { x: 1380, y: 470, s: k2 });
+      o += g(
+        card(730, 500, { fill: '#fdeef3', stroke: C.redUi, sw: 4.5, rx: 30 }) +
+        g(badge('② 雷が鳴ったらすぐ建物や車の中へ！', { fill: C.redUi, color: '#fff', size: 27, pad: 20 }), { x: 0, y: -190 }) +
+        tree(-145, 22, 1.35, '#4f8f54') +
+        cross(-145, -24, 1.4, C.redUi) +
+        house(130, 26, 1.35, '#fffdf6', C.accent) +
+        checkMark(130, -48, 1.4, C.accent) +
+        ctext(0, 118, '高い木の下は危険！すぐ屋内へ避難しよう', { size: 29, w: 900, fill: C.redUi }) +
+        ctext(0, 176, 'ゴロゴロ聞こえたら安全第一で行動してね！', { size: 23, w: 700, fill: C.muted }),
+        { x: 1400, y: 480, s: k2 }
+      );
     }
     return o;
   }
 });
 
-// ---------- 7. 正解とチャレンジ（answer） ----------
+// ---------- 7. 正解＆チャレンジ（answer） ----------
 SCENES.push({
   id: 'answer',
   draw(t) {
     let o = paperBg();
-    const t2 = cue(1) - 0.2;
-    const o1 = clamp((t2 - t) / 0.45);
-    if (o1 > 0.01) {
-      let p1 = '';
-      p1 += text(380, 215, 'せいかい！', { size: 54, w: 900, fill: C.redUi });
-      p1 += g(
-        card(1360, 185, { fill: '#fff', stroke: C.green, sw: 6 }) +
-        `<circle cx="-565" cy="0" r="56" fill="${C.green}"/>` +
-        text(-565, 4, '3', { size: 58, w: 900, fill: '#fff' }) +
-        goldenRiceIcon(-425, 0, 0.85) +
-        text(70, 4, '「ぴかっと ひかると おこめが よく そだつと 思った」でした！', { size: 30, w: 900, fill: C.ink }),
-        { x: 960, y: 360 }
+    const kChallenge = prog(t, cue(1) - 0.15, 0.45);
+    if (kChallenge < 0.99) {
+      const aO = 1 - kChallenge;
+      const k1 = back(clamp((t - 0.2) / 0.55));
+      o += g(
+        text(-420, -185, 'せいかい！', { size: 54, w: 900, fill: C.redUi, anchor: 'start' }) +
+        card(1360, 230, { fill: '#fff', stroke: C.accent, sw: 5.5, rx: 30 }) +
+        `<circle cx="-540" cy="0" r="64" fill="${C.redUi}"/>` +
+        ctext(-540, 2, '2', { size: 68, w: 900, fill: '#fff' }) +
+        qFertilizerIcon(-345, 0, 1.05) +
+        text(-170, -18, '雷の電気で空気が「天然の肥料」に変わるから', { size: 37, w: 900, fill: C.ink, anchor: 'start' }) +
+        text(-170, 44, '昔の言い伝え「稲妻」は科学的に大正解だった！', { size: 28, w: 700, fill: C.accent, anchor: 'start' }),
+        { x: 960, y: 380, s: Math.max(k1, 0.001), o: aO }
       );
-      p1 += chipsRow([
-        ['稲を育てるパートナー', C.accent],
-        ['雷の雨と電気の栄養', C.blueUi],
-        ['昔の人の自然観察', C.ochre],
-      ], t, 960, 565, { size: 30, gap: 24, start: 0.7, step: 0.35 });
-      o += `<g opacity="${o1}">${p1}</g>`;
+      o += g(chipsRow([
+        ['雷の電気で窒素固定', C.blueUi],
+        ['雨で田んぼへ天然肥料', C.accent],
+        ['稲のパートナー＝稲妻', C.ochre],
+      ], t, 960, 625, { size: 32, gap: 28, start: 0.9, step: 0.45 }), { o: aO });
     }
-
-    const o2 = clamp((t - t2) / 0.45);
-    if (o2 > 0.01) {
-      let p2 = '';
-      p2 += g(badge('きょうの チャレンジ！', { fill: C.ochre, color: '#fff', size: 42, pad: 36 }), { x: 960, y: 155 });
-      p2 += text(960, 226, 'ごはんを みたら、しぜんの めぐみを おもいだそう！', { size: 32, w: 700, fill: C.muted });
-
-      const k1 = back(clamp((t - cue(1) + 0.1) / 0.5));
-      if (k1 > 0.01) {
-        const c1 = card(640, 355, { fill: '#fff', stroke: C.accent, sw: 5 }) +
-          riceBowlIcon(0, -56, 1.32) +
-          text(0, 62, '① 太陽・雨・雷の恵み！', { size: 31, w: 900, fill: C.ink }) +
-          text(0, 118, 'たくさんの しぜん の ちから で そだった おこめ だよ', { size: 22, w: 700, fill: C.muted });
-        p2 += g(c1, { x: 580, y: 500, s: k1 });
-      }
-      const k2 = back(clamp((t - cue(2) + 0.1) / 0.5));
-      if (k2 > 0.01) {
-        const c2 = card(640, 355, { fill: '#fff', stroke: C.blueUi, sw: 5 }) +
-          goldenRiceIcon(0, -56, 1.28) +
-          text(0, 62, '② 感謝して「いただきます！」', { size: 30, w: 900, fill: C.ink }) +
-          text(0, 118, 'いつ も の ごはん が もっと おいしく かんじるよ！', { size: 22, w: 700, fill: C.muted });
-        p2 += g(c2, { x: 1340, y: 500, s: k2 });
-      }
-      p2 += kidShow('S', t, 145, 800, { s: 0.40, start: cue(1), bubble: false, pose: 'cheer' });
-      p2 += kidShow('B', t, 1775, 805, { s: 0.42, start: cue(2), bubble: false, pose: 'wave' });
-      o += `<g opacity="${o2}">${p2}</g>`;
+    if (kChallenge > 0.01) {
+      const kL = back(clamp((t - cue(1)) / 0.5));
+      const kR = back(clamp((t - cue(2)) / 0.5));
+      o += g(
+        g(badge('きょうの チャレンジ！ 安全な室内で雷探偵になろう', { fill: C.ochre, color: '#fff', size: 36, pad: 30 }), { x: 960, y: 126 }) +
+        g(
+          card(720, 455, { fill: '#fff', stroke: C.accent, sw: 4.5, rx: 28 }) +
+          g(badge('① 安全な建物の中で秒数を数えよう！', { fill: C.accent, color: '#fff', size: 27, pad: 20 }), { x: 0, y: -172 }) +
+          house(0, 54, 1.18, '#eef7f1', C.accent) +
+          ctext(0, 152, 'ピカッ→ゴロゴロの秒数で雷の距離がわかるよ', { size: 26, w: 800, fill: C.ink }),
+          { x: 525, y: 475, s: Math.max(kL, 0.001) }
+        ) +
+        (kR > 0.01 ? g(
+          card(720, 455, { fill: '#fff', stroke: C.redUi, sw: 4.5, rx: 28 }) +
+          g(badge('②「空で天然肥料ができた！」と想像しよう', { fill: C.redUi, color: '#fff', size: 26, pad: 18 }), { x: 0, y: -172 }) +
+          riceEarSvg(0, -14, 1.55) +
+          ctext(0, 152, 'おいしいお米を育てる自然のチカラを感じてね', { size: 26, w: 800, fill: C.redUi }),
+          { x: 1395, y: 475, s: kR }
+        ) : '') +
+        g(rabbit(t, { pose: 'cheer', eyes: 'smile', mouth: 'open', hop: 0.4 }), { x: 120, y: 845, s: 0.45 }) +
+        g(shiba(t, { pose: 'wave', eyes: 'smile', mouth: 'open', hop: 0.4 }), { x: 1805, y: 845, s: 0.44 }),
+        { o: kChallenge }
+      );
     }
     return o;
   }
 });
 
-// ---------- 8. おわり（end） ----------
+// ---------- 8. エンディング（end） ----------
 SCENES.push({
   id: 'end',
   draw(t) {
@@ -712,7 +712,7 @@ SCENES.push({
       text(393, -76, 'ず か ん', { size: 28, w: 900, fill: '#cce7dc', ls: 0.16 }) +
       text(0, 0, 'みぢかなことば図鑑', { size: 108, w: 900, fill: '#fff' }),
       t, 0.3, 960, 355);
-    out += g(badge(TOPIC, { fill: '#fffaf0', color: C.accent, size: 34, pad: 32 }), { x: 960, y: 458, o: prog(t, 0.7, 0.4) });
+    out += g(badge('いなずま の ひみつ', { fill: '#fffaf0', color: C.accent, size: 34, pad: 30 }), { x: 960, y: 458, o: prog(t, 0.7, 0.4) });
     out += g(text(0, 0, 'ことばの ふしぎ、いっしょに のぞこう！', { size: 44, w: 700, fill: '#e8f5ef' }), { x: 960, y: 552, o: prog(t, 0.9, 0.5) });
     out += g(text(0, 0, 'さんこうしりょう・しゅってんは がいようらんに まとめています', { size: 30, w: 700, fill: '#cce7dc' }), { x: 960, y: 685, o: prog(t, 1.6, 0.5) });
     const [kL, kR] = END_SWAP ? ['B', 'S'] : ['S', 'B'];
@@ -723,7 +723,7 @@ SCENES.push({
     out += talkBubble(kL, 210, headTop(kL) - 110, 185, headTop(kL) - 8) + talkBubble(kR, 635, face(kR), 430, face(kR));
     out += `<rect width="1920" height="1080" fill="#000" opacity="${prog(t, D - 1.0, 1.0)}"/>`;
     return out;
-  },
+  }
 });
 
 // ---------- 描く ----------
@@ -738,6 +738,8 @@ function show(i, t) {
   svg.innerHTML = DEFS + sc.draw(t) + (edge < 1 ? `<rect width="1920" height="1080" fill="${C.paper}" opacity="${1 - edge}"/>` : '');
   const L = SL().find(l => l.who === 'N' && l.text && t >= l.start - 0.15 && t < l.end + 0.35);
   capEl.textContent = L ? L.text : '';
+  const capMax = L ? Math.max(...L.text.split('\n').map(x => x.length)) : 0;
+  capEl.style.fontSize = capMax > 28 ? Math.floor(1552 / (capMax * 1.04)) + 'px' : '';
   capEl.className = sc.night ? 'night' : '';
   capEl.style.opacity = L ? String(win(t, L.start - 0.15, L.end + 0.35, 0.15)) : '0';
 }
