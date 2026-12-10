@@ -22,7 +22,7 @@ def wrap(s, n=27):
     s = s.strip()
     if len(s) <= n:
         return s
-    cs = [i + 1 for i, ch in enumerate(s) if ch in '、！ ' and (i + 1 >= len(s) or s[i + 1] != '」')] + [i for i, ch in enumerate(s) if ch == '「' and i > 4] + [i + 1 for i, ch in enumerate(s) if ch == '」' and i + 1 < len(s)]
+    cs = [i + 1 for i, ch in enumerate(s) if ch in '、！ ' and (i + 1 >= len(s) or s[i + 1] != '」')] + [i for i, ch in enumerate(s) if ch == '「' and i > 4] + [i + 1 for i, ch in enumerate(s) if ch == '」' and i + 1 < len(s) and s[i + 1] not in '、。！？']
     if not cs:
         return s
     i = min(cs, key=lambda k: (max(k, len(s) - k) > n, abs(k - len(s) / 2)))
@@ -32,10 +32,10 @@ def wrap(s, n=27):
 BUB = 1.7
 SCN = [
     ('opening', dict(fixed=4.5)),
-    ('hook',    dict(lead=0.7, rows=[('N', 0, 0), ('N', 1, 0.55), ('S', 'おひさまの なまえが はいって いるんだね！', 0.3), ('N', 2, 0.25)], tail=1.2)),
+    ('hook',    dict(lead=0.7, rows=[('N', 0, 0), ('N', 1, 0.55), ('B', 'たいようの むし なんだ！？', 0.3), ('N', 2, 0.25)], tail=1.2)),
     ('guess',   dict(lead=0.6, rows=[('N', 3, 0), ('N', 4, 0.5), ('N', 5, 0.45), ('N', 6, 0.45), ('N', 7, 3.6)], tail=0.6)),
-    ('origin',  dict(lead=0.5, rows=[('N', 8, 0), ('N', 9, 0.55), ('N', 10, 0.55), ('B', 'たかい ところから おひさまへ とんで いくんだね！', 0.3)], tail=1.1)),
-    ('climb',    dict(lead=0.5, rows=[('N', 11, 0), ('N', 12, 0.55), ('K', 'かわいくて やくにも たつ すばらしい こんちゅう じゃな！', 0.3)], tail=1.1)),
+    ('origin',  dict(lead=0.5, rows=[('N', 8, 0), ('N', 9, 0.55), ('N', 10, 0.55), ('S', 'あかと くろは けいこくしょく！', 0.3)], tail=1.1)),
+    ('science', dict(lead=0.5, rows=[('N', 11, 0), ('N', 12, 0.55), ('B', 'しあわせの シンボルなんだね！', 0.3)], tail=1.1)),
     ('trivia',  dict(lead=0.5, rows=[('N', 13, 0), ('N', 14, 0.55), ('N', 15, 0.55)], tail=1.2)),
     ('answer',  dict(lead=0.5, rows=[('N', 16, 0), ('N', 17, 1.0), ('N', 18, 0.55)], tail=1.2)),
     ('end',     dict(lead=2.0, rows=[('S', 'またね！', 0), ('B', 'またねー！', -0.7)], tail=2.8)),

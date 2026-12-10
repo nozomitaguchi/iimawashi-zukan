@@ -1,268 +1,184 @@
-// ------------------------------------------------------------
-// 霜柱（しもばしら）
-// ------------------------------------------------------------
 const paperBg = () => `<rect width="1920" height="1080" fill="${C.paper}"/>` + topBadge();
+function arrowH(len, col) { return arrow(-len / 2, 0, len / 2, 0, { color: col, width: 10, head: 24, progress: 1 }); }
+function quizScene(t, qText, items) {
+  let o = paperBg();
+  const title1 = qText.replace(/\n/g, ' ');
+  o += g(badge('3たくクイズ：' + title1, { fill: C.accent, color: '#fff', size: 30, pad: 24 }), { x: 960, y: 126, s: back(clamp((t - 0.2) / 0.5)) });
+  const cols = [C.redUi, C.ochre, C.blueUi];
+  items.forEach(([num, head, sub], idx) => {
+    const k = back(clamp((t - cue(idx + 1)) / 0.5));
+    if (k <= 0.01) return;
+    const col = cols[idx % 3];
+    o += g(
+      card(530, 480, { fill: '#fff', stroke: col, sw: 4.5, rx: 30 }) +
+      `<circle cx="0" cy="-130" r="56" fill="${col}"/>` +
+      ctext(0, -126, num, { size: 58, w: 900, fill: '#fff' }) +
+      ctext(0, 20, head, { size: 32, w: 900, fill: C.ink }) +
+      ctext(0, 110, sub, { size: 24, w: 700, fill: C.muted }),
+      { x: 360 + idx * 600, y: 470, s: k }
+    );
+  });
+  const thinkStart = cueE(3) + 0.15;
+  if (t >= thinkStart) o += countdownBar(960, 775, 760, 22, clamp(1 - (t - thinkStart) / 3.2), { color: C.ochre, bg: C.line });
+  return o;
+}
 
-function frostColumnIcon(x, y, s = 1) {
-  return `<g transform="translate(${x} ${y}) scale(${s})">
-    <rect x="-24" y="10" width="48" height="12" rx="3" fill="${C.ochre}" stroke="#4a3529" stroke-width="3"/>
-    <rect x="-18" y="-12" width="8" height="22" rx="2" fill="#e0f4ff" stroke="${C.blueUi}" stroke-width="2.5"/>
-    <rect x="-6" y="-15" width="9" height="25" rx="2" fill="#fff" stroke="${C.blueUi}" stroke-width="2.5"/>
-    <rect x="7" y="-11" width="9" height="21" rx="2" fill="#e0f4ff" stroke="${C.blueUi}" stroke-width="2.5"/>
-    <path d="M -22 -14 Q 0 -24 22 -14 L 22 -8 L -22 -8 Z" fill="#8b6240" stroke="#4a3529" stroke-width="3" stroke-linejoin="round"/>
+const DEEP_TOPIC = 'しもばしらのゆらい';
+
+function frostColumnSvg(x, y, t, sc = 1) {
+  const grow = 20 * (0.5 + 0.5 * Math.sin(t * 2.0));
+  return `<g transform="translate(${x} ${y}) scale(${sc})">
+    <rect x="-150" y="34" width="300" height="68" rx="12" fill="#8d6748" stroke="${C.ink}" stroke-width="4"/>
+    <text x="0" y="76" text-anchor="middle" font-size="20" font-weight="900" fill="#fff">土の中の温かい水↑</text>
+    <g transform="translate(0 ${(-grow).toFixed(1)})">
+      <rect x="-112" y="-32" width="24" height="${(66 + grow).toFixed(1)}" rx="6" fill="#d8f3ff" stroke="${C.blueUi}" stroke-width="3.5"/>
+      <rect x="-64" y="-38" width="28" height="${(72 + grow).toFixed(1)}" rx="6" fill="#bfeaff" stroke="${C.blueUi}" stroke-width="3.5"/>
+      <rect x="-12" y="-44" width="28" height="${(78 + grow).toFixed(1)}" rx="6" fill="#d8f3ff" stroke="${C.blueUi}" stroke-width="3.5"/>
+      <rect x="40" y="-36" width="26" height="${(70 + grow).toFixed(1)}" rx="6" fill="#bfeaff" stroke="${C.blueUi}" stroke-width="3.5"/>
+      <rect x="88" y="-30" width="24" height="${(64 + grow).toFixed(1)}" rx="6" fill="#d8f3ff" stroke="${C.blueUi}" stroke-width="3.5"/>
+      <path d="M-126 -32 Q-60 -62 0 -46 Q70 -64 126 -30 L122 -14 L-122 -14 Z" fill="#704f35" stroke="${C.ink}" stroke-width="4"/>
+    </g>
+    <text x="0" y="-92" text-anchor="middle" font-size="21" font-weight="900" fill="${C.blueUi}">下から水を吸って土を持ち上げる！</text>
   </g>`;
 }
 
-function fallingIceIcon(x, y, s = 1) {
-  return `<g transform="translate(${x} ${y}) scale(${s})">
-    <path d="M -16 -8 Q -18 -20 -4 -20 Q 4 -26 14 -18 Q 24 -16 20 -6 Z" fill="${C.blueSoft}" stroke="${C.blueUi}" stroke-width="3"/>
-    <line x1="-10" y1="2" x2="-10" y2="18" stroke="${C.blueUi}" stroke-width="4" stroke-linecap="round"/>
-    <line x1="0" y1="0" x2="0" y2="20" stroke="${C.blueUi}" stroke-width="4" stroke-linecap="round"/>
-    <line x1="10" y1="4" x2="10" y2="18" stroke="${C.blueUi}" stroke-width="4" stroke-linecap="round"/>
-  </g>`;
-}
-
-function waterRiseIcon(x, y, s = 1) {
-  return `<g transform="translate(${x} ${y}) scale(${s})">
-    <rect x="-22" y="6" width="44" height="16" rx="4" fill="#9c7350" stroke="#4a3529" stroke-width="3"/>
-    <path d="M -10 14 V -14 M 0 14 V -18 M 10 14 V -14" stroke="${C.blueUi}" stroke-width="3.5" stroke-linecap="round"/>
-    <path d="M -14 -8 L -10 -15 L -6 -8 M -4 -12 L 0 -19 L 4 -12 M 6 -8 L 10 -15 L 14 -8" fill="none" stroke="${C.accent}" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>
-  </g>`;
-}
-
-function moleIcon(x, y, s = 1) {
-  return `<g transform="translate(${x} ${y}) scale(${s})">
-    <path d="M -18 16 C -18 -8 -10 -18 0 -18 C 10 -18 18 -8 18 16 Z" fill="#6d5646" stroke="#4a3529" stroke-width="3.5"/>
-    <ellipse cx="0" cy="-2" rx="7" ry="5" fill="#f3b6b6" stroke="#4a3529" stroke-width="2.2"/>
-    <circle cx="-7" cy="-8" r="2.2" fill="#fff"/>
-    <circle cx="7" cy="-8" r="2.2" fill="#fff"/>
-    <path d="M -22 16 H 22" stroke="${C.ochre}" stroke-width="4" stroke-linecap="round"/>
-  </g>`;
-}
-
-function bootStepIcon(x, y, s = 1) {
-  return `<g transform="translate(${x} ${y}) scale(${s})">
-    <path d="M -14 -20 H 4 V 2 L 20 8 V 18 H -18 V -20 Z" fill="${C.redUi}" stroke="#4a3529" stroke-width="3.2" stroke-linejoin="round"/>
-    <line x1="-18" y1="18" x2="20" y2="18" stroke="#4a3529" stroke-width="4" stroke-linecap="round"/>
-    <path d="M -12 22 L -6 26 M 2 22 L 8 26 M 14 22 L 20 26" stroke="${C.blueUi}" stroke-width="3" stroke-linecap="round"/>
-  </g>`;
-}
-
-function morningSunIcon(x, y, s = 1) {
-  return `<g transform="translate(${x} ${y}) scale(${s})">
-    <circle cx="0" cy="0" r="12" fill="${C.gold}" stroke="${C.ochre}" stroke-width="3"/>
-    <path d="M 0 -22 V -16 M 0 16 V 22 M -22 0 H -16 M 16 0 H 22 M -15 -15 L -11 -11 M 11 11 L 15 15 M 15 -15 L 11 -11 M -11 11 L -15 15" stroke="${C.ochre}" stroke-width="3" stroke-linecap="round"/>
-  </g>`;
-}
-
-// ---------- 2. 導入（hook） ----------
+// 1. フック
 SCENES.push({
   id: 'hook',
   draw(t) {
     let o = paperBg();
-    const kCard = back(clamp((t - 0.4) / 0.6));
-    o += g(
-      card(1180, 320, { fill: '#fff', stroke: C.line, sw: 4 }) +
-      g(badge('きょうの きせつことば', { fill: C.ochre, color: '#fff', size: 32, pad: 28 }), { x: 0, y: -120 }) +
-      text(-45, 14, '霜柱（しもばしら）', { size: 56, w: 900, fill: C.accent, ls: 0.04 }) +
-      text(0, 108, 'どうやって土から生えてくるの？', { size: 34, w: 700, fill: C.redUi }),
-      { x: 960, y: 315, s: Math.max(kCard, 0.001) }
-    );
-    const kMotif = back(clamp((t - cue(1)) / 0.55));
-    if (kMotif > 0.01) {
-      o += g(frostColumnIcon(0, 2, 1.15), { x: 1480, y: 315, s: kMotif });
-      o += g(bubble(130, 100, '？', { size: 60, fill: C.goldSoft, color: C.accent }), { x: 1620, y: 205, s: kMotif });
+    o += g(badge(DEEP_TOPIC, { fill: C.accent, color: '#fff', size: 32, pad: 24 }), { x: 960, y: 126, s: back(clamp(t / 0.5)) });
+    o += g(card(1160, 445, { fill: '#f6fbff', stroke: C.line, sw: 4, rx: 34 }), { x: 960, y: 465, s: back(clamp((t - 0.2) / 0.5)) });
+    o += frostColumnSvg(710, 480, t, 1.12);
+    if (t >= cue(1) - 0.1) {
+      const k = back(clamp((t - cue(1) + 0.1) / 0.5));
+      o += g(
+        card(455, 275, { fill: '#fff', stroke: C.blueUi, sw: 4, rx: 24 }) +
+        ctext(0, -68, 'ザクザク楽しい霜柱！', { size: 27, w: 900, fill: C.ink }) +
+        ctext(0, -10, '土の下から伸びる！？', { size: 31, w: 900, fill: C.blueUi }) +
+        ctext(0, 56, '毛細管現象の怪力物理＆', { size: 23, w: 800, fill: C.accent }) +
+        ctext(0, 96, '氷の花が咲く植物も！', { size: 22, w: 700, fill: C.muted }),
+        { x: 1230, y: 465, s: k }
+      );
     }
-    o += kidShow('B', t, 1720, 825, { s: 0.48, start: cue(2) - 0.35, side: 'left', size: 28 });
+    o += kidShow('S', t, 1680, 1020, { s: 0.58, start: cue(2) - 0.3, n: 0 });
     return o;
   }
 });
 
-// ---------- 3. 3たくクイズ（guess） ----------
+// 2. 3たくクイズ
 SCENES.push({
   id: 'guess',
   draw(t) {
-    let o = paperBg();
-    o += pop(badge('3たくクイズ：「しもばしら」は どうやって できる？', { fill: C.accent, size: 32, pad: 32 }), t, 0.2, 960, 165);
-    const choices = [
-      { n: '1', title: '空から氷の棒が降る', sub: 'ゆき みたい に ふる？', icon: fallingIceIcon(0, -48, 0.98) },
-      { n: '2', title: '土の中の水が吸い上がって凍る', sub: 'した から にょきにょき！', icon: waterRiseIcon(0, -48, 0.98) },
-      { n: '3', title: 'モグラが氷を削る', sub: 'じめん の なか で こうさく？', icon: moleIcon(0, -48, 0.98) },
-    ];
-    choices.forEach((c, i) => {
-      const cx = 420 + i * 540, cy = 475;
-      const st = cue(i + 1) - 0.15;
-      const k = back(clamp((t - st) / 0.48));
-      if (k <= 0.01) return;
-      const active = curLine() === i + 1;
-      const body = card(480, 345, { fill: '#fff', stroke: active ? C.ochre : C.line, sw: active ? 7 : 3 }) +
-        `<circle cx="-185" cy="-120" r="34" fill="${active ? C.ochre : C.accent}"/>` +
-        text(-185, -118, c.n, { size: 38, w: 900, fill: '#fff' }) +
-        c.icon +
-        text(0, 62, c.title, { size: 24, w: 900, fill: C.ink }) +
-        text(0, 118, c.sub, { size: 24, w: 700, fill: C.muted });
-      o += g(body, { x: cx, y: cy, s: k });
-    });
-    const tEnd = cueE(3), tWait = cue(4) - tEnd;
-    if (t >= tEnd && t < cue(4) && tWait > 0.2) {
-      const remain = clamp(1 - (t - tEnd) / 3.2);
-      o += countdownBar(960, 720, 720, 26, remain, { color: C.ochre });
-    }
-    return o;
+    return quizScene(t, '霜柱が地面を持ち上げて伸びる驚きの仕組みは？', [
+      ['1', '土のモグラが下から押す', 'モグラのトンネル工事？'],
+      ['2', '土の水を吸い上げ下から凍る', '毛細管現象でぐんぐん伸びる！'],
+      ['3', '降った雪が棒状に固まる', '雪が地面でトゲになった？'],
+    ]);
   }
 });
 
-// ---------- 4. 由来：土の水が吸い上がって凍る（origin） ----------
+// 3. ヒミツ1（origin）
 SCENES.push({
   id: 'origin',
   draw(t) {
     let o = paperBg();
-    o += pop(badge('寒い夜に土の中の水が吸い上がって凍るよ！', { fill: C.blueUi, size: 31, pad: 28 }), t, 0.2, 960, 152);
-
-    const k1 = back(clamp((t - 0.45) / 0.55));
-    if (k1 > 0.01) {
-      const body = card(690, 380, { fill: C.blueSoft, stroke: C.blueUi, sw: 5 }) +
-        g(badge('細いすき間から水をぐんぐん吸う！', { fill: C.blueUi, size: 23, pad: 18 }), { x: 0, y: -136 }) +
-        waterRiseIcon(0, -14, 1.42) +
-        text(0, 92, '表面が先にカチッと凍るよ！', { size: 28, w: 900, fill: C.ink }) +
-        text(0, 140, 'した の つち から ほそい すきま を みず が すいあがるんだ', { size: 19, w: 700, fill: C.muted });
-      o += g(body, { x: 520, y: 425, s: k1 });
+    o += g(badge('ヒミツ1：「霜」と「霜柱」は実は生まれ方がちがう！', { fill: C.blueUi, color: '#fff', size: 29, pad: 22 }), { x: 960, y: 126, s: back(clamp(t / 0.5)) });
+    o += g(
+      card(540, 445, { fill: '#f3fbf7', stroke: C.accent, sw: 4, rx: 28 }) +
+      g(badge('霜（しも）', { fill: C.accent, color: '#fff', size: 24, pad: 18 }), { x: 0, y: -175 }) +
+      ctext(0, -52, '空気中の水蒸気が凍る！', { size: 28, w: 900, fill: C.accent }) +
+      ctext(0, 18, '草の葉や車のガラスに', { size: 24, w: 800, fill: C.ink }) +
+      ctext(0, 62, '白いパウダーみたいにつく氷', { size: 24, w: 800, fill: C.ink }) +
+      ctext(0, 130, '上から空気の水分が結晶に！', { size: 21, w: 700, fill: C.muted }),
+      { x: 645, y: 475, s: back(clamp((t - 0.15) / 0.5)) }
+    );
+    if (t >= cue(1) - 0.1) {
+      o += g(
+        card(540, 445, { fill: '#f4f9ff', stroke: C.blueUi, sw: 4, rx: 28 }) +
+        g(badge('霜柱（しもばしら）', { fill: C.blueUi, color: '#fff', size: 24, pad: 18 }), { x: 0, y: -175 }) +
+        ctext(0, -52, '土の中の「地下水」が凍る！', { size: 28, w: 900, fill: C.blueUi }) +
+        ctext(0, 18, '氷の柱がズラリと立ち並び', { size: 24, w: 800, fill: C.ink }) +
+        ctext(0, 62, 'フカフカの火山灰の土で大成長！', { size: 24, w: 800, fill: C.ink }) +
+        ctext(0, 130, '下から生えてくる氷の針だよ', { size: 21, w: 700, fill: C.muted }),
+        { x: 1275, y: 475, s: back(clamp((t - cue(1) + 0.1) / 0.5)) }
+      );
     }
-
-    const k2 = back(clamp((t - cue(2) + 0.15) / 0.55));
-    if (k2 > 0.01) {
-      const body = card(690, 380, { fill: C.greenSoft, stroke: C.accent, sw: 5 }) +
-        g(badge('次々凍って地面を押し上げる！', { fill: C.accent, size: 24, pad: 20 }), { x: 0, y: -136 }) +
-        frostColumnIcon(0, -14, 1.42) +
-        text(0, 92, '細い氷の柱「霜柱」が完成！', { size: 28, w: 900, fill: C.ink }) +
-        text(0, 140, 'つち を もちあげ ながら にょきにょき のびて いくんだよ', { size: 20, w: 700, fill: C.muted });
-      o += g(body, { x: 1380, y: 425, s: k2 });
-    }
-
-    o += kidShow('S', t, 220, 1005, { s: 0.48, start: cue(3) - 0.35, side: 'right', size: 29 });
+    o += kidShow('B', t, 220, 1020, { s: 0.56, start: cue(3) - 0.3, n: 0 });
     return o;
   }
 });
 
-// ---------- 5. 深掘り：土を持ち上げる力とサクサク音（push） ----------
+// 4. ヒミツ2（physics）
 SCENES.push({
-  id: 'push',
+  id: 'physics',
   draw(t) {
     let o = paperBg();
-    o += pop(badge('氷の柱が土を持ち上げ、踏むとサクサク鳴るよ！', { fill: C.accent, size: 31, pad: 30 }), t, 0.2, 960, 152);
-
-    const k1 = back(clamp((t - 0.45) / 0.55));
-    if (k1 > 0.01) {
-      const body = card(690, 380, { fill: '#fff', stroke: C.ochre, sw: 5 }) +
-        g(badge('① たくさんの氷柱が土を持ち上げる！', { fill: C.ochre, color: '#fff', size: 23, pad: 18 }), { x: 0, y: -136 }) +
-        frostColumnIcon(0, -14, 1.45) +
-        text(0, 92, '小さな氷の柱が並んだ神殿みたい！', { size: 26, w: 900, fill: C.ink }) +
-        text(0, 140, 'かみのけ みたい に ほそい こおり が たくさん あつまるよ', { size: 19, w: 700, fill: C.muted });
-      o += g(body, { x: 520, y: 425, s: k1 });
-    }
-
-    const k2 = back(clamp((t - cue(1) + 0.15) / 0.55));
-    if (k2 > 0.01) {
-      const body = card(690, 380, { fill: C.blueSoft, stroke: C.blueUi, sw: 5 }) +
-        g(badge('② 細い柱が折れるからサクサク音！', { fill: C.blueUi, size: 23, pad: 18 }), { x: 0, y: -136 }) +
-        bootStepIcon(0, -14, 1.42) +
-        text(0, 92, '踏むと心地よいサクサク音！', { size: 28, w: 900, fill: C.ink }) +
-        text(0, 140, 'ほそい こおり の はしら が パキパキ おれる おと なんだね', { size: 19, w: 700, fill: C.muted });
-      o += g(body, { x: 1380, y: 425, s: k2 });
-    }
-
-    o += kidShow('K', t, 1735, 995, { s: 0.48, start: cue(2) - 0.35, side: 'left', size: 28 });
+    o += g(badge('ヒミツ2：土をストローにする「毛細管現象」の怪力物理！', { fill: C.ochre, color: '#fff', size: 28, pad: 22 }), { x: 960, y: 126, s: back(clamp(t / 0.5)) });
+    o += g(
+      card(1160, 445, { fill: '#f4f9ff', stroke: C.blueUi, sw: 4, rx: 32 }) +
+      ctext(0, -162, '水は凍ると体積が約9%ふくらむ＋下から水を吸い上げる！', { size: 27, w: 900, fill: C.blueUi }) +
+      frostColumnSvg(-255, 36, t, 1.0) +
+      g(card(480, 260, { fill: '#fff', stroke: C.ochre, sw: 3.5, rx: 22 }) +
+        ctext(0, -76, '伸びる3ステップ物理', { size: 25, w: 900, fill: C.ochre }) +
+        ctext(0, -18, '① 夜の冷気で地表の水が凍る', { size: 22, w: 800, fill: C.ink }) +
+        ctext(0, 24, '② 土の細い隙間で下の水を吸い上げ', { size: 22, w: 800, fill: C.ink }) +
+        ctext(0, 66, '③ 根元で次々凍って上へ押し上げ！', { size: 22, w: 900, fill: C.blueUi }) +
+        ctext(0, 106, '重い土や石まで持ち上げる怪力！', { size: 21, w: 800, fill: C.redUi }), { x: 285, y: 20 }),
+      { x: 960, y: 475, s: back(clamp((t - 0.15) / 0.5)) }
+    );
+    o += kidShow('S', t, 1680, 1020, { s: 0.56, start: cue(2) - 0.3, n: 0 });
     return o;
   }
 });
 
-// ---------- 6. はかせのまめちしき（trivia） ----------
+// 5. まめちしき（trivia）
 SCENES.push({
   id: 'trivia',
   draw(t) {
     let o = paperBg();
-    o += pop(badge('はかせの まめちしき（おうちのかたも「へえ！」）', { fill: C.ochre, color: '#fff', size: 36, pad: 34 }), t, 0.2, 960, 162);
-
-    const k1 = back(clamp((t - 0.5) / 0.55));
-    if (k1 > 0.01) {
-      const body = card(690, 400, { fill: '#fff', stroke: C.accent, sw: 5 }) +
-        g(badge('水を含むふかふかの土にできやすい！', { fill: C.accent, size: 23, pad: 18 }), { x: 0, y: -145 }) +
-        frostColumnIcon(0, -16, 1.48) +
-        text(0, 92, '大きいと10センチ以上になることも！', { size: 26, w: 900, fill: C.ink }) +
-        text(0, 142, 'みず を よく ふくむ つち だと ぐんぐん のびる んだね', { size: 20, w: 700, fill: C.muted });
-      o += g(body, { x: 520, y: 470, s: k1 });
-    }
-
-    const k2 = back(clamp((t - cue(2) + 0.15) / 0.55));
-    if (k2 > 0.01) {
-      const body = card(690, 400, { fill: '#fff', stroke: C.blueUi, sw: 5 }) +
-        g(badge('おひさまが出るとすっと溶けるよ！', { fill: C.blueUi, size: 24, pad: 20 }), { x: 0, y: -145 }) +
-        morningSunIcon(0, -16, 1.48) +
-        text(0, 92, '寒い冬の朝だけのたからもの！', { size: 28, w: 900, fill: C.ink }) +
-        text(0, 142, 'はやおき した あさ だけ に あえる しぜん の ふしぎ だよ', { size: 20, w: 700, fill: C.muted });
-      o += g(body, { x: 1380, y: 470, s: k2 });
-    }
+    o += g(badge('はかせの まめちしき：冬に氷の花が咲く植物「シモバシラ」！', { fill: C.accent, color: '#fff', size: 28, pad: 22 }), { x: 960, y: 126, s: back(clamp(t / 0.5)) });
+    o += g(
+      card(1100, 430, { fill: '#f3fbf7', stroke: C.accent, sw: 4, rx: 30 }) +
+      ctext(0, -135, '日本の山に自生するシソ科の植物「シモバシラ」！', { size: 32, w: 900, fill: C.accent }) +
+      ctext(0, -52, '冬になって地上部が枯れても、地下の根っこがずっと水を吸い上げ続けるよ！', { size: 25, w: 800, fill: C.ink }) +
+      ctext(0, 22, '冷え込んだ朝、枯れた茎からしみ出た水が氷のリボンみたいな花になるんだ！', { size: 25, w: 900, fill: C.blueUi }) +
+      ctext(0, 106, '高尾山などでも見られる、冬の自然が生み出す神秘のアートだよ！', { size: 24, w: 700, fill: C.muted }),
+      { x: 960, y: 475, s: back(clamp((t - 0.15) / 0.5)) }
+    );
+    o += pop(owl(t, { holdBook: true }), t, 0.3, 1715, 1020, { s: 0.72 });
     return o;
   }
 });
 
-// ---------- 7. 正解とチャレンジ（answer） ----------
+// 6. せいかい＆チャレンジ（answer）
 SCENES.push({
   id: 'answer',
   draw(t) {
     let o = paperBg();
-    const t2 = cue(1) - 0.2;
-    const o1 = clamp((t2 - t) / 0.45);
-    if (o1 > 0.01) {
-      let p1 = '';
-      p1 += text(380, 215, 'せいかい！', { size: 54, w: 900, fill: C.redUi });
-      p1 += g(
-        card(1360, 185, { fill: '#fff', stroke: C.green, sw: 6 }) +
-        `<circle cx="-565" cy="0" r="56" fill="${C.green}"/>` +
-        text(-565, 4, '2', { size: 58, w: 900, fill: '#fff' }) +
-        waterRiseIcon(-425, 0, 0.88) +
-        text(70, 4, '「土の中の水が吸い上がって凍る」でした！', { size: 32, w: 900, fill: C.ink }),
-        { x: 960, y: 360 }
+    o += g(badge('せいかいは 2ばん！', { fill: C.redUi, color: '#fff', size: 36, pad: 28 }), { x: 960, y: 126, s: back(clamp(t / 0.5)) });
+    o += g(
+      card(1160, 220, { fill: '#fff8ec', stroke: C.redUi, sw: 5, rx: 30 }) +
+      ctext(0, -34, '② 土の水を吸い上げて、下からどんどん凍って伸びる！', { size: 34, w: 900, fill: C.redUi }) +
+      ctext(0, 38, '毛細管現象で地下の水をストローみたいに吸い上げる冬の怪力物理！', { size: 24, w: 800, fill: C.ink }),
+      { x: 960, y: 315, s: back(clamp((t - 0.15) / 0.5)) }
+    );
+    if (t >= cue(1) - 0.1) {
+      o += g(
+        card(1160, 235, { fill: '#f3fbf7', stroke: C.accent, sw: 4.5, rx: 30 }) +
+        g(badge('きょうの チャレンジ！', { fill: C.accent, color: '#fff', size: 26, pad: 20 }), { x: 0, y: -115 }) +
+        ctext(0, -14, '寒い冬の朝に公園の土を見て、霜柱の柱をしゃがんで観察しよう！', { size: 29, w: 900, fill: C.ink }) +
+        ctext(0, 52, '小さな氷の柱が重い土を持ち上げるパワーを、ぜひ自分の目で見てみてね！', { size: 23, w: 700, fill: C.accent }),
+        { x: 960, y: 605, s: back(clamp((t - cue(1) + 0.1) / 0.5)) }
       );
-      p1 += chipsRow([
-        ['下から水を吸い上げる', C.accent],
-        ['土を押し上げて成長', C.blueUi],
-        ['冬の朝だけの宝物', C.ochre],
-      ], t, 960, 565, { size: 28, gap: 22, start: 0.7, step: 0.35 });
-      o += `<g opacity="${o1}">${p1}</g>`;
     }
-
-    const o2 = clamp((t - t2) / 0.45);
-    if (o2 > 0.01) {
-      let p2 = '';
-      p2 += g(badge('きょうの チャレンジ！', { fill: C.ochre, color: '#fff', size: 42, pad: 36 }), { x: 960, y: 155 });
-      p2 += text(960, 226, 'さむい ふゆの あさ、しもばしらを さがしてみよう！', { size: 30, w: 700, fill: C.muted });
-
-      const k1 = back(clamp((t - cue(1) + 0.1) / 0.5));
-      if (k1 > 0.01) {
-        const c1 = card(640, 355, { fill: '#fff', stroke: C.accent, sw: 5 }) +
-          frostColumnIcon(0, -56, 1.32) +
-          text(0, 62, '① 公園や庭の土を観察しよう！', { size: 28, w: 900, fill: C.ink }) +
-          text(0, 118, 'つち を もちあげる ほそい こおり の はしら を みつけよう', { size: 20, w: 700, fill: C.muted });
-        p2 += g(c1, { x: 580, y: 500, s: k1 });
-      }
-      const k2 = back(clamp((t - cue(2) + 0.1) / 0.5));
-      if (k2 > 0.01) {
-        const c2 = card(640, 355, { fill: '#fff', stroke: C.blueUi, sw: 5 }) +
-          bootStepIcon(0, -56, 1.32) +
-          text(0, 62, '② サクサクいい音を楽しもう！', { size: 28, w: 900, fill: C.ink }) +
-          text(0, 118, 'ふゆ の あさ だけ の たのしい かんさつ タイム だね！', { size: 20, w: 700, fill: C.muted });
-        p2 += g(c2, { x: 1340, y: 500, s: k2 });
-      }
-      p2 += kidShow('S', t, 145, 800, { s: 0.40, start: cue(1), bubble: false, pose: 'cheer' });
-      p2 += kidShow('B', t, 1775, 805, { s: 0.42, start: cue(2), bubble: false, pose: 'wave' });
-      o += `<g opacity="${o2}">${p2}</g>`;
-    }
+    o += kidShow('S', t, 200, 1025, { s: 0.55, start: 0.3, n: 0, bubble: false });
+    o += kidShow('B', t, 1720, 1025, { s: 0.55, start: 0.5, n: 1, bubble: false });
     return o;
   }
 });
 
-// ---------- 8. おわり（end） ----------
+// ---------- 8. エンディング（end） ----------
 SCENES.push({
   id: 'end',
   draw(t) {
@@ -272,7 +188,7 @@ SCENES.push({
       text(393, -76, 'ず か ん', { size: 28, w: 900, fill: '#cce7dc', ls: 0.16 }) +
       text(0, 0, 'みぢかなことば図鑑', { size: 108, w: 900, fill: '#fff' }),
       t, 0.3, 960, 355);
-    out += g(badge(TOPIC, { fill: '#fffaf0', color: C.accent, size: 34, pad: 32 }), { x: 960, y: 458, o: prog(t, 0.7, 0.4) });
+    out += g(badge('しもばしらのゆらい', { fill: '#fffaf0', color: C.accent, size: 34, pad: 30 }), { x: 960, y: 458, o: prog(t, 0.7, 0.4) });
     out += g(text(0, 0, 'ことばの ふしぎ、いっしょに のぞこう！', { size: 44, w: 700, fill: '#e8f5ef' }), { x: 960, y: 552, o: prog(t, 0.9, 0.5) });
     out += g(text(0, 0, 'さんこうしりょう・しゅってんは がいようらんに まとめています', { size: 30, w: 700, fill: '#cce7dc' }), { x: 960, y: 685, o: prog(t, 1.6, 0.5) });
     const [kL, kR] = END_SWAP ? ['B', 'S'] : ['S', 'B'];
@@ -283,7 +199,7 @@ SCENES.push({
     out += talkBubble(kL, 210, headTop(kL) - 110, 185, headTop(kL) - 8) + talkBubble(kR, 635, face(kR), 430, face(kR));
     out += `<rect width="1920" height="1080" fill="#000" opacity="${prog(t, D - 1.0, 1.0)}"/>`;
     return out;
-  },
+  }
 });
 
 // ---------- 描く ----------
@@ -298,6 +214,8 @@ function show(i, t) {
   svg.innerHTML = DEFS + sc.draw(t) + (edge < 1 ? `<rect width="1920" height="1080" fill="${C.paper}" opacity="${1 - edge}"/>` : '');
   const L = SL().find(l => l.who === 'N' && l.text && t >= l.start - 0.15 && t < l.end + 0.35);
   capEl.textContent = L ? L.text : '';
+  const capMax = L ? Math.max(...L.text.split('\n').map(x => x.length)) : 0;
+  capEl.style.fontSize = capMax > 28 ? Math.floor(1552 / (capMax * 1.04)) + 'px' : '';
   capEl.className = sc.night ? 'night' : '';
   capEl.style.opacity = L ? String(win(t, L.start - 0.15, L.end + 0.35, 0.15)) : '0';
 }

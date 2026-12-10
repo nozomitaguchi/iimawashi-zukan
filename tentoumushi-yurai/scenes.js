@@ -427,269 +427,199 @@ SCENES.push({
     return out;
   },
 });
-// ------------------------------------------------------------
-// てんとうむし（天道虫）
-// ------------------------------------------------------------
 const paperBg = () => `<rect width="1920" height="1080" fill="${C.paper}"/>` + topBadge();
+function arrowH(len, col) { return arrow(-len / 2, 0, len / 2, 0, { color: col, width: 10, head: 24, progress: 1 }); }
+function quizScene(t, qText, items) {
+  let o = paperBg();
+  const title1 = qText.replace(/\n/g, ' ');
+  o += g(badge('3たくクイズ：' + title1, { fill: C.accent, color: '#fff', size: 30, pad: 24 }), { x: 960, y: 126, s: back(clamp((t - 0.2) / 0.5)) });
+  const cols = [C.redUi, C.ochre, C.blueUi];
+  items.forEach(([num, head, sub], idx) => {
+    const k = back(clamp((t - cue(idx + 1)) / 0.5));
+    if (k <= 0.01) return;
+    const col = cols[idx % 3];
+    o += g(
+      card(530, 480, { fill: '#fff', stroke: col, sw: 4.5, rx: 30 }) +
+      `<circle cx="0" cy="-130" r="56" fill="${col}"/>` +
+      ctext(0, -126, num, { size: 58, w: 900, fill: '#fff' }) +
+      ctext(0, 20, head, { size: 32, w: 900, fill: C.ink }) +
+      ctext(0, 110, sub, { size: 24, w: 700, fill: C.muted }),
+      { x: 360 + idx * 600, y: 470, s: k }
+    );
+  });
+  const thinkStart = cueE(3) + 0.15;
+  if (t >= thinkStart) o += countdownBar(960, 775, 760, 22, clamp(1 - (t - thinkStart) / 3.2), { color: C.ochre, bg: C.line });
+  return o;
+}
 
-function ladybugIcon(x, y, s = 1) {
-  return `<g transform="translate(${x} ${y}) scale(${s})">
-    <circle cx="0" cy="-14" r="8" fill="#4a3529"/>
-    <ellipse cx="0" cy="4" rx="18" ry="19" fill="${C.redUi}" stroke="#4a3529" stroke-width="3.5"/>
-    <line x1="0" y1="-12" x2="0" y2="22" stroke="#4a3529" stroke-width="3"/>
-    <circle cx="-8" cy="-2" r="3.2" fill="#4a3529"/>
-    <circle cx="8" cy="-2" r="3.2" fill="#4a3529"/>
-    <circle cx="-10" cy="10" r="3.2" fill="#4a3529"/>
-    <circle cx="10" cy="10" r="3.2" fill="#4a3529"/>
-    <circle cx="0" cy="-6" r="3" fill="#4a3529"/>
-    <path d="M -5 -20 L -9 -25 M 5 -20 L 9 -25" stroke="#4a3529" stroke-width="2.5" stroke-linecap="round"/>
+const DEEP_TOPIC = 'てんとうむしのゆらい';
+
+function ladybugSvg(x, y, t, sc = 1) {
+  const climb = Math.sin(t * 2.2) * 8;
+  return `<g transform="translate(${x} ${(y + climb).toFixed(1)}) scale(${sc})">
+    <circle cx="88" cy="-86" r="30" fill="#ffd94a" stroke="${C.ochre}" stroke-width="4"/>
+    <path d="M88 -126 L88 -138 M126 -86 L138 -86 M52 -86 L40 -86 M114 -112 L124 -122 M62 -112 L52 -122" stroke="${C.ochre}" stroke-width="5" stroke-linecap="round"/>
+    <g transform="rotate(24)">
+      <ellipse cx="0" cy="8" rx="68" ry="80" fill="#e04338" stroke="${C.ink}" stroke-width="5"/>
+      <path d="M-44 -54 C-40 -86 40 -86 44 -54 Z" fill="${C.ink}"/>
+      <line x1="0" y1="-54" x2="0" y2="88" stroke="${C.ink}" stroke-width="4.5"/>
+      <circle cx="0" cy="-22" r="11" fill="${C.ink}"/>
+      <circle cx="-32" cy="-2" r="11" fill="${C.ink}"/><circle cx="32" cy="-2" r="11" fill="${C.ink}"/>
+      <circle cx="-36" cy="36" r="11" fill="${C.ink}"/><circle cx="36" cy="36" r="11" fill="${C.ink}"/>
+      <circle cx="-18" cy="64" r="9" fill="${C.ink}"/><circle cx="18" cy="64" r="9" fill="${C.ink}"/>
+      <circle cx="-16" cy="-68" r="6" fill="#fff"/><circle cx="16" cy="-68" r="6" fill="#fff"/>
+    </g>
+    <text x="0" y="114" text-anchor="middle" font-size="21" font-weight="900" fill="${C.redUi}">太陽へ登って飛び立つ天道虫！</text>
   </g>`;
 }
 
-function sunRayIcon(x, y, s = 1) {
-  return `<g transform="translate(${x} ${y}) scale(${s})">
-    <circle cx="0" cy="0" r="13" fill="${C.gold}" stroke="${C.ochre}" stroke-width="3.2"/>
-    <path d="M 0 -22 V -16 M 0 16 V 22 M -22 0 H -16 M 16 0 H 22 M -15 -15 L -11 -11 M 11 11 L 15 15 M 15 -15 L 11 -11 M -11 11 L -15 15" stroke="${C.ochre}" stroke-width="3.2" stroke-linecap="round"/>
-  </g>`;
-}
-
-function tempuraIcon(x, y, s = 1) {
-  return `<g transform="translate(${x} ${y}) scale(${s})">
-    <path d="M -20 8 Q -12 -14 14 -12 Q 20 -6 8 6 Q -6 16 -20 8 Z" fill="${C.gold}" stroke="${C.ochre}" stroke-width="3.2"/>
-    <path d="M 14 -12 L 24 -18 L 22 -8 Z" fill="${C.redUi}" stroke="#4a3529" stroke-width="2.2" stroke-linejoin="round"/>
-  </g>`;
-}
-
-function tentIcon(x, y, s = 1) {
-  return `<g transform="translate(${x} ${y}) scale(${s})">
-    <polygon points="0,-20 22,18 -22,18" fill="${C.greenSoft}" stroke="${C.accent}" stroke-width="3.5" stroke-linejoin="round"/>
-    <polygon points="0,-2 8,18 -8,18" fill="${C.ochre}" stroke="#4a3529" stroke-width="2.5" stroke-linejoin="round"/>
-  </g>`;
-}
-
-function leafGuardIcon(x, y, s = 1) {
-  return `<g transform="translate(${x} ${y}) scale(${s})">
-    <path d="M -18 14 C -20 -8 0 -20 20 -18 C 20 4 6 20 -18 14 Z" fill="${C.greenSoft}" stroke="${C.accent}" stroke-width="3.5"/>
-    <path d="M -16 12 Q 2 -2 14 -12" fill="none" stroke="${C.accent}" stroke-width="3" stroke-linecap="round"/>
-    <circle cx="4" cy="-2" r="5" fill="${C.redUi}" stroke="#4a3529" stroke-width="2"/>
-  </g>`;
-}
-
-function yellowDropIcon(x, y, s = 1) {
-  return `<g transform="translate(${x} ${y}) scale(${s})">
-    <path d="M 0 -20 C 12 -4 16 4 16 10 A 16 16 0 1 1 -16 10 C -16 4 -12 -4 0 -20 Z" fill="${C.gold}" stroke="${C.ochre}" stroke-width="3.5"/>
-    <circle cx="-4" cy="8" r="3" fill="#fff"/>
-  </g>`;
-}
-
-// ---------- 2. 導入（hook） ----------
+// 1. フック
 SCENES.push({
   id: 'hook',
   draw(t) {
     let o = paperBg();
-    const kCard = back(clamp((t - 0.4) / 0.6));
-    o += g(
-      card(1180, 320, { fill: '#fff', stroke: C.line, sw: 4 }) +
-      g(badge('きょうの いきものことば', { fill: C.ochre, color: '#fff', size: 32, pad: 28 }), { x: 0, y: -120 }) +
-      text(-45, 14, 'てんとうむし（天道虫）', { size: 54, w: 900, fill: C.accent, ls: 0.04 }) +
-      text(0, 108, 'どうしてお日さまの名前なの？', { size: 34, w: 700, fill: C.redUi }),
-      { x: 960, y: 315, s: Math.max(kCard, 0.001) }
-    );
-    const kMotif = back(clamp((t - cue(1)) / 0.55));
-    if (kMotif > 0.01) {
-      o += g(ladybugIcon(0, 2, 1.15), { x: 1480, y: 315, s: kMotif });
-      o += g(bubble(130, 100, '？', { size: 60, fill: C.goldSoft, color: C.accent }), { x: 1620, y: 205, s: kMotif });
+    o += g(badge(DEEP_TOPIC, { fill: C.accent, color: '#fff', size: 32, pad: 24 }), { x: 960, y: 126, s: back(clamp(t / 0.5)) });
+    o += g(card(1160, 445, { fill: '#fffcf4', stroke: C.line, sw: 4, rx: 34 }), { x: 960, y: 465, s: back(clamp((t - 0.2) / 0.5)) });
+    o += ladybugSvg(710, 470, t, 1.05);
+    if (t >= cue(1) - 0.1) {
+      const k = back(clamp((t - cue(1) + 0.1) / 0.5));
+      o += g(
+        card(455, 275, { fill: '#fff', stroke: C.redUi, sw: 4, rx: 24 }) +
+        ctext(0, -68, '漢字で「天道虫」！', { size: 28, w: 900, fill: C.ink }) +
+        ctext(0, -10, '太陽の虫のヒミツ', { size: 32, w: 900, fill: C.redUi }) +
+        ctext(0, 56, '赤黒の警告色パワー＆', { size: 23, w: 800, fill: C.accent }) +
+        ctext(0, 96, '畑を守るヒーロー伝説！', { size: 22, w: 700, fill: C.muted }),
+        { x: 1230, y: 465, s: k }
+      );
     }
-    o += kidShow('S', t, 1720, 845, { s: 0.48, start: cue(2) - 0.35, side: 'left', size: 28 });
+    o += kidShow('B', t, 1680, 1020, { s: 0.58, start: cue(2) - 0.3, n: 0 });
     return o;
   }
 });
 
-// ---------- 3. 3たくクイズ（guess） ----------
+// 2. 3たくクイズ
 SCENES.push({
   id: 'guess',
   draw(t) {
-    let o = paperBg();
-    o += pop(badge('3たくクイズ：「てんとうむし」の なまえの わけは？', { fill: C.accent, size: 31, pad: 30 }), t, 0.2, 960, 165);
-    const choices = [
-      { n: '1', title: 'お日さまに向かって飛ぶ', sub: 'おてんとうさま の むし！', icon: sunRayIcon(0, -48, 0.98) },
-      { n: '2', title: 'てんぷらが大好きだから', sub: 'サクサク が すき なの？', icon: tempuraIcon(0, -48, 0.98) },
-      { n: '3', title: 'テントが10個あるから', sub: 'キャンプ の むし なの？', icon: tentIcon(0, -48, 0.98) },
-    ];
-    choices.forEach((c, i) => {
-      const cx = 420 + i * 540, cy = 475;
-      const st = cue(i + 1) - 0.15;
-      const k = back(clamp((t - st) / 0.48));
-      if (k <= 0.01) return;
-      const active = curLine() === i + 1;
-      const body = card(480, 345, { fill: '#fff', stroke: active ? C.ochre : C.line, sw: active ? 7 : 3 }) +
-        `<circle cx="-185" cy="-120" r="34" fill="${active ? C.ochre : C.accent}"/>` +
-        text(-185, -118, c.n, { size: 38, w: 900, fill: '#fff' }) +
-        c.icon +
-        text(0, 62, c.title, { size: 25, w: 900, fill: C.ink }) +
-        text(0, 118, c.sub, { size: 24, w: 700, fill: C.muted });
-      o += g(body, { x: cx, y: cy, s: k });
-    });
-    const tEnd = cueE(3), tWait = cue(4) - tEnd;
-    if (t >= tEnd && t < cue(4) && tWait > 0.2) {
-      const remain = clamp(1 - (t - tEnd) / 3.2);
-      o += countdownBar(960, 720, 720, 26, remain, { color: C.ochre });
-    }
-    return o;
+    return quizScene(t, 'てんとう虫が「太陽の虫」と呼ばれるようになった習性は？', [
+      ['1', '背中が太陽みたいに熱い', 'さわるとポカポカする？'],
+      ['2', '枝の上へ登り太陽へ飛ぶ', 'お天道さまを目指す習性！'],
+      ['3', 'お昼の正午しか起きない', '太陽が一番高いときだけ活動？'],
+    ]);
   }
 });
 
-// ---------- 4. 由来：てっぺんから太陽へ向かって飛ぶ（origin） ----------
+// 3. ヒミツ1（origin）
 SCENES.push({
   id: 'origin',
   draw(t) {
     let o = paperBg();
-    o += pop(badge('指先や枝のてっぺんから太陽へ向かって飛ぶよ！', { fill: C.blueUi, size: 31, pad: 28 }), t, 0.2, 960, 152);
-
-    const k1 = back(clamp((t - 0.45) / 0.55));
-    if (k1 > 0.01) {
-      const body = card(690, 380, { fill: C.blueSoft, stroke: C.blueUi, sw: 5 }) +
-        g(badge('てっぺんまでトコトコ登る！', { fill: C.blueUi, size: 24, pad: 20 }), { x: 0, y: -136 }) +
-        ladybugIcon(0, -14, 1.42) +
-        text(0, 92, 'お日さまの方へブーンと飛び立つ！', { size: 27, w: 900, fill: C.ink }) +
-        text(0, 140, 'ゆび や えだ の いちばん たかい ところ まで のぼるんだよ', { size: 19, w: 700, fill: C.muted });
-      o += g(body, { x: 520, y: 425, s: k1 });
+    o += g(badge('ヒミツ1：お天道さまへ登る「正の走光性」が語源！', { fill: C.ochre, color: '#fff', size: 30, pad: 24 }), { x: 960, y: 126, s: back(clamp(t / 0.5)) });
+    o += g(
+      card(540, 445, { fill: '#fffdf7', stroke: C.ochre, sw: 4, rx: 28 }) +
+      g(badge('太陽 ＝ お天道さま', { fill: C.ochre, color: '#fff', size: 24, pad: 18 }), { x: 0, y: -175 }) +
+      ctext(0, -52, '高い所＆明るい方へ登る！', { size: 28, w: 900, fill: C.ochre }) +
+      ctext(0, 18, '草のてっぺんまで登りつめると', { size: 24, w: 800, fill: C.ink }) +
+      ctext(0, 62, '太陽へ向かってパッと飛び立つ！', { size: 24, w: 800, fill: C.ink }) +
+      ctext(0, 130, '「正の走光性」という昆虫の本能', { size: 21, w: 700, fill: C.muted }),
+      { x: 645, y: 475, s: back(clamp((t - 0.15) / 0.5)) }
+    );
+    if (t >= cue(1) - 0.1) {
+      const k = back(clamp((t - cue(1) + 0.1) / 0.5));
+      o += g(arrowH(86, C.redUi), { x: 960, y: 475, s: k });
+      o += g(
+        card(540, 445, { fill: '#fff6f2', stroke: C.redUi, sw: 4, rx: 28 }) +
+        g(badge('天道虫（てんとうむし）！', { fill: C.redUi, color: '#fff', size: 24, pad: 18 }), { x: 0, y: -175 }) +
+        ctext(0, -52, '太陽へ向かうかっこいい名前', { size: 27, w: 900, fill: C.redUi }) +
+        ctext(0, 18, '高い場所から飛び立つほうが', { size: 24, w: 800, fill: C.ink }) +
+        ctext(0, 62, '風に乗りやすくエサも見つけやすい', { size: 23, w: 800, fill: C.ink }) +
+        ctext(0, 130, '理にかなったすごい習性だよ！', { size: 21, w: 700, fill: C.muted }),
+        { x: 1275, y: 475, s: k }
+      );
     }
-
-    const k2 = back(clamp((t - cue(2) + 0.15) / 0.55));
-    if (k2 > 0.01) {
-      const body = card(690, 380, { fill: C.greenSoft, stroke: C.accent, sw: 5 }) +
-        g(badge('お天道さま →「天道虫（てんとうむし）」', { fill: C.accent, size: 22, pad: 18 }), { x: 0, y: -136 }) +
-        sunRayIcon(0, -14, 1.42) +
-        text(0, 92, '太陽に向かう姿が名前に！', { size: 28, w: 900, fill: C.ink }) +
-        text(0, 140, 'てんどうむし から「てんとうむし」と よばれる ように なったよ', { size: 19, w: 700, fill: C.muted });
-      o += g(body, { x: 1380, y: 425, s: k2 });
-    }
-
-    o += kidShow('B', t, 220, 1005, { s: 0.48, start: cue(3) - 0.35, side: 'right', size: 29 });
+    o += kidShow('S', t, 220, 1020, { s: 0.56, start: cue(3) - 0.3, n: 0 });
     return o;
   }
 });
 
-// ---------- 5. 深掘り：畑を守る幸せの虫（climb） ----------
+// 4. ヒミツ2（science）
 SCENES.push({
-  id: 'climb',
+  id: 'science',
   draw(t) {
     let o = paperBg();
-    o += pop(badge('お野菜を守る「しあわせを運ぶ虫」なんだよ！', { fill: C.accent, size: 31, pad: 30 }), t, 0.2, 960, 152);
-
-    const k1 = back(clamp((t - 0.45) / 0.55));
-    if (k1 > 0.01) {
-      const body = card(690, 380, { fill: '#fff', stroke: C.ochre, sw: 5 }) +
-        g(badge('① ナナホシテントウは畑の味方！', { fill: C.ochre, color: '#fff', size: 24, pad: 20 }), { x: 0, y: -136 }) +
-        leafGuardIcon(0, -14, 1.45) +
-        text(0, 92, '悪いアブラムシを食べてくれる！', { size: 27, w: 900, fill: C.ink }) +
-        text(0, 140, 'たいせつ な はっぱ や おやさい を まもって くれるんだよ', { size: 19, w: 700, fill: C.muted });
-      o += g(body, { x: 520, y: 425, s: k1 });
+    o += g(badge('ヒミツ2：赤黒の「警告色」＆畑のスーパーヒーロー！', { fill: C.redUi, color: '#fff', size: 30, pad: 24 }), { x: 960, y: 126, s: back(clamp(t / 0.5)) });
+    o += g(
+      card(540, 445, { fill: '#fff6f2', stroke: C.redUi, sw: 4, rx: 28 }) +
+      g(badge('① 赤と黒は「警告色」！', { fill: C.redUi, color: '#fff', size: 24, pad: 18 }), { x: 0, y: -175 }) +
+      ctext(0, -48, '「食べると苦いぞ！」のサイン', { size: 27, w: 900, fill: C.redUi }) +
+      ctext(0, 22, '危険を感じると足から黄色い', { size: 24, w: 800, fill: C.ink }) +
+      ctext(0, 66, '苦い汁を出して鳥を撃退するよ！', { size: 24, w: 800, fill: C.ink }) +
+      ctext(0, 130, '目立つ色で食べられない戦略！', { size: 21, w: 700, fill: C.muted }),
+      { x: 645, y: 475, s: back(clamp((t - 0.15) / 0.5)) }
+    );
+    if (t >= cue(1) - 0.1) {
+      o += g(
+        card(540, 445, { fill: '#f3fbf7', stroke: C.accent, sw: 4, rx: 28 }) +
+        g(badge('② 畑を守る益虫ヒーロー！', { fill: C.accent, color: '#fff', size: 24, pad: 18 }), { x: 0, y: -175 }) +
+        ctext(0, -48, '一生に数千匹のアブラムシ退治！', { size: 26, w: 900, fill: C.accent }) +
+        ctext(0, 22, '作物を弱らせるアブラムシを', { size: 24, w: 800, fill: C.ink }) +
+        ctext(0, 66, '幼虫も成虫もモリモリ食べる！', { size: 24, w: 800, fill: C.ink }) +
+        ctext(0, 130, '農薬を減らす強い味方なんだ', { size: 21, w: 700, fill: C.muted }),
+        { x: 1275, y: 475, s: back(clamp((t - cue(1) + 0.1) / 0.5)) }
+      );
     }
-
-    const k2 = back(clamp((t - cue(1) + 0.15) / 0.55));
-    if (k2 > 0.01) {
-      const body = card(690, 380, { fill: C.blueSoft, stroke: C.blueUi, sw: 5 }) +
-        g(badge('② 世界中で「幸せの虫」と大人気！', { fill: C.blueUi, size: 23, pad: 18 }), { x: 0, y: -136 }) +
-        ladybugIcon(0, -14, 1.45) +
-        text(0, 92, 'かわいくて頼もしいヒーロー！', { size: 28, w: 900, fill: C.ink }) +
-        text(0, 140, 'せかいじゅう で しあわせ を はこぶ むし と だいじ に されてるよ', { size: 19, w: 700, fill: C.muted });
-      o += g(body, { x: 1380, y: 425, s: k2 });
-    }
-
-    o += kidShow('K', t, 1735, 995, { s: 0.48, start: cue(2) - 0.35, side: 'left', size: 29 });
+    o += kidShow('B', t, 1680, 1020, { s: 0.56, start: cue(2) - 0.3, n: 0 });
     return o;
   }
 });
 
-// ---------- 6. はかせのまめちしき（trivia） ----------
+// 5. まめちしき（trivia）
 SCENES.push({
   id: 'trivia',
   draw(t) {
     let o = paperBg();
-    o += pop(badge('はかせの まめちしき（おうちのかたも「へえ！」）', { fill: C.ochre, color: '#fff', size: 36, pad: 34 }), t, 0.2, 960, 162);
-
-    const k1 = back(clamp((t - 0.5) / 0.55));
-    if (k1 > 0.01) {
-      const body = card(690, 400, { fill: '#fff', stroke: C.accent, sw: 5 }) +
-        g(badge('危険を感じると黄色い汁を出すよ！', { fill: C.accent, size: 23, pad: 18 }), { x: 0, y: -145 }) +
-        yellowDropIcon(0, -16, 1.45) +
-        text(0, 92, '苦いにおいでトリから身を守る！', { size: 27, w: 900, fill: C.ink }) +
-        text(0, 142, 'たべられない よう に じぶん を まもる ひみつ の わざ なんだね', { size: 19, w: 700, fill: C.muted });
-      o += g(body, { x: 520, y: 470, s: k1 });
-    }
-
-    const k2 = back(clamp((t - cue(2) + 0.15) / 0.55));
-    if (k2 > 0.01) {
-      const body = card(690, 400, { fill: '#fff', stroke: C.blueUi, sw: 5 }) +
-        g(badge('星の数は7つだけじゃないよ！', { fill: C.blueUi, size: 25, pad: 20 }), { x: 0, y: -145 }) +
-        ladybugIcon(0, -16, 1.45) +
-        text(0, 92, '2つや10個などいろんな種類！', { size: 28, w: 900, fill: C.ink }) +
-        text(0, 142, 'もよう が ちがう てんとうむし を さがす の も たのしいよ', { size: 19, w: 700, fill: C.muted });
-      o += g(body, { x: 1380, y: 470, s: k2 });
-    }
+    o += g(badge('はかせの まめちしき：世界中で愛される幸せのシンボル！', { fill: C.accent, color: '#fff', size: 29, pad: 22 }), { x: 960, y: 126, s: back(clamp(t / 0.5)) });
+    o += g(
+      card(1100, 430, { fill: '#f3fbf7', stroke: C.accent, sw: 4, rx: 30 }) +
+      ctext(0, -135, '英語：Ladybird / Ladybug（聖母マリアの鳥）！', { size: 32, w: 900, fill: C.redUi }) +
+      ctext(0, -52, '大昔、ヨーロッパの畑が害虫でピンチのとき、てんとう虫の大群が作物を救った伝説！', { size: 24, w: 800, fill: C.ink }) +
+      ctext(0, 22, '「手にとまると幸せが訪れる」と日本でも世界でも大人気のラッキー昆虫だよ！', { size: 25, w: 900, fill: C.accent }) +
+      ctext(0, 106, '※野菜の葉を食べる「ニジュウヤホシテントウ（星が多い）」だけは別仲間だよ', { size: 22, w: 700, fill: C.muted }),
+      { x: 960, y: 475, s: back(clamp((t - 0.15) / 0.5)) }
+    );
+    o += pop(owl(t, { holdBook: true }), t, 0.3, 1715, 1020, { s: 0.72 });
     return o;
   }
 });
 
-// ---------- 7. 正解とチャレンジ（answer） ----------
+// 6. せいかい＆チャレンジ（answer）
 SCENES.push({
   id: 'answer',
   draw(t) {
     let o = paperBg();
-    const t2 = cue(1) - 0.2;
-    const o1 = clamp((t2 - t) / 0.45);
-    if (o1 > 0.01) {
-      let p1 = '';
-      p1 += text(380, 215, 'せいかい！', { size: 54, w: 900, fill: C.redUi });
-      p1 += g(
-        card(1360, 185, { fill: '#fff', stroke: C.green, sw: 6 }) +
-        `<circle cx="-565" cy="0" r="56" fill="${C.green}"/>` +
-        text(-565, 4, '1', { size: 58, w: 900, fill: '#fff' }) +
-        sunRayIcon(-425, 0, 0.88) +
-        text(70, 4, '「お日さまに向かって飛び立つ虫だから」でした！', { size: 30, w: 900, fill: C.ink }),
-        { x: 960, y: 360 }
+    o += g(badge('せいかいは 2ばん！', { fill: C.redUi, color: '#fff', size: 36, pad: 28 }), { x: 960, y: 126, s: back(clamp(t / 0.5)) });
+    o += g(
+      card(1160, 220, { fill: '#fff8ec', stroke: C.redUi, sw: 5, rx: 30 }) +
+      ctext(0, -34, '② 枝の一番上まで登って、太陽へ向かって飛び立つから！', { size: 34, w: 900, fill: C.redUi }) +
+      ctext(0, 38, 'お天道さまを目指す習性＋警告色＆畑を守るスーパー益虫！', { size: 24, w: 800, fill: C.ink }),
+      { x: 960, y: 315, s: back(clamp((t - 0.15) / 0.5)) }
+    );
+    if (t >= cue(1) - 0.1) {
+      o += g(
+        card(1160, 235, { fill: '#f3fbf7', stroke: C.accent, sw: 4.5, rx: 30 }) +
+        g(badge('きょうの チャレンジ！', { fill: C.accent, color: '#fff', size: 26, pad: 20 }), { x: 0, y: -115 }) +
+        ctext(0, -14, '公園でてんとう虫を見つけたら、枝の先から飛び立つ瞬間を見よう！', { size: 29, w: 900, fill: C.ink }) +
+        ctext(0, 52, '赤い羽の下から透明な後ろ羽がパッと広がるカッコいい姿に注目だよ！', { size: 23, w: 700, fill: C.accent }),
+        { x: 960, y: 605, s: back(clamp((t - cue(1) + 0.1) / 0.5)) }
       );
-      p1 += chipsRow([
-        ['お天道さまへ飛ぶ「天道虫」', C.accent],
-        ['アブラムシを食べる味方', C.blueUi],
-        ['星の数もいろいろ', C.ochre],
-      ], t, 960, 565, { size: 28, gap: 22, start: 0.7, step: 0.35 });
-      o += `<g opacity="${o1}">${p1}</g>`;
     }
-
-    const o2 = clamp((t - t2) / 0.45);
-    if (o2 > 0.01) {
-      let p2 = '';
-      p2 += g(badge('きょうの チャレンジ！', { fill: C.ochre, color: '#fff', size: 42, pad: 36 }), { x: 960, y: 155 });
-      p2 += text(960, 226, 'てんとうむしが てっぺんから とぶか みてみよう！', { size: 30, w: 700, fill: C.muted });
-
-      const k1 = back(clamp((t - cue(1) + 0.1) / 0.5));
-      if (k1 > 0.01) {
-        const c1 = card(640, 355, { fill: '#fff', stroke: C.accent, sw: 5 }) +
-          ladybugIcon(0, -56, 1.32) +
-          text(0, 62, '① 枝の先まで登る姿を観察！', { size: 28, w: 900, fill: C.ink }) +
-          text(0, 118, 'てっぺん に ついたら はね を ひろげる か な？', { size: 21, w: 700, fill: C.muted });
-        p2 += g(c1, { x: 580, y: 500, s: k1 });
-      }
-      const k2 = back(clamp((t - cue(2) + 0.1) / 0.5));
-      if (k2 > 0.01) {
-        const c2 = card(640, 355, { fill: '#fff', stroke: C.blueUi, sw: 5 }) +
-          sunRayIcon(0, -56, 1.32) +
-          text(0, 62, '② やさしくそっと見守ろう！', { size: 28, w: 900, fill: C.ink }) +
-          text(0, 118, 'おひさま の ほう へ ブーン と とぶ すがた を おうえん しよう！', { size: 19, w: 700, fill: C.muted });
-        p2 += g(c2, { x: 1340, y: 500, s: k2 });
-      }
-      p2 += kidShow('S', t, 145, 800, { s: 0.40, start: cue(1), bubble: false, pose: 'cheer' });
-      p2 += kidShow('B', t, 1775, 805, { s: 0.42, start: cue(2), bubble: false, pose: 'wave' });
-      o += `<g opacity="${o2}">${p2}</g>`;
-    }
+    o += kidShow('S', t, 200, 1025, { s: 0.55, start: 0.3, n: 0, bubble: false });
+    o += kidShow('B', t, 1720, 1025, { s: 0.55, start: 0.5, n: 1, bubble: false });
     return o;
   }
 });
 
-// ---------- 8. おわり（end） ----------
+// ---------- 8. エンディング（end） ----------
 SCENES.push({
   id: 'end',
   draw(t) {
@@ -699,7 +629,7 @@ SCENES.push({
       text(393, -76, 'ず か ん', { size: 28, w: 900, fill: '#cce7dc', ls: 0.16 }) +
       text(0, 0, 'みぢかなことば図鑑', { size: 108, w: 900, fill: '#fff' }),
       t, 0.3, 960, 355);
-    out += g(badge(TOPIC, { fill: '#fffaf0', color: C.accent, size: 34, pad: 32 }), { x: 960, y: 458, o: prog(t, 0.7, 0.4) });
+    out += g(badge('てんとうむしのゆらい', { fill: '#fffaf0', color: C.accent, size: 34, pad: 30 }), { x: 960, y: 458, o: prog(t, 0.7, 0.4) });
     out += g(text(0, 0, 'ことばの ふしぎ、いっしょに のぞこう！', { size: 44, w: 700, fill: '#e8f5ef' }), { x: 960, y: 552, o: prog(t, 0.9, 0.5) });
     out += g(text(0, 0, 'さんこうしりょう・しゅってんは がいようらんに まとめています', { size: 30, w: 700, fill: '#cce7dc' }), { x: 960, y: 685, o: prog(t, 1.6, 0.5) });
     const [kL, kR] = END_SWAP ? ['B', 'S'] : ['S', 'B'];
@@ -710,7 +640,7 @@ SCENES.push({
     out += talkBubble(kL, 210, headTop(kL) - 110, 185, headTop(kL) - 8) + talkBubble(kR, 635, face(kR), 430, face(kR));
     out += `<rect width="1920" height="1080" fill="#000" opacity="${prog(t, D - 1.0, 1.0)}"/>`;
     return out;
-  },
+  }
 });
 
 // ---------- 描く ----------
@@ -725,6 +655,8 @@ function show(i, t) {
   svg.innerHTML = DEFS + sc.draw(t) + (edge < 1 ? `<rect width="1920" height="1080" fill="${C.paper}" opacity="${1 - edge}"/>` : '');
   const L = SL().find(l => l.who === 'N' && l.text && t >= l.start - 0.15 && t < l.end + 0.35);
   capEl.textContent = L ? L.text : '';
+  const capMax = L ? Math.max(...L.text.split('\n').map(x => x.length)) : 0;
+  capEl.style.fontSize = capMax > 28 ? Math.floor(1552 / (capMax * 1.04)) + 'px' : '';
   capEl.className = sc.night ? 'night' : '';
   capEl.style.opacity = L ? String(win(t, L.start - 0.15, L.end + 0.35, 0.15)) : '0';
 }
