@@ -427,275 +427,186 @@ SCENES.push({
     return out;
   },
 });
-// ------------------------------------------------------------
-// 泣きっ面に蜂
-// ------------------------------------------------------------
 const paperBg = () => `<rect width="1920" height="1080" fill="${C.paper}"/>` + topBadge();
+function arrowH(len, col) { return arrow(-len / 2, 0, len / 2, 0, { color: col, width: 10, head: 24, progress: 1 }); }
+function quizScene(t, qText, items) {
+  let o = paperBg();
+  const title1 = qText.replace(/\n/g, ' ');
+  o += g(badge('3たくクイズ：' + title1, { fill: C.accent, color: '#fff', size: 30, pad: 24 }), { x: 960, y: 126, s: back(clamp((t - 0.2) / 0.5)) });
+  const cols = [C.redUi, C.ochre, C.blueUi];
+  items.forEach(([num, head, sub], idx) => {
+    const k = back(clamp((t - cue(idx + 1)) / 0.5));
+    if (k <= 0.01) return;
+    const col = cols[idx % 3];
+    o += g(
+      card(530, 480, { fill: '#fff', stroke: col, sw: 4.5, rx: 30 }) +
+      `<circle cx="0" cy="-130" r="56" fill="${col}"/>` +
+      ctext(0, -126, num, { size: 58, w: 900, fill: '#fff' }) +
+      ctext(0, 20, head, { size: 32, w: 900, fill: C.ink }) +
+      ctext(0, 110, sub, { size: 24, w: 700, fill: C.muted }),
+      { x: 360 + idx * 600, y: 470, s: k }
+    );
+  });
+  const thinkStart = cueE(3) + 0.15;
+  if (t >= thinkStart) o += countdownBar(960, 775, 760, 22, clamp(1 - (t - thinkStart) / 3.2), { color: C.ochre, bg: C.line });
+  return o;
+}
+// ------------------------------------------------------------
+// なきっつらにはち（深掘り図解版：ハチの生態科学・安全3ルール・深呼吸）
+// ------------------------------------------------------------
 
-function cryBeeIcon(x, y, s = 1) {
-  return `<g transform="translate(${x} ${y}) scale(${s})">
-    <circle cx="-10" cy="4" r="18" fill="${C.goldSoft}" stroke="#4a3529" stroke-width="3.5"/>
-    <path d="M -16 1 L -12 3 M -8 3 L -4 1" stroke="#4a3529" stroke-width="2.5" stroke-linecap="round"/>
-    <path d="M -16 14 Q -10 9 -4 14" fill="none" stroke="#4a3529" stroke-width="2.5" stroke-linecap="round"/>
-    <path d="M -16 8 Q -18 14 -14 14 Q -12 14 -16 8 Z" fill="${C.blueUi}"/>
-    <ellipse cx="18" cy="-12" rx="11" ry="8" fill="${C.gold}" stroke="#4a3529" stroke-width="3"/>
-    <line x1="15" y1="-20" x2="15" y2="-4" stroke="#4a3529" stroke-width="3"/>
-    <line x1="21" y1="-19" x2="21" y2="-5" stroke="#4a3529" stroke-width="3"/>
-    <ellipse cx="16" cy="-22" rx="6" ry="4" fill="#fffaf0" stroke="#4a3529" stroke-width="2"/>
+// ぷっくりハチイラスト
+function beeSvg(x, y, t, s = 1) {
+  const bob = Math.sin(t * 7) * 8;
+  const wing = Math.sin(t * 24) * 14;
+  return `<g transform="translate(${x} ${(y + bob).toFixed(1)}) scale(${s})">
+    <!-- 羽 -->
+    <ellipse cx="-16" cy="-42" rx="34" ry="18" fill="#e8f6ff" stroke="${C.blueUi}" stroke-width="3.5" transform="rotate(${(-24 + wing).toFixed(1)} -16 -42)"/>
+    <ellipse cx="18" cy="-42" rx="30" ry="16" fill="#e8f6ff" stroke="${C.blueUi}" stroke-width="3.5" transform="rotate(${(24 - wing).toFixed(1)} 18 -42)"/>
+    <!-- しましま体 -->
+    <ellipse cx="0" cy="0" rx="68" ry="44" fill="#ffd447" stroke="#2c2416" stroke-width="5"/>
+    <path d="M -22 -40 L -22 40 M 8 -43 L 8 43 M 36 -34 L 36 34" stroke="#2c2416" stroke-width="14"/>
+    <polygon points="66,0 88,-6 66,10" fill="#2c2416"/>
+    <!-- 顔 -->
+    <circle cx="-44" cy="-8" r="6" fill="#2c2416"/>
+    <path d="M -52 -24 L -68 -44 M -40 -26 L -48 -46" stroke="#2c2416" stroke-width="3.5" stroke-linecap="round"/>
   </g>`;
 }
 
-function honeyJarIcon(x, y, s = 1) {
+// ハチ対策 NG vs OK 科学図解
+function beeSafetySvg(x, y, t, s = 1) {
   return `<g transform="translate(${x} ${y}) scale(${s})">
-    <rect x="-18" y="-12" width="36" height="34" rx="10" fill="${C.gold}" stroke="#4a3529" stroke-width="3.5"/>
-    <rect x="-14" y="-20" width="28" height="10" rx="3" fill="${C.ochre}" stroke="#4a3529" stroke-width="3"/>
-    <path d="M -16 -2 Q -8 6 0 -2 Q 8 6 16 -2" fill="none" stroke="#fffaf0" stroke-width="3"/>
+    <g transform="translate(-255 5)">
+      <rect x="-185" y="-175" width="370" height="350" rx="22" fill="#fff5f2" stroke="${C.redUi}" stroke-width="4.5"/>
+      <text x="0" y="-132" text-anchor="middle" font-size="27" font-weight="900" fill="${C.redUi}">NG：手で払う・走る！</text>
+      ${beeSvg(0, -18, t, 0.85)}
+      <text x="0" y="88" text-anchor="middle" font-size="25" font-weight="900" fill="${C.redUi}">「黒色＋素早い動き」＝</text>
+      <text x="0" y="128" text-anchor="middle" font-size="25" font-weight="900" fill="${C.ink}">天敵クマと誤解して攻撃！</text>
+    </g>
+    <g transform="translate(245 5)">
+      <rect x="-200" y="-175" width="400" height="350" rx="22" fill="#eef8f3" stroke="${C.accent}" stroke-width="4.5"/>
+      <text x="0" y="-132" text-anchor="middle" font-size="27" font-weight="900" fill="${C.accent}">OK：安全の3ルール！</text>
+      ${[
+        [-58, '① 手を振らず じっとする', C.accent],
+        [16,  '② 姿勢を低く かがむ', C.blueUi],
+        [90,  '③ 静かに ゆっくり離れる', C.ochre],
+      ].map(([cy, txt, col]) => `
+        <rect x="-168" y="${cy - 26}" width="336" height="54" rx="14" fill="#fff" stroke="${col}" stroke-width="3"/>
+        <text x="0" y="${cy + 8}" text-anchor="middle" font-size="24" font-weight="900" fill="${col}">${txt}</text>`).join('')}
+    </g>
   </g>`;
 }
 
-function happyBeeIcon(x, y, s = 1) {
-  return `<g transform="translate(${x} ${y}) scale(${s})">
-    <ellipse cx="0" cy="4" rx="18" ry="12" fill="${C.gold}" stroke="#4a3529" stroke-width="3.5"/>
-    <line x1="-5" y1="-8" x2="-5" y2="16" stroke="#4a3529" stroke-width="3.5"/>
-    <line x1="5" y1="-8" x2="5" y2="16" stroke="#4a3529" stroke-width="3.5"/>
-    <ellipse cx="-6" cy="-12" rx="9" ry="6" fill="#fffaf0" stroke="#4a3529" stroke-width="2.5"/>
-    <ellipse cx="6" cy="-12" rx="9" ry="6" fill="#fffaf0" stroke="#4a3529" stroke-width="2.5"/>
-  </g>`;
-}
-
-function rainbowSunIcon(x, y, s = 1) {
-  return `<g transform="translate(${x} ${y}) scale(${s})">
-    <path d="M -26 14 A 26 26 0 0 1 26 14" fill="none" stroke="${C.redUi}" stroke-width="5" stroke-linecap="round"/>
-    <path d="M -19 14 A 19 19 0 0 1 19 14" fill="none" stroke="${C.gold}" stroke-width="5" stroke-linecap="round"/>
-    <path d="M -12 14 A 12 12 0 0 1 12 14" fill="none" stroke="${C.blueUi}" stroke-width="5" stroke-linecap="round"/>
-    <circle cx="0" cy="-16" r="8" fill="${C.gold}" stroke="#4a3529" stroke-width="2.5"/>
-  </g>`;
-}
-
-function warmCupIcon(x, y, s = 1) {
-  return `<g transform="translate(${x} ${y}) scale(${s})">
-    <rect x="-18" y="-4" width="32" height="28" rx="6" fill="${C.redUi}" stroke="#4a3529" stroke-width="3.5"/>
-    <path d="M 14 2 C 24 2 24 16 14 16" fill="none" stroke="#4a3529" stroke-width="3.5"/>
-    <path d="M -8 -10 Q -4 -18 -8 -24 M 2 -10 Q 6 -18 2 -24" fill="none" stroke="${C.ochre}" stroke-width="3" stroke-linecap="round"/>
-  </g>`;
-}
-
-function karutaNaIcon(x, y, s = 1) {
-  return `<g transform="translate(${x} ${y}) scale(${s})">
-    <rect x="-22" y="-26" width="44" height="52" rx="6" fill="#fffaf0" stroke="${C.accent}" stroke-width="4"/>
-    <circle cx="0" cy="0" r="14" fill="${C.redUi}"/>
-    <text x="0" y="6" font-size="20" font-weight="900" fill="#fff" text-anchor="middle">な</text>
-  </g>`;
-}
-
-// ---------- 2. 導入（hook） ----------
+// ---------- 2. フック（hook） ----------
 SCENES.push({
   id: 'hook',
   draw(t) {
-    let o = paperBg();
-    const kCard = back(clamp((t - 0.4) / 0.6));
-    o += g(
-      card(1180, 320, { fill: '#fff', stroke: C.line, sw: 4 }) +
-      g(badge('きょうの ことわざ', { fill: C.ochre, color: '#fff', size: 32, pad: 28 }), { x: 0, y: -120 }) +
-      text(-45, 14, '泣きっ面に蜂', { size: 64, w: 900, fill: C.accent, ls: 0.04 }) +
-      text(0, 108, '泣いているところにハチが来ちゃうの？', { size: 34, w: 700, fill: C.redUi }),
-      { x: 960, y: 315, s: Math.max(kCard, 0.001) }
-    );
-    const kMotif = back(clamp((t - cue(1)) / 0.55));
-    if (kMotif > 0.01) {
-      o += g(cryBeeIcon(0, 4, 1.15), { x: 1480, y: 315, s: kMotif });
-      o += g(bubble(130, 100, '？', { size: 60, fill: C.goldSoft, color: C.accent }), { x: 1620, y: 205, s: kMotif });
-    }
-    o += kidShow('S', t, 1740, 815, { s: 0.48, start: cue(2) - 0.35, side: 'left', size: 30 });
-    return o;
+    let out = paperBg();
+    out += g(badge('なきっつらにはち', { fill: C.accent, size: 32, pad: 24 }), { x: 960, y: 126, o: prog(t, 0.1, 0.3) });
+    out += pop(card(1340, 470, { fill: '#fffaf0', stroke: C.ochre }), t, 0.25, 960, 445);
+    out += pop(beeSvg(0, 0, t, 1.38), t, 0.45, 700, 445);
+    out += pop(
+      card(480, 290, { fill: '#fff', stroke: C.redUi }) +
+      text(0, -76, 'ハチが来たとき', { size: 34, w: 900, fill: C.ink }) +
+      text(0, -4, '手で払うのは NG！', { size: 42, w: 900, fill: C.redUi }) +
+      text(0, 72, '生態学の安全ルール！', { size: 36, w: 900, fill: C.accent }),
+      t, 0.8, 1260, 445);
+    out += kidShow('S', t, 1735, 845, { s: 0.48, start: cue(2) - 0.35, side: 'left', size: 26 });
+    return out;
   }
 });
 
-// ---------- 3. 3たくクイズ（guess） ----------
+// ---------- 3. クイズ（guess） ----------
 SCENES.push({
   id: 'guess',
   draw(t) {
-    let o = paperBg();
-    o += pop(badge('3たくクイズ：「なきっつらに はち」は どんな とき？', { fill: C.accent, size: 33, pad: 34 }), t, 0.2, 960, 165);
-    const choices = [
-      { n: '1', title: '困ったことが続けて起きる', sub: 'ダブルで ショック！', icon: cryBeeIcon(0, -48, 0.98) },
-      { n: '2', title: 'はちみつを食べて泣きやむ', sub: 'あまくて にっこり？', icon: honeyJarIcon(0, -48, 0.98) },
-      { n: '3', title: 'ハチと仲良く遊ぶこと', sub: 'ぶんぶん おともだち？', icon: happyBeeIcon(0, -48, 0.98) },
-    ];
-    choices.forEach((c, i) => {
-      const cx = 420 + i * 540, cy = 475;
-      const st = cue(i + 1) - 0.15;
-      const k = back(clamp((t - st) / 0.48));
-      if (k <= 0.01) return;
-      const active = curLine() === i + 1;
-      const body = card(480, 345, { fill: '#fff', stroke: active ? C.ochre : C.line, sw: active ? 7 : 3 }) +
-        `<circle cx="-185" cy="-120" r="34" fill="${active ? C.ochre : C.accent}"/>` +
-        text(-185, -118, c.n, { size: 38, w: 900, fill: '#fff' }) +
-        c.icon +
-        text(0, 62, c.title, { size: 25, w: 900, fill: C.ink }) +
-        text(0, 118, c.sub, { size: 24, w: 700, fill: C.muted });
-      o += g(body, { x: cx, y: cy, s: k });
-    });
-    const tEnd = cueE(3), tWait = cue(4) - tEnd;
-    if (t >= tEnd && t < cue(4) && tWait > 0.2) {
-      const remain = clamp(1 - (t - tEnd) / 3.2);
-      o += countdownBar(960, 720, 720, 26, remain, { color: C.ochre });
-    }
-    return o;
+    return quizScene(t, 'ハチが近くに飛んできたとき\n刺されない 正しい行動は？', [
+      ['1', '手でブンブン追い払う', 'あっちへ行って！と振る？'],
+      ['2', '大声でダッシュして走る', '全速力で にげる？'],
+      ['3', '低く静かにゆっくり離れる', '刺激しないのが一番安全！'],
+    ]);
   }
 });
 
-// ---------- 4. 由来：「面（つら）」＝顔＋ハチ（origin） ----------
+// ---------- 4. 由来（origin） ----------
 SCENES.push({
   id: 'origin',
   draw(t) {
-    let o = paperBg();
-    o += pop(badge('「面（つら）」は昔の言葉で「顔」のこと！', { fill: C.blueUi, size: 34, pad: 34 }), t, 0.2, 960, 152);
-
-    const k1 = back(clamp((t - 0.45) / 0.55));
-    if (k1 > 0.01) {
-      const body = card(690, 380, { fill: C.blueSoft, stroke: C.blueUi, sw: 5 }) +
-        g(badge('泣き顔＋ハチにチクッ！', { fill: C.blueUi, size: 26, pad: 22 }), { x: 0, y: -136 }) +
-        cryBeeIcon(0, -14, 1.42) +
-        text(0, 92, 'ダブルでつらい できごと！', { size: 29, w: 900, fill: C.ink }) +
-        text(0, 140, 'ないて いる かお に ハチ が さしたら たいへん だよね', { size: 21, w: 700, fill: C.muted });
-      o += g(body, { x: 520, y: 425, s: k1 });
-    }
-
-    const k2 = back(clamp((t - cue(2) + 0.15) / 0.55));
-    if (k2 > 0.01) {
-      const body = card(690, 380, { fill: C.greenSoft, stroke: C.accent, sw: 5 }) +
-        g(badge('困ったことが重なるたとえ！', { fill: C.accent, size: 25, pad: 20 }), { x: 0, y: -136 }) +
-        karutaNaIcon(0, -14, 1.38) +
-        text(0, 92, 'ダブルでショックな時に使うよ！', { size: 28, w: 900, fill: C.ink }) +
-        text(0, 140, 'いやな こと が つづけて おきる ようす を あらわすんだね', { size: 21, w: 700, fill: C.muted });
-      o += g(body, { x: 1380, y: 425, s: k2 });
-    }
-
-    o += kidShow('B', t, 220, 995, { s: 0.48, start: cue(3) - 0.35, side: 'right', size: 32 });
-    return o;
+    let out = paperBg();
+    out += g(badge('ヒミツ①：つらいことが重なる「泣きっ面に蜂」', { fill: C.ochre, size: 30, pad: 24 }), { x: 960, y: 126, o: prog(t, 0.1, 0.3) });
+    out += pop(
+      card(560, 450, { fill: '#fffaf0', stroke: C.ochre }) +
+      g(badge('江戸からのことわざ', { fill: C.ochre, size: 24, pad: 18 }), { x: 0, y: -172 }) +
+      text(0, -42, '泣き顔 ＋ ハチがチクリ！', { size: 38, w: 900, fill: C.redUi }) +
+      text(0, 34, 'イヤなことが続けて起きる', { size: 30, w: 900, fill: C.ink }) +
+      text(0, 106, '「踏んだり蹴ったり」のたとえ！', { size: 28, w: 900, fill: C.ochre }),
+      t, 0.3, 620, 445);
+    out += pop(
+      card(560, 450, { fill: '#eef6ff', stroke: C.blueUi }) +
+      g(badge('英語にも同じ表現！', { fill: C.blueUi, size: 24, pad: 18 }), { x: 0, y: -172 }) +
+      text(0, -34, '「降れば土砂降り」', { size: 42, w: 900, fill: C.blueUi }) +
+      text(0, 44, 'It never rains but it pours', { size: 28, w: 900, fill: C.ink }) +
+      text(0, 108, '世界じゅうで共感されることわざ！', { size: 26, w: 700, fill: C.accent }),
+      t, 0.9, 1300, 445);
+    out += kidShow('B', t, 200, 845, { s: 0.46, start: cue(3) - 0.3, side: 'right', size: 26 });
+    return out;
   }
 });
 
-// ---------- 5. 深掘り：つらい日の次は晴れの日（cheer） ----------
+// ---------- 5. ハチの生態科学（defense） ----------
 SCENES.push({
-  id: 'cheer',
+  id: 'defense',
   draw(t) {
-    let o = paperBg();
-    o += pop(badge('いやなことが続いたあとは、きっと良いことの順番！', { fill: C.accent, size: 32, pad: 30 }), t, 0.2, 960, 152);
-
-    const k1 = back(clamp((t - 0.45) / 0.55));
-    if (k1 > 0.01) {
-      const body = card(690, 380, { fill: '#fff', stroke: C.ochre, sw: 5 }) +
-        g(badge('① ついてない日はホッと休もう', { fill: C.ochre, color: '#fff', size: 25, pad: 20 }), { x: 0, y: -136 }) +
-        warmCupIcon(0, -14, 1.42) +
-        text(0, 92, 'ぎゅっとしてもらって早く寝よう！', { size: 28, w: 900, fill: C.ink }) +
-        text(0, 140, 'あったかく して ゆっくり やすむ の が いちばん だよ', { size: 21, w: 700, fill: C.muted });
-      o += g(body, { x: 520, y: 425, s: k1 });
-    }
-
-    const k2 = back(clamp((t - cue(1) + 0.15) / 0.55));
-    if (k2 > 0.01) {
-      const body = card(690, 380, { fill: C.blueSoft, stroke: C.blueUi, sw: 5 }) +
-        g(badge('② 明日はきっと晴れやか！', { fill: C.blueUi, size: 26, pad: 22 }), { x: 0, y: -136 }) +
-        rainbowSunIcon(0, -14, 1.42) +
-        text(0, 92, 'いいことの順番がやってくるよ！', { size: 28, w: 900, fill: C.ink }) +
-        text(0, 140, 'きもち を きりかえて また あした げんき に すごそうね', { size: 21, w: 700, fill: C.muted });
-      o += g(body, { x: 1380, y: 425, s: k2 });
-    }
-
-    o += kidShow('K', t, 1710, 1005, { s: 0.48, start: cue(2) - 0.35, side: 'left', size: 31 });
-    return o;
+    let out = paperBg();
+    out += g(badge('ヒミツ②：ハチが「黒＆素早い動き」を狙う生態科学！', { fill: C.redUi, size: 30, pad: 24 }), { x: 960, y: 126, o: prog(t, 0.1, 0.3) });
+    out += pop(beeSafetySvg(0, 0, t, 1.24), t, 0.3, 960, 445);
+    out += kidShow('S', t, 1735, 845, { s: 0.48, start: cue(2) - 0.35, side: 'left', size: 26 });
+    return out;
   }
 });
 
-// ---------- 6. はかせのまめちしき（trivia） ----------
+// ---------- 6. まめちしき（trivia） ----------
 SCENES.push({
   id: 'trivia',
   draw(t) {
-    let o = paperBg();
-    o += pop(badge('はかせの まめちしき（おうちのかたも「へえ！」）', { fill: C.ochre, color: '#fff', size: 36, pad: 34 }), t, 0.2, 960, 162);
-
-    const k1 = back(clamp((t - 0.5) / 0.55));
-    if (k1 > 0.01) {
-      const body = card(690, 400, { fill: '#fff', stroke: C.accent, sw: 5 }) +
-        g(badge('いろはかるたの「な」の札！', { fill: C.accent, size: 26, pad: 22 }), { x: 0, y: -145 }) +
-        karutaNaIcon(0, -16, 1.42) +
-        text(0, 92, '「踏んだり蹴ったり」も仲間！', { size: 28, w: 900, fill: C.ink }) +
-        text(0, 142, 'えどじだい から みんな に したしまれて きた ことわざ だよ', { size: 20, w: 700, fill: C.muted });
-      o += g(body, { x: 520, y: 470, s: k1 });
-    }
-
-    const k2 = back(clamp((t - cue(2) + 0.15) / 0.55));
-    if (k2 > 0.01) {
-      const body = card(690, 400, { fill: '#fff', stroke: C.blueUi, sw: 5 }) +
-        g(badge('昔の人も笑い飛ばしたよ！', { fill: C.blueUi, size: 26, pad: 22 }), { x: 0, y: -145 }) +
-        rainbowSunIcon(0, -16, 1.42) +
-        text(0, 92, '「ついてないな〜」と笑顔で！', { size: 29, w: 900, fill: C.ink }) +
-        text(0, 142, 'ことば に して わらいとばす と すこし げんき が でるね', { size: 20, w: 700, fill: C.muted });
-      o += g(body, { x: 1380, y: 470, s: k2 });
-    }
-    return o;
+    let out = paperBg();
+    out += g(badge('はかせの まめちしき：ピンチの連鎖を止めるコツ！', { fill: C.accent, size: 30, pad: 24 }), { x: 960, y: 126, o: prog(t, 0.1, 0.3) });
+    out += pop(
+      card(1340, 470, { fill: '#eef8f3', stroke: C.accent }) +
+      text(0, -132, 'なぜ「イヤなこと」は 続けて起きやすいの？', { size: 38, w: 900, fill: C.accent }) +
+      text(0, -34, '焦ったり慌てたりすると、次のミスを呼びやすいから！', { size: 34, w: 900, fill: C.ink }) +
+      text(0, 48, 'いったん止まって「ゆっくり深呼吸」で連鎖をストップ！', { size: 36, w: 900, fill: C.redUi }) +
+      text(0, 128, 'ピンチのときほど落ち着く冷静さが 一番の守りになるよ！', { size: 28, w: 900, fill: C.blueUi }),
+      t, 0.3, 960, 445);
+    out += pop(owl(t, { holdBook: true }), t, 0.4, 1735, 860, { s: 0.50 });
+    return out;
   }
 });
 
-// ---------- 7. 正解とチャレンジ（answer） ----------
+// ---------- 7. こたえ＋チャレンジ（answer） ----------
 SCENES.push({
   id: 'answer',
   draw(t) {
-    let o = paperBg();
-    const t2 = cue(1) - 0.2;
-    const o1 = clamp((t2 - t) / 0.45);
-    if (o1 > 0.01) {
-      let p1 = '';
-      p1 += text(380, 215, 'せいかい！', { size: 54, w: 900, fill: C.redUi });
-      p1 += g(
-        card(1360, 185, { fill: '#fff', stroke: C.green, sw: 6 }) +
-        `<circle cx="-565" cy="0" r="56" fill="${C.green}"/>` +
-        text(-565, 4, '1', { size: 58, w: 900, fill: '#fff' }) +
-        cryBeeIcon(-425, 0, 0.88) +
-        text(70, 4, '「こまった ことが つづけて おきて しまう」でした！', { size: 30, w: 900, fill: C.ink }),
-        { x: 960, y: 360 }
-      );
-      p1 += chipsRow([
-        ['「面」＝顔のこと', C.accent],
-        ['いろはかるた「な」', C.blueUi],
-        ['明日は晴れやかに', C.ochre],
-      ], t, 960, 565, { size: 30, gap: 24, start: 0.7, step: 0.35 });
-      o += `<g opacity="${o1}">${p1}</g>`;
-    }
-
-    const o2 = clamp((t - t2) / 0.45);
-    if (o2 > 0.01) {
-      let p2 = '';
-      p2 += g(badge('きょうの チャレンジ！', { fill: C.ochre, color: '#fff', size: 42, pad: 36 }), { x: 960, y: 155 });
-      p2 += text(960, 226, 'ついてない ひは、あったかい のみもので ホッと しよう！', { size: 32, w: 700, fill: C.muted });
-
-      const k1 = back(clamp((t - cue(1) + 0.1) / 0.5));
-      if (k1 > 0.01) {
-        const c1 = card(640, 355, { fill: '#fff', stroke: C.accent, sw: 5 }) +
-          warmCupIcon(0, -56, 1.32) +
-          text(0, 62, '① あったかい飲み物でホッと！', { size: 29, w: 900, fill: C.ink }) +
-          text(0, 118, 'こころ と からだ を ぽかぽか やすめて あげよう', { size: 22, w: 700, fill: C.muted });
-        p2 += g(c1, { x: 580, y: 500, s: k1 });
-      }
-      const k2 = back(clamp((t - cue(2) + 0.1) / 0.5));
-      if (k2 > 0.01) {
-        const c2 = card(640, 355, { fill: '#fff', stroke: C.blueUi, sw: 5 }) +
-          rainbowSunIcon(0, -56, 1.32) +
-          text(0, 62, '② 気持ちを切り替えて元気に！', { size: 29, w: 900, fill: C.ink }) +
-          text(0, 118, 'また げんき が ぐんぐん もどって くるよ！', { size: 22, w: 700, fill: C.muted });
-        p2 += g(c2, { x: 1340, y: 500, s: k2 });
-      }
-      p2 += kidShow('S', t, 145, 800, { s: 0.40, start: cue(1), bubble: false, pose: 'cheer' });
-      p2 += kidShow('B', t, 1775, 805, { s: 0.42, start: cue(2), bubble: false, pose: 'wave' });
-      o += `<g opacity="${o2}">${p2}</g>`;
-    }
-    return o;
+    let out = paperBg();
+    out += g(badge('せいかいは 3ばん！', { fill: C.redUi, size: 36, pad: 30 }), { x: 960, y: 126, o: prog(t, 0.1, 0.3) });
+    out += pop(
+      card(1340, 215, { fill: '#fffaf0', stroke: C.redUi }) +
+      text(0, -28, '③ 低い姿勢で 静かにゆっくり離れる！', { size: 48, w: 900, fill: C.redUi }) +
+      text(0, 46, '素早い動きでハチを刺激しないのが 一番安全な科学ルール！', { size: 30, w: 900, fill: C.ink }),
+      t, 0.3, 960, 295);
+    out += pop(
+      card(1340, 240, { fill: '#eef8f3', stroke: C.accent }) +
+      g(badge('きょうの チャレンジ！', { fill: C.accent, size: 28, pad: 22 }), { x: 0, y: -76 }) +
+      text(0, 8, '「手は振らない・走らない・静かに離れる」の合言葉を覚えよう！', { size: 33, w: 900, fill: C.ink }) +
+      text(0, 68, '正しい知識があれば ハチにもピンチにも落ち着いて対応できるよ！', { size: 27, w: 700, fill: C.accent }),
+      t, 1.4, 960, 560);
+    out += kidShow('S', t, 195, 855, { s: 0.46, start: 0.5, bubble: false });
+    out += kidShow('B', t, 1725, 855, { s: 0.46, start: 0.7, bubble: false });
+    return out;
   }
 });
 
-// ---------- 8. おわり（end） ----------
+// ---------- 8. エンディング（end） ----------
 SCENES.push({
   id: 'end',
   draw(t) {
@@ -705,7 +616,7 @@ SCENES.push({
       text(393, -76, 'ず か ん', { size: 28, w: 900, fill: '#cce7dc', ls: 0.16 }) +
       text(0, 0, 'みぢかなことば図鑑', { size: 108, w: 900, fill: '#fff' }),
       t, 0.3, 960, 355);
-    out += g(badge(TOPIC, { fill: '#fffaf0', color: C.accent, size: 34, pad: 32 }), { x: 960, y: 458, o: prog(t, 0.7, 0.4) });
+    out += g(badge('なきっつらにはち', { fill: '#fffaf0', color: C.accent, size: 34, pad: 30 }), { x: 960, y: 458, o: prog(t, 0.7, 0.4) });
     out += g(text(0, 0, 'ことばの ふしぎ、いっしょに のぞこう！', { size: 44, w: 700, fill: '#e8f5ef' }), { x: 960, y: 552, o: prog(t, 0.9, 0.5) });
     out += g(text(0, 0, 'さんこうしりょう・しゅってんは がいようらんに まとめています', { size: 30, w: 700, fill: '#cce7dc' }), { x: 960, y: 685, o: prog(t, 1.6, 0.5) });
     const [kL, kR] = END_SWAP ? ['B', 'S'] : ['S', 'B'];
@@ -716,7 +627,7 @@ SCENES.push({
     out += talkBubble(kL, 210, headTop(kL) - 110, 185, headTop(kL) - 8) + talkBubble(kR, 635, face(kR), 430, face(kR));
     out += `<rect width="1920" height="1080" fill="#000" opacity="${prog(t, D - 1.0, 1.0)}"/>`;
     return out;
-  },
+  }
 });
 
 // ---------- 描く ----------
@@ -731,6 +642,8 @@ function show(i, t) {
   svg.innerHTML = DEFS + sc.draw(t) + (edge < 1 ? `<rect width="1920" height="1080" fill="${C.paper}" opacity="${1 - edge}"/>` : '');
   const L = SL().find(l => l.who === 'N' && l.text && t >= l.start - 0.15 && t < l.end + 0.35);
   capEl.textContent = L ? L.text : '';
+  const capMax = L ? Math.max(...L.text.split('\n').map(x => x.length)) : 0;
+  capEl.style.fontSize = capMax > 28 ? Math.floor(1552 / (capMax * 1.04)) + 'px' : '';
   capEl.className = sc.night ? 'night' : '';
   capEl.style.opacity = L ? String(win(t, L.start - 0.15, L.end + 0.35, 0.15)) : '0';
 }
