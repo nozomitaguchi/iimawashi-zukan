@@ -426,271 +426,181 @@ SCENES.push({
     return out;
   },
 });
-// ------------------------------------------------------------
-// 最中（もなか）
-// ------------------------------------------------------------
 const paperBg = () => `<rect width="1920" height="1080" fill="${C.paper}"/>` + topBadge();
+function arrowH(len, col) { return arrow(-len / 2, 0, len / 2, 0, { color: col, width: 10, head: 24, progress: 1 }); }
+function quizScene(t, qText, items) {
+  let o = paperBg();
+  const title1 = qText.replace(/\n/g, ' ');
+  o += g(badge('3たくクイズ：' + title1, { fill: C.accent, color: '#fff', size: 30, pad: 24 }), { x: 960, y: 126, s: back(clamp((t - 0.2) / 0.5)) });
+  const cols = [C.redUi, C.ochre, C.blueUi];
+  items.forEach(([num, head, sub], idx) => {
+    const k = back(clamp((t - cue(idx + 1)) / 0.5));
+    if (k <= 0.01) return;
+    const col = cols[idx % 3];
+    o += g(
+      card(530, 480, { fill: '#fff', stroke: col, sw: 4.5, rx: 30 }) +
+      `<circle cx="0" cy="-130" r="56" fill="${col}"/>` +
+      ctext(0, -126, num, { size: 58, w: 900, fill: '#fff' }) +
+      ctext(0, 20, head, { size: 32, w: 900, fill: C.ink }) +
+      ctext(0, 110, sub, { size: 24, w: 700, fill: C.muted }),
+      { x: 360 + idx * 600, y: 470, s: k }
+    );
+  });
+  const thinkStart = cueE(3) + 0.15;
+  if (t >= thinkStart) o += countdownBar(960, 775, 760, 22, clamp(1 - (t - thinkStart) / 3.2), { color: C.ochre, bg: C.line });
+  return o;
+}
+// ------------------------------------------------------------
+// もなか（深掘り図解版：平安の満月和歌・水分移動の科学・お吸い物最中）
+// ------------------------------------------------------------
 
-function monakaIcon(x, y, s = 1) {
+// 満月もなかイラスト
+function monakaSvg(x, y, t, s = 1) {
+  const glow = 0.9 + 0.1 * Math.sin(t * 3);
   return `<g transform="translate(${x} ${y}) scale(${s})">
-    <circle cx="0" cy="0" r="27" fill="#e6be83" stroke="#4a3529" stroke-width="4"/>
-    <circle cx="0" cy="0" r="19" fill="none" stroke="${C.ochre}" stroke-width="3"/>
-    <path d="M 0 -13 L 3 -3 L 13 0 L 3 3 L 0 13 L -3 3 L -13 0 L -3 -3 Z" fill="${C.ochre}" opacity="0.65"/>
+    <circle cx="0" cy="0" r="${(118 * glow).toFixed(1)}" fill="#fde9b8" opacity="0.5"/>
+    <circle cx="0" cy="0" r="96" fill="#e6b877" stroke="#9e6d32" stroke-width="5"/>
+    <circle cx="0" cy="0" r="80" fill="none" stroke="#b88444" stroke-width="3" stroke-dasharray="10 6"/>
+    <text x="0" y="14" text-anchor="middle" font-size="48" font-weight="900" fill="#7c4e18">最中</text>
   </g>`;
 }
 
-function fullMoonIcon(x, y, s = 1) {
+// 水分移動 vs 食べる直前サクサク比較図解
+function crispMoistureSvg(x, y, t, s = 1) {
   return `<g transform="translate(${x} ${y}) scale(${s})">
-    <rect x="-32" y="-26" width="64" height="52" rx="10" fill="#2c3e5a" stroke="#4a3529" stroke-width="3.5"/>
-    <circle cx="0" cy="-2" r="17" fill="${C.gold}" stroke="#fffaf0" stroke-width="2"/>
-    <circle cx="-20" cy="-14" r="2.5" fill="#fffaf0"/>
-    <circle cx="22" cy="-12" r="2" fill="#fffaf0"/>
-    <path d="M -24 20 Q -12 8 -6 20 M 14 20 Q 22 6 26 20" fill="none" stroke="${C.goldSoft}" stroke-width="3" stroke-linecap="round"/>
+    <g transform="translate(-255 5)">
+      <rect x="-185" y="-175" width="370" height="350" rx="22" fill="#fffaf0" stroke="${C.ochre}" stroke-width="4.5"/>
+      <text x="0" y="-132" text-anchor="middle" font-size="27" font-weight="900" fill="${C.ochre}">時間がたつと…</text>
+      <rect x="-120" y="-58" width="240" height="32" rx="10" fill="#e6b877" stroke="#9e6d32" stroke-width="3.5"/>
+      <rect x="-112" y="-22" width="224" height="58" rx="12" fill="#5e3226"/>
+      <rect x="-120" y="40" width="240" height="32" rx="10" fill="#e6b877" stroke="#9e6d32" stroke-width="3.5"/>
+      <text x="0" y="14" text-anchor="middle" font-size="24" font-weight="900" fill="#fff">あんこの水分↑↓</text>
+      <text x="0" y="128" text-anchor="middle" font-size="24" font-weight="900" fill="${C.ink}">皮の小さな穴が水分を吸収</text>
+    </g>
+    <g transform="translate(245 5)">
+      <rect x="-200" y="-175" width="400" height="350" rx="22" fill="#eef8f3" stroke="${C.accent}" stroke-width="4.5"/>
+      <text x="0" y="-132" text-anchor="middle" font-size="27" font-weight="900" fill="${C.accent}">食べる直前にパカッ！</text>
+      <rect x="-120" y="-76" width="240" height="30" rx="10" fill="#f0c888" stroke="#9e6d32" stroke-width="3.5"/>
+      <rect x="-105" y="-14" width="210" height="44" rx="12" fill="#5e3226"/>
+      <rect x="-120" y="56" width="240" height="30" rx="10" fill="#f0c888" stroke="#9e6d32" stroke-width="3.5"/>
+      <text x="0" y="14" text-anchor="middle" font-size="24" font-weight="900" fill="#fff">水分移動をストップ！</text>
+      <text x="0" y="132" text-anchor="middle" font-size="26" font-weight="900" fill="${C.redUi}">焼きたて級 サクサク食感！</text>
+    </g>
   </g>`;
 }
 
-function snackClockIcon(x, y, s = 1) {
-  return `<g transform="translate(${x} ${y}) scale(${s})">
-    <circle cx="0" cy="0" r="26" fill="#fff" stroke="${C.ochre}" stroke-width="4"/>
-    <line x1="0" y1="0" x2="0" y2="-16" stroke="#4a3529" stroke-width="4" stroke-linecap="round"/>
-    <line x1="0" y1="0" x2="14" y2="0" stroke="${C.redUi}" stroke-width="4" stroke-linecap="round"/>
-    <circle cx="0" cy="0" r="3.5" fill="#4a3529"/>
-  </g>`;
-}
-
-function donutHoleIcon(x, y, s = 1) {
-  return `<g transform="translate(${x} ${y}) scale(${s})">
-    <circle cx="0" cy="0" r="26" fill="#e6be83" stroke="#4a3529" stroke-width="4"/>
-    <circle cx="0" cy="0" r="10" fill="${C.paper}" stroke="#4a3529" stroke-width="3.5"/>
-  </g>`;
-}
-
-function monakaIceIcon(x, y, s = 1) {
-  return `<g transform="translate(${x} ${y}) scale(${s})">
-    <rect x="-28" y="-20" width="56" height="40" rx="8" fill="#e6be83" stroke="#4a3529" stroke-width="3.5"/>
-    <line x1="-28" y1="0" x2="28" y2="0" stroke="${C.ochre}" stroke-width="3"/>
-    <line x1="-10" y1="-20" x2="-10" y2="20" stroke="${C.ochre}" stroke-width="3"/>
-    <line x1="10" y1="-20" x2="10" y2="20" stroke="${C.ochre}" stroke-width="3"/>
-    <circle cx="20" cy="-18" r="10" fill="#fff" stroke="${C.blueUi}" stroke-width="3"/>
-  </g>`;
-}
-
-function soupMonakaIcon(x, y, s = 1) {
-  return `<g transform="translate(${x} ${y}) scale(${s})">
-    <path d="M -28 -2 H 28 C 24 20 12 24 0 24 C -12 24 -24 20 -28 -2 Z" fill="${C.redUi}" stroke="#4a3529" stroke-width="3.5"/>
-    <ellipse cx="0" cy="-2" rx="28" ry="8" fill="#d9a05b" stroke="#4a3529" stroke-width="3"/>
-    <circle cx="0" cy="-4" r="10" fill="#f7a098" stroke="#4a3529" stroke-width="2.5"/>
-  </g>`;
-}
-
-// ---------- 2. 導入（hook） ----------
+// ---------- 2. フック（hook） ----------
 SCENES.push({
   id: 'hook',
   draw(t) {
-    let o = paperBg();
-    const kCard = back(clamp((t - 0.4) / 0.6));
-    o += g(
-      card(1180, 320, { fill: '#fff', stroke: C.line, sw: 4 }) +
-      g(badge('きょうの たべものことば', { fill: C.ochre, color: '#fff', size: 32, pad: 28 }), { x: 0, y: -120 }) +
-      text(-45, 14, '最中（もなか）', { size: 62, w: 900, fill: C.accent, ls: 0.04 }) +
-      text(0, 108, 'どうして「さいちゅう」と同じ漢字なの？', { size: 34, w: 700, fill: C.redUi }),
-      { x: 960, y: 315, s: Math.max(kCard, 0.001) }
-    );
-    const kMotif = back(clamp((t - cue(1)) / 0.55));
-    if (kMotif > 0.01) {
-      o += g(monakaIcon(0, 4, 1.12), { x: 1480, y: 315, s: kMotif });
-      o += g(bubble(130, 100, '？', { size: 60, fill: C.goldSoft, color: C.accent }), { x: 1620, y: 205, s: kMotif });
-    }
-    o += kidShow('S', t, 1740, 815, { s: 0.48, start: cue(2) - 0.35, side: 'left' });
-    return o;
+    let out = paperBg();
+    out += g(badge('もなかの ふしぎ', { fill: C.accent, size: 32, pad: 24 }), { x: 960, y: 126, o: prog(t, 0.1, 0.3) });
+    out += pop(card(1340, 470, { fill: '#fffaf0', stroke: C.ochre }), t, 0.25, 960, 445);
+    out += pop(monakaSvg(0, 0, t, 1.32), t, 0.45, 700, 445);
+    out += pop(
+      card(480, 290, { fill: '#fff', stroke: C.redUi }) +
+      text(0, -76, '「もなか」と', { size: 36, w: 900, fill: C.ochre }) +
+      text(0, -4, '「さいちゅう」は', { size: 38, w: 900, fill: C.ink }) +
+      text(0, 72, '同じ「最中」！？', { size: 46, w: 900, fill: C.redUi }),
+      t, 0.8, 1260, 445);
+    out += kidShow('S', t, 1735, 845, { s: 0.48, start: cue(2) - 0.35, side: 'left', size: 26 });
+    return out;
   }
 });
 
-// ---------- 3. 3たくクイズ（guess） ----------
+// ---------- 3. クイズ（guess） ----------
 SCENES.push({
   id: 'guess',
   draw(t) {
-    let o = paperBg();
-    o += pop(badge('3たくクイズ：「もなか」の名前の もとは どれ？', { fill: C.accent, size: 34, pad: 34 }), t, 0.2, 960, 165);
-    const choices = [
-      { n: '1', title: '秋のまんまるなお月さま', sub: 'じゅうごやの まんげつ！', icon: fullMoonIcon(0, -48, 0.98) },
-      { n: '2', title: 'おやつの最中に食べるから', sub: '3じの おやつ タイム？', icon: snackClockIcon(0, -48, 0.98) },
-      { n: '3', title: '真ん中に穴があるから', sub: 'ドーナツ みたいな あな？', icon: donutHoleIcon(0, -48, 0.98) },
-    ];
-    choices.forEach((c, i) => {
-      const cx = 420 + i * 540, cy = 475;
-      const st = cue(i + 1) - 0.15;
-      const k = back(clamp((t - st) / 0.48));
-      if (k <= 0.01) return;
-      const active = curLine() === i + 1;
-      const body = card(480, 345, { fill: '#fff', stroke: active ? C.ochre : C.line, sw: active ? 7 : 3 }) +
-        `<circle cx="-185" cy="-120" r="34" fill="${active ? C.ochre : C.accent}"/>` +
-        text(-185, -118, c.n, { size: 38, w: 900, fill: '#fff' }) +
-        c.icon +
-        text(0, 62, c.title, { size: 26, w: 900, fill: C.ink }) +
-        text(0, 118, c.sub, { size: 24, w: 700, fill: C.muted });
-      o += g(body, { x: cx, y: cy, s: k });
-    });
-    const tEnd = cueE(3), tWait = cue(4) - tEnd;
-    if (t >= tEnd && t < cue(4) && tWait > 0.2) {
-      const remain = clamp(1 - (t - tEnd) / 3.2);
-      o += countdownBar(960, 720, 720, 26, remain, { color: C.ochre });
-    }
-    return o;
+    return quizScene(t, '和菓子「最中（もなか）」の名前は\n空にうかぶ 何が 由来？', [
+      ['1', '夏の 入道雲', 'もくもく 大きな雲？'],
+      ['2', '秋の満月「最中の月」', '秋のまんなかの丸い月！'],
+      ['3', '冬の 流れ星', 'キラッと 光る星？'],
+    ]);
   }
 });
 
-// ---------- 4. 由来：十五夜の満月「最中の月」（origin） ----------
+// ---------- 4. 由来（origin） ----------
 SCENES.push({
   id: 'origin',
   draw(t) {
-    let o = paperBg();
-    o += pop(badge('秋のど真ん中の満月を「最中の月（もなかのつき）」と呼んだよ！', { fill: C.blueUi, size: 30, pad: 28 }), t, 0.2, 960, 152);
-
-    const k1 = back(clamp((t - 0.45) / 0.55));
-    if (k1 > 0.01) {
-      const body = card(690, 380, { fill: C.blueSoft, stroke: C.blueUi, sw: 5 }) +
-        g(badge('十五夜の「最中の月」', { fill: C.blueUi, size: 28, pad: 24 }), { x: 0, y: -136 }) +
-        fullMoonIcon(0, -14, 1.38) +
-        text(0, 92, '秋の真ん中に輝く まんまる満月！', { size: 27, w: 900, fill: C.ink }) +
-        text(0, 140, 'あき の どまんなか の きれいな おつきさま だね', { size: 22, w: 700, fill: C.muted });
-      o += g(body, { x: 520, y: 425, s: k1 });
-    }
-
-    const k2 = back(clamp((t - cue(2) + 0.15) / 0.55));
-    if (k2 > 0.01) {
-      const body = card(690, 380, { fill: C.greenSoft, stroke: C.accent, sw: 5 }) +
-        g(badge('白く丸いお菓子 →「最中」！', { fill: C.accent, size: 26, pad: 22 }), { x: 0, y: -136 }) +
-        monakaIcon(0, -14, 1.38) +
-        text(0, 92, '「最中の月」が短く「もなか」に！', { size: 28, w: 900, fill: C.ink }) +
-        text(0, 140, 'えどじだい の おかしやさん の ロマンチック な 命名 だよ', { size: 20, w: 700, fill: C.muted });
-      o += g(body, { x: 1380, y: 425, s: k2 });
-    }
-
-    o += kidShow('B', t, 1710, 995, { s: 0.48, start: cue(3) - 0.35, side: 'left', size: 32 });
-    return o;
+    let out = paperBg();
+    out += g(badge('ヒミツ①：平安のお月見「最中の月」が語源！', { fill: C.ochre, size: 30, pad: 24 }), { x: 960, y: 126, o: prog(t, 0.1, 0.3) });
+    out += pop(
+      card(540, 450, { fill: '#1e2c48', stroke: '#ffd46b' }) +
+      g(badge('平安時代の和歌', { fill: C.ochre, size: 24, pad: 18 }), { x: 0, y: -172 }) +
+      `<circle cx="0" cy="-24" r="68" fill="#ffd46b"/>` +
+      text(0, 88, '秋のまんなか＝「最中の月」', { size: 30, w: 900, fill: '#ffd46b' }) +
+      text(0, 142, '丸くて美しい満月のこと！', { size: 25, w: 700, fill: '#fff' }),
+      t, 0.3, 620, 445);
+    out += g(arrowH(110, C.redUi), { x: 960, y: 445, o: prog(t, 0.9, 0.35) });
+    out += pop(
+      card(540, 450, { fill: '#fffaf0', stroke: C.redUi }) +
+      g(badge('江戸であんこを挟む！', { fill: C.redUi, size: 24, pad: 18 }), { x: 0, y: -172 }) +
+      monakaSvg(0, -10, t, 0.95) +
+      text(0, 142, '2枚の皮であんこを挟み大進化！', { size: 27, w: 900, fill: C.redUi }),
+      t, 1.0, 1300, 445);
+    out += kidShow('B', t, 200, 845, { s: 0.46, start: cue(3) - 0.3, side: 'right', size: 26 });
+    return out;
   }
 });
 
-// ---------- 5. 深掘り：皮だけのお菓子からあんこ入りへ（moon） ----------
+// ---------- 5. サクサク科学（crisp） ----------
 SCENES.push({
-  id: 'moon',
+  id: 'crisp',
   draw(t) {
-    let o = paperBg();
-    o += pop(badge('最初はあんこ無しの丸い皮だけ！そこから進化したよ', { fill: C.accent, size: 32, pad: 30 }), t, 0.2, 960, 152);
-
-    const k1 = back(clamp((t - 0.45) / 0.55));
-    if (k1 > 0.01) {
-      const body = card(690, 380, { fill: '#fff', stroke: C.ochre, sw: 5 }) +
-        g(badge('① もとは薄く丸い皮だけ！', { fill: C.ochre, color: '#fff', size: 26, pad: 22 }), { x: 0, y: -136 }) +
-        monakaIcon(0, -14, 1.38) +
-        text(0, 92, '満月みたいな まんまる焼き菓子', { size: 28, w: 900, fill: C.ink }) +
-        text(0, 140, 'さいしょ は あんこ が はいって いなかったんだよ', { size: 21, w: 700, fill: C.muted });
-      o += g(body, { x: 520, y: 425, s: k1 });
-    }
-
-    const k2 = back(clamp((t - cue(1) + 0.15) / 0.55));
-    if (k2 > 0.01) {
-      const body = card(690, 380, { fill: C.blueSoft, stroke: C.blueUi, sw: 5 }) +
-        g(badge('② あんこをはさみ 色んな形へ！', { fill: C.blueUi, size: 25, pad: 20 }), { x: 0, y: -136 }) +
-        monakaIceIcon(0, -14, 1.38) +
-        text(0, 92, '花・貝殻など 楽しい形が誕生！', { size: 28, w: 900, fill: C.ink }) +
-        text(0, 140, 'パリッと こうばしい かわ に あんこ が ぴったり だね', { size: 21, w: 700, fill: C.muted });
-      o += g(body, { x: 1380, y: 425, s: k2 });
-    }
-
-    o += kidShow('K', t, 220, 1005, { s: 0.48, start: cue(2) - 0.35, side: 'right', size: 31 });
-    return o;
+    let out = paperBg();
+    out += g(badge('ヒミツ②：サクサク食感の「水分移動」科学', { fill: C.accent, size: 30, pad: 24 }), { x: 960, y: 126, o: prog(t, 0.1, 0.3) });
+    out += pop(crispMoistureSvg(0, 0, t, 1.24), t, 0.3, 960, 445);
+    out += kidShow('S', t, 1735, 845, { s: 0.48, start: cue(2) - 0.35, side: 'left', size: 26 });
+    return out;
   }
 });
 
-// ---------- 6. はかせのまめちしき（trivia） ----------
+// ---------- 6. まめちしき（trivia） ----------
 SCENES.push({
   id: 'trivia',
   draw(t) {
-    let o = paperBg();
-    o += pop(badge('はかせの まめちしき（おうちのかたも「へえ！」）', { fill: C.ochre, color: '#fff', size: 36, pad: 34 }), t, 0.2, 960, 162);
-
-    const k1 = back(clamp((t - 0.5) / 0.55));
-    if (k1 > 0.01) {
-      const body = card(690, 400, { fill: '#fff', stroke: C.accent, sw: 5 }) +
-        g(badge('皮は もち米を焼いて作る！', { fill: C.accent, size: 26, pad: 22 }), { x: 0, y: -145 }) +
-        monakaIceIcon(0, -16, 1.38) +
-        text(0, 92, 'アイスをはさんだ「もなかアイス」！', { size: 27, w: 900, fill: C.ink }) +
-        text(0, 142, 'サクサク こうばしい かおり は もちごめ の おかげ だよ', { size: 21, w: 700, fill: C.muted });
-      o += g(body, { x: 520, y: 470, s: k1 });
-    }
-
-    const k2 = back(clamp((t - cue(2) + 0.15) / 0.55));
-    if (k2 > 0.01) {
-      const body = card(690, 400, { fill: '#fff', stroke: C.blueUi, sw: 5 }) +
-        g(badge('お吸い物もなか も大人気！', { fill: C.blueUi, size: 26, pad: 22 }), { x: 0, y: -145 }) +
-        soupMonakaIcon(0, -16, 1.38) +
-        text(0, 92, 'お湯をかけると 具がふわっと！', { size: 28, w: 900, fill: C.ink }) +
-        text(0, 142, 'おみそしる や おすいもの の ぐ を つめた ものも あるよ', { size: 20, w: 700, fill: C.muted });
-      o += g(body, { x: 1380, y: 470, s: k2 });
-    }
-    return o;
+    let out = paperBg();
+    out += g(badge('はかせの まめちしき：食べられるカプセル「お吸い物最中」！', { fill: C.blueUi, size: 30, pad: 24 }), { x: 960, y: 126, o: prog(t, 0.1, 0.3) });
+    out += pop(card(1340, 470, { fill: '#fffaf0', stroke: C.ochre }), t, 0.25, 960, 445);
+    out += pop(monakaSvg(0, 0, t, 1.25), t, 0.45, 690, 445);
+    out += pop(
+      card(520, 310, { fill: '#fff', stroke: C.accent }) +
+      text(0, -86, 'お吸い物・お茶漬け最中！', { size: 34, w: 900, fill: C.accent }) +
+      text(0, -10, 'お湯を注ぐと もち米の皮が', { size: 30, w: 900, fill: C.ink }) +
+      text(0, 52, 'とろっと溶けて お餅みたいに！', { size: 32, w: 900, fill: C.redUi }) +
+      text(0, 114, '和の食べられるエコカプセル！', { size: 26, w: 700, fill: C.blueUi }),
+      t, 0.85, 1245, 445);
+    out += pop(owl(t, { holdBook: true }), t, 0.4, 1735, 860, { s: 0.50 });
+    return out;
   }
 });
 
-// ---------- 7. 正解とチャレンジ（answer） ----------
+// ---------- 7. こたえ＋チャレンジ（answer） ----------
 SCENES.push({
   id: 'answer',
   draw(t) {
-    let o = paperBg();
-    const t2 = cue(1) - 0.2;
-    const o1 = clamp((t2 - t) / 0.45);
-    if (o1 > 0.01) {
-      let p1 = '';
-      p1 += text(380, 215, 'せいかい！', { size: 54, w: 900, fill: C.redUi });
-      p1 += g(
-        card(1360, 185, { fill: '#fff', stroke: C.green, sw: 6 }) +
-        `<circle cx="-565" cy="0" r="56" fill="${C.green}"/>` +
-        text(-565, 4, '1', { size: 58, w: 900, fill: '#fff' }) +
-        fullMoonIcon(-425, 0, 0.85) +
-        text(70, 4, '「あきの まんまるな おつきさま」でした！', { size: 34, w: 900, fill: C.ink }),
-        { x: 960, y: 360 }
-      );
-      p1 += chipsRow([
-        ['十五夜の「最中の月」', C.accent],
-        ['もち米のパリパリ皮', C.blueUi],
-        ['アイスやお吸い物にも', C.ochre],
-      ], t, 960, 565, { size: 30, gap: 24, start: 0.7, step: 0.35 });
-      o += `<g opacity="${o1}">${p1}</g>`;
-    }
-
-    const o2 = clamp((t - t2) / 0.45);
-    if (o2 > 0.01) {
-      let p2 = '';
-      p2 += g(badge('きょうの チャレンジ！', { fill: C.ochre, color: '#fff', size: 42, pad: 36 }), { x: 960, y: 155 });
-      p2 += text(960, 226, 'まるい もなかを みたら、じゅうごやの つきを おもいだそう！', { size: 31, w: 700, fill: C.muted });
-
-      const k1 = back(clamp((t - cue(1) + 0.1) / 0.5));
-      if (k1 > 0.01) {
-        const c1 = card(640, 355, { fill: '#fff', stroke: C.accent, sw: 5 }) +
-          fullMoonIcon(0, -56, 1.32) +
-          text(0, 62, '① 満月に見立てて楽しもう', { size: 30, w: 900, fill: C.ink }) +
-          text(0, 118, 'まるい かたち は 夜空 の おつきさま そっくり！', { size: 22, w: 700, fill: C.muted });
-        p2 += g(c1, { x: 580, y: 500, s: k1 });
-      }
-      const k2 = back(clamp((t - cue(2) + 0.1) / 0.5));
-      if (k2 > 0.01) {
-        const c2 = card(640, 355, { fill: '#fff', stroke: C.blueUi, sw: 5 }) +
-          monakaIcon(0, -56, 1.32) +
-          text(0, 62, '② パリッと お月見気分！', { size: 31, w: 900, fill: C.ink }) +
-          text(0, 118, 'いい おと と あまい あんこ を あじわって ね！', { size: 22, w: 700, fill: C.muted });
-        p2 += g(c2, { x: 1340, y: 500, s: k2 });
-      }
-      p2 += kidShow('S', t, 145, 800, { s: 0.40, start: cue(1), bubble: false, pose: 'cheer' });
-      p2 += kidShow('B', t, 1775, 805, { s: 0.42, start: cue(2), bubble: false, pose: 'wave' });
-      o += `<g opacity="${o2}">${p2}</g>`;
-    }
-    return o;
+    let out = paperBg();
+    out += g(badge('せいかいは 2ばん！', { fill: C.redUi, size: 36, pad: 30 }), { x: 960, y: 126, o: prog(t, 0.1, 0.3) });
+    out += pop(
+      card(1340, 215, { fill: '#fffaf0', stroke: C.redUi }) +
+      text(0, -28, '② 秋のまんなかに出る満月「最中の月」！', { size: 46, w: 900, fill: C.redUi }) +
+      text(0, 46, '平安の和歌から生まれた ロマンチックな和菓子だよ！', { size: 30, w: 900, fill: C.ink }),
+      t, 0.3, 960, 295);
+    out += pop(
+      card(1340, 240, { fill: '#eef8f3', stroke: C.accent }) +
+      g(badge('きょうの チャレンジ！', { fill: C.accent, size: 28, pad: 22 }), { x: 0, y: -76 }) +
+      text(0, 8, '最中やクッキーを食べるとき、湿気る前のサクサク音を聴こう！', { size: 34, w: 900, fill: C.ink }) +
+      text(0, 68, '水分から守る工夫が おいしい音と食感を 支えているんだね！', { size: 27, w: 700, fill: C.accent }),
+      t, 1.4, 960, 560);
+    out += kidShow('S', t, 195, 855, { s: 0.46, start: 0.5, bubble: false });
+    out += kidShow('B', t, 1725, 855, { s: 0.46, start: 0.7, bubble: false });
+    return out;
   }
 });
 
-// ---------- 8. おわり（end） ----------
+// ---------- 8. エンディング（end） ----------
 SCENES.push({
   id: 'end',
   draw(t) {
@@ -700,7 +610,7 @@ SCENES.push({
       text(393, -76, 'ず か ん', { size: 28, w: 900, fill: '#cce7dc', ls: 0.16 }) +
       text(0, 0, 'みぢかなことば図鑑', { size: 108, w: 900, fill: '#fff' }),
       t, 0.3, 960, 355);
-    out += g(badge(TOPIC, { fill: '#fffaf0', color: C.accent, size: 34, pad: 32 }), { x: 960, y: 458, o: prog(t, 0.7, 0.4) });
+    out += g(badge('もなか', { fill: '#fffaf0', color: C.accent, size: 34, pad: 30 }), { x: 960, y: 458, o: prog(t, 0.7, 0.4) });
     out += g(text(0, 0, 'ことばの ふしぎ、いっしょに のぞこう！', { size: 44, w: 700, fill: '#e8f5ef' }), { x: 960, y: 552, o: prog(t, 0.9, 0.5) });
     out += g(text(0, 0, 'さんこうしりょう・しゅってんは がいようらんに まとめています', { size: 30, w: 700, fill: '#cce7dc' }), { x: 960, y: 685, o: prog(t, 1.6, 0.5) });
     const [kL, kR] = END_SWAP ? ['B', 'S'] : ['S', 'B'];
@@ -711,7 +621,7 @@ SCENES.push({
     out += talkBubble(kL, 210, headTop(kL) - 110, 185, headTop(kL) - 8) + talkBubble(kR, 635, face(kR), 430, face(kR));
     out += `<rect width="1920" height="1080" fill="#000" opacity="${prog(t, D - 1.0, 1.0)}"/>`;
     return out;
-  },
+  }
 });
 
 // ---------- 描く ----------
@@ -726,6 +636,8 @@ function show(i, t) {
   svg.innerHTML = DEFS + sc.draw(t) + (edge < 1 ? `<rect width="1920" height="1080" fill="${C.paper}" opacity="${1 - edge}"/>` : '');
   const L = SL().find(l => l.who === 'N' && l.text && t >= l.start - 0.15 && t < l.end + 0.35);
   capEl.textContent = L ? L.text : '';
+  const capMax = L ? Math.max(...L.text.split('\n').map(x => x.length)) : 0;
+  capEl.style.fontSize = capMax > 28 ? Math.floor(1552 / (capMax * 1.04)) + 'px' : '';
   capEl.className = sc.night ? 'night' : '';
   capEl.style.opacity = L ? String(win(t, L.start - 0.15, L.end + 0.35, 0.15)) : '0';
 }

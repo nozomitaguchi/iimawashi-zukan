@@ -426,272 +426,190 @@ SCENES.push({
     return out;
   },
 });
-// ------------------------------------------------------------
-// 納豆（なっとう）
-// ------------------------------------------------------------
 const paperBg = () => `<rect width="1920" height="1080" fill="${C.paper}"/>` + topBadge();
+function arrowH(len, col) { return arrow(-len / 2, 0, len / 2, 0, { color: col, width: 10, head: 24, progress: 1 }); }
+function quizScene(t, qText, items) {
+  let o = paperBg();
+  const title1 = qText.replace(/\n/g, ' ');
+  o += g(badge('3たくクイズ：' + title1, { fill: C.accent, color: '#fff', size: 30, pad: 24 }), { x: 960, y: 126, s: back(clamp((t - 0.2) / 0.5)) });
+  const cols = [C.redUi, C.ochre, C.blueUi];
+  items.forEach(([num, head, sub], idx) => {
+    const k = back(clamp((t - cue(idx + 1)) / 0.5));
+    if (k <= 0.01) return;
+    const col = cols[idx % 3];
+    o += g(
+      card(530, 480, { fill: '#fff', stroke: col, sw: 4.5, rx: 30 }) +
+      `<circle cx="0" cy="-130" r="56" fill="${col}"/>` +
+      ctext(0, -126, num, { size: 58, w: 900, fill: '#fff' }) +
+      ctext(0, 20, head, { size: 32, w: 900, fill: C.ink }) +
+      ctext(0, 110, sub, { size: 24, w: 700, fill: C.muted }),
+      { x: 360 + idx * 600, y: 470, s: k }
+    );
+  });
+  const thinkStart = cueE(3) + 0.15;
+  if (t >= thinkStart) o += countdownBar(960, 775, 760, 22, clamp(1 - (t - thinkStart) / 3.2), { color: C.ochre, bg: C.line });
+  return o;
+}
+// ------------------------------------------------------------
+// なっとう（深掘り図解版：納所語源・耐熱芽胞納豆菌・酒蔵納豆禁止）
+// ------------------------------------------------------------
 
-function nattoBowlIcon(x, y, s = 1) {
+// 糸をひくネバネバ納豆イラスト
+function nattoBowlSvg(x, y, t, s = 1) {
+  const lift = Math.sin(t * 3) * 14;
   return `<g transform="translate(${x} ${y}) scale(${s})">
-    <path d="M -26 4 H 26 C 22 24 12 28 0 28 C -12 28 -22 24 -26 4 Z" fill="${C.redUi}" stroke="#4a3529" stroke-width="3.5"/>
-    <ellipse cx="-10" cy="2" rx="7" ry="5" fill="#c98d4b" stroke="#4a3529" stroke-width="2.5"/>
-    <ellipse cx="4" cy="1" rx="7" ry="5" fill="#d9a05b" stroke="#4a3529" stroke-width="2.5"/>
-    <ellipse cx="14" cy="3" rx="6.5" ry="4.5" fill="#c98d4b" stroke="#4a3529" stroke-width="2.5"/>
-    <ellipse cx="2" cy="-18" rx="6.5" ry="4.5" fill="#c98d4b" stroke="#4a3529" stroke-width="2.5"/>
-    <line x1="-2" y1="-13" x2="-4" y2="0" stroke="#fffaf0" stroke-width="2.8"/>
-    <line x1="5" y1="-13" x2="6" y2="0" stroke="#fffaf0" stroke-width="2.8"/>
-    <line x1="2" y1="-22" x2="24" y2="-30" stroke="${C.ochre}" stroke-width="4" stroke-linecap="round"/>
+    <!-- お椀 -->
+    <path d="M -112 20 Q -104 98 0 98 Q 104 98 112 20 Z" fill="${C.redUi}" stroke="#7d2214" stroke-width="5"/>
+    <ellipse cx="0" cy="20" rx="112" ry="26" fill="#fffaf0" stroke="#7d2214" stroke-width="4.5"/>
+    <!-- 納豆の豆つぶ -->
+    ${[[-58,14],[-26,6],[12,16],[48,10],[-38,28],[4,28],[38,24],[-6,-2]].map(([bx,by]) =>
+      `<ellipse cx="${bx}" cy="${by}" rx="18" ry="12" fill="#b87a3d" stroke="#6b441d" stroke-width="2.5"/>`
+    ).join('')}
+    <!-- 糸をひくネバネバ線 -->
+    ${[-18, 0, 18].map(ix =>
+      `<line x1="${ix}" y1="6" x2="${ix * 0.6}" y2="${(-72 + lift).toFixed(1)}" stroke="#fff" stroke-width="4" stroke-dasharray="6 4"/>`
+    ).join('')}
+    <!-- 持ち上げた豆＋お箸 -->
+    <g transform="translate(0 ${(-72 + lift).toFixed(1)})">
+      <ellipse cx="0" cy="0" rx="22" ry="14" fill="#b87a3d" stroke="#6b441d" stroke-width="3"/>
+      <line x1="-18" y1="-6" x2="128" y2="-46" stroke="#d9a56b" stroke-width="8" stroke-linecap="round"/>
+      <line x1="-14" y1="8" x2="132" y2="-22" stroke="#d9a56b" stroke-width="8" stroke-linecap="round"/>
+    </g>
   </g>`;
 }
 
-function templeKitchenIcon(x, y, s = 1) {
+// 最強納豆菌（100℃耐熱芽胞＋ネバネバ旨味）図解
+function nattoBacteriaSvg(x, y, t, s = 1) {
   return `<g transform="translate(${x} ${y}) scale(${s})">
-    <path d="M -34 -2 Q 0 -30 34 -2 Z" fill="${C.ochre}" stroke="#4a3529" stroke-width="3.5" stroke-linejoin="round"/>
-    <rect x="-24" y="-2" width="48" height="28" rx="4" fill="#fffaf0" stroke="#4a3529" stroke-width="3.5"/>
-    <rect x="-8" y="8" width="16" height="18" rx="3" fill="${C.accent}" stroke="#4a3529" stroke-width="2.5"/>
+    <g transform="translate(-255 5)">
+      <rect x="-185" y="-175" width="370" height="350" rx="22" fill="#fff5f2" stroke="${C.redUi}" stroke-width="4.5"/>
+      <text x="0" y="-132" text-anchor="middle" font-size="27" font-weight="900" fill="${C.redUi}">① 最強の殻「芽胞」！</text>
+      <ellipse cx="0" cy="-12" rx="92" ry="54" fill="#ffd46b" stroke="${C.redUi}" stroke-width="6"/>
+      <ellipse cx="0" cy="-12" rx="64" ry="34" fill="#fffaf0" stroke="${C.ochre}" stroke-width="4"/>
+      <text x="0" y="-2" text-anchor="middle" font-size="26" font-weight="900" fill="${C.redUi}">100℃もOK!</text>
+      <text x="0" y="98" text-anchor="middle" font-size="24" font-weight="900" fill="${C.ink}">熱湯・乾燥でも生き残る</text>
+      <text x="0" y="134" text-anchor="middle" font-size="24" font-weight="900" fill="${C.redUi}">宇宙級のタフな菌！</text>
+    </g>
+    <g transform="translate(245 5)">
+      <rect x="-200" y="-175" width="400" height="350" rx="22" fill="#eef8f3" stroke="${C.accent}" stroke-width="4.5"/>
+      <text x="0" y="-132" text-anchor="middle" font-size="27" font-weight="900" fill="${C.accent}">② ネバネバ＝うま味！</text>
+      ${nattoBowlSvg(0, 6, t, 0.72)}
+      <text x="0" y="114" text-anchor="middle" font-size="23" font-weight="900" fill="${C.accent}">正体はグルタミン酸の集合体！</text>
+      <text x="0" y="146" text-anchor="middle" font-size="23" font-weight="900" fill="${C.ink}">よく混ぜるほどふわっと旨味UP</text>
+    </g>
   </g>`;
 }
 
-function summerSunIcon(x, y, s = 1) {
-  return `<g transform="translate(${x} ${y}) scale(${s})">
-    <circle cx="0" cy="0" r="16" fill="${C.gold}" stroke="#4a3529" stroke-width="3.5"/>
-    <path d="M 0 -28 V -22 M 0 22 V 28 M -28 0 H -22 M 22 0 H 28 M -20 -20 L -15 -15 M 15 15 L 20 20 M 20 -20 L 15 -15 M -15 15 L -20 20" stroke="${C.redUi}" stroke-width="4" stroke-linecap="round"/>
-  </g>`;
-}
-
-function mysteryBeanIcon(x, y, s = 1) {
-  return `<g transform="translate(${x} ${y}) scale(${s})">
-    <ellipse cx="0" cy="2" rx="22" ry="16" fill="#d9a05b" stroke="#4a3529" stroke-width="4"/>
-    <text x="0" y="9" font-size="22" font-weight="900" fill="#fffaf0" text-anchor="middle">？</text>
-  </g>`;
-}
-
-function strawWrapIcon(x, y, s = 1) {
-  return `<g transform="translate(${x} ${y}) scale(${s})">
-    <path d="M -32 0 C -18 -20 18 -20 32 0 C 18 20 -18 20 -32 0 Z" fill="${C.goldSoft}" stroke="${C.ochre}" stroke-width="3.5"/>
-    <line x1="-18" y1="-12" x2="-18" y2="12" stroke="${C.ochre}" stroke-width="3.5"/>
-    <line x1="18" y1="-12" x2="18" y2="12" stroke="${C.ochre}" stroke-width="3.5"/>
-    <circle cx="-5" cy="0" r="5" fill="#c98d4b" stroke="#4a3529" stroke-width="2"/>
-    <circle cx="7" cy="2" r="5" fill="#c98d4b" stroke="#4a3529" stroke-width="2"/>
-  </g>`;
-}
-
-function cal0710Icon(x, y, s = 1) {
-  return `<g transform="translate(${x} ${y}) scale(${s})">
-    <rect x="-26" y="-22" width="52" height="48" rx="8" fill="#fff" stroke="#4a3529" stroke-width="3.5"/>
-    <rect x="-26" y="-22" width="52" height="15" rx="6" fill="${C.accent}" stroke="#4a3529" stroke-width="3"/>
-    <text x="0" y="13" font-size="18" font-weight="900" fill="${C.ink}" text-anchor="middle">7/10</text>
-  </g>`;
-}
-
-// ---------- 2. 導入（hook） ----------
+// ---------- 2. フック（hook） ----------
 SCENES.push({
   id: 'hook',
   draw(t) {
-    let o = paperBg();
-    const kCard = back(clamp((t - 0.4) / 0.6));
-    o += g(
-      card(1180, 320, { fill: '#fff', stroke: C.line, sw: 4 }) +
-      g(badge('きょうの たべものことば', { fill: C.ochre, color: '#fff', size: 32, pad: 28 }), { x: 0, y: -120 }) +
-      text(-45, 14, '納豆（なっとう）', { size: 62, w: 900, fill: C.accent, ls: 0.04 }) +
-      text(0, 108, 'どうして「納める豆」って 書くの？', { size: 34, w: 700, fill: C.redUi }),
-      { x: 960, y: 315, s: Math.max(kCard, 0.001) }
-    );
-    const kMotif = back(clamp((t - cue(1)) / 0.55));
-    if (kMotif > 0.01) {
-      o += g(nattoBowlIcon(0, 4, 1.12), { x: 1480, y: 315, s: kMotif });
-      o += g(bubble(130, 100, '？', { size: 60, fill: C.goldSoft, color: C.accent }), { x: 1620, y: 205, s: kMotif });
-    }
-    o += kidShow('S', t, 1740, 815, { s: 0.48, start: cue(2) - 0.35, side: 'left' });
-    return o;
+    let out = paperBg();
+    out += g(badge('なっとうの ふしぎ', { fill: C.accent, size: 32, pad: 24 }), { x: 960, y: 126, o: prog(t, 0.1, 0.3) });
+    out += pop(card(1340, 470, { fill: '#fffaf0', stroke: C.ochre }), t, 0.25, 960, 445);
+    out += pop(nattoBowlSvg(0, 22, t, 1.32), t, 0.45, 700, 445);
+    out += pop(
+      card(480, 290, { fill: '#fff', stroke: C.redUi }) +
+      text(0, -76, 'なぜ「納める豆」？', { size: 36, w: 900, fill: C.ochre }) +
+      text(0, -4, 'しかも納豆菌は', { size: 34, w: 900, fill: C.ink }) +
+      text(0, 72, '100℃でも生きる！？', { size: 42, w: 900, fill: C.redUi }),
+      t, 0.8, 1260, 445);
+    out += kidShow('S', t, 1735, 845, { s: 0.48, start: cue(2) - 0.35, side: 'left', size: 26 });
+    return out;
   }
 });
 
-// ---------- 3. 3たくクイズ（guess） ----------
+// ---------- 3. クイズ（guess） ----------
 SCENES.push({
   id: 'guess',
   draw(t) {
-    let o = paperBg();
-    o += pop(badge('3たくクイズ：「なっとう」の「なっ」は どこからきた？', { fill: C.accent, size: 34, pad: 34 }), t, 0.2, 960, 165);
-    const choices = [
-      { n: '1', title: 'お寺の台所で作った豆', sub: 'おてらの「なっしょ」の豆！', icon: templeKitchenIcon(0, -48, 0.98) },
-      { n: '2', title: '夏だけに食べる豆', sub: 'なつ の まめ で なっとう？', icon: summerSunIcon(0, -48, 0.98) },
-      { n: '3', title: '名前のないふしぎな豆', sub: 'なまえ が ない から？', icon: mysteryBeanIcon(0, -48, 0.98) },
-    ];
-    choices.forEach((c, i) => {
-      const cx = 420 + i * 540, cy = 475;
-      const st = cue(i + 1) - 0.15;
-      const k = back(clamp((t - st) / 0.48));
-      if (k <= 0.01) return;
-      const active = curLine() === i + 1;
-      const body = card(480, 345, { fill: '#fff', stroke: active ? C.ochre : C.line, sw: active ? 7 : 3 }) +
-        `<circle cx="-185" cy="-120" r="34" fill="${active ? C.ochre : C.accent}"/>` +
-        text(-185, -118, c.n, { size: 38, w: 900, fill: '#fff' }) +
-        c.icon +
-        text(0, 62, c.title, { size: 26, w: 900, fill: C.ink }) +
-        text(0, 118, c.sub, { size: 24, w: 700, fill: C.muted });
-      o += g(body, { x: cx, y: cy, s: k });
-    });
-    const tEnd = cueE(3), tWait = cue(4) - tEnd;
-    if (t >= tEnd && t < cue(4) && tWait > 0.2) {
-      const remain = clamp(1 - (t - tEnd) / 3.2);
-      o += countdownBar(960, 720, 720, 26, remain, { color: C.ochre });
-    }
-    return o;
+    return quizScene(t, '昔 わらに煮た大豆を包むと\n納豆になった 理由は？', [
+      ['1', 'わらの色が染みこんだ', '黄色い色のおかげ？'],
+      ['2', 'わらの「納豆菌」が発酵', '稲わらに最強菌が住んでいた！'],
+      ['3', 'きつく縛ると糸が出る', 'ぎゅっと押すから？'],
+    ]);
   }
 });
 
-// ---------- 4. 由来：お寺の台所「納所（なっしょ）」（origin） ----------
+// ---------- 4. 由来（origin） ----------
 SCENES.push({
   id: 'origin',
   draw(t) {
-    let o = paperBg();
-    o += pop(badge('お寺の台所や蔵を「納所（なっしょ）」と呼んだよ！', { fill: C.blueUi, size: 33, pad: 32 }), t, 0.2, 960, 152);
-
-    const k1 = back(clamp((t - 0.45) / 0.55));
-    if (k1 > 0.01) {
-      const body = card(690, 380, { fill: C.blueSoft, stroke: C.blueUi, sw: 5 }) +
-        g(badge('お寺の台所「納所（なっしょ）」', { fill: C.blueUi, size: 26, pad: 22 }), { x: 0, y: -136 }) +
-        templeKitchenIcon(0, -14, 1.38) +
-        text(0, 92, 'お坊さんが作った「納所の豆」！', { size: 28, w: 900, fill: C.ink }) +
-        text(0, 140, 'たべもの を おさめる だいどころ で つくられたんだね', { size: 21, w: 700, fill: C.muted });
-      o += g(body, { x: 520, y: 425, s: k1 });
-    }
-
-    const k2 = back(clamp((t - cue(2) + 0.15) / 0.55));
-    if (k2 > 0.01) {
-      const body = card(690, 380, { fill: C.greenSoft, stroke: C.accent, sw: 5 }) +
-        g(badge('「納所の豆」→「納豆」！', { fill: C.accent, size: 27, pad: 24 }), { x: 0, y: -136 }) +
-        nattoBowlIcon(0, -14, 1.38) +
-        text(0, 92, '短くなって「なっとう」に！', { size: 29, w: 900, fill: C.ink }) +
-        text(0, 140, 'おてら の だいどころ から うまれた げんき の もと だよ', { size: 21, w: 700, fill: C.muted });
-      o += g(body, { x: 1380, y: 425, s: k2 });
-    }
-
-    o += kidShow('K', t, 1710, 995, { s: 0.48, start: cue(3) - 0.35, side: 'left', size: 31 });
-    return o;
+    let out = paperBg();
+    out += g(badge('ヒミツ①：お寺の台所「納所（なっしょ）」＆稲わらの知恵', { fill: C.ochre, size: 30, pad: 24 }), { x: 960, y: 126, o: prog(t, 0.1, 0.3) });
+    out += pop(
+      card(560, 450, { fill: '#fffaf0', stroke: C.ochre }) +
+      g(badge('名前の由来', { fill: C.ochre, size: 24, pad: 18 }), { x: 0, y: -172 }) +
+      text(0, -42, '納所（なっしょ）の豆', { size: 42, w: 900, fill: C.ochre }) +
+      text(0, 34, 'お寺の台所で作った発酵豆！', { size: 30, w: 900, fill: C.ink }) +
+      text(0, 106, 'だから「納豆」と書くんだよ', { size: 28, w: 900, fill: C.accent }),
+      t, 0.3, 620, 445);
+    out += pop(
+      card(560, 450, { fill: '#eef8f3', stroke: C.accent }) +
+      g(badge('稲わらの納豆伝説', { fill: C.accent, size: 24, pad: 18 }), { x: 0, y: -172 }) +
+      text(0, -42, '煮た大豆 ＋ 稲わら', { size: 42, w: 900, fill: C.accent }) +
+      text(0, 34, 'わらの温かさ＋納豆菌で発酵！', { size: 30, w: 900, fill: C.ink }) +
+      text(0, 106, '日本の発酵スーパーフード誕生！', { size: 28, w: 900, fill: C.redUi }),
+      t, 0.9, 1300, 445);
+    out += kidShow('K', t, 200, 845, { s: 0.46, start: cue(3) - 0.3, side: 'right', size: 26 });
+    return out;
   }
 });
 
-// ---------- 5. 深掘り：わらと納豆菌のひみつ（ferment） ----------
+// ---------- 5. 最強納豆菌の科学（bacteria） ----------
 SCENES.push({
-  id: 'ferment',
+  id: 'bacteria',
   draw(t) {
-    let o = paperBg();
-    o += pop(badge('ネバネバの正体は、わらにすむ「納豆菌」！', { fill: C.accent, size: 34, pad: 34 }), t, 0.2, 960, 152);
-
-    const k1 = back(clamp((t - 0.45) / 0.55));
-    if (k1 > 0.01) {
-      const body = card(690, 380, { fill: '#fff', stroke: C.ochre, sw: 5 }) +
-        g(badge('① 煮た大豆を わらで包む', { fill: C.ochre, color: '#fff', size: 26, pad: 22 }), { x: 0, y: -136 }) +
-        strawWrapIcon(0, -14, 1.42) +
-        text(0, 92, 'わらの「納豆菌」が 大活躍！', { size: 29, w: 900, fill: C.ink }) +
-        text(0, 140, 'め に みえない ちいさな みかた が はたらくんだよ', { size: 21, w: 700, fill: C.muted });
-      o += g(body, { x: 520, y: 425, s: k1 });
-    }
-
-    const k2 = back(clamp((t - cue(1) + 0.15) / 0.55));
-    if (k2 > 0.01) {
-      const body = card(690, 380, { fill: C.blueSoft, stroke: C.blueUi, sw: 5 }) +
-        g(badge('② 栄養満点のネバネバに変身！', { fill: C.blueUi, size: 25, pad: 20 }), { x: 0, y: -136 }) +
-        nattoBowlIcon(0, -14, 1.38) +
-        text(0, 92, '発酵の力で うまみも栄養もUP！', { size: 28, w: 900, fill: C.ink }) +
-        text(0, 140, 'びよーんと いと を ひく すてきな たべもの に なるね', { size: 21, w: 700, fill: C.muted });
-      o += g(body, { x: 1380, y: 425, s: k2 });
-    }
-
-    o += kidShow('B', t, 220, 1005, { s: 0.48, start: cue(2) - 0.35, side: 'right', size: 32 });
-    return o;
+    let out = paperBg();
+    out += g(badge('ヒミツ②：100℃耐熱「芽胞」＆ネバネバうま味科学！', { fill: C.redUi, size: 30, pad: 24 }), { x: 960, y: 126, o: prog(t, 0.1, 0.3) });
+    out += pop(nattoBacteriaSvg(0, 0, t, 1.24), t, 0.3, 960, 445);
+    out += kidShow('B', t, 1735, 845, { s: 0.48, start: cue(2) - 0.35, side: 'left', size: 26 });
+    return out;
   }
 });
 
-// ---------- 6. はかせのまめちしき（trivia） ----------
+// ---------- 6. まめちしき（trivia） ----------
 SCENES.push({
   id: 'trivia',
   draw(t) {
-    let o = paperBg();
-    o += pop(badge('はかせの まめちしき（おうちのかたも「へえ！」）', { fill: C.ochre, color: '#fff', size: 36, pad: 34 }), t, 0.2, 960, 162);
-
-    const k1 = back(clamp((t - 0.5) / 0.55));
-    if (k1 > 0.01) {
-      const body = card(690, 400, { fill: '#fff', stroke: C.accent, sw: 5 }) +
-        g(badge('7月10日は「納豆の日」！', { fill: C.accent, size: 26, pad: 22 }), { x: 0, y: -145 }) +
-        cal0710Icon(0, -16, 1.42) +
-        text(0, 92, '混ぜるほど ふわふわうまみUP！', { size: 28, w: 900, fill: C.ink }) +
-        text(0, 142, 'なっ(7)・とう(10) の ごろあわせ で おぼえやすいね', { size: 21, w: 700, fill: C.muted });
-      o += g(body, { x: 520, y: 470, s: k1 });
-    }
-
-    const k2 = back(clamp((t - cue(2) + 0.15) / 0.55));
-    if (k2 > 0.01) {
-      const body = card(690, 400, { fill: '#fff', stroke: C.blueUi, sw: 5 }) +
-        g(badge('世界注目のスーパーフード！', { fill: C.blueUi, size: 26, pad: 22 }), { x: 0, y: -145 }) +
-        nattoBowlIcon(0, -16, 1.38) +
-        text(0, 92, '健康にいい 日本の宝もの！', { size: 29, w: 900, fill: C.ink }) +
-        text(0, 142, 'せかいじゅう で けんこうしょく として ちゅうもく されているよ', { size: 20, w: 700, fill: C.muted });
-      o += g(body, { x: 1380, y: 470, s: k2 });
-    }
-    return o;
+    let out = paperBg();
+    out += g(badge('はかせの まめちしき：酒蔵やパン工場は「納豆禁止」！？', { fill: C.blueUi, size: 30, pad: 24 }), { x: 960, y: 126, o: prog(t, 0.1, 0.3) });
+    out += pop(
+      card(1340, 470, { fill: '#fff5f2', stroke: C.redUi }) +
+      text(0, -134, 'お酒・味噌・パン工場の見学前は「納豆NG」！', { size: 38, w: 900, fill: C.redUi }) +
+      text(0, -40, '理由：納豆菌が あまりにも繁殖力 強すぎ！', { size: 34, w: 900, fill: C.ink }) +
+      text(0, 46, '1粒でも入ると 麹菌や酵母を追いだしちゃう！', { size: 36, w: 900, fill: C.blueUi }) +
+      text(0, 128, 'それほどパワフルな微生物が 朝の健康を支えているんだね！', { size: 28, w: 900, fill: C.accent }),
+      t, 0.3, 960, 445);
+    out += pop(owl(t, { holdBook: true }), t, 0.4, 1735, 860, { s: 0.50 });
+    return out;
   }
 });
 
-// ---------- 7. 正解とチャレンジ（answer） ----------
+// ---------- 7. こたえ＋チャレンジ（answer） ----------
 SCENES.push({
   id: 'answer',
   draw(t) {
-    let o = paperBg();
-    const t2 = cue(1) - 0.2;
-    const o1 = clamp((t2 - t) / 0.45);
-    if (o1 > 0.01) {
-      let p1 = '';
-      p1 += text(380, 215, 'せいかい！', { size: 54, w: 900, fill: C.redUi });
-      p1 += g(
-        card(1360, 185, { fill: '#fff', stroke: C.green, sw: 6 }) +
-        `<circle cx="-565" cy="0" r="56" fill="${C.green}"/>` +
-        text(-565, 4, '1', { size: 58, w: 900, fill: '#fff' }) +
-        templeKitchenIcon(-425, 0, 0.85) +
-        text(70, 4, '「おてらの だいどころで つくった まめ」でした！', { size: 32, w: 900, fill: C.ink }),
-        { x: 960, y: 360 }
-      );
-      p1 += chipsRow([
-        ['お寺の台所「納所」', C.accent],
-        ['わらの納豆菌が発酵', C.blueUi],
-        ['7月10日は納豆の日', C.ochre],
-      ], t, 960, 565, { size: 30, gap: 24, start: 0.7, step: 0.35 });
-      o += `<g opacity="${o1}">${p1}</g>`;
-    }
-
-    const o2 = clamp((t - t2) / 0.45);
-    if (o2 > 0.01) {
-      let p2 = '';
-      p2 += g(badge('きょうの チャレンジ！', { fill: C.ochre, color: '#fff', size: 42, pad: 36 }), { x: 960, y: 155 });
-      p2 += text(960, 226, 'なっとうを たべる とき、まぜる かいすうを かぞえよう！', { size: 32, w: 700, fill: C.muted });
-
-      const k1 = back(clamp((t - cue(1) + 0.1) / 0.5));
-      if (k1 > 0.01) {
-        const c1 = card(640, 355, { fill: '#fff', stroke: C.accent, sw: 5 }) +
-          nattoBowlIcon(0, -56, 1.32) +
-          text(0, 62, '① ぐるぐる数えて混ぜよう！', { size: 30, w: 900, fill: C.ink }) +
-          text(0, 118, 'まぜる ほど しろく ふわふわ に なって いくよ', { size: 22, w: 700, fill: C.muted });
-        p2 += g(c1, { x: 580, y: 500, s: k1 });
-      }
-      const k2 = back(clamp((t - cue(2) + 0.1) / 0.5));
-      if (k2 > 0.01) {
-        const c2 = card(640, 355, { fill: '#fff', stroke: C.blueUi, sw: 5 }) +
-          strawWrapIcon(0, -56, 1.32) +
-          text(0, 62, '② あつあつごはんとパクッ！', { size: 30, w: 900, fill: C.ink }) +
-          text(0, 118, 'うまみ まんてん の ねばねば を たのしんで ね！', { size: 22, w: 700, fill: C.muted });
-        p2 += g(c2, { x: 1340, y: 500, s: k2 });
-      }
-      p2 += kidShow('S', t, 145, 800, { s: 0.40, start: cue(1), bubble: false, pose: 'cheer' });
-      p2 += kidShow('B', t, 1775, 805, { s: 0.42, start: cue(2), bubble: false, pose: 'wave' });
-      o += `<g opacity="${o2}">${p2}</g>`;
-    }
-    return o;
+    let out = paperBg();
+    out += g(badge('せいかいは 2ばん！', { fill: C.redUi, size: 36, pad: 30 }), { x: 960, y: 126, o: prog(t, 0.1, 0.3) });
+    out += pop(
+      card(1340, 215, { fill: '#fffaf0', stroke: C.redUi }) +
+      text(0, -28, '② 稲わらに住む「納豆菌」が豆を発酵させた！', { size: 44, w: 900, fill: C.redUi }) +
+      text(0, 46, '100℃でも生き残る最強菌が生んだ日本のスーパーフード！', { size: 30, w: 900, fill: C.ink }),
+      t, 0.3, 960, 295);
+    out += pop(
+      card(1340, 240, { fill: '#eef8f3', stroke: C.accent }) +
+      g(badge('きょうの チャレンジ！', { fill: C.accent, size: 28, pad: 22 }), { x: 0, y: -76 }) +
+      text(0, 8, '納豆を「10回まぜ」と「40回まぜ」で ふわふわ感をくらべよう！', { size: 34, w: 900, fill: C.ink }) +
+      text(0, 68, '空気がたっぷり入って白くふわっと変わる 発酵の科学を味わってね！', { size: 27, w: 700, fill: C.accent }),
+      t, 1.4, 960, 560);
+    out += kidShow('S', t, 195, 855, { s: 0.46, start: 0.5, bubble: false });
+    out += kidShow('B', t, 1725, 855, { s: 0.46, start: 0.7, bubble: false });
+    return out;
   }
 });
 
-// ---------- 8. おわり（end） ----------
+// ---------- 8. エンディング（end） ----------
 SCENES.push({
   id: 'end',
   draw(t) {
@@ -701,7 +619,7 @@ SCENES.push({
       text(393, -76, 'ず か ん', { size: 28, w: 900, fill: '#cce7dc', ls: 0.16 }) +
       text(0, 0, 'みぢかなことば図鑑', { size: 108, w: 900, fill: '#fff' }),
       t, 0.3, 960, 355);
-    out += g(badge(TOPIC, { fill: '#fffaf0', color: C.accent, size: 34, pad: 32 }), { x: 960, y: 458, o: prog(t, 0.7, 0.4) });
+    out += g(badge('なっとう', { fill: '#fffaf0', color: C.accent, size: 34, pad: 30 }), { x: 960, y: 458, o: prog(t, 0.7, 0.4) });
     out += g(text(0, 0, 'ことばの ふしぎ、いっしょに のぞこう！', { size: 44, w: 700, fill: '#e8f5ef' }), { x: 960, y: 552, o: prog(t, 0.9, 0.5) });
     out += g(text(0, 0, 'さんこうしりょう・しゅってんは がいようらんに まとめています', { size: 30, w: 700, fill: '#cce7dc' }), { x: 960, y: 685, o: prog(t, 1.6, 0.5) });
     const [kL, kR] = END_SWAP ? ['B', 'S'] : ['S', 'B'];
@@ -712,7 +630,7 @@ SCENES.push({
     out += talkBubble(kL, 210, headTop(kL) - 110, 185, headTop(kL) - 8) + talkBubble(kR, 635, face(kR), 430, face(kR));
     out += `<rect width="1920" height="1080" fill="#000" opacity="${prog(t, D - 1.0, 1.0)}"/>`;
     return out;
-  },
+  }
 });
 
 // ---------- 描く ----------
@@ -727,6 +645,8 @@ function show(i, t) {
   svg.innerHTML = DEFS + sc.draw(t) + (edge < 1 ? `<rect width="1920" height="1080" fill="${C.paper}" opacity="${1 - edge}"/>` : '');
   const L = SL().find(l => l.who === 'N' && l.text && t >= l.start - 0.15 && t < l.end + 0.35);
   capEl.textContent = L ? L.text : '';
+  const capMax = L ? Math.max(...L.text.split('\n').map(x => x.length)) : 0;
+  capEl.style.fontSize = capMax > 28 ? Math.floor(1552 / (capMax * 1.04)) + 'px' : '';
   capEl.className = sc.night ? 'night' : '';
   capEl.style.opacity = L ? String(win(t, L.start - 0.15, L.end + 0.35, 0.15)) : '0';
 }
