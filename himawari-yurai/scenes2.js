@@ -1,240 +1,196 @@
-// ------------------------------------------------------------
-// ひまわり の ひみつ
-// ------------------------------------------------------------
 const paperBg = () => `<rect width="1920" height="1080" fill="${C.paper}"/>` + topBadge();
-
-function sunflowerIcon(x, y, s = 1) {
-  return `<g transform="translate(${x} ${y}) scale(${s})">
-    <circle cx="0" cy="-14" r="5" fill="${C.gold}" stroke="#4a3529" stroke-width="2"/>
-    <circle cx="10" cy="-10" r="5" fill="${C.gold}" stroke="#4a3529" stroke-width="2"/>
-    <circle cx="14" cy="0" r="5" fill="${C.gold}" stroke="#4a3529" stroke-width="2"/>
-    <circle cx="10" cy="10" r="5" fill="${C.gold}" stroke="#4a3529" stroke-width="2"/>
-    <circle cx="0" cy="14" r="5" fill="${C.gold}" stroke="#4a3529" stroke-width="2"/>
-    <circle cx="-10" cy="10" r="5" fill="${C.gold}" stroke="#4a3529" stroke-width="2"/>
-    <circle cx="-14" cy="0" r="5" fill="${C.gold}" stroke="#4a3529" stroke-width="2"/>
-    <circle cx="-10" cy="-10" r="5" fill="${C.gold}" stroke="#4a3529" stroke-width="2"/>
-    <circle cx="0" cy="0" r="10" fill="${C.ochre}" stroke="#4a3529" stroke-width="2.6"/>
-  </g>`;
-}
-function sunTrackIcon(x, y, s = 1) {
-  return `<g transform="translate(${x} ${y}) scale(${s})">
-    <path d="M -20 12 A 20 20 0 0 1 20 12" fill="none" stroke="${C.ochre}" stroke-width="2.6" stroke-dasharray="4 3"/>
-    <circle cx="-14" cy="-4" r="7" fill="${C.redUi}" stroke="#4a3529" stroke-width="2.4"/>
-    <path d="M 0 14 L -6 4" stroke="${C.accent}" stroke-width="3.6" stroke-linecap="round"/>
-    <circle cx="-7" cy="2" r="5" fill="${C.gold}" stroke="#4a3529" stroke-width="2.2"/>
-  </g>`;
-}
-function spinIcon(x, y, s = 1) {
-  return `<g transform="translate(${x} ${y}) scale(${s})">
-    <path d="M -12 -6 A 14 14 0 1 1 12 6" fill="none" stroke="${C.blueUi}" stroke-width="3.6" stroke-linecap="round"/>
-    <polygon points="14,10 16,-2 6,4" fill="${C.blueUi}"/>
-  </g>`;
-}
-function sleepGroundIcon(x, y, s = 1) {
-  return `<g transform="translate(${x} ${y}) scale(${s})">
-    <line x1="-20" y1="6" x2="20" y2="6" stroke="${C.ochre}" stroke-width="3.2"/>
-    <path d="M -10 6 A 10 10 0 0 1 10 6 Z" fill="${C.accent}" stroke="#4a3529" stroke-width="2.6"/>
-  </g>`;
+function arrowH(len, col) { return arrow(-len / 2, 0, len / 2, 0, { color: col, width: 10, head: 24, progress: 1 }); }
+function quizScene(t, qText, items) {
+  let o = paperBg();
+  const title1 = qText.replace(/\n/g, ' ');
+  o += g(badge('3たくクイズ：' + title1, { fill: C.accent, color: '#fff', size: 30, pad: 24 }), { x: 960, y: 126, s: back(clamp((t - 0.2) / 0.5)) });
+  const cols = [C.redUi, C.ochre, C.blueUi];
+  items.forEach(([num, head, sub], idx) => {
+    const k = back(clamp((t - cue(idx + 1)) / 0.5));
+    if (k <= 0.01) return;
+    const col = cols[idx % 3];
+    o += g(
+      card(530, 480, { fill: '#fff', stroke: col, sw: 4.5, rx: 30 }) +
+      `<circle cx="0" cy="-130" r="56" fill="${col}"/>` +
+      ctext(0, -126, num, { size: 58, w: 900, fill: '#fff' }) +
+      ctext(0, 20, head, { size: 32, w: 900, fill: C.ink }) +
+      ctext(0, 110, sub, { size: 24, w: 700, fill: C.muted }),
+      { x: 360 + idx * 600, y: 470, s: k }
+    );
+  });
+  const thinkStart = cueE(3) + 0.15;
+  if (t >= thinkStart) o += countdownBar(960, 775, 760, 22, clamp(1 - (t - thinkStart) / 3.2), { color: C.ochre, bg: C.line });
+  return o;
 }
 
-// ---------- 2. 導入（hook） ----------
+const DEEP_TOPIC = 'ひまわりのゆらい';
+
+function sunflowerSvg(x, y, t, sc = 1) {
+  const rot = Math.sin(t * 1.8) * 6;
+  let petals = '';
+  for (let i = 0; i < 16; i++) {
+    petals += `<ellipse cx="0" cy="-76" rx="16" ry="34" fill="${i % 2 ? '#ffd230' : '#ffbe18'}" stroke="${C.ochre}" stroke-width="2.5" transform="rotate(${i * 22.5})"/>`;
+  }
+  return `<g transform="translate(${x} ${y}) scale(${sc})">
+    <line x1="0" y1="30" x2="0" y2="112" stroke="${C.accent}" stroke-width="11" stroke-linecap="round"/>
+    <g transform="translate(0 -6) rotate(${rot.toFixed(1)})">
+      ${petals}
+      <circle cx="0" cy="0" r="46" fill="#6b3e1f" stroke="${C.ink}" stroke-width="4.5"/>
+      <circle cx="-16" cy="-14" r="4" fill="#d99a4e"/><circle cx="16" cy="-14" r="4" fill="#d99a4e"/>
+      <circle cx="0" cy="0" r="4" fill="#d99a4e"/><circle cx="-18" cy="14" r="4" fill="#d99a4e"/><circle cx="18" cy="14" r="4" fill="#d99a4e"/>
+    </g>
+    <text x="0" y="130" text-anchor="middle" font-size="20" font-weight="900" fill="${C.ochre}">満開になると「東向き」で固定！</text>
+  </g>`;
+}
+
+// 1. フック
 SCENES.push({
   id: 'hook',
   draw(t) {
     let o = paperBg();
-    const kCard = back(clamp((t - 0.4) / 0.6));
-    o += g(
-      card(1180, 320, { fill: '#fff', stroke: C.line, sw: 4 }) +
-      g(badge('きょうの しぜん', { fill: C.ochre, color: '#fff', size: 32, pad: 28 }), { x: 0, y: -120 }) +
-      text(-45, 14, 'ひまわり の ひみつ', { size: 56, w: 900, fill: C.accent, ls: 0.04 }) +
-      text(0, 108, '本当に太陽を追いかけて回るの？', { size: 34, w: 700, fill: C.redUi }),
-      { x: 960, y: 315, s: Math.max(kCard, 0.001) }
-    );
-    const kMotif = back(clamp((t - cue(1)) / 0.55));
-    if (kMotif > 0.01) {
-      o += g(sunflowerIcon(0, 2, 1.15), { x: 1480, y: 315, s: kMotif });
-      o += g(bubble(130, 100, '？', { size: 60, fill: C.goldSoft, color: C.accent }), { x: 1620, y: 205, s: kMotif });
+    o += g(badge(DEEP_TOPIC, { fill: C.accent, color: '#fff', size: 32, pad: 24 }), { x: 960, y: 126, s: back(clamp(t / 0.5)) });
+    o += g(card(1160, 445, { fill: '#fffcf4', stroke: C.line, sw: 4, rx: 34 }), { x: 960, y: 465, s: back(clamp((t - 0.2) / 0.5)) });
+    o += sunflowerSvg(710, 455, t, 1.05);
+    if (t >= cue(1) - 0.1) {
+      const k = back(clamp((t - cue(1) + 0.1) / 0.5));
+      o += g(
+        card(455, 275, { fill: '#fff', stroke: C.ochre, sw: 4, rx: 24 }) +
+        ctext(0, -68, '太陽を追うはずなのに', { size: 26, w: 900, fill: C.ink }) +
+        ctext(0, -10, '満開は回らない！？', { size: 31, w: 900, fill: C.ochre }) +
+        ctext(0, 56, '東向き作戦の植物科学＆', { size: 23, w: 800, fill: C.accent }) +
+        ctext(0, 96, 'フィボナッチらせんの謎！', { size: 22, w: 700, fill: C.muted }),
+        { x: 1230, y: 465, s: k }
+      );
     }
-    o += kidShow('B', t, 1720, 845, { s: 0.48, start: cue(2) - 0.35, side: 'left', size: 28 });
+    o += kidShow('B', t, 1680, 1020, { s: 0.58, start: cue(2) - 0.3, n: 0 });
     return o;
   }
 });
 
-// ---------- 3. 3たくクイズ（guess） ----------
+// 2. 3たくクイズ
 SCENES.push({
   id: 'guess',
   draw(t) {
-    let o = paperBg();
-    o += pop(badge('3たくクイズ：花が咲いたあとの ひまわりは どうなる？', { fill: C.accent, size: 30, pad: 28 }), t, 0.2, 960, 165);
-    const choices = [
-      { n: '1', title: '回らずに東を向いたまま！', sub: '朝の光でハチを呼ぶよ！', icon: sunflowerIcon(0, -48, 0.98) },
-      { n: '2', title: '一日中360度ぐるぐる回る', sub: 'プロペラ みたいに？', icon: spinIcon(0, -48, 0.98) },
-      { n: '3', title: '夜は地面に隠れて眠る', sub: 'つち の なか に？', icon: sleepGroundIcon(0, -48, 0.98) }
-    ];
-    choices.forEach((c, i) => {
-      const cx = 420 + i * 540, cy = 475;
-      const st = cue(i + 1) - 0.15;
-      const k = back(clamp((t - st) / 0.48));
-      if (k <= 0.01) return;
-      const active = curLine() === i + 1;
-      const body = card(480, 345, { fill: '#fff', stroke: active ? C.ochre : C.line, sw: active ? 7 : 3 }) +
-        `<circle cx="-185" cy="-120" r="34" fill="${active ? C.ochre : C.accent}"/>` +
-        text(-185, -118, c.n, { size: 38, w: 900, fill: '#fff' }) +
-        c.icon +
-        text(0, 62, c.title, { size: 25, w: 900, fill: C.ink }) +
-        text(0, 118, c.sub, { size: 24, w: 700, fill: C.muted });
-      o += g(body, { x: cx, y: cy, s: k });
-    });
-    const tEnd = cueE(3), tWait = cue(4) - tEnd;
-    if (t >= tEnd && t < cue(4) && tWait > 0.2) {
-      const remain = clamp(1 - (t - tEnd) / 3.2);
-      o += countdownBar(960, 720, 720, 26, remain, { color: C.ochre });
-    }
-    return o;
+    return quizScene(t, 'ひまわりが本当に太陽を追いかけて動くのは、いつごろ？', [
+      ['1', '成長中の「つぼみ」のころ', 'ホルモンで茎が伸びて首振り！'],
+      ['2', '満開になったあとだけ', '大きな花びらで回転する？'],
+      ['3', '雨の日だけクルクル回る', '水滴の重さで回っている？'],
+    ]);
   }
 });
 
-// ---------- 4. 由来・しくみ（origin） ----------
+// 3. ヒミツ1（origin）
 SCENES.push({
   id: 'origin',
   draw(t) {
     let o = paperBg();
-    o += pop(badge('つぼみの頃は太陽を追う！「日に回る」＝ひまわり！', { fill: C.blueUi, size: 30, pad: 26 }), t, 0.2, 960, 152);
-    const k1 = back(clamp((t - 0.45) / 0.55));
-    if (k1 > 0.01) {
-      const body = card(690, 380, { fill: C.blueSoft, stroke: C.blueUi, sw: 5 }) +
-        g(badge('つぼみの頃：太陽を追う！', { fill: C.blueUi, size: 23, pad: 18 }), { x: 0, y: -136 }) +
-        sunTrackIcon(0, -14, 1.48) +
-        text(0, 92, '朝は東→夕方は西へぐいっと動く', { size: 27, w: 900, fill: C.ink }) +
-        text(0, 140, 'おひさま の ひかり を いっぱい あびて せいちょう するよ', { size: 19, w: 700, fill: C.muted });
-      o += g(body, { x: 520, y: 425, s: k1 });
+    o += g(badge('ヒミツ1：つぼみ期に太陽を追う「植物ホルモン」の科学！', { fill: C.ochre, color: '#fff', size: 28, pad: 22 }), { x: 960, y: 126, s: back(clamp(t / 0.5)) });
+    o += g(
+      card(540, 445, { fill: '#fffdf7', stroke: C.ochre, sw: 4, rx: 28 }) +
+      g(badge('つぼみ期：朝（東）→夕（西）', { fill: C.ochre, color: '#fff', size: 23, pad: 16 }), { x: 0, y: -175 }) +
+      ctext(0, -52, '日陰側の茎がぐーんと伸びる！', { size: 26, w: 900, fill: C.ochre }) +
+      ctext(0, 18, '成長ホルモン「オーキシン」が', { size: 24, w: 800, fill: C.ink }) +
+      ctext(0, 62, '反対側を伸ばし太陽へ首を向ける', { size: 23, w: 800, fill: C.ink }) +
+      ctext(0, 130, '夜のうちにまた東へ戻るんだよ！', { size: 21, w: 700, fill: C.muted }),
+      { x: 645, y: 475, s: back(clamp((t - 0.15) / 0.5)) }
+    );
+    if (t >= cue(1) - 0.1) {
+      const k = back(clamp((t - cue(1) + 0.1) / 0.5));
+      o += g(arrowH(86, C.accent), { x: 960, y: 475, s: k });
+      o += g(
+        card(540, 445, { fill: '#f3fbf7', stroke: C.accent, sw: 4, rx: 28 }) +
+        g(badge('日回り（ひまわり）の名前に！', { fill: C.accent, color: '#fff', size: 23, pad: 16 }), { x: 0, y: -175 }) +
+        ctext(0, -52, '英語でも Sunflower！', { size: 29, w: 900, fill: C.accent }) +
+        ctext(0, 18, '太陽をたっぷり浴びて光合成し', { size: 24, w: 800, fill: C.ink }) +
+        ctext(0, 62, 'ぐんぐん背を伸ばす作戦なんだ！', { size: 24, w: 800, fill: C.ink }) +
+        ctext(0, 130, '江戸時代に日本へ伝わったよ', { size: 21, w: 700, fill: C.muted }),
+        { x: 1275, y: 475, s: k }
+      );
     }
-    const k2 = back(clamp((t - cue(2) + 0.15) / 0.55));
-    if (k2 > 0.01) {
-      const body = card(690, 380, { fill: C.greenSoft, stroke: C.accent, sw: 5 }) +
-        g(badge('開花後：ずっと東向きに固定！', { fill: C.accent, size: 23, pad: 18 }), { x: 0, y: -136 }) +
-        sunflowerIcon(0, -14, 1.48) +
-        text(0, 92, '茎が固まり朝の光で温まる！', { size: 27, w: 900, fill: C.ink }) +
-        text(0, 140, 'あたたかい 花 には ミツバチ が たくさん あつまるんだね', { size: 19, w: 700, fill: C.muted });
-      o += g(body, { x: 1380, y: 425, s: k2 });
-    }
-    o += kidShow('K', t, 220, 1005, { s: 0.48, start: cue(3) - 0.35, side: 'right', size: 28 });
+    o += kidShow('K', t, 220, 1020, { s: 0.56, start: cue(3) - 0.3, n: 0 });
     return o;
   }
 });
 
-// ---------- 5. 深掘り（east） ----------
+// 4. ヒミツ2（science）
 SCENES.push({
-  id: 'east',
+  id: 'science',
   draw(t) {
     let o = paperBg();
-    o += pop(badge('なぜ開花後は「東向き」？ハチを呼ぶすごい作戦！', { fill: C.accent, size: 30, pad: 28 }), t, 0.2, 960, 152);
-    const k1 = back(clamp((t - 0.45) / 0.55));
-    if (k1 > 0.01) {
-      const body = card(690, 380, { fill: '#fff', stroke: C.ochre, sw: 5 }) +
-        g(badge('① 朝日ですぐポカポカに！', { fill: C.ochre, color: '#fff', size: 23, pad: 18 }), { x: 0, y: -136 }) +
-        sunflowerIcon(0, -14, 1.48) +
-        text(0, 92, '冷えたハチが寄ってきやすい', { size: 27, w: 900, fill: C.ink }) +
-        text(0, 140, 'かふん を はこんでもらう ための かしこい 作戦 なんだよ', { size: 19, w: 700, fill: C.muted });
-      o += g(body, { x: 520, y: 425, s: k1 });
+    o += g(badge('ヒミツ2：満開は「東向き」固定！ハチを呼ぶすごい作戦', { fill: C.redUi, color: '#fff', size: 28, pad: 22 }), { x: 960, y: 126, s: back(clamp(t / 0.5)) });
+    o += g(
+      card(540, 445, { fill: '#fff8ec', stroke: C.ochre, sw: 4, rx: 28 }) +
+      g(badge('満開の花 ＝ 東向き固定！', { fill: C.ochre, color: '#fff', size: 24, pad: 18 }), { x: 0, y: -175 }) +
+      ctext(0, -48, '茎の成長が止まりピタッと固定', { size: 26, w: 900, fill: C.ochre }) +
+      ctext(0, 22, '朝日の当たる「東」を向くことで', { size: 24, w: 800, fill: C.ink }) +
+      ctext(0, 66, '誰よりも早く花をポカポカに！', { size: 25, w: 900, fill: C.redUi }) +
+      ctext(0, 130, 'わざわざ東向きを選ぶ理由がある', { size: 21, w: 700, fill: C.muted }),
+      { x: 645, y: 475, s: back(clamp((t - 0.15) / 0.5)) }
+    );
+    if (t >= cue(1) - 0.1) {
+      o += g(arrowH(86, C.redUi), { x: 960, y: 475, s: back(clamp((t - cue(1) + 0.1) / 0.5)) });
+      o += g(
+        card(540, 445, { fill: '#f3fbf7', stroke: C.accent, sw: 4, rx: 28 }) +
+        g(badge('ハチが5倍も集まる！', { fill: C.accent, color: '#fff', size: 24, pad: 18 }), { x: 0, y: -175 }) +
+        ctext(0, -48, '朝の暖かい花に虫が殺到！', { size: 28, w: 900, fill: C.accent }) +
+        ctext(0, 22, '西向きに実験で向けた花より', { size: 24, w: 800, fill: C.ink }) +
+        ctext(0, 66, '東向きのほうが受粉が大成功！', { size: 25, w: 900, fill: C.redUi }) +
+        ctext(0, 130, 'サイエンス誌にも載った大発見', { size: 21, w: 700, fill: C.muted }),
+        { x: 1275, y: 475, s: back(clamp((t - cue(1) + 0.1) / 0.5)) }
+      );
     }
-    const k2 = back(clamp((t - cue(1) + 0.15) / 0.55));
-    if (k2 > 0.01) {
-      const body = card(690, 380, { fill: C.blueSoft, stroke: C.blueUi, sw: 5 }) +
-        g(badge('② 実は小さな花の大集合！', { fill: C.blueUi, size: 23, pad: 18 }), { x: 0, y: -136 }) +
-        sunTrackIcon(0, -14, 1.48) +
-        text(0, 92, '真ん中に1000個以上の小花', { size: 27, w: 900, fill: C.ink }) +
-        text(0, 140, 'ひとつひとつ が たね に なる から たくさん とれるんだね', { size: 19, w: 700, fill: C.muted });
-      o += g(body, { x: 1380, y: 425, s: k2 });
-    }
-    o += kidShow('S', t, 1735, 995, { s: 0.48, start: cue(2) - 0.35, side: 'left', size: 28 });
+    o += kidShow('S', t, 1680, 1020, { s: 0.56, start: cue(2) - 0.3, n: 0 });
     return o;
   }
 });
 
-// ---------- 6. はかせのまめちしき（trivia） ----------
+// 5. まめちしき（trivia）
 SCENES.push({
   id: 'trivia',
   draw(t) {
     let o = paperBg();
-    o += pop(badge('はかせの まめちしき（おうちのかたも「へえ！」）', { fill: C.ochre, color: '#fff', size: 36, pad: 34 }), t, 0.2, 960, 162);
-    const k1 = back(clamp((t - 0.5) / 0.55));
-    if (k1 > 0.01) {
-      const body = card(690, 400, { fill: '#fff', stroke: C.accent, sw: 5 }) +
-        g(badge('漢字で書くと「向日葵」', { fill: C.accent, size: 23, pad: 18 }), { x: 0, y: -145 }) +
-        sunflowerIcon(0, -16, 1.48) +
-        text(0, 92, '「日に向かう葵（あおい）」の意', { size: 26, w: 900, fill: C.ink }) +
-        text(0, 142, 'えいご でも 「サンフラワー（太陽の花）」 と よぶんだよ！', { size: 19, w: 700, fill: C.muted });
-      o += g(body, { x: 520, y: 470, s: k1 });
-    }
-    const k2 = back(clamp((t - cue(2) + 0.15) / 0.55));
-    if (k2 > 0.01) {
-      const body = card(690, 400, { fill: '#fff', stroke: C.blueUi, sw: 5 }) +
-        g(badge('種の並びはうずまき模様！', { fill: C.blueUi, size: 23, pad: 18 }), { x: 0, y: -145 }) +
-        sunTrackIcon(0, -16, 1.48) +
-        text(0, 92, 'すきまなく詰まる自然の算数', { size: 26, w: 900, fill: C.ink }) +
-        text(0, 142, 'よく みる と 右まわり と 左まわり の うず が きれい だよ', { size: 19, w: 700, fill: C.muted });
-      o += g(body, { x: 1380, y: 470, s: k2 });
-    }
+    o += g(badge('はかせの まめちしき：1000個の花束＆数学「フィボナッチ」！', { fill: C.blueUi, color: '#fff', size: 28, pad: 22 }), { x: 960, y: 126, s: back(clamp(t / 0.5)) });
+    o += g(
+      card(1100, 430, { fill: '#f4f9ff', stroke: C.blueUi, sw: 4, rx: 30 }) +
+      ctext(0, -135, 'ひまわりの大きな1輪 ＝ じつは1000個以上の小さな花の集合！', { size: 29, w: 900, fill: C.blueUi }) +
+      ctext(0, -52, '茶色い真ん中にある1つ1つの小さな花が、ぜんぶ1粒ずつの種になるよ！', { size: 25, w: 800, fill: C.ink }) +
+      ctext(0, 22, 'しかも種のらせん数は「21・34・55」など隙間ゼロの「フィボナッチ数列」！', { size: 25, w: 900, fill: C.redUi }) +
+      ctext(0, 106, 'ひまわりは自然界で一番美しい数学を咲かせるスーパー植物なんだね！', { size: 24, w: 700, fill: C.muted }),
+      { x: 960, y: 475, s: back(clamp((t - 0.15) / 0.5)) }
+    );
+    o += pop(owl(t, { holdBook: true }), t, 0.3, 1715, 1020, { s: 0.72 });
     return o;
   }
 });
 
-// ---------- 7. 正解とチャレンジ（answer） ----------
+// 6. せいかい＆チャレンジ（answer）
 SCENES.push({
   id: 'answer',
   draw(t) {
     let o = paperBg();
-    const t2 = cue(1) - 0.2;
-    const o1 = clamp((t2 - t) / 0.45);
-    if (o1 > 0.01) {
-      let p1 = '';
-      p1 += text(380, 215, 'せいかい！', { size: 54, w: 900, fill: C.redUi });
-      p1 += g(
-        card(1360, 185, { fill: '#fff', stroke: C.green, sw: 6 }) +
-        `<circle cx="-565" cy="0" r="56" fill="${C.green}"/>` +
-        text(-565, 4, '1', { size: 58, w: 900, fill: '#fff' }) +
-        sunflowerIcon(-425, 0, 0.88) +
-        text(70, 4, '「もう回らなくなって、だいたい東を向いたままになる」でした！', { size: 28, w: 900, fill: C.ink }),
-        { x: 960, y: 360 }
+    o += g(badge('せいかいは 1ばん！', { fill: C.redUi, color: '#fff', size: 36, pad: 28 }), { x: 960, y: 126, s: back(clamp(t / 0.5)) });
+    o += g(
+      card(1160, 220, { fill: '#fff8ec', stroke: C.redUi, sw: 5, rx: 30 }) +
+      ctext(0, -34, '① まだ成長している「つぼみ」のころだけ！', { size: 36, w: 900, fill: C.redUi }) +
+      ctext(0, 38, '満開では東向きに固定してハチを呼ぶ＋種のフィボナッチらせん！', { size: 24, w: 800, fill: C.ink }),
+      { x: 960, y: 315, s: back(clamp((t - 0.15) / 0.5)) }
+    );
+    if (t >= cue(1) - 0.1) {
+      o += g(
+        card(1160, 235, { fill: '#f3fbf7', stroke: C.accent, sw: 4.5, rx: 30 }) +
+        g(badge('きょうの チャレンジ！', { fill: C.accent, color: '#fff', size: 26, pad: 20 }), { x: 0, y: -115 }) +
+        ctext(0, -14, '夏に満開のひまわりを見たら、東を向いているか確かめよう！', { size: 29, w: 900, fill: C.ink }) +
+        ctext(0, 52, 'さらに花の真ん中のきれいならせん模様も、ぜひじっくり観察してみてね！', { size: 23, w: 700, fill: C.accent }),
+        { x: 960, y: 605, s: back(clamp((t - cue(1) + 0.1) / 0.5)) }
       );
-      p1 += chipsRow([
-        ['つぼみ期＝太陽を追う', C.gold],
-        ['開花後＝東向き固定', C.redUi],
-        ['小花が1000個以上', C.accent]
-      ], t, 960, 565, { size: 28, gap: 22, start: 0.7, step: 0.35 });
-      o += `<g opacity="${o1}">${p1}</g>`;
     }
-    const o2 = clamp((t - t2) / 0.45);
-    if (o2 > 0.01) {
-      let p2 = '';
-      p2 += g(badge('きょうの チャレンジ！', { fill: C.ochre, color: '#fff', size: 42, pad: 36 }), { x: 960, y: 155 });
-      p2 += text(960, 226, 'ひまわりを 見つけたら、花たちが みんな 同じ 向きを むいているか たしかめて みよう！', { size: 30, w: 700, fill: C.muted });
-      const k1 = back(clamp((t - cue(1) + 0.1) / 0.5));
-      if (k1 > 0.01) {
-        const c1 = card(640, 355, { fill: '#fff', stroke: C.accent, sw: 5 }) +
-          sunflowerIcon(0, -56, 1.32) +
-          text(0, 62, '① 向きをチェックしよう！', { size: 28, w: 900, fill: C.ink }) +
-          text(0, 118, 'みんな そろって 東 を むいて いるか みてみよう！', { size: 20, w: 700, fill: C.muted });
-        p2 += g(c1, { x: 580, y: 500, s: k1 });
-      }
-      const k2 = back(clamp((t - cue(2) + 0.1) / 0.5));
-      if (k2 > 0.01) {
-        const c2 = card(640, 355, { fill: '#fff', stroke: C.blueUi, sw: 5 }) +
-          sunTrackIcon(0, -56, 1.32) +
-          text(0, 62, '② 真ん中の種も観察しよう！', { size: 28, w: 900, fill: C.ink }) +
-          text(0, 118, 'うずまき みたく ぎっしり ならんで いるよ！', { size: 20, w: 700, fill: C.muted });
-        p2 += g(c2, { x: 1340, y: 500, s: k2 });
-      }
-      p2 += kidShow('S', t, 145, 800, { s: 0.40, start: cue(1), bubble: false, pose: 'cheer' });
-      p2 += kidShow('B', t, 1775, 805, { s: 0.42, start: cue(2), bubble: false, pose: 'wave' });
-      o += `<g opacity="${o2}">${p2}</g>`;
-    }
+    o += kidShow('S', t, 200, 1025, { s: 0.55, start: 0.3, n: 0, bubble: false });
+    o += kidShow('B', t, 1720, 1025, { s: 0.55, start: 0.5, n: 1, bubble: false });
     return o;
   }
 });
 
-// ---------- 8. おわり（end） ----------
+// ---------- 8. エンディング（end） ----------
 SCENES.push({
   id: 'end',
   draw(t) {
@@ -244,7 +200,7 @@ SCENES.push({
       text(393, -76, 'ず か ん', { size: 28, w: 900, fill: '#cce7dc', ls: 0.16 }) +
       text(0, 0, 'みぢかなことば図鑑', { size: 108, w: 900, fill: '#fff' }),
       t, 0.3, 960, 355);
-    out += g(badge(TOPIC, { fill: '#fffaf0', color: C.accent, size: 34, pad: 32 }), { x: 960, y: 458, o: prog(t, 0.7, 0.4) });
+    out += g(badge('ひまわりのゆらい', { fill: '#fffaf0', color: C.accent, size: 34, pad: 30 }), { x: 960, y: 458, o: prog(t, 0.7, 0.4) });
     out += g(text(0, 0, 'ことばの ふしぎ、いっしょに のぞこう！', { size: 44, w: 700, fill: '#e8f5ef' }), { x: 960, y: 552, o: prog(t, 0.9, 0.5) });
     out += g(text(0, 0, 'さんこうしりょう・しゅってんは がいようらんに まとめています', { size: 30, w: 700, fill: '#cce7dc' }), { x: 960, y: 685, o: prog(t, 1.6, 0.5) });
     const [kL, kR] = END_SWAP ? ['B', 'S'] : ['S', 'B'];
@@ -255,7 +211,7 @@ SCENES.push({
     out += talkBubble(kL, 210, headTop(kL) - 110, 185, headTop(kL) - 8) + talkBubble(kR, 635, face(kR), 430, face(kR));
     out += `<rect width="1920" height="1080" fill="#000" opacity="${prog(t, D - 1.0, 1.0)}"/>`;
     return out;
-  },
+  }
 });
 
 // ---------- 描く ----------
@@ -270,6 +226,8 @@ function show(i, t) {
   svg.innerHTML = DEFS + sc.draw(t) + (edge < 1 ? `<rect width="1920" height="1080" fill="${C.paper}" opacity="${1 - edge}"/>` : '');
   const L = SL().find(l => l.who === 'N' && l.text && t >= l.start - 0.15 && t < l.end + 0.35);
   capEl.textContent = L ? L.text : '';
+  const capMax = L ? Math.max(...L.text.split('\n').map(x => x.length)) : 0;
+  capEl.style.fontSize = capMax > 28 ? Math.floor(1552 / (capMax * 1.04)) + 'px' : '';
   capEl.className = sc.night ? 'night' : '';
   capEl.style.opacity = L ? String(win(t, L.start - 0.15, L.end + 0.35, 0.15)) : '0';
 }

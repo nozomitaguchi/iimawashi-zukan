@@ -2,11 +2,9 @@
 <html lang="ja">
 <head>
 <meta charset="utf-8">
-<title>サムネイル｜クジラ の ひみつ｜みぢかなことば図鑑</title>
 <style>
   html, body { margin: 0; padding: 0; background: #fffaf0; }
-  body { width: 1920px; height: 1080px; overflow: hidden; position: relative;
-         font-family: "Noto Sans CJK JP", "IPAGothic", sans-serif; }
+  body { width: 1920px; height: 1080px; overflow: hidden; position: relative; font-family: "Noto Sans CJK JP", "IPAGothic", sans-serif; }
   #stage { position: absolute; inset: 0; width: 1920px; height: 1080px; }
   #cap { position: absolute; left: 0; right: 0; bottom: 46px; display: flex; justify-content: center; pointer-events: none; }
 </style>
@@ -15,35 +13,40 @@
 <svg id="measure" width="0" height="0" style="position:absolute;visibility:hidden" xmlns="http://www.w3.org/2000/svg"></svg>
 <svg id="stage" viewBox="0 0 1920 1080" xmlns="http://www.w3.org/2000/svg"></svg>
 <div id="cap"><span></span></div>
-<script src="timeline.js"></script>
-<script src="scenes.js"></script>
-<script src="characters.js"></script>
+<script src="timeline.js"></script><script src="scenes.js"></script><script src="characters.js"></script>
 <script>
 function drawThumb() {
-  let o = DEFS;
-  o += `<rect width="1920" height="1080" fill="${C.paper}"/>`;
-  o += `<polygon points="1080,0 1920,0 1920,1080 860,1080" fill="${C.blueSoft}"/>`;
-  o += `<line x1="1080" y1="0" x2="860" y2="1080" stroke="${C.paper}" stroke-width="14"/>`;
-
-  o += whaleBigIcon(1395, 345, 2.0);
-  o += tailSplashIcon(1655, 345, 2.0);
-  o += g(badge('魚じゃないのに「鯨」のひみつ！', { fill: C.ochre, color: '#fff', size: 26, pad: 20 }), { x: 1520, y: 525 });
-  o += g(bubble(185, 145, '？', { size: 92 }), { x: 1790, y: 195 });
+  let o = `<rect width="1920" height="1080" fill="${C.paper}"/>`;
+  o += `<circle cx="150" cy="940" r="240" fill="${C.blueUi}" opacity="0.12"/>`;
+  o += `<circle cx="1790" cy="140" r="210" fill="${C.accent}" opacity="0.11"/>`;
+  o += g(card(780, 490, { fill: '#f4faff', stroke: '#d6e7f5', sw: 5, rx: 42 }), { x: 1455, y: 345 });
+  o += `<g transform="translate(1290 340) scale(0.92)">
+    <path d="M-36 -50 Q-44 -94 -70 -98 M-30 -50 Q-22 -94 4 -98" fill="none" stroke="${C.blueUi}" stroke-width="6" stroke-linecap="round"/>
+    <path d="M-114 20 C-114 -44 16 -62 74 -12 C94 4 110 -14 130 -24 C124 8 108 20 88 22 C108 34 122 50 126 64 C94 54 76 38 60 34 C12 56 -114 56 -114 20 Z" fill="#4f8cc9" stroke="${C.ink}" stroke-width="5" stroke-linejoin="round"/>
+    <path d="M-108 22 C-66 46 10 46 46 32 L-38 18 Z" fill="#d9eeff"/>
+    <circle cx="-70" cy="-2" r="8" fill="${C.ink}"/>
+  </g>`;
+  o += `<g transform="translate(1635 325)">
+    <rect x="-150" y="-110" width="300" height="220" rx="24" fill="#fff" stroke="${C.blueUi}" stroke-width="4.5"/>
+    <text x="0" y="-56" text-anchor="middle" font-size="27" font-weight="900" fill="${C.blueUi}">昔は陸を歩いてた！</text>
+    <text x="0" y="-2" text-anchor="middle" font-size="24" font-weight="900" fill="${C.ink}">漢字「京＝超大きい」</text>
+    <text x="0" y="38" text-anchor="middle" font-size="24" font-weight="900" fill="${C.redUi}">×横向き尾びれの進化</text>
+    <text x="0" y="84" text-anchor="middle" font-size="22" font-weight="900" fill="${C.accent}">恐竜より大きい巨人！</text>
+  </g>`;
+  o += g(badge('漢字「鯨」の謎×陸から海へ戻った進化史！', { fill: C.blueUi, color: '#fff', size: 23, pad: 18 }), { x: 1455, y: 540 });
+  o += g(bubble(165, 130, '？', { size: 84 }), { x: 1810, y: 140 });
 
   const T = (y, inner, size) => `<text x="64" y="${y}" font-size="${size}" font-weight="900" letter-spacing="0.02em" fill="${C.ink}" stroke="#fffaf0" stroke-width="26" stroke-linejoin="round" paint-order="stroke" dominant-baseline="middle">${inner}</text>`;
-  o += `<text x="112" y="245" font-size="46" font-weight="900" letter-spacing="0.12em" fill="${C.accent}">みぢかな ことば の ひみつ</text>`;
-  o += T(390, `<tspan fill="${C.blueUi}">クジラ</tspan>は魚じゃ`, 84);
-  o += T(575, `ないのにどうして`, 78);
-  o += T(735, `漢字に「<tspan fill="${C.redUi}">魚</tspan>」がつく？`, 76);
+  o += `<text x="96" y="215" font-size="44" font-weight="900" letter-spacing="0.12em" fill="${C.accent}">みぢかな ことば の ひみつ</text>`;
+  o += T(365, `「<tspan fill="${C.accent}">クジラ</tspan>」`, 92);
+  o += T(535, `魚じゃないのに魚へん`, 64);
+  o += T(705, `<tspan fill="${C.blueUi}">陸を歩いた</tspan>進化！？`, 76);
 
-  o += `<g transform="translate(1360 1085) scale(0.90)">${shiba(0.5, { pose: 'cheer', eyes: 'wide', mouth: 'open' })}</g>`;
-  o += `<g transform="translate(1690 1085) scale(0.98)">${rabbit(0.3, { pose: 'wave', eyes: 'smile', mouth: 'open', look: [-6, -8] })}</g>`;
+  o += `<g transform="translate(1310 1085) scale(0.86)">${shiba(0.5, { pose: 'cheer', eyes: 'wide', mouth: 'open' })}</g>`;
+  o += `<g transform="translate(1640 1085) scale(0.94)">${rabbit(0.3, { pose: 'wave', eyes: 'smile', mouth: 'open', look: [-6, -8] })}</g>`;
   o += g(badge('みぢかなことば図鑑', { fill: C.accent, size: 48, pad: 44 }), { x: 335, y: 950 });
-
   document.getElementById('stage').innerHTML = o;
   document.getElementById('cap').style.display = 'none';
 }
 drawThumb();
-</script>
-</body>
-</html>
+</script></body></html>
