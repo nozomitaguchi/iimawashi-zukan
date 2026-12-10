@@ -2,11 +2,9 @@
 <html lang="ja">
 <head>
 <meta charset="utf-8">
-<title>サムネイル｜とけい の ひみつ｜みぢかなことば図鑑</title>
 <style>
   html, body { margin: 0; padding: 0; background: #fffaf0; }
-  body { width: 1920px; height: 1080px; overflow: hidden; position: relative;
-         font-family: "Noto Sans CJK JP", "IPAGothic", sans-serif; }
+  body { width: 1920px; height: 1080px; overflow: hidden; position: relative; font-family: "Noto Sans CJK JP", "IPAGothic", sans-serif; }
   #stage { position: absolute; inset: 0; width: 1920px; height: 1080px; }
   #cap { position: absolute; left: 0; right: 0; bottom: 46px; display: flex; justify-content: center; pointer-events: none; }
 </style>
@@ -15,35 +13,46 @@
 <svg id="measure" width="0" height="0" style="position:absolute;visibility:hidden" xmlns="http://www.w3.org/2000/svg"></svg>
 <svg id="stage" viewBox="0 0 1920 1080" xmlns="http://www.w3.org/2000/svg"></svg>
 <div id="cap"><span></span></div>
-<script src="timeline.js"></script>
-<script src="scenes.js"></script>
-<script src="characters.js"></script>
+<script src="timeline.js"></script><script src="scenes.js"></script><script src="characters.js"></script>
 <script>
 function drawThumb() {
-  let o = DEFS;
-  o += `<rect width="1920" height="1080" fill="${C.paper}"/>`;
-  o += `<polygon points="1080,0 1920,0 1920,1080 860,1080" fill="${C.blueSoft}"/>`;
-  o += `<line x1="1080" y1="0" x2="860" y2="1080" stroke="${C.paper}" stroke-width="14"/>`;
-
-  o += sundialIcon(1395, 345, 2.0);
-  o += clockFaceIcon(1655, 345, 2.0);
-  o += g(badge('日時計「土圭」から進化！', { fill: C.ochre, color: '#fff', size: 26, pad: 20 }), { x: 1520, y: 525 });
-  o += g(bubble(185, 145, '？', { size: 92 }), { x: 1790, y: 195 });
+  let o = `<rect width="1920" height="1080" fill="${C.paper}"/>`;
+  o += `<circle cx="150" cy="940" r="240" fill="${C.blueUi}" opacity="0.11"/>`;
+  o += `<circle cx="1790" cy="140" r="210" fill="${C.ochre}" opacity="0.13"/>`;
+  o += g(card(780, 490, { fill: '#fffcf4', stroke: '#e8e0cf', sw: 5, rx: 42 }), { x: 1455, y: 345 });
+  o += `<g transform="translate(1285 350) scale(0.92)">
+    <circle cx="0" cy="-6" r="80" fill="#fff" stroke="${C.ink}" stroke-width="5.5"/>
+    <text x="0" y="-54" text-anchor="middle" font-size="20" font-weight="900" fill="${C.ink}">12</text>
+    <text x="56" y="0" text-anchor="middle" font-size="20" font-weight="900" fill="${C.ink}">3</text>
+    <text x="0" y="54" text-anchor="middle" font-size="20" font-weight="900" fill="${C.ink}">6</text>
+    <text x="-56" y="0" text-anchor="middle" font-size="20" font-weight="900" fill="${C.ink}">9</text>
+    <line x1="0" y1="-6" x2="0" y2="-46" stroke="${C.ink}" stroke-width="6.5" stroke-linecap="round"/>
+    <line x1="0" y1="-6" x2="40" y2="-28" stroke="${C.redUi}" stroke-width="4.5" stroke-linecap="round"/>
+    <circle cx="0" cy="-6" r="7" fill="${C.ink}"/>
+    <path d="M-44 -94 A90 90 0 0 1 54 -88" fill="none" stroke="${C.blueUi}" stroke-width="5.5" stroke-linecap="round"/>
+    <polygon points="48,-98 66,-86 46,-78" fill="${C.blueUi}"/>
+  </g>`;
+  o += `<g transform="translate(1635 325)">
+    <rect x="-150" y="-110" width="300" height="220" rx="24" fill="#fff" stroke="${C.blueUi}" stroke-width="4.5"/>
+    <text x="0" y="-56" text-anchor="middle" font-size="27" font-weight="900" fill="${C.blueUi}">なぜ全部「右回り」？</text>
+    <text x="0" y="-2" text-anchor="middle" font-size="24" font-weight="900" fill="${C.ink}">北半球の日時計「土圭」</text>
+    <text x="0" y="38" text-anchor="middle" font-size="24" font-weight="900" fill="${C.redUi}">×水晶32768回振動！</text>
+    <text x="0" y="84" text-anchor="middle" font-size="22" font-weight="900" fill="${C.accent}">南半球なら左回り！？</text>
+  </g>`;
+  o += g(badge('北半球の日時計「土圭」×1秒32768回震える水晶数学！', { fill: C.blueUi, color: '#fff', size: 22, pad: 18 }), { x: 1455, y: 540 });
+  o += g(bubble(165, 130, '？', { size: 84 }), { x: 1810, y: 140 });
 
   const T = (y, inner, size) => `<text x="64" y="${y}" font-size="${size}" font-weight="900" letter-spacing="0.02em" fill="${C.ink}" stroke="#fffaf0" stroke-width="26" stroke-linejoin="round" paint-order="stroke" dominant-baseline="middle">${inner}</text>`;
-  o += `<text x="112" y="245" font-size="46" font-weight="900" letter-spacing="0.12em" fill="${C.accent}">みぢかな ことば の ひみつ</text>`;
-  o += T(390, `「<tspan fill="${C.blueUi}">とけい（時計）</tspan>」`, 86);
-  o += T(575, `むかしは「<tspan fill="${C.ochre}">土圭</tspan>」って`, 76);
-  o += T(735, `書いたってホント？`, 80);
+  o += `<text x="96" y="215" font-size="44" font-weight="900" letter-spacing="0.12em" fill="${C.accent}">みぢかな ことば の ひみつ</text>`;
+  o += T(365, `「<tspan fill="${C.accent}">とけい</tspan>」`, 92);
+  o += T(535, `なぜ全部右回り？`, 68);
+  o += T(705, `<tspan fill="${C.blueUi}">日時計</tspan>×水晶数学！`, 72);
 
-  o += `<g transform="translate(1360 1085) scale(0.90)">${shiba(0.5, { pose: 'cheer', eyes: 'wide', mouth: 'open' })}</g>`;
-  o += `<g transform="translate(1690 1085) scale(0.98)">${rabbit(0.3, { pose: 'wave', eyes: 'smile', mouth: 'open', look: [-6, -8] })}</g>`;
+  o += `<g transform="translate(1310 1085) scale(0.86)">${shiba(0.5, { pose: 'cheer', eyes: 'wide', mouth: 'open' })}</g>`;
+  o += `<g transform="translate(1640 1085) scale(0.94)">${rabbit(0.3, { pose: 'wave', eyes: 'smile', mouth: 'open', look: [-6, -8] })}</g>`;
   o += g(badge('みぢかなことば図鑑', { fill: C.accent, size: 48, pad: 44 }), { x: 335, y: 950 });
-
   document.getElementById('stage').innerHTML = o;
   document.getElementById('cap').style.display = 'none';
 }
 drawThumb();
-</script>
-</body>
-</html>
+</script></body></html>
