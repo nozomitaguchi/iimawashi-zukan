@@ -2,11 +2,9 @@
 <html lang="ja">
 <head>
 <meta charset="utf-8">
-<title>サムネイル｜肩を並べる｜みぢかなことば図鑑</title>
 <style>
   html, body { margin: 0; padding: 0; background: #fffaf0; }
-  body { width: 1920px; height: 1080px; overflow: hidden; position: relative;
-         font-family: "Noto Sans CJK JP", "IPAGothic", sans-serif; }
+  body { width: 1920px; height: 1080px; overflow: hidden; position: relative; font-family: "Noto Sans CJK JP", "IPAGothic", sans-serif; }
   #stage { position: absolute; inset: 0; width: 1920px; height: 1080px; }
   #cap { position: absolute; left: 0; right: 0; bottom: 46px; display: flex; justify-content: center; pointer-events: none; }
 </style>
@@ -15,35 +13,46 @@
 <svg id="measure" width="0" height="0" style="position:absolute;visibility:hidden" xmlns="http://www.w3.org/2000/svg"></svg>
 <svg id="stage" viewBox="0 0 1920 1080" xmlns="http://www.w3.org/2000/svg"></svg>
 <div id="cap"><span></span></div>
-<script src="timeline.js"></script>
-<script src="scenes.js"></script>
-<script src="characters.js"></script>
+<script src="timeline.js"></script><script src="scenes.js"></script><script src="characters.js"></script>
 <script>
 function drawThumb() {
-  let o = DEFS;
-  o += `<rect width="1920" height="1080" fill="${C.paper}"/>`;
-  o += `<polygon points="1080,0 1920,0 1920,1080 860,1080" fill="${C.greenSoft}"/>`;
-  o += `<line x1="1080" y1="0" x2="860" y2="1080" stroke="${C.paper}" stroke-width="14"/>`;
-
-  o += sideBySideIcon(1395, 345, 2.0);
-  o += trophyPairIcon(1655, 345, 2.0);
-  o += g(badge('同じ実力に追いつくたとえ！', { fill: C.ochre, color: '#fff', size: 26, pad: 20 }), { x: 1520, y: 525 });
-  o += g(bubble(185, 145, '？', { size: 92 }), { x: 1790, y: 195 });
+  let o = `<rect width="1920" height="1080" fill="${C.paper}"/>`;
+  o += `<circle cx="150" cy="940" r="240" fill="${C.accent}" opacity="0.12"/>`;
+  o += `<circle cx="1790" cy="140" r="210" fill="${C.blueUi}" opacity="0.11"/>`;
+  o += g(card(780, 490, { fill: '#fffcf4', stroke: '#e8e0cf', sw: 5, rx: 42 }), { x: 1455, y: 345 });
+  o += `<g transform="translate(1285 345) scale(0.9)">
+    <rect x="-122" y="-72" width="110" height="142" rx="18" fill="#fff3f0" stroke="${C.redUi}" stroke-width="3.5"/>
+    <text x="-67" y="-44" text-anchor="middle" font-size="18" font-weight="900" fill="${C.redUi}">正面（緊張）</text>
+    <circle cx="-67" cy="-10" r="18" fill="#ffd9b3" stroke="${C.ink}" stroke-width="3.5"/>
+    <rect x="-98" y="16" width="62" height="12" rx="4" fill="#d9a066"/>
+    <circle cx="-67" cy="48" r="18" fill="#ffd9b3" stroke="${C.ink}" stroke-width="3.5"/>
+    <rect x="12" y="-72" width="110" height="142" rx="18" fill="#eef9f2" stroke="${C.accent}" stroke-width="4.5"/>
+    <text x="67" y="-44" text-anchor="middle" font-size="15.5" font-weight="900" fill="${C.accent}">横並び（安心）</text>
+    <circle cx="44" cy="22" r="18" fill="#ffd9b3" stroke="${C.ink}" stroke-width="3.5"/>
+    <circle cx="90" cy="22" r="18" fill="#ffd9b3" stroke="${C.ink}" stroke-width="3.5"/>
+    <path d="M44 -2 L67 -22 L90 -2" fill="none" stroke="${C.accent}" stroke-width="4.5"/>
+  </g>`;
+  o += `<g transform="translate(1635 325)">
+    <rect x="-150" y="-110" width="300" height="220" rx="24" fill="#fff" stroke="${C.accent}" stroke-width="4.5"/>
+    <text x="0" y="-56" text-anchor="middle" font-size="27" font-weight="900" fill="${C.accent}">横並びの心理学！</text>
+    <text x="0" y="-2" text-anchor="middle" font-size="24" font-weight="900" fill="${C.ink}">正面は競争モードに…</text>
+    <text x="0" y="38" text-anchor="middle" font-size="24" font-weight="900" fill="${C.blueUi}">横並びで本音が言える!</text>
+    <text x="0" y="84" text-anchor="middle" font-size="22" font-weight="900" fill="${C.ochre}">カウンター席の秘密！</text>
+  </g>`;
+  o += g(badge('昔の「半歩後ろ」礼儀×横並びで心を開く心理学！', { fill: C.accent, color: '#fff', size: 23, pad: 18 }), { x: 1455, y: 540 });
+  o += g(bubble(165, 130, '？', { size: 84 }), { x: 1810, y: 140 });
 
   const T = (y, inner, size) => `<text x="64" y="${y}" font-size="${size}" font-weight="900" letter-spacing="0.02em" fill="${C.ink}" stroke="#fffaf0" stroke-width="26" stroke-linejoin="round" paint-order="stroke" dominant-baseline="middle">${inner}</text>`;
-  o += `<text x="112" y="245" font-size="46" font-weight="900" letter-spacing="0.12em" fill="${C.accent}">みぢかな ことば の ひみつ</text>`;
-  o += T(390, `「<tspan fill="${C.accent}">肩を並べる</tspan>」って`, 90);
-  o += T(575, `仲よく並んで歩くこと`, 74);
-  o += T(735, `<tspan fill="${C.redUi}">じゃない</tspan>の？`, 84);
+  o += `<text x="96" y="215" font-size="44" font-weight="900" letter-spacing="0.12em" fill="${C.accent}">みぢかな ことば の ひみつ</text>`;
+  o += T(365, `「<tspan fill="${C.accent}">肩を並べる</tspan>」`, 82);
+  o += T(535, `横並びで本音が`, 68);
+  o += T(705, `<tspan fill="${C.blueUi}">言える</tspan>心理学！？`, 76);
 
-  o += `<g transform="translate(1360 1085) scale(0.90)">${shiba(0.5, { pose: 'cheer', eyes: 'wide', mouth: 'open' })}</g>`;
-  o += `<g transform="translate(1690 1085) scale(0.98)">${rabbit(0.3, { pose: 'wave', eyes: 'smile', mouth: 'open', look: [-6, -8] })}</g>`;
+  o += `<g transform="translate(1310 1085) scale(0.86)">${shiba(0.5, { pose: 'cheer', eyes: 'wide', mouth: 'open' })}</g>`;
+  o += `<g transform="translate(1640 1085) scale(0.94)">${rabbit(0.3, { pose: 'wave', eyes: 'smile', mouth: 'open', look: [-6, -8] })}</g>`;
   o += g(badge('みぢかなことば図鑑', { fill: C.accent, size: 48, pad: 44 }), { x: 335, y: 950 });
-
   document.getElementById('stage').innerHTML = o;
   document.getElementById('cap').style.display = 'none';
 }
 drawThumb();
-</script>
-</body>
-</html>
+</script></body></html>
