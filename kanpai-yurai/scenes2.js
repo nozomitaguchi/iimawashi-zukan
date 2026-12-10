@@ -1,268 +1,201 @@
-// ------------------------------------------------------------
-// 乾杯（かんぱい）
-// ------------------------------------------------------------
 const paperBg = () => `<rect width="1920" height="1080" fill="${C.paper}"/>` + topBadge();
+function arrowH(len, col) { return arrow(-len / 2, 0, len / 2, 0, { color: col, width: 10, head: 24, progress: 1 }); }
+function quizScene(t, qText, items) {
+  let o = paperBg();
+  const title1 = qText.replace(/\n/g, ' ');
+  o += g(badge('3たくクイズ：' + title1, { fill: C.accent, color: '#fff', size: 30, pad: 24 }), { x: 960, y: 126, s: back(clamp((t - 0.2) / 0.5)) });
+  const cols = [C.redUi, C.ochre, C.blueUi];
+  items.forEach(([num, head, sub], idx) => {
+    const k = back(clamp((t - cue(idx + 1)) / 0.5));
+    if (k <= 0.01) return;
+    const col = cols[idx % 3];
+    o += g(
+      card(530, 480, { fill: '#fff', stroke: col, sw: 4.5, rx: 30 }) +
+      `<circle cx="0" cy="-130" r="56" fill="${col}"/>` +
+      ctext(0, -126, num, { size: 58, w: 900, fill: '#fff' }) +
+      ctext(0, 20, head, { size: 32, w: 900, fill: C.ink }) +
+      ctext(0, 110, sub, { size: 24, w: 700, fill: C.muted }),
+      { x: 360 + idx * 600, y: 470, s: k }
+    );
+  });
+  const thinkStart = cueE(3) + 0.15;
+  if (t >= thinkStart) o += countdownBar(960, 775, 760, 22, clamp(1 - (t - thinkStart) / 3.2), { color: C.ochre, bg: C.line });
+  return o;
+}
+// ------------------------------------------------------------
+// かんぱい（深掘り図解版：乾かす杯語源・五感＆信頼のカチン・世界の乾杯）
+// ------------------------------------------------------------
 
-function clinkCupsIcon(x, y, s = 1) {
+// カチン！と合わせる2つのグラスSVG
+function clinkGlassesSvg(x, y, t, s = 1) {
+  const tilt = 10 + Math.sin(t * 4) * 5;
   return `<g transform="translate(${x} ${y}) scale(${s})">
-    <g transform="translate(-14 6) rotate(14)">
-      <rect x="-12" y="-18" width="24" height="34" rx="4" fill="#fff" stroke="#4a3529" stroke-width="3.5"/>
-      <rect x="-10" y="-4" width="20" height="18" rx="2" fill="${C.gold}"/>
+    <!-- 左グラス -->
+    <g transform="translate(-58 14) rotate(${tilt.toFixed(1)})">
+      <path d="M -38 -75 L -28 38 Q 0 54 28 38 L 38 -75 Z" fill="#fffaf0" stroke="${C.ochre}" stroke-width="5"/>
+      <path d="M -32 -30 L -25 34 Q 0 48 25 34 L 32 -30 Z" fill="#ffd46b"/>
+      <rect x="-5" y="45" width="10" height="48" fill="${C.ochre}"/>
+      <ellipse cx="0" cy="95" rx="34" ry="9" fill="#d9a56b"/>
     </g>
-    <g transform="translate(14 6) rotate(-14)">
-      <rect x="-12" y="-18" width="24" height="34" rx="4" fill="#fff" stroke="#4a3529" stroke-width="3.5"/>
-      <rect x="-10" y="-4" width="20" height="18" rx="2" fill="${C.redUi}"/>
+    <!-- 右グラス -->
+    <g transform="translate(58 14) rotate(${(-tilt).toFixed(1)})">
+      <path d="M -38 -75 L -28 38 Q 0 54 28 38 L 38 -75 Z" fill="#fffaf0" stroke="${C.blueUi}" stroke-width="5"/>
+      <path d="M -32 -30 L -25 34 Q 0 48 25 34 L 32 -30 Z" fill="#9cd8f5"/>
+      <rect x="-5" y="45" width="10" height="48" fill="${C.blueUi}"/>
+      <ellipse cx="0" cy="95" rx="34" ry="9" fill="#6bb0d6"/>
     </g>
-    <path d="M 0 -24 V -32 M -10 -20 L -16 -26 M 10 -20 L 16 -26" stroke="${C.gold}" stroke-width="4" stroke-linecap="round"/>
+    <!-- カチン！のキラキラ -->
+    <path d="M 0 -108 L 0 -82 M -28 -96 L -12 -78 M 28 -96 L 12 -78" stroke="${C.redUi}" stroke-width="6" stroke-linecap="round"/>
   </g>`;
 }
 
-function emptyCupIcon(x, y, s = 1) {
+// 五感ぜんぶ＋信頼の証 図解
+function fiveSensesKanpaiSvg(x, y, t, s = 1) {
   return `<g transform="translate(${x} ${y}) scale(${s})">
-    <polygon points="-18,-20 18,-20 14,22 -14,22" fill="#fff" stroke="#4a3529" stroke-width="3.5" stroke-linejoin="round"/>
-    <ellipse cx="0" cy="-20" rx="18" ry="5" fill="${C.paper}" stroke="#4a3529" stroke-width="3"/>
-    <path d="M -6 0 L 6 12 M 6 0 L -6 12" stroke="${C.muted}" stroke-width="3.5" stroke-linecap="round"/>
+    <!-- 左：五感ぜんぶで楽しむ -->
+    <g transform="translate(-255 5)">
+      <rect x="-185" y="-175" width="370" height="350" rx="22" fill="#fffaf0" stroke="${C.ochre}" stroke-width="4.5"/>
+      <text x="0" y="-132" text-anchor="middle" font-size="27" font-weight="900" fill="${C.ochre}">① 五感ぜんぶでお祝い！</text>
+      ${[
+        [-68, '目（色）・鼻（香り）', C.ink],
+        [-10, '舌（味）・手（冷たさ）', C.ink],
+        [52,  '＋ 耳「カチン！」の音！', C.redUi],
+      ].map(([cy, txt, col]) => `
+        <rect x="-160" y="${cy - 24}" width="320" height="48" rx="12" fill="#fff" stroke="${col}" stroke-width="2.5"/>
+        <text x="0" y="${cy + 8}" text-anchor="middle" font-size="24" font-weight="900" fill="${col}">${txt}</text>`).join('')}
+      <text x="0" y="138" text-anchor="middle" font-size="24" font-weight="900" fill="${C.accent}">5つの感覚がぜんぶそろう！</text>
+    </g>
+    <!-- 右：毒はないよ！信頼の証 -->
+    <g transform="translate(245 5)">
+      <rect x="-200" y="-175" width="400" height="350" rx="22" fill="#eef6ff" stroke="${C.blueUi}" stroke-width="4.5"/>
+      <text x="0" y="-132" text-anchor="middle" font-size="27" font-weight="900" fill="${C.blueUi}">② 中世ヨーロッパの信頼</text>
+      ${clinkGlassesSvg(0, 6, t, 0.92)}
+      <text x="0" y="138" text-anchor="middle" font-size="24" font-weight="900" fill="${C.blueUi}">「毒はないよ」と信じ合う証！</text>
+    </g>
   </g>`;
 }
 
-function thirstyDropIcon(x, y, s = 1) {
-  return `<g transform="translate(${x} ${y}) scale(${s})">
-    <circle cx="-4" cy="4" r="22" fill="#f6d2b8" stroke="#4a3529" stroke-width="3.5"/>
-    <circle cx="-11" cy="-1" r="2.5" fill="#4a3529"/>
-    <circle cx="3" cy="-1" r="2.5" fill="#4a3529"/>
-    <ellipse cx="-4" cy="11" rx="7" ry="4" fill="${C.redUi}"/>
-    <path d="M 24 -18 C 30 -8 30 0 24 2 C 18 0 18 -8 24 -18 Z" fill="${C.blueUi}" stroke="#4a3529" stroke-width="2.5"/>
-  </g>`;
-}
-
-function partyCrackerIcon(x, y, s = 1) {
-  return `<g transform="translate(${x} ${y}) scale(${s})">
-    <polygon points="-26,24 -6,-14 14,6" fill="${C.redUi}" stroke="#4a3529" stroke-width="3.5" stroke-linejoin="round"/>
-    <circle cx="14" cy="-14" r="5" fill="${C.gold}"/>
-    <circle cx="24" cy="-2" r="5" fill="${C.blueUi}"/>
-    <circle cx="2" cy="-22" r="4.5" fill="${C.accent}"/>
-    <path d="M 10 -6 Q 22 -12 28 -20" fill="none" stroke="${C.ochre}" stroke-width="3.5" stroke-linecap="round"/>
-  </g>`;
-}
-
-function worldCheersIcon(x, y, s = 1) {
-  return `<g transform="translate(${x} ${y}) scale(${s})">
-    <circle cx="0" cy="0" r="26" fill="${C.blueSoft}" stroke="${C.blueUi}" stroke-width="4"/>
-    <ellipse cx="0" cy="0" rx="12" ry="26" fill="none" stroke="${C.blueUi}" stroke-width="2.8"/>
-    <line x1="-26" y1="0" x2="26" y2="0" stroke="${C.blueUi}" stroke-width="2.8"/>
-    <circle cx="-10" cy="-8" r="6" fill="${C.accent}"/>
-    <circle cx="12" cy="8" r="7" fill="${C.accent}"/>
-  </g>`;
-}
-
-// ---------- 2. 導入（hook） ----------
+// ---------- 2. フック（hook） ----------
 SCENES.push({
   id: 'hook',
   draw(t) {
-    let o = paperBg();
-    const kCard = back(clamp((t - 0.4) / 0.6));
-    o += g(
-      card(1180, 320, { fill: '#fff', stroke: C.line, sw: 4 }) +
-      g(badge('きょうの あいさつことば', { fill: C.ochre, color: '#fff', size: 32, pad: 28 }), { x: 0, y: -120 }) +
-      text(-45, 14, '乾杯（かんぱい）', { size: 62, w: 900, fill: C.accent, ls: 0.04 }) +
-      text(0, 108, 'どうして「乾く」って 書くの？', { size: 34, w: 700, fill: C.redUi }),
-      { x: 960, y: 315, s: Math.max(kCard, 0.001) }
-    );
-    const kMotif = back(clamp((t - cue(1)) / 0.55));
-    if (kMotif > 0.01) {
-      o += g(clinkCupsIcon(0, 4, 1.12), { x: 1480, y: 315, s: kMotif });
-      o += g(bubble(130, 100, '？', { size: 60, fill: C.goldSoft, color: C.accent }), { x: 1620, y: 205, s: kMotif });
-    }
-    o += kidShow('S', t, 1740, 815, { s: 0.48, start: cue(2) - 0.35, side: 'left' });
-    return o;
+    let out = paperBg();
+    out += g(badge('かんぱいの ふしぎ', { fill: C.accent, size: 32, pad: 24 }), { x: 960, y: 126, o: prog(t, 0.1, 0.3) });
+    out += pop(card(1340, 470, { fill: '#fffaf0', stroke: C.ochre }), t, 0.25, 960, 445);
+    out += pop(clinkGlassesSvg(0, 12, t, 1.38), t, 0.45, 700, 445);
+    out += pop(
+      card(480, 290, { fill: '#fff', stroke: C.redUi }) +
+      text(0, -76, '飲み物を飲むのに', { size: 34, w: 900, fill: C.ink }) +
+      text(0, -4, 'なぜ「乾かす杯」', { size: 42, w: 900, fill: C.redUi }) +
+      text(0, 72, '（乾杯）と書くの！？', { size: 38, w: 900, fill: C.blueUi }),
+      t, 0.8, 1260, 445);
+    out += kidShow('B', t, 1735, 845, { s: 0.48, start: cue(2) - 0.35, side: 'left', size: 26 });
+    return out;
   }
 });
 
-// ---------- 3. 3たくクイズ（guess） ----------
+// ---------- 3. クイズ（guess） ----------
 SCENES.push({
   id: 'guess',
   draw(t) {
-    let o = paperBg();
-    o += pop(badge('3たくクイズ：「かんぱい」に「乾く」がつく わけは？', { fill: C.accent, size: 34, pad: 34 }), t, 0.2, 960, 165);
-    const choices = [
-      { n: '1', title: 'コップが乾くほど全部飲んで祝う', sub: 'ぜんぶ のみほす ほど お祝い！', icon: clinkCupsIcon(0, -48, 0.98) },
-      { n: '2', title: 'からっぽのコップで遊ぶから', sub: 'なにも いれないで カチン？', icon: emptyCupIcon(0, -48, 0.98) },
-      { n: '3', title: 'のどが渇いたときに言うから', sub: 'あー のど かわいたー？', icon: thirstyDropIcon(0, -48, 0.98) },
-    ];
-    choices.forEach((c, i) => {
-      const cx = 420 + i * 540, cy = 475;
-      const st = cue(i + 1) - 0.15;
-      const k = back(clamp((t - st) / 0.48));
-      if (k <= 0.01) return;
-      const active = curLine() === i + 1;
-      const body = card(480, 345, { fill: '#fff', stroke: active ? C.ochre : C.line, sw: active ? 7 : 3 }) +
-        `<circle cx="-185" cy="-120" r="34" fill="${active ? C.ochre : C.accent}"/>` +
-        text(-185, -118, c.n, { size: 38, w: 900, fill: '#fff' }) +
-        c.icon +
-        text(0, 62, c.title, { size: 23, w: 900, fill: C.ink }) +
-        text(0, 118, c.sub, { size: 24, w: 700, fill: C.muted });
-      o += g(body, { x: cx, y: cy, s: k });
-    });
-    const tEnd = cueE(3), tWait = cue(4) - tEnd;
-    if (t >= tEnd && t < cue(4) && tWait > 0.2) {
-      const remain = clamp(1 - (t - tEnd) / 3.2);
-      o += countdownBar(960, 720, 720, 26, remain, { color: C.ochre });
-    }
-    return o;
+    return quizScene(t, '昔ヨーロッパで グラスをカチンと\nぶつけた 理由の1つは？', [
+      ['1', 'グラスの丈夫さテスト', '割れないか チェック？'],
+      ['2', '毒なしの安心＆音を楽しむ', '信頼と五感ぜんぶでお祝い！'],
+      ['3', 'おかわりのお知らせ', 'お店の人に 合図した？'],
+    ]);
   }
 });
 
-// ---------- 4. 由来：「乾」＋「杯」（origin） ----------
+// ---------- 4. 由来（origin） ----------
 SCENES.push({
   id: 'origin',
   draw(t) {
-    let o = paperBg();
-    o += pop(badge('「乾（かわく）」＋「杯（さかずき・コップ）」＝ 乾杯！', { fill: C.blueUi, size: 32, pad: 30 }), t, 0.2, 960, 152);
-
-    const k1 = back(clamp((t - 0.45) / 0.55));
-    if (k1 > 0.01) {
-      const body = card(690, 380, { fill: C.blueSoft, stroke: C.blueUi, sw: 5 }) +
-        g(badge('コップが 乾くほど 飲みほす！', { fill: C.blueUi, size: 26, pad: 22 }), { x: 0, y: -136 }) +
-        clinkCupsIcon(0, -14, 1.38) +
-        text(0, 92, 'お祝いの気持ちを たっぷり表す！', { size: 28, w: 900, fill: C.ink }) +
-        text(0, 140, '「おめでとう！」が それだけ おおきい よ の しるし', { size: 21, w: 700, fill: C.muted });
-      o += g(body, { x: 520, y: 425, s: k1 });
-    }
-
-    const k2 = back(clamp((t - cue(2) + 0.15) / 0.55));
-    if (k2 > 0.01) {
-      const body = card(690, 380, { fill: C.greenSoft, stroke: C.accent, sw: 5 }) +
-        g(badge('もちろん ゆっくり飲んでOK！', { fill: C.accent, size: 26, pad: 22 }), { x: 0, y: -136 }) +
-        partyCrackerIcon(0, -14, 1.38) +
-        text(0, 92, '大切なのは お祝いする気持ち！', { size: 28, w: 900, fill: C.ink }) +
-        text(0, 140, 'いっきに のまなくても じぶんの ペース で いいんだよ', { size: 21, w: 700, fill: C.muted });
-      o += g(body, { x: 1380, y: 425, s: k2 });
-    }
-
-    o += kidShow('K', t, 1710, 995, { s: 0.48, start: cue(3) - 0.35, side: 'left', size: 31 });
-    return o;
+    let out = paperBg();
+    out += g(badge('ヒミツ①：「杯をからっぽに乾かす」中国の語源！', { fill: C.ochre, size: 30, pad: 24 }), { x: 960, y: 126, o: prog(t, 0.1, 0.3) });
+    out += pop(
+      card(540, 450, { fill: '#fffaf0', stroke: C.redUi }) +
+      g(badge('漢字の意味', { fill: C.redUi, size: 24, pad: 18 }), { x: 0, y: -172 }) +
+      text(0, -48, '乾 ＋ 杯 ＝ 乾杯', { size: 50, w: 900, fill: C.redUi }) +
+      text(0, 32, '「乾」＝からっぽに乾かす！', { size: 32, w: 900, fill: C.ink }) +
+      text(0, 102, '1滴も残さず 楽しく飲み干そう！', { size: 26, w: 700, fill: C.ochre }),
+      t, 0.3, 620, 445);
+    out += g(arrowH(110, C.accent), { x: 960, y: 445, o: prog(t, 0.9, 0.35) });
+    out += pop(
+      card(540, 450, { fill: '#eef8f3', stroke: C.accent }) +
+      g(badge('日本での広がり', { fill: C.accent, size: 24, pad: 18 }), { x: 0, y: -172 }) +
+      text(0, -48, '幕末〜明治に広まる！', { size: 38, w: 900, fill: C.accent }) +
+      text(0, 32, '今では ジュースでも 麦茶でも', { size: 30, w: 900, fill: C.ink }) +
+      text(0, 102, 'みんなで祝う 笑顔の合図！', { size: 30, w: 900, fill: C.redUi }),
+      t, 1.0, 1300, 445);
+    out += kidShow('S', t, 200, 845, { s: 0.46, start: cue(3) - 0.3, side: 'right', size: 26 });
+    return out;
   }
 });
 
-// ---------- 5. 深掘り：カチン！で心が1つに（clink） ----------
+// ---------- 5. カチンの秘密（sound） ----------
 SCENES.push({
-  id: 'clink',
+  id: 'sound',
   draw(t) {
-    let o = paperBg();
-    o += pop(badge('コップを カチン！と合わせると みんなの心が1つに！', { fill: C.accent, size: 32, pad: 30 }), t, 0.2, 960, 152);
-
-    const k1 = back(clamp((t - 0.45) / 0.55));
-    if (k1 > 0.01) {
-      const body = card(690, 380, { fill: '#fff', stroke: C.ochre, sw: 5 }) +
-        g(badge('① カチン！のいい音', { fill: C.ochre, color: '#fff', size: 27, pad: 24 }), { x: 0, y: -136 }) +
-        clinkCupsIcon(0, -14, 1.42) +
-        text(0, 92, 'おと と えがお を わけあう！', { size: 29, w: 900, fill: C.ink }) +
-        text(0, 140, 'そのば の みんな が ニコッと ひとつ に なるよ', { size: 22, w: 700, fill: C.muted });
-      o += g(body, { x: 520, y: 425, s: k1 });
-    }
-
-    const k2 = back(clamp((t - cue(1) + 0.15) / 0.55));
-    if (k2 > 0.01) {
-      const body = card(690, 380, { fill: C.blueSoft, stroke: C.blueUi, sw: 5 }) +
-        g(badge('② ジュースやお茶でも楽しい！', { fill: C.blueUi, size: 26, pad: 22 }), { x: 0, y: -136 }) +
-        partyCrackerIcon(0, -14, 1.38) +
-        text(0, 92, '世界中の 大好きなお祝いあいさつ', { size: 28, w: 900, fill: C.ink }) +
-        text(0, 140, 'おたんじょうび や うれしい ひ に ぴったり だね', { size: 22, w: 700, fill: C.muted });
-      o += g(body, { x: 1380, y: 425, s: k2 });
-    }
-
-    o += kidShow('B', t, 220, 1005, { s: 0.48, start: cue(2) - 0.35, side: 'right', size: 32 });
-    return o;
+    let out = paperBg();
+    out += g(badge('ヒミツ②：カチン！の音で五感ぜんぶ＆信頼の証', { fill: C.blueUi, size: 30, pad: 24 }), { x: 960, y: 126, o: prog(t, 0.1, 0.3) });
+    out += pop(fiveSensesKanpaiSvg(0, 0, t, 1.24), t, 0.3, 960, 445);
+    out += kidShow('B', t, 1735, 845, { s: 0.48, start: cue(2) - 0.35, side: 'left', size: 26 });
+    return out;
   }
 });
 
-// ---------- 6. はかせのまめちしき（trivia） ----------
+// ---------- 6. まめちしき（trivia） ----------
 SCENES.push({
   id: 'trivia',
   draw(t) {
-    let o = paperBg();
-    o += pop(badge('はかせの まめちしき（おうちのかたも「へえ！」）', { fill: C.ochre, color: '#fff', size: 36, pad: 34 }), t, 0.2, 960, 162);
-
-    const k1 = back(clamp((t - 0.5) / 0.55));
-    if (k1 > 0.01) {
-      const body = card(690, 400, { fill: '#fff', stroke: C.blueUi, sw: 5 }) +
-        g(badge('世界の「かんぱい」ことば', { fill: C.blueUi, size: 26, pad: 22 }), { x: 0, y: -145 }) +
-        worldCheersIcon(0, -16, 1.38) +
-        text(0, 92, '英語「チアーズ」仏語「サンテ」', { size: 28, w: 900, fill: C.ink }) +
-        text(0, 142, '「げんきで いてね！」という けんこう の ねがい なんだ', { size: 21, w: 700, fill: C.muted });
-      o += g(body, { x: 520, y: 470, s: k1 });
-    }
-
-    const k2 = back(clamp((t - cue(2) + 0.15) / 0.55));
-    if (k2 > 0.01) {
-      const body = card(690, 400, { fill: '#fff', stroke: C.accent, sw: 5 }) +
-        g(badge('幸せを願う気持ちは 世界共通！', { fill: C.accent, size: 25, pad: 20 }), { x: 0, y: -145 }) +
-        clinkCupsIcon(0, -16, 1.38) +
-        text(0, 92, '国はちがっても 思いは同じ！', { size: 29, w: 900, fill: C.ink }) +
-        text(0, 142, 'みんな の しあわせ を ねがって カチン と あわせるんだね', { size: 20, w: 700, fill: C.muted });
-      o += g(body, { x: 1380, y: 470, s: k2 });
-    }
-    return o;
+    let out = paperBg();
+    out += g(badge('はかせの まめちしき：世界の乾杯＝「健康に！」', { fill: C.accent, size: 30, pad: 24 }), { x: 960, y: 126, o: prog(t, 0.1, 0.3) });
+    out += pop(
+      card(1360, 470, { fill: '#fffaf0', stroke: C.accent }) +
+      text(0, -172, '世界の乾杯は 相手の健康と幸せを願う 魔法の言葉！', { size: 34, w: 900, fill: C.accent }),
+      t, 0.25, 960, 445);
+    const langs = [
+      [-410, 'フランス語', 'サンテ！', '「健康に！」の意味', C.blueUi],
+      [0,    'イタリア語', 'サルーテ！', '「健康・幸せに！」', C.redUi],
+      [410,  '英語', 'チアーズ！', '「元気を出して！」', C.ochre],
+    ];
+    langs.forEach(([dx, country, word, mean, col], idx) => {
+      out += pop(
+        card(360, 240, { fill: '#fff', stroke: col }) +
+        text(0, -68, country, { size: 24, w: 900, fill: C.muted }) +
+        text(0, -4, word, { size: 42, w: 900, fill: col }) +
+        text(0, 68, mean, { size: 25, w: 900, fill: C.ink }),
+        t, 0.55 + idx * 0.4, 960 + dx, 485);
+    });
+    out += pop(owl(t, { holdBook: true }), t, 0.4, 1735, 860, { s: 0.50 });
+    return out;
   }
 });
 
-// ---------- 7. 正解とチャレンジ（answer） ----------
+// ---------- 7. こたえ＋チャレンジ（answer） ----------
 SCENES.push({
   id: 'answer',
   draw(t) {
-    let o = paperBg();
-    const t2 = cue(1) - 0.2;
-    const o1 = clamp((t2 - t) / 0.45);
-    if (o1 > 0.01) {
-      let p1 = '';
-      p1 += text(380, 215, 'せいかい！', { size: 54, w: 900, fill: C.redUi });
-      p1 += g(
-        card(1360, 185, { fill: '#fff', stroke: C.green, sw: 6 }) +
-        `<circle cx="-565" cy="0" r="56" fill="${C.green}"/>` +
-        text(-565, 4, '1', { size: 58, w: 900, fill: '#fff' }) +
-        clinkCupsIcon(-425, 0, 0.85) +
-        text(70, 4, '「コップが かわく ほど ぜんぶ のんで おいわい」でした！', { size: 30, w: 900, fill: C.ink }),
-        { x: 960, y: 360 }
-      );
-      p1 += chipsRow([
-        ['乾くほど飲みほす祝福', C.accent],
-        ['カチンで心が1つに', C.blueUi],
-        ['世界の乾杯＝健康の願い', C.ochre],
-      ], t, 960, 565, { size: 30, gap: 24, start: 0.7, step: 0.35 });
-      o += `<g opacity="${o1}">${p1}</g>`;
-    }
-
-    const o2 = clamp((t - t2) / 0.45);
-    if (o2 > 0.01) {
-      let p2 = '';
-      p2 += g(badge('きょうの チャレンジ！', { fill: C.ochre, color: '#fff', size: 42, pad: 36 }), { x: 960, y: 155 });
-      p2 += text(960, 226, 'ゆうごはんで かぞくと「かんぱい！」してみよう！', { size: 32, w: 700, fill: C.muted });
-
-      const k1 = back(clamp((t - cue(1) + 0.1) / 0.5));
-      if (k1 > 0.01) {
-        const c1 = card(640, 355, { fill: '#fff', stroke: C.accent, sw: 5 }) +
-          clinkCupsIcon(0, -56, 1.32) +
-          text(0, 62, '① お茶やジュースでカチン！', { size: 30, w: 900, fill: C.ink }) +
-          text(0, 118, 'かぞく みんな で えがお の あいず だね', { size: 23, w: 700, fill: C.muted });
-        p2 += g(c1, { x: 580, y: 500, s: k1 });
-      }
-      const k2 = back(clamp((t - cue(2) + 0.1) / 0.5));
-      if (k2 > 0.01) {
-        const c2 = card(640, 355, { fill: '#fff', stroke: C.blueUi, sw: 5 }) +
-          partyCrackerIcon(0, -56, 1.32) +
-          text(0, 62, '② なんでもない日もパーティー！', { size: 29, w: 900, fill: C.ink }) +
-          text(0, 118, 'いつもの ゆうごはん が ぐっと たのしく なるよ！', { size: 22, w: 700, fill: C.muted });
-        p2 += g(c2, { x: 1340, y: 500, s: k2 });
-      }
-      p2 += kidShow('S', t, 145, 800, { s: 0.40, start: cue(1), bubble: false, pose: 'cheer' });
-      p2 += kidShow('B', t, 1775, 805, { s: 0.42, start: cue(2), bubble: false, pose: 'wave' });
-      o += `<g opacity="${o2}">${p2}</g>`;
-    }
-    return o;
+    let out = paperBg();
+    out += g(badge('せいかいは 2ばん！', { fill: C.redUi, size: 36, pad: 30 }), { x: 960, y: 126, o: prog(t, 0.1, 0.3) });
+    out += pop(
+      card(1340, 215, { fill: '#fffaf0', stroke: C.redUi }) +
+      text(0, -28, '② 毒がない安心を示し、音も合わせて楽しむため！', { size: 44, w: 900, fill: C.redUi }) +
+      text(0, 46, '五感ぜんぶで祝い、人と人が信頼し合う ステキな習慣！', { size: 30, w: 900, fill: C.ink }),
+      t, 0.3, 960, 295);
+    out += pop(
+      card(1340, 240, { fill: '#eef8f3', stroke: C.accent }) +
+      g(badge('きょうの チャレンジ！', { fill: C.accent, size: 28, pad: 22 }), { x: 0, y: -76 }) +
+      text(0, 8, '夜ごはんに 家族みんなで コップを合わせて「かんぱい！」しよう！', { size: 33, w: 900, fill: C.ink }) +
+      text(0, 68, '目を見てニコッと合わせるだけで いつものごはんが特別な時間に！', { size: 27, w: 700, fill: C.accent }),
+      t, 1.4, 960, 560);
+    out += kidShow('B', t, 195, 855, { s: 0.46, start: 0.5, bubble: false });
+    out += kidShow('S', t, 1725, 855, { s: 0.46, start: 0.7, bubble: false });
+    return out;
   }
 });
 
-// ---------- 8. おわり（end） ----------
+// ---------- 8. エンディング（end） ----------
 SCENES.push({
   id: 'end',
   draw(t) {
@@ -272,7 +205,7 @@ SCENES.push({
       text(393, -76, 'ず か ん', { size: 28, w: 900, fill: '#cce7dc', ls: 0.16 }) +
       text(0, 0, 'みぢかなことば図鑑', { size: 108, w: 900, fill: '#fff' }),
       t, 0.3, 960, 355);
-    out += g(badge(TOPIC, { fill: '#fffaf0', color: C.accent, size: 34, pad: 32 }), { x: 960, y: 458, o: prog(t, 0.7, 0.4) });
+    out += g(badge('かんぱい', { fill: '#fffaf0', color: C.accent, size: 34, pad: 30 }), { x: 960, y: 458, o: prog(t, 0.7, 0.4) });
     out += g(text(0, 0, 'ことばの ふしぎ、いっしょに のぞこう！', { size: 44, w: 700, fill: '#e8f5ef' }), { x: 960, y: 552, o: prog(t, 0.9, 0.5) });
     out += g(text(0, 0, 'さんこうしりょう・しゅってんは がいようらんに まとめています', { size: 30, w: 700, fill: '#cce7dc' }), { x: 960, y: 685, o: prog(t, 1.6, 0.5) });
     const [kL, kR] = END_SWAP ? ['B', 'S'] : ['S', 'B'];
@@ -283,7 +216,7 @@ SCENES.push({
     out += talkBubble(kL, 210, headTop(kL) - 110, 185, headTop(kL) - 8) + talkBubble(kR, 635, face(kR), 430, face(kR));
     out += `<rect width="1920" height="1080" fill="#000" opacity="${prog(t, D - 1.0, 1.0)}"/>`;
     return out;
-  },
+  }
 });
 
 // ---------- 描く ----------
@@ -298,6 +231,8 @@ function show(i, t) {
   svg.innerHTML = DEFS + sc.draw(t) + (edge < 1 ? `<rect width="1920" height="1080" fill="${C.paper}" opacity="${1 - edge}"/>` : '');
   const L = SL().find(l => l.who === 'N' && l.text && t >= l.start - 0.15 && t < l.end + 0.35);
   capEl.textContent = L ? L.text : '';
+  const capMax = L ? Math.max(...L.text.split('\n').map(x => x.length)) : 0;
+  capEl.style.fontSize = capMax > 28 ? Math.floor(1552 / (capMax * 1.04)) + 'px' : '';
   capEl.className = sc.night ? 'night' : '';
   capEl.style.opacity = L ? String(win(t, L.start - 0.15, L.end + 0.35, 0.15)) : '0';
 }

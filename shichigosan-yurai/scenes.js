@@ -426,278 +426,180 @@ SCENES.push({
     return out;
   },
 });
-// ------------------------------------------------------------
-// 七五三（しちごさん）
-// ------------------------------------------------------------
 const paperBg = () => `<rect width="1920" height="1080" fill="${C.paper}"/>` + topBadge();
+function arrowH(len, col) { return arrow(-len / 2, 0, len / 2, 0, { color: col, width: 10, head: 24, progress: 1 }); }
+function quizScene(t, qText, items) {
+  let o = paperBg();
+  const title1 = qText.replace(/\n/g, ' ');
+  o += g(badge('3たくクイズ：' + title1, { fill: C.accent, color: '#fff', size: 30, pad: 24 }), { x: 960, y: 126, s: back(clamp((t - 0.2) / 0.5)) });
+  const cols = [C.redUi, C.ochre, C.blueUi];
+  items.forEach(([num, head, sub], idx) => {
+    const k = back(clamp((t - cue(idx + 1)) / 0.5));
+    if (k <= 0.01) return;
+    const col = cols[idx % 3];
+    o += g(
+      card(530, 480, { fill: '#fff', stroke: col, sw: 4.5, rx: 30 }) +
+      `<circle cx="0" cy="-130" r="56" fill="${col}"/>` +
+      ctext(0, -126, num, { size: 58, w: 900, fill: '#fff' }) +
+      ctext(0, 20, head, { size: 32, w: 900, fill: C.ink }) +
+      ctext(0, 110, sub, { size: 24, w: 700, fill: C.muted }),
+      { x: 360 + idx * 600, y: 470, s: k }
+    );
+  });
+  const thinkStart = cueE(3) + 0.15;
+  if (t >= thinkStart) o += countdownBar(960, 775, 760, 22, clamp(1 - (t - thinkStart) / 3.2), { color: C.ochre, bg: C.line });
+  return o;
+}
+// ------------------------------------------------------------
+// しちごさん（深掘り図解版：3儀式・奇数の縁起＆3+5+7=15・千歳飴）
+// ------------------------------------------------------------
 
-function chitoseAmeIcon(x, y, s = 1) {
-  return `<g transform="translate(${x} ${y}) scale(${s})">
-    <rect x="-22" y="-14" width="44" height="44" rx="6" fill="#fff" stroke="${C.redUi}" stroke-width="4"/>
-    <path d="M -10 -14 V -24 A 10 10 0 0 1 10 -24 V -14" fill="none" stroke="${C.redUi}" stroke-width="3.5"/>
-    <rect x="-12" y="-30" width="9" height="24" rx="4" fill="${C.redUi}" stroke="#4a3529" stroke-width="2.5"/>
-    <rect x="3" y="-30" width="9" height="24" rx="4" fill="#fffaf0" stroke="#4a3529" stroke-width="2.5"/>
-    <circle cx="0" cy="8" r="9" fill="${C.redUi}"/>
-    <circle cx="0" cy="8" r="4" fill="${C.gold}"/>
+// 千歳飴袋＆紅白あめイラスト
+function chitoseAmeSvg(x, y, t, s = 1) {
+  const sway = Math.sin(t * 2.5) * 4;
+  return `<g transform="translate(${x} ${y}) scale(${s}) rotate(${sway.toFixed(1)})">
+    <!-- 紅白あめ -->
+    <rect x="-26" y="-128" width="18" height="90" rx="9" fill="${C.redUi}" stroke="#8f2d14" stroke-width="3"/>
+    <rect x="8" y="-134" width="18" height="96" rx="9" fill="#fff" stroke="${C.redUi}" stroke-width="3"/>
+    <!-- 袋本体 -->
+    <rect x="-58" y="-65" width="116" height="190" rx="12" fill="#fffaf0" stroke="${C.redUi}" stroke-width="5"/>
+    <rect x="-58" y="-65" width="116" height="32" rx="8" fill="${C.redUi}"/>
+    <circle cx="0" cy="-49" r="9" fill="#fffaf0"/>
+    <text x="0" y="18" text-anchor="middle" font-size="34" font-weight="900" fill="${C.redUi}">千歳</text>
+    <text x="0" y="64" text-anchor="middle" font-size="34" font-weight="900" fill="${C.accent}">あめ</text>
+    <text x="0" y="106" text-anchor="middle" font-size="18" font-weight="900" fill="${C.ochre}">1000年の願い</text>
   </g>`;
 }
 
-function growthStepsIcon(x, y, s = 1) {
+// 3 + 5 + 7 = 15 奇数の縁起図解
+function oddNumberSvg(x, y, t, s = 1) {
   return `<g transform="translate(${x} ${y}) scale(${s})">
-    <rect x="-32" y="10" width="18" height="20" rx="4" fill="${C.blueUi}" stroke="#4a3529" stroke-width="3"/>
-    <rect x="-9" y="-4" width="18" height="34" rx="4" fill="${C.accent}" stroke="#4a3529" stroke-width="3"/>
-    <rect x="14" y="-20" width="18" height="50" rx="4" fill="${C.redUi}" stroke="#4a3529" stroke-width="3"/>
-    <text x="-23" y="23" font-size="14" font-weight="900" fill="#fff" text-anchor="middle">3</text>
-    <text x="0" y="15" font-size="14" font-weight="900" fill="#fff" text-anchor="middle">5</text>
-    <text x="23" y="6" font-size="14" font-weight="900" fill="#fff" text-anchor="middle">7</text>
+    <rect x="-440" y="-175" width="880" height="350" rx="24" fill="#fffaf0" stroke="${C.redUi}" stroke-width="4.5"/>
+    <text x="0" y="-125" text-anchor="middle" font-size="30" font-weight="900" fill="${C.redUi}">2で割り切れない「奇数（陽の数）」はおめでたい！</text>
+    ${[[-285, '3', C.redUi], [-105, '5', C.ochre], [75, '7', C.accent]].map(([cx, num, col]) => `
+      <circle cx="${cx}" cy="-12" r="56" fill="${col}"/>
+      <text x="${cx}" y="6" text-anchor="middle" font-size="54" font-weight="900" fill="#fff">${num}</text>`).join('')}
+    <text x="-195" y="4" text-anchor="middle" font-size="48" font-weight="900" fill="${C.ink}">＋</text>
+    <text x="-15" y="4" text-anchor="middle" font-size="48" font-weight="900" fill="${C.ink}">＋</text>
+    <text x="165" y="4" text-anchor="middle" font-size="48" font-weight="900" fill="${C.ink}">＝</text>
+    <rect x="215" y="-68" width="185" height="112" rx="20" fill="${C.blueUi}"/>
+    <text x="307" y="4" text-anchor="middle" font-size="54" font-weight="900" fill="#fff">15日！</text>
+    <text x="0" y="108" text-anchor="middle" font-size="30" font-weight="900" fill="${C.blueUi}">11月15日も ぜんぶ奇数＋3＋5＋7＝15！</text>
   </g>`;
 }
 
-function candyCountIcon(x, y, s = 1) {
-  return `<g transform="translate(${x} ${y}) scale(${s})">
-    <circle cx="-18" cy="-8" r="10" fill="${C.redUi}" stroke="#4a3529" stroke-width="3"/>
-    <circle cx="16" cy="-12" r="10" fill="${C.gold}" stroke="#4a3529" stroke-width="3"/>
-    <circle cx="0" cy="12" r="10" fill="${C.blueUi}" stroke="#4a3529" stroke-width="3"/>
-    <path d="M -28 -8 L -34 -14 M -28 -8 L -34 -2 M 26 -12 L 32 -18 M 26 -12 L 32 -6" stroke="#4a3529" stroke-width="3" stroke-linecap="round"/>
-  </g>`;
-}
-
-function kimonoIcon(x, y, s = 1) {
-  return `<g transform="translate(${x} ${y}) scale(${s})">
-    <path d="M -14 -24 L -32 -8 L -24 6 L -16 0 L -18 28 H 18 L 16 0 L 24 6 L 32 -8 L 14 -24 Z" fill="#f7a098" stroke="#4a3529" stroke-width="3.5" stroke-linejoin="round"/>
-    <path d="M -10 -24 L 0 -6 L 10 -24" fill="none" stroke="#fffaf0" stroke-width="4"/>
-    <rect x="-16" y="-2" width="32" height="10" rx="3" fill="${C.gold}" stroke="#4a3529" stroke-width="2.5"/>
-  </g>`;
-}
-
-function craneTurtleIcon(x, y, s = 1) {
-  return `<g transform="translate(${x} ${y}) scale(${s})">
-    <path d="M -30 -4 Q -18 -24 -4 -8 Q -16 4 -30 -4 Z" fill="#fff" stroke="#4a3529" stroke-width="3"/>
-    <circle cx="-22" cy="-14" r="3" fill="${C.redUi}"/>
-    <path d="M 0 18 C 0 0 28 0 28 18 Z" fill="${C.accent}" stroke="#4a3529" stroke-width="3.5"/>
-    <circle cx="32" cy="12" r="6" fill="${C.accent}" stroke="#4a3529" stroke-width="3"/>
-    <line x1="-2" y1="22" x2="30" y2="22" stroke="${C.ochre}" stroke-width="4" stroke-linecap="round"/>
-  </g>`;
-}
-
-function photoAlbumIcon(x, y, s = 1) {
-  return `<g transform="translate(${x} ${y}) scale(${s})">
-    <rect x="-32" y="-22" width="64" height="46" rx="8" fill="${C.ochre}" stroke="#4a3529" stroke-width="3.5"/>
-    <rect x="-24" y="-14" width="22" height="30" rx="3" fill="#fffaf0" stroke="#4a3529" stroke-width="2.5"/>
-    <rect x="2" y="-14" width="22" height="30" rx="3" fill="#fffaf0" stroke="#4a3529" stroke-width="2.5"/>
-    <circle cx="-13" cy="-2" r="6" fill="#f7a098"/>
-    <circle cx="13" cy="-2" r="6" fill="${C.blueUi}"/>
-  </g>`;
-}
-
-// ---------- 2. 導入（hook） ----------
+// ---------- 2. フック（hook） ----------
 SCENES.push({
   id: 'hook',
   draw(t) {
-    let o = paperBg();
-    const kCard = back(clamp((t - 0.4) / 0.6));
-    o += g(
-      card(1180, 320, { fill: '#fff', stroke: C.line, sw: 4 }) +
-      g(badge('きょうの きせつ・ぶんかことば', { fill: C.ochre, color: '#fff', size: 32, pad: 28 }), { x: 0, y: -120 }) +
-      text(-45, 14, '七五三（しちごさん）', { size: 62, w: 900, fill: C.accent, ls: 0.04 }) +
-      text(0, 108, 'どうして 3・5・7歳で お祝いするの？', { size: 34, w: 700, fill: C.redUi }),
-      { x: 960, y: 315, s: Math.max(kCard, 0.001) }
-    );
-    const kMotif = back(clamp((t - cue(1)) / 0.55));
-    if (kMotif > 0.01) {
-      o += g(chitoseAmeIcon(0, 4, 1.12), { x: 1480, y: 315, s: kMotif });
-      o += g(bubble(130, 100, '？', { size: 60, fill: C.goldSoft, color: C.accent }), { x: 1620, y: 205, s: kMotif });
-    }
-    o += kidShow('B', t, 1740, 815, { s: 0.48, start: cue(2) - 0.35, side: 'left' });
-    return o;
+    let out = paperBg();
+    out += g(badge('しちごさんの ふしぎ', { fill: C.accent, size: 32, pad: 24 }), { x: 960, y: 126, o: prog(t, 0.1, 0.3) });
+    out += pop(card(1340, 470, { fill: '#fffaf0', stroke: C.redUi }), t, 0.25, 960, 445);
+    out += pop(chitoseAmeSvg(0, 12, t, 1.32), t, 0.45, 700, 445);
+    out += pop(
+      card(490, 290, { fill: '#fff', stroke: C.redUi }) +
+      text(0, -76, 'なぜ 2・4・6さい', { size: 34, w: 900, fill: C.ink }) +
+      text(0, -4, 'じゃなく', { size: 34, w: 900, fill: C.blueUi }) +
+      text(0, 72, '「3・5・7さい」！？', { size: 46, w: 900, fill: C.redUi }),
+      t, 0.8, 1260, 445);
+    out += kidShow('S', t, 1735, 845, { s: 0.48, start: cue(2) - 0.35, side: 'left', size: 26 });
+    return out;
   }
 });
 
-// ---------- 3. 3たくクイズ（guess） ----------
+// ---------- 3. クイズ（guess） ----------
 SCENES.push({
   id: 'guess',
   draw(t) {
-    let o = paperBg();
-    o += pop(badge('3たくクイズ：3・5・7歳で お祝いする わけは？', { fill: C.accent, size: 34, pad: 34 }), t, 0.2, 960, 165);
-    const choices = [
-      { n: '1', title: 'あめを3・5・7こ食べるから', sub: 'あまくて おいしい かず？', icon: candyCountIcon(0, -48, 0.98) },
-      { n: '2', title: '子どもの成長の大切な節目', sub: 'ぐんぐん 大きくなる ステップ！', icon: growthStepsIcon(0, -48, 0.98) },
-      { n: '3', title: '着物がそのサイズだけだった', sub: 'ほかに サイズが ない？', icon: kimonoIcon(0, -48, 0.98) },
-    ];
-    choices.forEach((c, i) => {
-      const cx = 420 + i * 540, cy = 475;
-      const st = cue(i + 1) - 0.15;
-      const k = back(clamp((t - st) / 0.48));
-      if (k <= 0.01) return;
-      const active = curLine() === i + 1;
-      const body = card(480, 345, { fill: '#fff', stroke: active ? C.ochre : C.line, sw: active ? 7 : 3 }) +
-        `<circle cx="-185" cy="-120" r="34" fill="${active ? C.ochre : C.accent}"/>` +
-        text(-185, -118, c.n, { size: 38, w: 900, fill: '#fff' }) +
-        c.icon +
-        text(0, 62, c.title, { size: 25, w: 900, fill: C.ink }) +
-        text(0, 118, c.sub, { size: 24, w: 700, fill: C.muted });
-      o += g(body, { x: cx, y: cy, s: k });
-    });
-    const tEnd = cueE(3), tWait = cue(4) - tEnd;
-    if (t >= tEnd && t < cue(4) && tWait > 0.2) {
-      const remain = clamp(1 - (t - tEnd) / 3.2);
-      o += countdownBar(960, 720, 720, 26, remain, { color: C.ochre });
-    }
-    return o;
+    return quizScene(t, '昔 3さいのお祝い「髪置き」は\nどんな節目の 儀式だった？', [
+      ['1', '歯がぜんぶ生えそろう', 'ごはんを モリモリ食べる！'],
+      ['2', 'はじめて1人で走る', 'かけっこデビュー！？'],
+      ['3', '髪を伸ばし始めるお祝い', 'それまでそっていた髪を伸ばす！'],
+    ]);
   }
 });
 
-// ---------- 4. 由来：3歳・5歳・7歳の成長の節目（origin） ----------
+// ---------- 4. 由来（origin） ----------
 SCENES.push({
   id: 'origin',
   draw(t) {
-    let o = paperBg();
-    o += pop(badge('大人へ向かう 大切な3つのステップをお祝いしたよ！', { fill: C.blueUi, size: 34, pad: 34 }), t, 0.2, 960, 152);
-
-    const k1 = back(clamp((t - 0.45) / 0.55));
-    if (k1 > 0.01) {
-      const body = card(690, 380, { fill: C.blueSoft, stroke: C.blueUi, sw: 5 }) +
-        g(badge('3歳・髪／5歳・袴／7歳・帯', { fill: C.blueUi, size: 26, pad: 22 }), { x: 0, y: -136 }) +
-        growthStepsIcon(0, -14, 1.38) +
-        text(0, 92, '成長の節目を 神さまに感謝！', { size: 28, w: 900, fill: C.ink }) +
-        text(0, 140, 'ぐんぐん おおきく なったね と おいわい するんだよ', { size: 21, w: 700, fill: C.muted });
-      o += g(body, { x: 520, y: 425, s: k1 });
-    }
-
-    const k2 = back(clamp((t - cue(2) + 0.15) / 0.55));
-    if (k2 > 0.01) {
-      const body = card(690, 380, { fill: C.greenSoft, stroke: C.accent, sw: 5 }) +
-        g(badge('奇数は 縁起のいい数字！', { fill: C.accent, size: 27, pad: 24 }), { x: 0, y: -136 }) +
-        kimonoIcon(0, -14, 1.38) +
-        text(0, 92, '3・5・7 は おめでたい数！', { size: 29, w: 900, fill: C.ink }) +
-        text(0, 140, 'むかしから きすう は えんぎ が いい と されたんだね', { size: 21, w: 700, fill: C.muted });
-      o += g(body, { x: 1380, y: 425, s: k2 });
-    }
-
-    o += kidShow('K', t, 1710, 995, { s: 0.48, start: cue(3) - 0.35, side: 'left', size: 31 });
-    return o;
+    let out = paperBg();
+    out += g(badge('ヒミツ①：江戸時代の3つの成長儀式が合体！', { fill: C.ochre, size: 30, pad: 24 }), { x: 960, y: 126, o: prog(t, 0.1, 0.3) });
+    const rituals = [
+      [-430, '3さい', '髪置き（かみおき）', '髪を伸ばし始める', C.redUi],
+      [0,    '5さい', '袴着（はかまぎ）', 'はじめて袴をはく', C.ochre],
+      [430,  '7さい', '帯解き（おびとき）', '大人の帯をむすぶ', C.accent],
+    ];
+    rituals.forEach(([dx, age, name, sub, col], idx) => {
+      out += pop(
+        card(390, 410, { fill: '#fff', stroke: col, sw: 4.5 }) +
+        `<circle cx="0" cy="-106" r="56" fill="${col}"/>` +
+        ctext(0, -104, age, { size: 34, w: 900, fill: '#fff' }) +
+        ctext(0, 22, name, { size: 32, w: 900, fill: col }) +
+        ctext(0, 108, sub, { size: 26, w: 700, fill: C.ink }),
+        t, 0.35 + idx * 0.4, 960 + dx, 455);
+    });
+    out += kidShow('K', t, 200, 845, { s: 0.46, start: cue(3) - 0.3, side: 'right', size: 26 });
+    return out;
   }
 });
 
-// ---------- 5. 深掘り：千歳飴に込めた長い願い（candy） ----------
+// ---------- 5. 奇数の秘密（odd） ----------
 SCENES.push({
-  id: 'candy',
+  id: 'odd',
   draw(t) {
-    let o = paperBg();
-    o += pop(badge('細長い「千歳飴（ちとせあめ）」にも すてきな願い！', { fill: C.accent, size: 33, pad: 32 }), t, 0.2, 960, 152);
-
-    const k1 = back(clamp((t - 0.45) / 0.55));
-    if (k1 > 0.01) {
-      const body = card(690, 380, { fill: '#fff', stroke: C.ochre, sw: 5 }) +
-        g(badge('①「ちとせ」＝ 1000年！', { fill: C.ochre, color: '#fff', size: 27, pad: 24 }), { x: 0, y: -136 }) +
-        chitoseAmeIcon(0, -14, 1.38) +
-        text(0, 92, '紅白の 細長いお祝いのあめ！', { size: 29, w: 900, fill: C.ink }) +
-        text(0, 140, 'げんき で ながいき してね の ねがい が こもっているよ', { size: 21, w: 700, fill: C.muted });
-      o += g(body, { x: 520, y: 425, s: k1 });
-    }
-
-    const k2 = back(clamp((t - cue(1) + 0.15) / 0.55));
-    if (k2 > 0.01) {
-      const body = card(690, 380, { fill: C.blueSoft, stroke: C.blueUi, sw: 5 }) +
-        g(badge('② 細く長く 元気に！', { fill: C.blueUi, size: 27, pad: 24 }), { x: 0, y: -136 }) +
-        growthStepsIcon(0, -14, 1.35) +
-        text(0, 92, 'あめみたいに 長く元気に育ってね', { size: 28, w: 900, fill: C.ink }) +
-        text(0, 140, 'かぞく の やさしい ねがい が ぎゅっと つまって いるんだね', { size: 20, w: 700, fill: C.muted });
-      o += g(body, { x: 1380, y: 425, s: k2 });
-    }
-
-    o += kidShow('S', t, 220, 1005, { s: 0.48, start: cue(2) - 0.35, side: 'right', size: 32 });
-    return o;
+    let out = paperBg();
+    out += g(badge('ヒミツ②：奇数のおめでたさ＆「3＋5＋7＝15」！', { fill: C.redUi, size: 30, pad: 24 }), { x: 960, y: 126, o: prog(t, 0.1, 0.3) });
+    out += pop(oddNumberSvg(0, 0, t, 1.32), t, 0.3, 960, 445);
+    out += kidShow('B', t, 1735, 845, { s: 0.48, start: cue(2) - 0.35, side: 'left', size: 26 });
+    return out;
   }
 });
 
-// ---------- 6. はかせのまめちしき（trivia） ----------
+// ---------- 6. まめちしき（trivia） ----------
 SCENES.push({
   id: 'trivia',
   draw(t) {
-    let o = paperBg();
-    o += pop(badge('はかせの まめちしき（おうちのかたも「へえ！」）', { fill: C.ochre, color: '#fff', size: 36, pad: 34 }), t, 0.2, 960, 162);
-
-    const k1 = back(clamp((t - 0.5) / 0.55));
-    if (k1 > 0.01) {
-      const body = card(690, 400, { fill: '#fff', stroke: C.accent, sw: 5 }) +
-        g(badge('袋に描かれた ツルとカメ', { fill: C.accent, size: 26, pad: 22 }), { x: 0, y: -145 }) +
-        craneTurtleIcon(0, -16, 1.42) +
-        text(0, 92, 'どちらも 長生きのしるし！', { size: 29, w: 900, fill: C.ink }) +
-        text(0, 142, 'あめ は たべやすく わって たべても だいじょうぶ だよ', { size: 21, w: 700, fill: C.muted });
-      o += g(body, { x: 520, y: 470, s: k1 });
-    }
-
-    const k2 = back(clamp((t - cue(2) + 0.15) / 0.55));
-    if (k2 > 0.01) {
-      const body = card(690, 400, { fill: '#fff', stroke: C.blueUi, sw: 5 }) +
-        g(badge('11月15日が 七五三の日', { fill: C.blueUi, size: 26, pad: 22 }), { x: 0, y: -145 }) +
-        chitoseAmeIcon(0, -16, 1.38) +
-        text(0, 92, '昔とても縁起がいい日だった！', { size: 28, w: 900, fill: C.ink }) +
-        text(0, 142, 'いまは 10がつ〜11がつ に かぞく で おまいり するよ', { size: 21, w: 700, fill: C.muted });
-      o += g(body, { x: 1380, y: 470, s: k2 });
-    }
-    return o;
+    let out = paperBg();
+    out += g(badge('はかせの まめちしき：千歳飴＝1000年の願い！', { fill: C.accent, size: 30, pad: 24 }), { x: 960, y: 126, o: prog(t, 0.1, 0.3) });
+    out += pop(card(1340, 470, { fill: '#fffaf0', stroke: C.redUi }), t, 0.25, 960, 445);
+    out += pop(chitoseAmeSvg(0, 12, t, 1.28), t, 0.45, 690, 445);
+    out += pop(
+      card(520, 310, { fill: '#fff', stroke: C.accent }) +
+      text(0, -90, '千歳（ちとせ）＝1000年！', { size: 36, w: 900, fill: C.redUi }) +
+      text(0, -14, '江戸の浅草で生まれた', { size: 32, w: 900, fill: C.ink }) +
+      text(0, 48, '細く長〜い 縁起物あめ', { size: 34, w: 900, fill: C.accent }) +
+      text(0, 112, '「元気に長生きしてね」の愛情！', { size: 25, w: 700, fill: C.ink }),
+      t, 0.8, 1245, 445);
+    out += pop(owl(t, { holdBook: true }), t, 0.4, 1735, 860, { s: 0.50 });
+    return out;
   }
 });
 
-// ---------- 7. 正解とチャレンジ（answer） ----------
+// ---------- 7. こたえ＋チャレンジ（answer） ----------
 SCENES.push({
   id: 'answer',
   draw(t) {
-    let o = paperBg();
-    const t2 = cue(1) - 0.2;
-    const o1 = clamp((t2 - t) / 0.45);
-    if (o1 > 0.01) {
-      let p1 = '';
-      p1 += text(380, 215, 'せいかい！', { size: 54, w: 900, fill: C.redUi });
-      p1 += g(
-        card(1360, 185, { fill: '#fff', stroke: C.green, sw: 6 }) +
-        `<circle cx="-565" cy="0" r="56" fill="${C.green}"/>` +
-        text(-565, 4, '2', { size: 58, w: 900, fill: '#fff' }) +
-        growthStepsIcon(-425, 0, 0.85) +
-        text(70, 4, '「こどもの せいちょうの たいせつな ふしめ」でした！', { size: 32, w: 900, fill: C.ink }),
-        { x: 960, y: 360 }
-      );
-      p1 += chipsRow([
-        ['3・5・7歳は成長の節目', C.accent],
-        ['千歳飴＝1000年の願い', C.blueUi],
-        ['ツルとカメは長生き', C.ochre],
-      ], t, 960, 565, { size: 30, gap: 24, start: 0.7, step: 0.35 });
-      o += `<g opacity="${o1}">${p1}</g>`;
-    }
-
-    const o2 = clamp((t - t2) / 0.45);
-    if (o2 > 0.01) {
-      let p2 = '';
-      p2 += g(badge('きょうの チャレンジ！', { fill: C.ochre, color: '#fff', size: 42, pad: 36 }), { x: 960, y: 155 });
-      p2 += text(960, 226, 'ちいさい ころの しゃしんを かぞくと みてみよう！', { size: 32, w: 700, fill: C.muted });
-
-      const k1 = back(clamp((t - cue(1) + 0.1) / 0.5));
-      if (k1 > 0.01) {
-        const c1 = card(640, 355, { fill: '#fff', stroke: C.accent, sw: 5 }) +
-          photoAlbumIcon(0, -56, 1.32) +
-          text(0, 62, '① アルバムを見返そう！', { size: 31, w: 900, fill: C.ink }) +
-          text(0, 118, 'あかちゃん の ころ と くらべて びっくり！', { size: 23, w: 700, fill: C.muted });
-        p2 += g(c1, { x: 580, y: 500, s: k1 });
-      }
-      const k2 = back(clamp((t - cue(2) + 0.1) / 0.5));
-      if (k2 > 0.01) {
-        const c2 = card(640, 355, { fill: '#fff', stroke: C.blueUi, sw: 5 }) +
-          growthStepsIcon(0, -56, 1.28) +
-          text(0, 62, '② 毎日の成長がお祝い！', { size: 31, w: 900, fill: C.ink }) +
-          text(0, 118, 'げんき に そだって いる ことが いちばん うれしいね！', { size: 22, w: 700, fill: C.muted });
-        p2 += g(c2, { x: 1340, y: 500, s: k2 });
-      }
-      p2 += kidShow('S', t, 145, 800, { s: 0.40, start: cue(1), bubble: false, pose: 'cheer' });
-      p2 += kidShow('B', t, 1775, 805, { s: 0.42, start: cue(2), bubble: false, pose: 'wave' });
-      o += `<g opacity="${o2}">${p2}</g>`;
-    }
-    return o;
+    let out = paperBg();
+    out += g(badge('せいかいは 3ばん！', { fill: C.redUi, size: 36, pad: 30 }), { x: 960, y: 126, o: prog(t, 0.1, 0.3) });
+    out += pop(
+      card(1340, 215, { fill: '#fffaf0', stroke: C.redUi }) +
+      text(0, -28, '③ それまでそっていた 髪を伸ばし始めるお祝い！', { size: 44, w: 900, fill: C.redUi }) +
+      text(0, 46, '3さい髪置き・5さい袴着・7さい帯解きが1つになった「七五三」！', { size: 28, w: 900, fill: C.ink }),
+      t, 0.3, 960, 295);
+    out += pop(
+      card(1340, 240, { fill: '#eef8f3', stroke: C.accent }) +
+      g(badge('きょうの チャレンジ！', { fill: C.accent, size: 28, pad: 22 }), { x: 0, y: -76 }) +
+      text(0, 8, '自分が3さい・5さいだったころの 思い出を聞いてみよう！', { size: 35, w: 900, fill: C.ink }) +
+      text(0, 68, 'こんなに大きく成長したんだねと 家族みんなで うれしくなれるよ！', { size: 27, w: 700, fill: C.accent }),
+      t, 1.4, 960, 560);
+    out += kidShow('S', t, 195, 855, { s: 0.46, start: 0.5, bubble: false });
+    out += kidShow('B', t, 1725, 855, { s: 0.46, start: 0.7, bubble: false });
+    return out;
   }
 });
 
-// ---------- 8. おわり（end） ----------
+// ---------- 8. エンディング（end） ----------
 SCENES.push({
   id: 'end',
   draw(t) {
@@ -707,7 +609,7 @@ SCENES.push({
       text(393, -76, 'ず か ん', { size: 28, w: 900, fill: '#cce7dc', ls: 0.16 }) +
       text(0, 0, 'みぢかなことば図鑑', { size: 108, w: 900, fill: '#fff' }),
       t, 0.3, 960, 355);
-    out += g(badge(TOPIC, { fill: '#fffaf0', color: C.accent, size: 34, pad: 32 }), { x: 960, y: 458, o: prog(t, 0.7, 0.4) });
+    out += g(badge('しちごさん', { fill: '#fffaf0', color: C.accent, size: 34, pad: 30 }), { x: 960, y: 458, o: prog(t, 0.7, 0.4) });
     out += g(text(0, 0, 'ことばの ふしぎ、いっしょに のぞこう！', { size: 44, w: 700, fill: '#e8f5ef' }), { x: 960, y: 552, o: prog(t, 0.9, 0.5) });
     out += g(text(0, 0, 'さんこうしりょう・しゅってんは がいようらんに まとめています', { size: 30, w: 700, fill: '#cce7dc' }), { x: 960, y: 685, o: prog(t, 1.6, 0.5) });
     const [kL, kR] = END_SWAP ? ['B', 'S'] : ['S', 'B'];
@@ -718,7 +620,7 @@ SCENES.push({
     out += talkBubble(kL, 210, headTop(kL) - 110, 185, headTop(kL) - 8) + talkBubble(kR, 635, face(kR), 430, face(kR));
     out += `<rect width="1920" height="1080" fill="#000" opacity="${prog(t, D - 1.0, 1.0)}"/>`;
     return out;
-  },
+  }
 });
 
 // ---------- 描く ----------
@@ -733,6 +635,8 @@ function show(i, t) {
   svg.innerHTML = DEFS + sc.draw(t) + (edge < 1 ? `<rect width="1920" height="1080" fill="${C.paper}" opacity="${1 - edge}"/>` : '');
   const L = SL().find(l => l.who === 'N' && l.text && t >= l.start - 0.15 && t < l.end + 0.35);
   capEl.textContent = L ? L.text : '';
+  const capMax = L ? Math.max(...L.text.split('\n').map(x => x.length)) : 0;
+  capEl.style.fontSize = capMax > 28 ? Math.floor(1552 / (capMax * 1.04)) + 'px' : '';
   capEl.className = sc.night ? 'night' : '';
   capEl.style.opacity = L ? String(win(t, L.start - 0.15, L.end + 0.35, 0.15)) : '0';
 }
