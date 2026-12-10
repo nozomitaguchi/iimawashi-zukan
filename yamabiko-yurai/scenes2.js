@@ -60,6 +60,13 @@ SCENES.push({
   draw(t) {
     let o = paperBg();
     o += pop(badge('3たくクイズ：「やまびこ」は もともと だれの こと？', { fill: C.accent, size: 30, pad: 28 }), t, 0.2, 960, 165);
+    const introO = win(t, 0.35, cue(1) - 0.25, 0.3);
+    if (introO > 0) {
+      o += g(card(720, 310, { fill: '#fff', stroke: C.accentSoft, sw: 5 }) +
+        mountainSpiritIcon(-145, 0, 2.4) + echoWaveIcon(145, 0, 2.4) +
+        g(bubble(130, 100, '？', { size: 64, fill: C.goldSoft, color: C.redUi }), { x: 280, y: -110 }) +
+        text(0, 105, '「やまびこ」って だれの こと？', { size: 34, w: 900, fill: C.muted }), { x: 960, y: 475, o: introO });
+    }
     const choices = [
       { n: '1', title: '山をぴょんぴょん跳ぶウサギ', sub: 'やま の ウサギ さん？', icon: rabbitJumpIcon(0, -48, 0.98) },
       { n: '2', title: '向こうで登る別のお友達', sub: 'だれか が まね してる？', icon: hikerWaveIcon(0, -48, 0.98) },
@@ -170,6 +177,7 @@ SCENES.push({
         text(0, 142, 'おと の よう に ビューン と はしる でんしゃ の なまえ なんだ', { size: 19, w: 700, fill: C.muted });
       o += g(body, { x: 1380, y: 470, s: k2 });
     }
+    o += pop(owl(t, { holdBook: true }), t, 0.4, 1745, 845, { s: 0.54 });
     return o;
   }
 });
@@ -264,6 +272,8 @@ function show(i, t) {
   svg.innerHTML = DEFS + sc.draw(t) + (edge < 1 ? `<rect width="1920" height="1080" fill="${C.paper}" opacity="${1 - edge}"/>` : '');
   const L = SL().find(l => l.who === 'N' && l.text && t >= l.start - 0.15 && t < l.end + 0.35);
   capEl.textContent = L ? L.text : '';
+  const capMax = L ? Math.max(...L.text.split('\n').map(x => x.length)) : 0;
+  capEl.style.fontSize = capMax > 28 ? Math.floor(1552 / (capMax * 1.04)) + 'px' : '';
   capEl.className = sc.night ? 'night' : '';
   capEl.style.opacity = L ? String(win(t, L.start - 0.15, L.end + 0.35, 0.15)) : '0';
 }
