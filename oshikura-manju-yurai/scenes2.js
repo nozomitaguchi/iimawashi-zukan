@@ -1,264 +1,218 @@
 // ------------------------------------------------------------
-// おしくらまんじゅう
+// おしくらまんじゅう（深掘り図解版：せいろ饅頭・熱産生科学・ペンギンハドル）
 // ------------------------------------------------------------
 const paperBg = () => `<rect width="1920" height="1080" fill="${C.paper}"/>` + topBadge();
+function arrowH(len, col) { return arrow(-len / 2, 0, len / 2, 0, { color: col, width: 10, head: 24, progress: 1 }); }
+function quizScene(t, qText, items) {
+  let o = paperBg();
+  const title1 = qText.replace(/\n/g, ' ');
+  o += g(badge('3たくクイズ：' + title1, { fill: C.accent, color: '#fff', size: 30, pad: 24 }), { x: 960, y: 126, s: back(clamp((t - 0.2) / 0.5)) });
+  const cols = [C.redUi, C.ochre, C.blueUi];
+  items.forEach(([num, head, sub], idx) => {
+    const k = back(clamp((t - cue(idx + 1)) / 0.5));
+    if (k <= 0.01) return;
+    const col = cols[idx % 3];
+    o += g(
+      card(530, 480, { fill: '#fff', stroke: col, sw: 4.5, rx: 30 }) +
+      `<circle cx="0" cy="-130" r="56" fill="${col}"/>` +
+      ctext(0, -126, num, { size: 58, w: 900, fill: '#fff' }) +
+      ctext(0, 20, head, { size: 32, w: 900, fill: C.ink }) +
+      ctext(0, 110, sub, { size: 24, w: 700, fill: C.muted }),
+      { x: 360 + idx * 600, y: 470, s: k }
+    );
+  });
+  const thinkStart = cueE(3) + 0.15;
+  if (t >= thinkStart) o += countdownBar(960, 775, 760, 22, clamp(1 - (t - thinkStart) / 3.2), { color: C.ochre, bg: C.line });
+  return o;
+}
 
-function steamedManjuIcon(x, y, s = 1) {
+// せいろにぎゅうぎゅうのホカホカまんじゅう
+function seiroManjuSvg(x, y, t, s = 1) {
+  const st = Math.sin(t * 3) * 8;
   return `<g transform="translate(${x} ${y}) scale(${s})">
-    <rect x="-38" y="8" width="76" height="18" rx="5" fill="#d9a66b" stroke="#4a3529" stroke-width="4"/>
-    <path d="M -32 8 C -32 -12 -8 -12 -8 8 Z" fill="#fffdf8" stroke="#4a3529" stroke-width="3.5"/>
-    <path d="M -12 8 C -12 -14 12 -14 12 8 Z" fill="#f7d6d0" stroke="#4a3529" stroke-width="3.5"/>
-    <path d="M 8 8 C 8 -12 32 -12 32 8 Z" fill="#fffdf8" stroke="#4a3529" stroke-width="3.5"/>
-    <path d="M -14 -18 Q -16 -28 -10 -32 M 2 -20 Q 4 -30 10 -34 M 18 -18 Q 20 -28 26 -32" fill="none" stroke="${C.redUi}" stroke-width="3.5" stroke-linecap="round"/>
+    <!-- 湯気 -->
+    ${[-75, 0, 75].map((dx, i) => `<path d="M ${dx} -78 Q ${(dx - 16 + st * (i % 2 ? 1 : -1)).toFixed(1)} -118 ${dx} -156" fill="none" stroke="#e89a64" stroke-width="6" stroke-linecap="round" opacity="0.65"/>`).join('')}
+    <!-- せいろ本体 -->
+    <ellipse cx="0" cy="45" rx="160" ry="44" fill="#d9a56b" stroke="#7c5228" stroke-width="5"/>
+    <rect x="-160" y="-18" width="320" height="63" fill="#e6b97a" stroke="#7c5228" stroke-width="5"/>
+    <ellipse cx="0" cy="-18" rx="160" ry="44" fill="#c79555" stroke="#7c5228" stroke-width="5"/>
+    <!-- ぎゅうぎゅうまんじゅう3つ -->
+    ${[[-72, -26], [72, -26], [0, -14]].map(([mx, my]) => `
+      <g transform="translate(${mx} ${my})">
+        <path d="M -52 16 Q -52 -42 0 -42 Q 52 -42 52 16 Z" fill="#fffaf0" stroke="#9e7a52" stroke-width="4"/>
+        <circle cx="-14" cy="-10" r="3.5" fill="#4a3822"/><circle cx="14" cy="-10" r="3.5" fill="#4a3822"/>
+        <path d="M -7 -1 Q 0 5 7 -1" fill="none" stroke="${C.redUi}" stroke-width="3" stroke-linecap="round"/>
+      </g>`).join('')}
   </g>`;
 }
 
-function trophyManjuIcon(x, y, s = 1) {
+// 筋肉の熱産生＋密着保温＋ペンギンハドル図解
+function warmthScienceSvg(x, y, t, s = 1) {
+  const glow = 0.85 + 0.15 * Math.sin(t * 4);
   return `<g transform="translate(${x} ${y}) scale(${s})">
-    <path d="M -22 -24 H 22 V -4 C 22 14 -22 14 -22 -4 Z" fill="${C.gold}" stroke="#4a3529" stroke-width="4"/>
-    <rect x="-6" y="10" width="12" height="16" fill="${C.ochre}" stroke="#4a3529" stroke-width="3.5"/>
-    <rect x="-18" y="24" width="36" height="8" rx="3" fill="${C.ochre}" stroke="#4a3529" stroke-width="3.5"/>
+    <!-- 左：1人で寒い -->
+    <g transform="translate(-260 5)">
+      <rect x="-185" y="-175" width="370" height="350" rx="22" fill="#eef6ff" stroke="${C.blueUi}" stroke-width="4.5"/>
+      <text x="0" y="-132" text-anchor="middle" font-size="28" font-weight="900" fill="${C.blueUi}">1人だと熱が逃げる</text>
+      <circle cx="0" cy="-8" r="56" fill="#d4ebff" stroke="${C.blueUi}" stroke-width="4"/>
+      <text x="0" y="2" text-anchor="middle" font-size="30" font-weight="900" fill="${C.blueUi}">ブルブル</text>
+      ${[0, 60, 120, 180, 240, 300].map(a => {
+        const r1 = 68, r2 = 104;
+        const rad = a * Math.PI / 180;
+        return `<line x1="${(Math.cos(rad)*r1).toFixed(1)}" y1="${(-8+Math.sin(rad)*r1).toFixed(1)}" x2="${(Math.cos(rad)*r2).toFixed(1)}" y2="${(-8+Math.sin(rad)*r2).toFixed(1)}" stroke="${C.blueUi}" stroke-width="5" stroke-linecap="round"/>`;
+      }).join('')}
+      <text x="0" y="138" text-anchor="middle" font-size="24" font-weight="900" fill="${C.ink}">冷たい空気に 体温を奪われる</text>
+    </g>
+    <g transform="translate(-45 5)">${arrowH(95, C.redUi)}</g>
+    <!-- 右：ぎゅうぎゅう＋筋肉発熱 -->
+    <g transform="translate(245 5)">
+      <rect x="-200" y="-175" width="400" height="350" rx="22" fill="#fff5ee" stroke="${C.redUi}" stroke-width="4.5"/>
+      <text x="0" y="-132" text-anchor="middle" font-size="28" font-weight="900" fill="${C.redUi}">ぎゅうぎゅう＋押し合い！</text>
+      <circle cx="0" cy="-8" r="${(106 * glow).toFixed(1)}" fill="#ffd5bc" opacity="0.55"/>
+      ${[[-48, -10], [48, -10], [0, -48], [0, 30]].map(([px, py]) =>
+        `<circle cx="${px}" cy="${py}" r="36" fill="#fffaf0" stroke="${C.redUi}" stroke-width="4"/>`
+      ).join('')}
+      <text x="0" y="-2" text-anchor="middle" font-size="32" font-weight="900" fill="${C.redUi}">ポカポカ！</text>
+      <text x="0" y="114" text-anchor="middle" font-size="23" font-weight="900" fill="${C.redUi}">① 筋肉が熱をつくる（熱産生）</text>
+      <text x="0" y="148" text-anchor="middle" font-size="23" font-weight="900" fill="${C.ink}">② 密着して 体温を逃がさない！</text>
+    </g>
   </g>`;
 }
 
-function sweetShopIcon(x, y, s = 1) {
+// コウテイペンギンのハドル図解
+function penguinHuddleSvg(x, y, t, s = 1) {
+  const angle = (t * 28) % 360;
   return `<g transform="translate(${x} ${y}) scale(${s})">
-    <polygon points="-36,-6 0,-28 36,-6" fill="${C.ochre}" stroke="#4a3529" stroke-width="4" stroke-linejoin="round"/>
-    <rect x="-30" y="-6" width="60" height="36" rx="4" fill="#fffdf8" stroke="#4a3529" stroke-width="4"/>
-    <rect x="-24" y="-6" width="14" height="16" fill="${C.accent}" stroke="#4a3529" stroke-width="2.5"/>
-    <rect x="-7" y="-6" width="14" height="16" fill="${C.accent}" stroke="#4a3529" stroke-width="2.5"/>
-    <rect x="10" y="-6" width="14" height="16" fill="${C.accent}" stroke="#4a3529" stroke-width="2.5"/>
+    <circle cx="0" cy="0" r="138" fill="#ffe6d4" stroke="${C.redUi}" stroke-width="4" stroke-dasharray="12 8"/>
+    ${[0, 60, 120, 180, 240, 300].map(a => {
+      const rad = (a + angle) * Math.PI / 180;
+      const px = Math.cos(rad) * 78, py = Math.sin(rad) * 78;
+      return `<g transform="translate(${px.toFixed(1)} ${py.toFixed(1)})">
+        <circle cx="0" cy="0" r="28" fill="#2c3e55" stroke="#1e1d19" stroke-width="3"/>
+        <ellipse cx="0" cy="6" rx="16" ry="18" fill="#fff"/>
+        <polygon points="0,-6 6,2 -6,2" fill="#f59e0b"/>
+      </g>`;
+    }).join('')}
+    <circle cx="0" cy="0" r="34" fill="#2c3e55" stroke="${C.redUi}" stroke-width="4"/>
+    <ellipse cx="0" cy="7" rx="19" ry="20" fill="#fff"/>
+    <text x="0" y="176" text-anchor="middle" font-size="26" font-weight="900" fill="${C.blueUi}">外側と内側を みんなで交代！</text>
   </g>`;
 }
 
-function huddleKidsIcon(x, y, s = 1) {
-  return `<g transform="translate(${x} ${y}) scale(${s})">
-    <circle cx="-22" cy="-8" r="14" fill="#fde3c8" stroke="#4a3529" stroke-width="3.5"/>
-    <circle cx="0" cy="-14" r="15" fill="#fde3c8" stroke="#4a3529" stroke-width="3.5"/>
-    <circle cx="22" cy="-8" r="14" fill="#fde3c8" stroke="#4a3529" stroke-width="3.5"/>
-    <path d="M -34 24 C -34 6 -10 6 -10 24 Z" fill="${C.blueUi}" stroke="#4a3529" stroke-width="3.5"/>
-    <path d="M -14 24 C -14 4 14 4 14 24 Z" fill="${C.redUi}" stroke="#4a3529" stroke-width="3.5"/>
-    <path d="M 10 24 C 10 6 34 6 34 24 Z" fill="${C.accent}" stroke="#4a3529" stroke-width="3.5"/>
-  </g>`;
-}
-
-function thermoWarmIcon(x, y, s = 1) {
-  return `<g transform="translate(${x} ${y}) scale(${s})">
-    <rect x="-10" y="-32" width="20" height="44" rx="10" fill="#fffdf8" stroke="#4a3529" stroke-width="4"/>
-    <circle cx="0" cy="18" r="15" fill="${C.redUi}" stroke="#4a3529" stroke-width="4"/>
-    <rect x="-5" y="-14" width="10" height="30" rx="5" fill="${C.redUi}"/>
-    <path d="M 22 -16 L 30 -24 L 38 -16 M 30 -24 V 4" fill="none" stroke="${C.redUi}" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
-  </g>`;
-}
-
-// ---------- 2. 導入（hook） ----------
+// ---------- 2. フック（hook） ----------
 SCENES.push({
   id: 'hook',
   draw(t) {
-    let o = paperBg();
-    const kCard = back(clamp((t - 0.4) / 0.6));
-    o += g(
-      card(1180, 320, { fill: '#fff', stroke: C.line, sw: 4 }) +
-      g(badge('きょうの みぢかなことば', { fill: C.ochre, color: '#fff', size: 32, pad: 28 }), { x: 0, y: -120 }) +
-      text(-45, 14, 'おしくらまんじゅう', { size: 64, w: 900, fill: C.accent, ls: 0.04 }) +
-      text(0, 108, 'あそび なのに どうして「まんじゅう」？', { size: 34, w: 700, fill: C.redUi }),
-      { x: 960, y: 315, s: Math.max(kCard, 0.001) }
-    );
-    const kMotif = back(clamp((t - cue(1)) / 0.55));
-    if (kMotif > 0.01) {
-      o += g(steamedManjuIcon(0, 6, 1.08), { x: 1480, y: 315, s: kMotif });
-      o += g(bubble(130, 100, '？', { size: 60, fill: C.goldSoft, color: C.accent }), { x: 1620, y: 205, s: kMotif });
-    }
-    o += kidShow('S', t, 1740, 795, { s: 0.48, start: cue(2) - 0.35, side: 'left' });
-    return o;
+    let out = paperBg();
+    out += g(badge('おしくらまんじゅうの ふしぎ', { fill: C.accent, size: 32, pad: 24 }), { x: 960, y: 126, o: prog(t, 0.1, 0.3) });
+    out += pop(card(1340, 470, { fill: '#fffaf0', stroke: C.accent }), t, 0.25, 960, 445);
+    out += pop(seiroManjuSvg(0, 20, t, 1.18), t, 0.45, 700, 455);
+    out += pop(
+      card(470, 290, { fill: '#fff', stroke: C.redUi }) +
+      text(0, -76, '寒い冬の 押し合い遊び', { size: 32, w: 900, fill: C.ink }) +
+      text(0, -4, 'なぜ お菓子の', { size: 34, w: 900, fill: C.blueUi }) +
+      text(0, 72, '「まんじゅう」！？', { size: 46, w: 900, fill: C.redUi }),
+      t, 0.8, 1265, 445);
+    out += kidShow('S', t, 1735, 845, { s: 0.48, start: cue(2) - 0.35, side: 'left', size: 26 });
+    
+    return out;
   }
 });
 
-// ---------- 3. 3たくクイズ（guess） ----------
+// ---------- 3. クイズ（guess） ----------
 SCENES.push({
   id: 'guess',
   draw(t) {
-    let o = paperBg();
-    o += pop(badge('3たくクイズ：「おしくらまんじゅう」に「まんじゅう」がつくわけは？', { fill: C.accent, size: 31, pad: 30 }), t, 0.2, 960, 165);
-    const choices = [
-      { n: '1', title: 'ぎゅっと並ぶおまんじゅう', sub: 'せいろ で ほかほか！', icon: steamedManjuIcon(0, -48, 0.98) },
-      { n: '2', title: '勝ったらおまんじゅう！', sub: 'ごほうび に もらえる？', icon: trophyManjuIcon(0, -48, 0.98) },
-      { n: '3', title: 'おまんじゅう屋で誕生', sub: 'わがしや さん の 前？', icon: sweetShopIcon(0, -48, 0.98) },
-    ];
-    choices.forEach((c, i) => {
-      const cx = 420 + i * 540, cy = 475;
-      const st = cue(i + 1) - 0.15;
-      const k = back(clamp((t - st) / 0.48));
-      if (k <= 0.01) return;
-      const active = curLine() === i + 1;
-      const body = card(480, 345, { fill: '#fff', stroke: active ? C.ochre : C.line, sw: active ? 7 : 3 }) +
-        `<circle cx="-185" cy="-120" r="34" fill="${active ? C.ochre : C.accent}"/>` +
-        text(-185, -118, c.n, { size: 38, w: 900, fill: '#fff' }) +
-        c.icon +
-        text(0, 62, c.title, { size: 28, w: 900, fill: C.ink }) +
-        text(0, 118, c.sub, { size: 24, w: 700, fill: C.muted });
-      o += g(body, { x: cx, y: cy, s: k });
-    });
-    const tEnd = cueE(3), tWait = cue(4) - tEnd;
-    if (t >= tEnd && t < cue(4) && tWait > 0.2) {
-      const remain = clamp(1 - (t - tEnd) / 3.2);
-      o += countdownBar(960, 720, 720, 26, remain, { color: C.ochre });
-    }
-    return o;
+    return quizScene(t, '寒い南極で おしくらまんじゅう\nそっくりの作戦で 温まる動物は？', [
+      ['1', 'ホッキョクグマ', '北極の 白いクマだよ'],
+      ['2', 'コウテイ ペンギン', 'みんなで ぎゅうぎゅう大集合！'],
+      ['3', 'トナカイ', '寒い北の 森にくらすよ'],
+    ]);
   }
 });
 
-// ---------- 4. 由来：押し比べ＋並ぶおまんじゅう（origin） ----------
+// ---------- 4. 由来（origin） ----------
 SCENES.push({
   id: 'origin',
   draw(t) {
-    let o = paperBg();
-    o += pop(badge('ぎゅっと くっついて ほかほか！ おまんじゅうに そっくり！', { fill: C.blueUi, size: 33, pad: 32 }), t, 0.2, 960, 152);
-
-    const k1 = back(clamp((t - 0.45) / 0.55));
-    if (k1 > 0.01) {
-      const body = card(690, 380, { fill: C.blueSoft, stroke: C.blueUi, sw: 5 }) +
-        g(badge('おしくら ＝ おしくらべ！', { fill: C.blueUi, size: 27, pad: 24 }), { x: 0, y: -136 }) +
-        huddleKidsIcon(0, -14, 1.38) +
-        text(0, 92, 'おす ちからを くらべる 遊び！', { size: 29, w: 900, fill: C.ink }) +
-        text(0, 140, 'せなか を ぎゅっと くっつけて 押しあうんだよ', { size: 22, w: 700, fill: C.muted });
-      o += g(body, { x: 520, y: 425, s: k1 });
-    }
-
-    const k2 = back(clamp((t - cue(2) + 0.15) / 0.55));
-    if (k2 > 0.01) {
-      const body = card(690, 380, { fill: C.greenSoft, stroke: C.accent, sw: 5 }) +
-        g(badge('ほかほか おまんじゅう みたい！', { fill: C.accent, size: 26, pad: 22 }), { x: 0, y: -136 }) +
-        steamedManjuIcon(0, -10, 1.35) +
-        text(0, 92, 'ぎっしり 並んで ぽかぽか 温まる！', { size: 28, w: 900, fill: C.ink }) +
-        text(0, 140, 'すがた も あたたかさ も そっくり なんだね', { size: 23, w: 700, fill: C.muted });
-      o += g(body, { x: 1380, y: 425, s: k2 });
-    }
-
-    o += kidShow('B', t, 1710, 995, { s: 0.48, start: cue(3) - 0.35, side: 'left', size: 33 });
-    return o;
+    let out = paperBg();
+    out += g(badge('ヒミツ①：「押し合い競べ」＋せいろの饅頭！', { fill: C.ochre, size: 30, pad: 24 }), { x: 960, y: 126, o: prog(t, 0.1, 0.3) });
+    out += pop(
+      card(540, 450, { fill: '#fffaf0', stroke: C.ochre }) +
+      g(badge('言葉のパーツ', { fill: C.ochre, size: 24, pad: 18 }), { x: 0, y: -172 }) +
+      text(0, -48, '押し合い くらべ', { size: 42, w: 900, fill: C.ochre }) +
+      text(0, 26, '↓ 短くなって', { size: 28, w: 900, fill: C.ink }) +
+      text(0, 102, '「おしくら」！', { size: 52, w: 900, fill: C.redUi }),
+      t, 0.3, 620, 445);
+    out += g(text(0, 0, '＋', { size: 78, w: 900, fill: C.redUi }), { x: 960, y: 445, o: prog(t, 0.85, 0.3) });
+    out += pop(
+      card(540, 450, { fill: '#fffaf0', stroke: C.redUi }) +
+      g(badge('せいろの饅頭みたい！', { fill: C.redUi, size: 24, pad: 18 }), { x: 0, y: -172 }) +
+      seiroManjuSvg(0, 32, t, 0.96) +
+      text(0, 174, 'ぎゅうぎゅう＆ホカホカの姿！', { size: 25, w: 900, fill: C.redUi }),
+      t, 1.0, 1300, 445);
+    out += kidShow('K', t, 200, 845, { s: 0.46, start: cue(3) - 0.3, side: 'right', size: 26 });
+    return out;
   }
 });
 
-// ---------- 5. 深掘り：冬を乗りきるぽかぽかの知恵（warm） ----------
+// ---------- 5. ぽかぽか科学（warmth） ----------
 SCENES.push({
-  id: 'warm',
+  id: 'warmth',
   draw(t) {
-    let o = paperBg();
-    o += pop(badge('だんぼうが すくない むかし、さむい ふゆを のりきる ちえ！', { fill: C.accent, size: 33, pad: 32 }), t, 0.2, 960, 152);
-
-    const k1 = back(clamp((t - 0.45) / 0.55));
-    if (k1 > 0.01) {
-      const body = card(690, 380, { fill: '#fff', stroke: C.ochre, sw: 5 }) +
-        g(badge('① たいおん が つたわって ポカポカ', { fill: C.ochre, color: '#fff', size: 25, pad: 20 }), { x: 0, y: -136 }) +
-        thermoWarmIcon(0, -14, 1.32) +
-        text(0, 92, 'うごいて くっつくと すぐ あったかい！', { size: 28, w: 900, fill: C.ink }) +
-        text(0, 140, 'さむい ふゆ でも 外で げんきに 遊べたんだね', { size: 22, w: 700, fill: C.muted });
-      o += g(body, { x: 520, y: 425, s: k1 });
-    }
-
-    const k2 = back(clamp((t - cue(1) + 0.15) / 0.55));
-    if (k2 > 0.01) {
-      const body = card(690, 380, { fill: C.blueSoft, stroke: C.blueUi, sw: 5 }) +
-        g(badge('② ぬくもり を わけあう 遊び', { fill: C.blueUi, size: 26, pad: 22 }), { x: 0, y: -136 }) +
-        huddleKidsIcon(0, -14, 1.35) +
-        text(0, 92, 'ともだち と いっしょに えがお に！', { size: 29, w: 900, fill: C.ink }) +
-        text(0, 140, 'からだ も こころ も ぽかぽか あたたまるよ', { size: 23, w: 700, fill: C.muted });
-      o += g(body, { x: 1380, y: 425, s: k2 });
-    }
-
-    o += kidShow('K', t, 220, 1005, { s: 0.48, start: cue(2) - 0.35, side: 'right', size: 33 });
-    return o;
+    let out = paperBg();
+    out += g(badge('ヒミツ②：筋肉の発熱＆密着保温の科学', { fill: C.redUi, size: 30, pad: 24 }), { x: 960, y: 126, o: prog(t, 0.1, 0.3) });
+    out += pop(warmthScienceSvg(0, 0, t, 1.24), t, 0.3, 960, 445);
+    out += kidShow('B', t, 1735, 845, { s: 0.48, start: cue(2) - 0.35, side: 'left', size: 26 });
+    
+    return out;
   }
 });
 
-// ---------- 6. はかせのまめちしき（trivia） ----------
+// ---------- 6. まめちしき（trivia） ----------
 SCENES.push({
   id: 'trivia',
   draw(t) {
-    let o = paperBg();
-    o += pop(badge('はかせの まめちしき（おうちのかたも「へえ！」）', { fill: C.ochre, color: '#fff', size: 36, pad: 34 }), t, 0.2, 960, 162);
-
-    const k1 = back(clamp((t - 0.5) / 0.55));
-    if (k1 > 0.01) {
-      const body = card(690, 400, { fill: '#fff', stroke: C.accent, sw: 5 }) +
-        g(badge('「くら」は「くらべる」の 仲間！', { fill: C.accent, size: 26, pad: 22 }), { x: 0, y: -145 }) +
-        g(badge('おしくらべ ／ かけくらべ ／ せいくらべ', { fill: C.ochre, color: '#fff', size: 24, pad: 20 }), { x: 0, y: -22 }) +
-        text(0, 92, 'みんなで ちからを くらべる 言葉！', { size: 29, w: 900, fill: C.ink }) +
-        text(0, 142, '「おされてなくな」は げんきに がんばろう の かけ声', { size: 21, w: 700, fill: C.muted });
-      o += g(body, { x: 520, y: 470, s: k1 });
-    }
-
-    const k2 = back(clamp((t - cue(2) + 0.15) / 0.55));
-    if (k2 > 0.01) {
-      const body = card(690, 400, { fill: '#fff', stroke: C.blueUi, sw: 5 }) +
-        g(badge('ちいき の よびかた も いろいろ！', { fill: C.blueUi, size: 26, pad: 22 }), { x: 0, y: -145 }) +
-        steamedManjuIcon(0, -14, 1.35) +
-        text(0, 92, '「おしくらご」「おしあいまんじゅう」', { size: 27, w: 900, fill: C.ink }) +
-        text(0, 142, 'にほんじゅう で 親しまれて きた 冬の あそびだよ', { size: 22, w: 700, fill: C.muted });
-      o += g(body, { x: 1380, y: 470, s: k2 });
-    }
-    return o;
+    let out = paperBg();
+    out += g(badge('はかせの まめちしき：南極ペンギンのハドル作戦', { fill: C.blueUi, size: 30, pad: 24 }), { x: 960, y: 126, o: prog(t, 0.1, 0.3) });
+    out += pop(card(1340, 470, { fill: '#eef7fc', stroke: C.blueUi }), t, 0.25, 960, 445);
+    out += pop(penguinHuddleSvg(0, -10, t, 1.12), t, 0.45, 680, 445);
+    out += pop(
+      card(480, 310, { fill: '#fff', stroke: C.blueUi }) +
+      text(0, -96, 'マイナス40℃の南極！', { size: 32, w: 900, fill: C.blueUi }) +
+      text(0, -24, 'コウテイペンギンの', { size: 34, w: 900, fill: C.ink }) +
+      text(0, 42, '「ハドル」作戦', { size: 46, w: 900, fill: C.redUi }) +
+      text(0, 108, 'チームワークで命を守る！', { size: 26, w: 700, fill: C.accent }),
+      t, 0.85, 1265, 445);
+    out += pop(owl(t, { holdBook: true }), t, 0.4, 1735, 860, { s: 0.50 });
+    return out;
   }
 });
 
-// ---------- 7. 正解とチャレンジ（answer） ----------
+// ---------- 7. こたえ＋チャレンジ（answer） ----------
 SCENES.push({
   id: 'answer',
   draw(t) {
-    let o = paperBg();
-    const t2 = cue(1) - 0.2;
-    const o1 = clamp((t2 - t) / 0.45);
-    if (o1 > 0.01) {
-      let p1 = '';
-      p1 += text(380, 215, 'せいかい！', { size: 54, w: 900, fill: C.redUi });
-      p1 += g(
-        card(1360, 185, { fill: '#fff', stroke: C.green, sw: 6 }) +
-        `<circle cx="-565" cy="0" r="56" fill="${C.green}"/>` +
-        text(-565, 4, '1', { size: 58, w: 900, fill: '#fff' }) +
-        steamedManjuIcon(-425, 0, 0.85) +
-        text(70, 4, '「ぎゅっと ならぶ おまんじゅう みたいだから」でした！', { size: 33, w: 900, fill: C.ink }),
-        { x: 960, y: 360 }
-      );
-      p1 += chipsRow([
-        ['おしくらべ＋おまんじゅう', C.accent],
-        ['冬を温める昔の知恵', C.blueUi],
-        ['ぬくもりを分けあう遊び', C.ochre],
-      ], t, 960, 565, { size: 30, gap: 24, start: 0.7, step: 0.35 });
-      o += `<g opacity="${o1}">${p1}</g>`;
-    }
-
-    const o2 = clamp((t - t2) / 0.45);
-    if (o2 > 0.01) {
-      let p2 = '';
-      p2 += g(badge('きょうの チャレンジ！', { fill: C.ochre, color: '#fff', size: 42, pad: 36 }), { x: 960, y: 155 });
-      p2 += text(960, 226, 'さむい ひに かぞくと やさしく おしくらまんじゅう を してみよう！', { size: 32, w: 700, fill: C.muted });
-
-      const k1 = back(clamp((t - cue(1) + 0.1) / 0.5));
-      if (k1 > 0.01) {
-        const c1 = card(640, 355, { fill: '#fff', stroke: C.accent, sw: 5 }) +
-          huddleKidsIcon(0, -56, 1.25) +
-          text(0, 62, '① せなかを くっつけてみよう', { size: 30, w: 900, fill: C.ink }) +
-          text(0, 118, 'つよく おしすぎず、やさしく ぎゅっぎゅっ！', { size: 22, w: 700, fill: C.muted });
-        p2 += g(c1, { x: 580, y: 500, s: k1 });
-      }
-      const k2 = back(clamp((t - cue(2) + 0.1) / 0.5));
-      if (k2 > 0.01) {
-        const c2 = card(640, 355, { fill: '#fff', stroke: C.blueUi, sw: 5 }) +
-          thermoWarmIcon(0, -56, 1.25) +
-          text(0, 62, '② ぽかぽか 笑顔で温まろう', { size: 30, w: 900, fill: C.ink }) +
-          text(0, 118, 'みんなで わらうと さむさも ふきとぶよ！', { size: 23, w: 700, fill: C.muted });
-        p2 += g(c2, { x: 1340, y: 500, s: k2 });
-      }
-      p2 += kidShow('S', t, 145, 800, { s: 0.40, start: cue(1), bubble: false, pose: 'cheer' });
-      p2 += kidShow('B', t, 1775, 805, { s: 0.42, start: cue(2), bubble: false, pose: 'wave' });
-      o += `<g opacity="${o2}">${p2}</g>`;
-    }
-    return o;
+    let out = paperBg();
+    out += g(badge('せいかいは 2ばん！', { fill: C.redUi, size: 36, pad: 30 }), { x: 960, y: 126, o: prog(t, 0.1, 0.3) });
+    out += pop(
+      card(1340, 215, { fill: '#fffaf0', stroke: C.redUi }) +
+      text(0, -28, '② コウテイ ペンギン', { size: 54, w: 900, fill: C.redUi }) +
+      text(0, 46, 'マイナス40℃の南極で みんなで交代しながら温まるよ！', { size: 30, w: 900, fill: C.ink }),
+      t, 0.3, 960, 295);
+    out += pop(
+      card(1340, 240, { fill: '#eef8f3', stroke: C.accent }) +
+      g(badge('きょうの チャレンジ！', { fill: C.accent, size: 28, pad: 22 }), { x: 0, y: -76 }) +
+      text(0, 8, '家族で 背中合わせになって ギュッと 押してみよう！', { size: 36, w: 900, fill: C.ink }) +
+      text(0, 68, '1人のときと 背中をくっつけたときの 温かさを くらべてね！', { size: 28, w: 700, fill: C.accent }),
+      t, 1.4, 960, 560);
+    out += kidShow('S', t, 195, 855, { s: 0.46, start: 0.5, bubble: false });
+    out += kidShow('B', t, 1725, 855, { s: 0.46, start: 0.7, bubble: false });
+    return out;
   }
 });
 
-// ---------- 8. おわり（end） ----------
+// ---------- 8. エンディング（end） ----------
 SCENES.push({
   id: 'end',
   draw(t) {
@@ -268,7 +222,7 @@ SCENES.push({
       text(393, -76, 'ず か ん', { size: 28, w: 900, fill: '#cce7dc', ls: 0.16 }) +
       text(0, 0, 'みぢかなことば図鑑', { size: 108, w: 900, fill: '#fff' }),
       t, 0.3, 960, 355);
-    out += g(badge(TOPIC, { fill: '#fffaf0', color: C.accent, size: 34, pad: 32 }), { x: 960, y: 458, o: prog(t, 0.7, 0.4) });
+    out += g(badge('おしくらまんじゅう', { fill: '#fffaf0', color: C.accent, size: 34, pad: 30 }), { x: 960, y: 458, o: prog(t, 0.7, 0.4) });
     out += g(text(0, 0, 'ことばの ふしぎ、いっしょに のぞこう！', { size: 44, w: 700, fill: '#e8f5ef' }), { x: 960, y: 552, o: prog(t, 0.9, 0.5) });
     out += g(text(0, 0, 'さんこうしりょう・しゅってんは がいようらんに まとめています', { size: 30, w: 700, fill: '#cce7dc' }), { x: 960, y: 685, o: prog(t, 1.6, 0.5) });
     const [kL, kR] = END_SWAP ? ['B', 'S'] : ['S', 'B'];
@@ -279,7 +233,7 @@ SCENES.push({
     out += talkBubble(kL, 210, headTop(kL) - 110, 185, headTop(kL) - 8) + talkBubble(kR, 635, face(kR), 430, face(kR));
     out += `<rect width="1920" height="1080" fill="#000" opacity="${prog(t, D - 1.0, 1.0)}"/>`;
     return out;
-  },
+  }
 });
 
 // ---------- 描く ----------
@@ -294,6 +248,8 @@ function show(i, t) {
   svg.innerHTML = DEFS + sc.draw(t) + (edge < 1 ? `<rect width="1920" height="1080" fill="${C.paper}" opacity="${1 - edge}"/>` : '');
   const L = SL().find(l => l.who === 'N' && l.text && t >= l.start - 0.15 && t < l.end + 0.35);
   capEl.textContent = L ? L.text : '';
+  const capMax = L ? Math.max(...L.text.split('\n').map(x => x.length)) : 0;
+  capEl.style.fontSize = capMax > 28 ? Math.floor(1552 / (capMax * 1.04)) + 'px' : '';
   capEl.className = sc.night ? 'night' : '';
   capEl.style.opacity = L ? String(win(t, L.start - 0.15, L.end + 0.35, 0.15)) : '0';
 }

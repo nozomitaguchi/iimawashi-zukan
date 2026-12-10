@@ -428,270 +428,209 @@ SCENES.push({
   },
 });
 // ------------------------------------------------------------
-// こま（独楽）
+// こま（深掘り図解版：高麗の語源・ジャイロ効果・地球も巨大なコマ）
 // ------------------------------------------------------------
 const paperBg = () => `<rect width="1920" height="1080" fill="${C.paper}"/>` + topBadge();
+function arrowH(len, col) { return arrow(-len / 2, 0, len / 2, 0, { color: col, width: 10, head: 24, progress: 1 }); }
+function quizScene(t, qText, items) {
+  let o = paperBg();
+  const title1 = qText.replace(/\n/g, ' ');
+  o += g(badge('3たくクイズ：' + title1, { fill: C.accent, color: '#fff', size: 30, pad: 24 }), { x: 960, y: 126, s: back(clamp((t - 0.2) / 0.5)) });
+  const cols = [C.redUi, C.ochre, C.blueUi];
+  items.forEach(([num, head, sub], idx) => {
+    const k = back(clamp((t - cue(idx + 1)) / 0.5));
+    if (k <= 0.01) return;
+    const col = cols[idx % 3];
+    o += g(
+      card(530, 480, { fill: '#fff', stroke: col, sw: 4.5, rx: 30 }) +
+      `<circle cx="0" cy="-130" r="56" fill="${col}"/>` +
+      ctext(0, -126, num, { size: 58, w: 900, fill: '#fff' }) +
+      ctext(0, 20, head, { size: 32, w: 900, fill: C.ink }) +
+      ctext(0, 110, sub, { size: 24, w: 700, fill: C.muted }),
+      { x: 360 + idx * 600, y: 470, s: k }
+    );
+  });
+  const thinkStart = cueE(3) + 0.15;
+  if (t >= thinkStart) o += countdownBar(960, 775, 760, 22, clamp(1 - (t - thinkStart) / 3.2), { color: C.ochre, bg: C.line });
+  return o;
+}
 
-function spinTopIcon(x, y, s = 1) {
+// 回る伝統コマのSVG
+function spinTopSvg(x, y, t, s = 1, spinning = true) {
+  const wobble = spinning ? Math.sin(t * 14) * 2.5 : 58;
+  const ring = spinning ? 1 + 0.06 * Math.sin(t * 12) : 0;
   return `<g transform="translate(${x} ${y}) scale(${s})">
-    <line x1="0" y1="-34" x2="0" y2="34" stroke="#4a3529" stroke-width="5" stroke-linecap="round"/>
-    <ellipse cx="0" cy="-4" rx="34" ry="12" fill="${C.redUi}" stroke="#4a3529" stroke-width="4"/>
-    <path d="M -26 2 L 0 26 L 26 2 Z" fill="${C.gold}" stroke="#4a3529" stroke-width="4" stroke-linejoin="round"/>
-    <ellipse cx="0" cy="-4" rx="18" ry="6" fill="${C.accent}"/>
+    ${spinning ? `<ellipse cx="0" cy="-16" rx="${(115 * ring).toFixed(1)}" ry="26" fill="none" stroke="${C.blueUi}" stroke-width="4" stroke-dasharray="14 10" opacity="0.65"/>
+    <ellipse cx="0" cy="88" rx="68" ry="14" fill="#d9cbb8" opacity="0.5"/>` : ''}
+    <g transform="rotate(${wobble.toFixed(1)})">
+      <line x1="0" y1="-98" x2="0" y2="86" stroke="#6b441d" stroke-width="11" stroke-linecap="round"/>
+      <ellipse cx="0" cy="-22" rx="86" ry="26" fill="${C.redUi}" stroke="#1e1d19" stroke-width="4"/>
+      <ellipse cx="0" cy="-26" rx="58" ry="17" fill="#ffd46b" stroke="#1e1d19" stroke-width="3"/>
+      <ellipse cx="0" cy="-28" rx="28" ry="9" fill="${C.accent}"/>
+      <path d="M -86 -22 Q -72 34 0 58 Q 72 34 86 -22 Z" fill="#e6b97a" stroke="#6b441d" stroke-width="4"/>
+      <polygon points="-7,56 7,56 0,90" fill="#7c8a96" stroke="#1e1d19" stroke-width="3"/>
+    </g>
   </g>`;
 }
 
-function puzzledFaceIcon(x, y, s = 1) {
+// ジャイロ効果とハイテク応用図解
+function gyroDiagramSvg(x, y, t, s = 1) {
+  const pulse = 0.9 + 0.1 * Math.sin(t * 6);
   return `<g transform="translate(${x} ${y}) scale(${s})">
-    <circle cx="0" cy="0" r="28" fill="#fde3c8" stroke="#4a3529" stroke-width="4"/>
-    <path d="M -14 -10 L -6 -6 M 14 -10 L 6 -6" stroke="#4a3529" stroke-width="3.5" stroke-linecap="round"/>
-    <circle cx="-9" cy="-2" r="3" fill="#1e1d19"/><circle cx="9" cy="-2" r="3" fill="#1e1d19"/>
-    <path d="M -8 12 Q 0 6 8 12" fill="none" stroke="#4a3529" stroke-width="3.5" stroke-linecap="round"/>
+    <!-- 左：回転軸の安定図 -->
+    <g transform="translate(-265 10)">
+      <rect x="-185" y="-175" width="370" height="350" rx="22" fill="#fffaf0" stroke="${C.redUi}" stroke-width="4.5"/>
+      <text x="0" y="-132" text-anchor="middle" font-size="28" font-weight="900" fill="${C.redUi}">ジャイロ効果</text>
+      ${spinTopSvg(0, 12, t, 1.05, true)}
+      <!-- 上下の軸矢印 -->
+      <line x1="0" y1="-108" x2="0" y2="-68" stroke="${C.accent}" stroke-width="7"/>
+      <polygon points="0,-122 -12,-100 12,-100" fill="${C.accent}"/>
+      <text x="0" y="142" text-anchor="middle" font-size="24" font-weight="900" fill="${C.ink}">軸の向きをピタッと保つ！</text>
+    </g>
+    <!-- 矢印 -->
+    <g transform="translate(-45 10) scale(${pulse.toFixed(2)})">${arrowH(95, C.blueUi)}</g>
+    <!-- 右：現代ハイテク3つ -->
+    <g transform="translate(245 10)">
+      <rect x="-200" y="-175" width="400" height="350" rx="22" fill="#f4faff" stroke="${C.blueUi}" stroke-width="4.5"/>
+      <text x="0" y="-132" text-anchor="middle" font-size="28" font-weight="900" fill="${C.blueUi}">同じ原理が大活躍！</text>
+      <g transform="translate(0 -62)">
+        <rect x="-165" y="-32" width="330" height="64" rx="14" fill="#fff" stroke="${C.blueUi}" stroke-width="3"/>
+        <text x="0" y="9" text-anchor="middle" font-size="26" font-weight="900" fill="${C.ink}">ロケット・人工衛星</text>
+      </g>
+      <g transform="translate(0 22)">
+        <rect x="-165" y="-32" width="330" height="64" rx="14" fill="#fff" stroke="${C.accent}" stroke-width="3"/>
+        <text x="0" y="9" text-anchor="middle" font-size="26" font-weight="900" fill="${C.ink}">スマホの画面回転</text>
+      </g>
+      <g transform="translate(0 106)">
+        <rect x="-165" y="-32" width="330" height="64" rx="14" fill="#fff" stroke="${C.ochre}" stroke-width="3"/>
+        <text x="0" y="9" text-anchor="middle" font-size="26" font-weight="900" fill="${C.ink}">走る自転車の安定</text>
+      </g>
+    </g>
   </g>`;
 }
 
-function patternTileIcon(x, y, s = 1) {
-  return `<g transform="translate(${x} ${y}) scale(${s})">
-    <rect x="-28" y="-28" width="56" height="56" rx="8" fill="#fffdf8" stroke="#4a3529" stroke-width="4"/>
-    <circle cx="-12" cy="-12" r="7" fill="${C.blueUi}"/>
-    <circle cx="12" cy="-12" r="7" fill="${C.redUi}"/>
-    <circle cx="-12" cy="12" r="7" fill="${C.gold}"/>
-    <circle cx="12" cy="12" r="7" fill="${C.accent}"/>
-  </g>`;
-}
-
-function seaRouteKomaIcon(x, y, s = 1) {
-  return `<g transform="translate(${x} ${y}) scale(${s})">
-    <path d="M -32 6 H 32 L 22 22 H -22 Z" fill="${C.ochre}" stroke="#4a3529" stroke-width="3.8" stroke-linejoin="round"/>
-    <line x1="0" y1="6" x2="0" y2="-26" stroke="#4a3529" stroke-width="4"/>
-    <polygon points="0,-24 24,-4 0,-4" fill="#fffdf8" stroke="#4a3529" stroke-width="3.5" stroke-linejoin="round"/>
-    <path d="M -36 28 Q -18 22 0 28 T 36 28" fill="none" stroke="${C.blueUi}" stroke-width="4" stroke-linecap="round"/>
-  </g>`;
-}
-
-function kanjiKomaIcon(x, y, s = 1) {
-  return `<g transform="translate(${x} ${y}) scale(${s})">
-    <rect x="-46" y="-28" width="92" height="56" rx="12" fill="#fffdf8" stroke="${C.accent}" stroke-width="4"/>
-    <text x="0" y="4" font-size="36" font-weight="900" fill="${C.accent}" text-anchor="middle" dominant-baseline="middle">独楽</text>
-  </g>`;
-}
-
-function acornTopIcon(x, y, s = 1) {
-  return `<g transform="translate(${x} ${y}) scale(${s})">
-    <line x1="0" y1="-34" x2="0" y2="-16" stroke="#4a3529" stroke-width="5" stroke-linecap="round"/>
-    <ellipse cx="0" cy="6" rx="22" ry="22" fill="${C.ochre}" stroke="#4a3529" stroke-width="4"/>
-    <path d="M -24 -4 A 24 16 0 0 1 24 -4 Z" fill="#6b4423" stroke="#4a3529" stroke-width="4"/>
-  </g>`;
-}
-
-// ---------- 2. 導入（hook） ----------
+// ---------- 2. フック（hook） ----------
 SCENES.push({
   id: 'hook',
   draw(t) {
-    let o = paperBg();
-    const kCard = back(clamp((t - 0.4) / 0.6));
-    o += g(
-      card(1180, 320, { fill: '#fff', stroke: C.line, sw: 4 }) +
-      g(badge('きょうの みぢかなことば', { fill: C.ochre, color: '#fff', size: 32, pad: 28 }), { x: 0, y: -120 }) +
-      text(-45, 14, 'こま（独楽）', { size: 72, w: 900, fill: C.accent, ls: 0.05 }) +
-      text(0, 108, 'どうして「ひとりで たのしむ」って 書くの？', { size: 34, w: 700, fill: C.redUi }),
-      { x: 960, y: 315, s: Math.max(kCard, 0.001) }
-    );
-    const kMotif = back(clamp((t - cue(1)) / 0.55));
-    if (kMotif > 0.01) {
-      o += g(spinTopIcon(0, 4, 1.08), { x: 1480, y: 315, s: kMotif });
-      o += g(bubble(130, 100, '？', { size: 60, fill: C.goldSoft, color: C.accent }), { x: 1620, y: 205, s: kMotif });
-    }
-    o += kidShow('K', t, 1740, 815, { s: 0.48, start: cue(2) - 0.35, side: 'left' });
-    return o;
+    let out = paperBg();
+    out += g(badge('こまの ふしぎ', { fill: C.accent, size: 32, pad: 24 }), { x: 960, y: 126, o: prog(t, 0.1, 0.3) });
+    out += pop(card(1340, 470, { fill: '#fffaf0', stroke: C.accent }), t, 0.25, 960, 445);
+    out += pop(
+      spinTopSvg(-165, 25, t, 1.05, false) +
+      text(-165, 165, '止まるとコロン', { size: 28, w: 900, fill: C.ochre }),
+      t, 0.4, 720, 445);
+    out += g(arrowH(95, C.redUi), { x: 790, y: 445, o: prog(t, 0.7, 0.3) });
+    out += pop(
+      spinTopSvg(0, 15, t, 1.32, true) +
+      text(0, 165, '回すとピタッと立つ！', { size: 32, w: 900, fill: C.redUi }),
+      t, 0.85, 1185, 445);
+    out += kidShow('S', t, 1735, 845, { s: 0.48, start: cue(2) - 0.35, side: 'left', size: 26 });
+    
+    return out;
   }
 });
 
-// ---------- 3. 3たくクイズ（guess） ----------
+// ---------- 3. クイズ（guess） ----------
 SCENES.push({
   id: 'guess',
   draw(t) {
-    let o = paperBg();
-    o += pop(badge('3たくクイズ：「こま」の なまえの ゆらいで ゆうめいなのは？', { fill: C.accent, size: 33, pad: 32 }), t, 0.2, 960, 165);
-    const choices = [
-      { n: '1', title: 'こまった時に 回すから', sub: 'うーん と なやむ時？', icon: puzzledFaceIcon(0, -48, 0.98) },
-      { n: '2', title: 'こまかい模様があるから', sub: 'ちいさな ドットもよう？', icon: patternTileIcon(0, -48, 0.98) },
-      { n: '3', title: '昔の国「高麗」から伝来', sub: 'うみを わたって きた！', icon: seaRouteKomaIcon(0, -48, 0.98) },
-    ];
-    choices.forEach((c, i) => {
-      const cx = 420 + i * 540, cy = 475;
-      const st = cue(i + 1) - 0.15;
-      const k = back(clamp((t - st) / 0.48));
-      if (k <= 0.01) return;
-      const active = curLine() === i + 1;
-      const body = card(480, 345, { fill: '#fff', stroke: active ? C.ochre : C.line, sw: active ? 7 : 3 }) +
-        `<circle cx="-185" cy="-120" r="34" fill="${active ? C.ochre : C.accent}"/>` +
-        text(-185, -118, c.n, { size: 38, w: 900, fill: '#fff' }) +
-        c.icon +
-        text(0, 62, c.title, { size: 28, w: 900, fill: C.ink }) +
-        text(0, 118, c.sub, { size: 24, w: 700, fill: C.muted });
-      o += g(body, { x: cx, y: cy, s: k });
-    });
-    const tEnd = cueE(3), tWait = cue(4) - tEnd;
-    if (t >= tEnd && t < cue(4) && tWait > 0.2) {
-      const remain = clamp(1 - (t - tEnd) / 3.2);
-      o += countdownBar(960, 720, 720, 26, remain, { color: C.ochre });
-    }
-    return o;
+    return quizScene(t, 'コマが倒れない すごい物理は\nどんなハイテクに 使われている？', [
+      ['1', '電子レンジの 温め', 'マイクロ波の しくみかな？'],
+      ['2', '冷蔵庫の 冷却', 'つめたく冷やす しくみかな？'],
+      ['3', 'ロケットや スマホの安定', '傾きを ピタッと守る！'],
+    ]);
   }
 });
 
-// ---------- 4. 由来：高麗（こま）＋独楽（origin） ----------
+// ---------- 4. 由来（origin） ----------
 SCENES.push({
   id: 'origin',
   draw(t) {
-    let o = paperBg();
-    o += pop(badge('むかしの国「高麗（こま）」と「独楽（どくらく）」の ひみつ！', { fill: C.blueUi, size: 33, pad: 32 }), t, 0.2, 960, 152);
-
-    const k1 = back(clamp((t - 0.45) / 0.55));
-    if (k1 > 0.01) {
-      const body = card(690, 380, { fill: C.blueSoft, stroke: C.blueUi, sw: 5 }) +
-        g(badge('高麗（こま）から 伝来説！', { fill: C.blueUi, size: 27, pad: 24 }), { x: 0, y: -136 }) +
-        seaRouteKomaIcon(0, -14, 1.35) +
-        text(0, 92, '「こまのつぶり」→「こま」に！', { size: 29, w: 900, fill: C.ink }) +
-        text(0, 140, '朝鮮半島の むかしの 国から 伝わった 説が有名だよ', { size: 22, w: 700, fill: C.muted });
-      o += g(body, { x: 520, y: 425, s: k1 });
-    }
-
-    const k2 = back(clamp((t - cue(2) + 0.15) / 0.55));
-    if (k2 > 0.01) {
-      const body = card(690, 380, { fill: C.greenSoft, stroke: C.accent, sw: 5 }) +
-        g(badge('「独（ひとり）」＋「楽（たのしむ）」', { fill: C.accent, size: 25, pad: 20 }), { x: 0, y: -136 }) +
-        kanjiKomaIcon(0, -14, 1.32) +
-        text(0, 92, 'ひとりでも 楽しく 遊べる 当て字！', { size: 29, w: 900, fill: C.ink }) +
-        text(0, 140, '「どくらく」に「こま」の 読みを あてたんだね', { size: 22, w: 700, fill: C.muted });
-      o += g(body, { x: 1380, y: 425, s: k2 });
-    }
-
-    o += kidShow('B', t, 1710, 995, { s: 0.48, start: cue(3) - 0.35, side: 'left', size: 35 });
-    return o;
+    let out = paperBg();
+    out += g(badge('ヒミツ①：高麗（こま）の語源＆漢字「独楽」', { fill: C.ochre, size: 30, pad: 24 }), { x: 960, y: 126, o: prog(t, 0.1, 0.3) });
+    out += pop(
+      card(580, 450, { fill: '#fffaf0', stroke: C.ochre }) +
+      g(badge('名前のルーツ', { fill: C.ochre, size: 24, pad: 18 }), { x: 0, y: -172 }) +
+      text(0, -56, '高麗（こま）から伝来！', { size: 42, w: 900, fill: C.ochre }) +
+      text(0, 22, '貝がら遊び「こまつぶり」', { size: 30, w: 900, fill: C.ink }) +
+      text(0, 96, '江戸時代に木のコマが大流行！', { size: 28, w: 700, fill: C.accent }),
+      t, 0.3, 620, 445);
+    out += pop(
+      card(580, 450, { fill: '#fffaf0', stroke: C.redUi }) +
+      g(badge('漢字のヒミツ', { fill: C.redUi, size: 24, pad: 18 }), { x: 0, y: -172 }) +
+      text(0, -40, '独 ＋ 楽 ＝ 独楽', { size: 54, w: 900, fill: C.redUi }) +
+      text(0, 56, 'ひとりでも 夢中に 楽しめる！', { size: 30, w: 900, fill: C.ink }),
+      t, 0.9, 1300, 445);
+    out += kidShow('K', t, 200, 845, { s: 0.46, start: cue(3) - 0.3, side: 'right', size: 26 });
+    return out;
   }
 });
 
-// ---------- 5. 深掘り：回ると倒れない科学（spin） ----------
+// ---------- 5. ジャイロ効果（gyro） ----------
 SCENES.push({
-  id: 'spin',
+  id: 'gyro',
   draw(t) {
-    let o = paperBg();
-    o += pop(badge('はやく まわると ピシッと たつ、ふしぎな かがくの ちから！', { fill: C.accent, size: 33, pad: 32 }), t, 0.2, 960, 152);
-
-    const k1 = back(clamp((t - 0.45) / 0.55));
-    if (k1 > 0.01) {
-      const body = card(690, 380, { fill: '#fff', stroke: C.ochre, sw: 5 }) +
-        g(badge('① まわすと 姿勢を キープ！', { fill: C.ochre, color: '#fff', size: 26, pad: 22 }), { x: 0, y: -136 }) +
-        spinTopIcon(0, -14, 1.35) +
-        text(0, 92, 'とまると 倒れるのに 回ると 立つ！', { size: 29, w: 900, fill: C.ink }) +
-        text(0, 140, 'まわる ちから（ジャイロ効果）が 軸を ささえるよ', { size: 22, w: 700, fill: C.muted });
-      o += g(body, { x: 520, y: 425, s: k1 });
-    }
-
-    const k2 = back(clamp((t - cue(1) + 0.15) / 0.55));
-    if (k2 > 0.01) {
-      const body = card(690, 380, { fill: C.blueSoft, stroke: C.blueUi, sw: 5 }) +
-        g(badge('② じてんしゃ と おなじ しくみ', { fill: C.blueUi, size: 26, pad: 22 }), { x: 0, y: -136 }) +
-        g(badge('回転する → まっすぐ安定する！', { fill: C.accent, color: '#fff', size: 25, pad: 20 }), { x: 0, y: -18 }) +
-        text(0, 92, 'はしる 自転車 が 倒れないのと 同じ', { size: 28, w: 900, fill: C.ink }) +
-        text(0, 140, 'あそび の なかに すてきな 科学が かくれているよ', { size: 22, w: 700, fill: C.muted });
-      o += g(body, { x: 1380, y: 425, s: k2 });
-    }
-
-    o += kidShow('S', t, 220, 1005, { s: 0.48, start: cue(2) - 0.35, side: 'right', size: 33 });
-    return o;
+    let out = paperBg();
+    out += g(badge('ヒミツ②：宇宙でも活躍する「ジャイロ効果」', { fill: C.blueUi, size: 30, pad: 24 }), { x: 960, y: 126, o: prog(t, 0.1, 0.3) });
+    out += pop(gyroDiagramSvg(0, 0, t, 1.24), t, 0.3, 960, 445);
+    out += kidShow('B', t, 1735, 845, { s: 0.48, start: cue(2) - 0.35, side: 'left', size: 26 });
+    
+    return out;
   }
 });
 
-// ---------- 6. はかせのまめちしき（trivia） ----------
+// ---------- 6. まめちしき（trivia） ----------
 SCENES.push({
   id: 'trivia',
   draw(t) {
-    let o = paperBg();
-    o += pop(badge('はかせの まめちしき（おうちのかたも「へえ！」）', { fill: C.ochre, color: '#fff', size: 36, pad: 34 }), t, 0.2, 960, 162);
-
-    const k1 = back(clamp((t - 0.5) / 0.55));
-    if (k1 > 0.01) {
-      const body = card(690, 400, { fill: '#fff', stroke: C.accent, sw: 5 }) +
-        g(badge('1200年以上前・奈良時代から！', { fill: C.accent, size: 26, pad: 22 }), { x: 0, y: -145 }) +
-        spinTopIcon(0, -16, 1.35) +
-        text(0, 92, '平城京の いせき からも 出土！', { size: 29, w: 900, fill: C.ink }) +
-        text(0, 142, 'おおむかし から 日本の 子どもたちが 回していたよ', { size: 22, w: 700, fill: C.muted });
-      o += g(body, { x: 520, y: 470, s: k1 });
-    }
-
-    const k2 = back(clamp((t - cue(2) + 0.15) / 0.55));
-    if (k2 > 0.01) {
-      const body = card(690, 400, { fill: '#fff', stroke: C.blueUi, sw: 5 }) +
-        g(badge('お正月の えんぎもの！', { fill: C.blueUi, size: 26, pad: 22 }), { x: 0, y: -145 }) +
-        g(badge('「ことが うまく 回る」ように！', { fill: C.ochre, color: '#fff', size: 25, pad: 20 }), { x: 0, y: -22 }) +
-        text(0, 92, '1ねんが 順調に まわる ねがい！', { size: 29, w: 900, fill: C.ink }) +
-        text(0, 142, 'おしょうがつ に こま回し を する ステキな 理由だよ', { size: 22, w: 700, fill: C.muted });
-      o += g(body, { x: 1380, y: 470, s: k2 });
-    }
-    return o;
+    let out = paperBg();
+    out += g(badge('はかせの まめちしき：地球も超巨大なコマ！', { fill: C.accent, size: 30, pad: 24 }), { x: 960, y: 126, o: prog(t, 0.1, 0.3) });
+    out += pop(card(1340, 470, { fill: '#1e2c48', stroke: '#4a77b5' }), t, 0.25, 960, 445);
+    // 傾いて自転する地球（地軸23.4°）
+    out += pop(
+      `<g transform="rotate(23)">
+        <line x1="0" y1="-175" x2="0" y2="175" stroke="#ffd46b" stroke-width="6" stroke-dasharray="10 7"/>
+        <circle cx="0" cy="0" r="118" fill="#3a86c8" stroke="#9ad0ff" stroke-width="5"/>
+        <path d="M -55 -48 Q -12 -74 35 -35 Q 52 8 15 44 Q -32 32 -55 -48 Z" fill="#4fa86c"/>
+        <path d="M 48 -68 Q 88 -42 74 18 Q 48 10 48 -68 Z" fill="#4fa86c"/>
+        <ellipse cx="0" cy="0" rx="158" ry="30" fill="none" stroke="#ffd46b" stroke-width="4" stroke-dasharray="12 8"/>
+      </g>`,
+      t, 0.45, 670, 445);
+    out += pop(
+      text(0, -88, '地軸 23.4° のまま 安定回転！', { size: 36, w: 900, fill: '#ffd46b' }) +
+      text(0, -10, 'ジャイロ効果のおかげで', { size: 34, w: 700, fill: '#fff' }) +
+      text(0, 62, '春夏秋冬の 季節がめぐる！', { size: 42, w: 900, fill: '#8fe6b8' }),
+      t, 0.85, 1210, 445);
+    out += pop(owl(t, { holdBook: true }), t, 0.4, 1735, 860, { s: 0.50 });
+    return out;
   }
 });
 
-// ---------- 7. 正解とチャレンジ（answer） ----------
+// ---------- 7. こたえ＋チャレンジ（answer） ----------
 SCENES.push({
   id: 'answer',
   draw(t) {
-    let o = paperBg();
-    const t2 = cue(1) - 0.2;
-    const o1 = clamp((t2 - t) / 0.45);
-    if (o1 > 0.01) {
-      let p1 = '';
-      p1 += text(380, 215, 'せいかい！', { size: 54, w: 900, fill: C.redUi });
-      p1 += g(
-        card(1360, 185, { fill: '#fff', stroke: C.green, sw: 6 }) +
-        `<circle cx="-565" cy="0" r="56" fill="${C.green}"/>` +
-        text(-565, 4, '3', { size: 58, w: 900, fill: '#fff' }) +
-        seaRouteKomaIcon(-425, 0, 0.85) +
-        text(70, 4, '「むかしの くに『こま』から つたわった せつ」でした！', { size: 32, w: 900, fill: C.ink }),
-        { x: 960, y: 360 }
-      );
-      p1 += chipsRow([
-        ['高麗（こま）から伝来説', C.accent],
-        ['独楽＝ひとりで楽しむ', C.blueUi],
-        ['回転で立つ科学の力', C.ochre],
-      ], t, 960, 565, { size: 30, gap: 24, start: 0.7, step: 0.35 });
-      o += `<g opacity="${o1}">${p1}</g>`;
-    }
-
-    const o2 = clamp((t - t2) / 0.45);
-    if (o2 > 0.01) {
-      let p2 = '';
-      p2 += g(badge('きょうの チャレンジ！', { fill: C.ochre, color: '#fff', size: 42, pad: 36 }), { x: 960, y: 155 });
-      p2 += text(960, 226, 'どんぐりや ふたで 手づくり こまを まわしてみよう！', { size: 32, w: 700, fill: C.muted });
-
-      const k1 = back(clamp((t - cue(1) + 0.1) / 0.5));
-      if (k1 > 0.01) {
-        const c1 = card(640, 355, { fill: '#fff', stroke: C.accent, sw: 5 }) +
-          acornTopIcon(0, -56, 1.25) +
-          text(0, 62, '① どんぐりこまを 回そう', { size: 31, w: 900, fill: C.ink }) +
-          text(0, 118, 'ペットボトルの ふた でも 楽しく つくれるよ！', { size: 22, w: 700, fill: C.muted });
-        p2 += g(c1, { x: 580, y: 500, s: k1 });
-      }
-      const k2 = back(clamp((t - cue(2) + 0.1) / 0.5));
-      if (k2 > 0.01) {
-        const c2 = card(640, 355, { fill: '#fff', stroke: C.blueUi, sw: 5 }) +
-          spinTopIcon(0, -56, 1.25) +
-          text(0, 62, '② 長く回るコツを 発見！', { size: 31, w: 900, fill: C.ink }) +
-          text(0, 118, 'かがく の はかせ みたいで ワクワク するよ！', { size: 23, w: 700, fill: C.muted });
-        p2 += g(c2, { x: 1340, y: 500, s: k2 });
-      }
-      p2 += kidShow('S', t, 145, 800, { s: 0.40, start: cue(1), bubble: false, pose: 'cheer' });
-      p2 += kidShow('B', t, 1775, 805, { s: 0.42, start: cue(2), bubble: false, pose: 'wave' });
-      o += `<g opacity="${o2}">${p2}</g>`;
-    }
-    return o;
+    let out = paperBg();
+    out += g(badge('せいかいは 3ばん！', { fill: C.redUi, size: 36, pad: 30 }), { x: 960, y: 126, o: prog(t, 0.1, 0.3) });
+    out += pop(
+      card(1340, 215, { fill: '#fffaf0', stroke: C.redUi }) +
+      text(0, -28, '③ ロケットや スマホの 傾きを安定させる！', { size: 46, w: 900, fill: C.redUi }) +
+      text(0, 46, 'コマの「ジャイロ効果」は 宇宙開発でも 大活躍！', { size: 30, w: 900, fill: C.ink }),
+      t, 0.3, 960, 295);
+    out += pop(
+      card(1340, 240, { fill: '#eef8f3', stroke: C.accent }) +
+      g(badge('きょうの チャレンジ！', { fill: C.accent, size: 28, pad: 22 }), { x: 0, y: -76 }) +
+      text(0, 8, '10円玉や フタを「立てた時」と「回した時」で くらべよう！', { size: 34, w: 900, fill: C.ink }) +
+      text(0, 68, '勢いよく回るほど ぐらつかない 物理パワーを 体感してね！', { size: 28, w: 700, fill: C.accent }),
+      t, 1.4, 960, 560);
+    out += kidShow('S', t, 195, 855, { s: 0.46, start: 0.5, bubble: false });
+    out += kidShow('B', t, 1725, 855, { s: 0.46, start: 0.7, bubble: false });
+    return out;
   }
 });
 
-// ---------- 8. おわり（end） ----------
+// ---------- 8. エンディング（end） ----------
 SCENES.push({
   id: 'end',
   draw(t) {
@@ -701,7 +640,7 @@ SCENES.push({
       text(393, -76, 'ず か ん', { size: 28, w: 900, fill: '#cce7dc', ls: 0.16 }) +
       text(0, 0, 'みぢかなことば図鑑', { size: 108, w: 900, fill: '#fff' }),
       t, 0.3, 960, 355);
-    out += g(badge(TOPIC, { fill: '#fffaf0', color: C.accent, size: 34, pad: 32 }), { x: 960, y: 458, o: prog(t, 0.7, 0.4) });
+    out += g(badge('こま', { fill: '#fffaf0', color: C.accent, size: 34, pad: 30 }), { x: 960, y: 458, o: prog(t, 0.7, 0.4) });
     out += g(text(0, 0, 'ことばの ふしぎ、いっしょに のぞこう！', { size: 44, w: 700, fill: '#e8f5ef' }), { x: 960, y: 552, o: prog(t, 0.9, 0.5) });
     out += g(text(0, 0, 'さんこうしりょう・しゅってんは がいようらんに まとめています', { size: 30, w: 700, fill: '#cce7dc' }), { x: 960, y: 685, o: prog(t, 1.6, 0.5) });
     const [kL, kR] = END_SWAP ? ['B', 'S'] : ['S', 'B'];
@@ -712,7 +651,7 @@ SCENES.push({
     out += talkBubble(kL, 210, headTop(kL) - 110, 185, headTop(kL) - 8) + talkBubble(kR, 635, face(kR), 430, face(kR));
     out += `<rect width="1920" height="1080" fill="#000" opacity="${prog(t, D - 1.0, 1.0)}"/>`;
     return out;
-  },
+  }
 });
 
 // ---------- 描く ----------
@@ -727,6 +666,8 @@ function show(i, t) {
   svg.innerHTML = DEFS + sc.draw(t) + (edge < 1 ? `<rect width="1920" height="1080" fill="${C.paper}" opacity="${1 - edge}"/>` : '');
   const L = SL().find(l => l.who === 'N' && l.text && t >= l.start - 0.15 && t < l.end + 0.35);
   capEl.textContent = L ? L.text : '';
+  const capMax = L ? Math.max(...L.text.split('\n').map(x => x.length)) : 0;
+  capEl.style.fontSize = capMax > 28 ? Math.floor(1552 / (capMax * 1.04)) + 'px' : '';
   capEl.className = sc.night ? 'night' : '';
   capEl.style.opacity = L ? String(win(t, L.start - 0.15, L.end + 0.35, 0.15)) : '0';
 }

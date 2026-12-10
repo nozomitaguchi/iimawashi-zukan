@@ -1,272 +1,229 @@
 // ------------------------------------------------------------
-// げたばこ
+// げたばこ（深掘り図解版：下足札システム・衛生の科学・言葉の化石）
 // ------------------------------------------------------------
 const paperBg = () => `<rect width="1920" height="1080" fill="${C.paper}"/>` + topBadge();
+function arrowH(len, col) { return arrow(-len / 2, 0, len / 2, 0, { color: col, width: 10, head: 24, progress: 1 }); }
+function quizScene(t, qText, items) {
+  let o = paperBg();
+  const title1 = qText.replace(/\n/g, ' ');
+  o += g(badge('3たくクイズ：' + title1, { fill: C.accent, color: '#fff', size: 30, pad: 24 }), { x: 960, y: 126, s: back(clamp((t - 0.2) / 0.5)) });
+  const cols = [C.redUi, C.ochre, C.blueUi];
+  items.forEach(([num, head, sub], idx) => {
+    const k = back(clamp((t - cue(idx + 1)) / 0.5));
+    if (k <= 0.01) return;
+    const col = cols[idx % 3];
+    o += g(
+      card(530, 480, { fill: '#fff', stroke: col, sw: 4.5, rx: 30 }) +
+      `<circle cx="0" cy="-130" r="56" fill="${col}"/>` +
+      ctext(0, -126, num, { size: 58, w: 900, fill: '#fff' }) +
+      ctext(0, 20, head, { size: 32, w: 900, fill: C.ink }) +
+      ctext(0, 110, sub, { size: 24, w: 700, fill: C.muted }),
+      { x: 360 + idx * 600, y: 470, s: k }
+    );
+  });
+  const thinkStart = cueE(3) + 0.15;
+  if (t >= thinkStart) o += countdownBar(960, 775, 760, 22, clamp(1 - (t - thinkStart) / 3.2), { color: C.ochre, bg: C.line });
+  return o;
+}
 
-function getaShoeIcon(x, y, s = 1) {
+// げた箱＋下駄とスニーカーのイラスト
+function getaShelfSvg(x, y, t, s = 1) {
+  const wiggle = Math.sin(t * 2.5) * 3;
   return `<g transform="translate(${x} ${y}) scale(${s})">
-    <rect x="-36" y="-8" width="72" height="14" rx="5" fill="#d9a66b" stroke="#4a3529" stroke-width="4"/>
-    <rect x="-24" y="6" width="12" height="20" rx="2" fill="${C.ochre}" stroke="#4a3529" stroke-width="3.5"/>
-    <rect x="12" y="6" width="12" height="20" rx="2" fill="${C.ochre}" stroke="#4a3529" stroke-width="3.5"/>
-    <path d="M -22 -8 Q 0 -28 22 -8" fill="none" stroke="${C.redUi}" stroke-width="6" stroke-linecap="round"/>
+    <rect x="-155" y="-110" width="310" height="220" rx="18" fill="#d9a56b" stroke="#7c5228" stroke-width="5"/>
+    <rect x="-138" y="-92" width="128" height="82" rx="8" fill="#fff8ec" stroke="#8c6134" stroke-width="3"/>
+    <rect x="10" y="-92" width="128" height="82" rx="8" fill="#fff8ec" stroke="#8c6134" stroke-width="3"/>
+    <rect x="-138" y="8" width="128" height="82" rx="8" fill="#fff8ec" stroke="#8c6134" stroke-width="3"/>
+    <rect x="10" y="8" width="128" height="82" rx="8" fill="#fff8ec" stroke="#8c6134" stroke-width="3"/>
+    <!-- スニーカー左 -->
+    <g transform="translate(-74 -44)">
+      <path d="M -42 14 Q -36 -18 4 -12 L 26 2 Q 44 4 44 16 L -42 16 Z" fill="${C.blueUi}" stroke="#1e1d19" stroke-width="3.2"/>
+      <rect x="-44" y="14" width="90" height="10" rx="4" fill="#fff" stroke="#1e1d19" stroke-width="2.5"/>
+      <line x1="-14" y1="-8" x2="2" y2="-2" stroke="#fff" stroke-width="3"/>
+    </g>
+    <!-- スニーカー右 -->
+    <g transform="translate(74 -44)">
+      <path d="M -42 14 Q -36 -18 4 -12 L 26 2 Q 44 4 44 16 L -42 16 Z" fill="${C.redUi}" stroke="#1e1d19" stroke-width="3.2"/>
+      <rect x="-44" y="14" width="90" height="10" rx="4" fill="#fff" stroke="#1e1d19" stroke-width="2.5"/>
+    </g>
+    <!-- 上履き左下 -->
+    <g transform="translate(-74 56)">
+      <path d="M -38 14 Q -32 -12 8 -8 L 36 8 Q 40 14 36 16 L -38 16 Z" fill="#fff" stroke="#1e1d19" stroke-width="3"/>
+      <path d="M -18 -4 Q 0 -10 18 2" fill="none" stroke="${C.accent}" stroke-width="5"/>
+    </g>
+    <!-- 下駄（！？）右下 -->
+    <g transform="translate(74 54) rotate(${wiggle.toFixed(1)})">
+      <rect x="-40" y="-6" width="80" height="14" rx="5" fill="#e6b97a" stroke="#6b441d" stroke-width="3"/>
+      <rect x="-26" y="8" width="12" height="16" fill="#c79555" stroke="#6b441d" stroke-width="2.8"/>
+      <rect x="14" y="8" width="12" height="16" fill="#c79555" stroke="#6b441d" stroke-width="2.8"/>
+      <path d="M -24 -6 Q 0 -24 24 -6" fill="none" stroke="${C.redUi}" stroke-width="6" stroke-linecap="round"/>
+    </g>
   </g>`;
 }
 
-function sneakerIcon(x, y, s = 1) {
-  return `<g transform="translate(${x} ${y}) scale(${s})">
-    <path d="M -34 18 V -8 L -14 -14 L 4 0 H 26 Q 36 0 36 18 Z" fill="${C.blueUi}" stroke="#4a3529" stroke-width="4" stroke-linejoin="round"/>
-    <rect x="-36" y="16" width="74" height="10" rx="4" fill="#fffdf8" stroke="#4a3529" stroke-width="3.5"/>
-    <line x1="-8" y1="-6" x2="2" y2="-2" stroke="#fff" stroke-width="3" stroke-linecap="round"/>
-    <line x1="-2" y1="-1" x2="8" y2="3" stroke="#fff" stroke-width="3" stroke-linecap="round"/>
+// 江戸の下足札（木札）
+function gesokufudaSvg(x, y, t, s = 1) {
+  const swing = Math.sin(t * 2.4) * 5;
+  return `<g transform="translate(${x} ${y}) scale(${s}) rotate(${swing.toFixed(1)})">
+    <path d="M -42 -110 L 42 -110 L 50 -86 L 50 112 L -50 112 L -50 -86 Z" fill="#f0c888" stroke="#7c5228" stroke-width="5"/>
+    <circle cx="0" cy="-82" r="9" fill="#fff8ec" stroke="#7c5228" stroke-width="3.5"/>
+    <path d="M 0 -91 Q 10 -126 -4 -146" fill="none" stroke="${C.redUi}" stroke-width="5" stroke-linecap="round"/>
+    <text x="0" y="-26" text-anchor="middle" font-size="28" font-weight="900" fill="#4a2e10">下足</text>
+    <text x="0" y="30" text-anchor="middle" font-size="28" font-weight="900" fill="${C.redUi}">三十二</text>
+    <rect x="-34" y="62" width="68" height="28" rx="6" fill="${C.accent}"/>
+    <text x="0" y="81" text-anchor="middle" font-size="16" font-weight="900" fill="#fff">木札カギ</text>
   </g>`;
 }
 
-function drumBoxIcon(x, y, s = 1) {
+// 玄関の段差でばい菌ブロック図解
+function hygieneShieldSvg(x, y, t, s = 1) {
+  const p = (t * 0.7) % 1;
   return `<g transform="translate(${x} ${y}) scale(${s})">
-    <rect x="-30" y="-12" width="60" height="42" rx="8" fill="#d9a66b" stroke="#4a3529" stroke-width="4"/>
-    <path d="M -18 -30 L -6 -14 M 18 -30 L 6 -14" stroke="${C.redUi}" stroke-width="5" stroke-linecap="round"/>
-    <circle cx="-6" cy="-14" r="5" fill="${C.redUi}"/><circle cx="6" cy="-14" r="5" fill="${C.redUi}"/>
+    <!-- 外の地面 -->
+    <rect x="-310" y="35" width="290" height="90" rx="8" fill="#d9ccb8" stroke="#8a7a64" stroke-width="3.5"/>
+    <text x="-165" y="92" text-anchor="middle" font-size="24" font-weight="900" fill="#6b5742">そと（土・花粉・ばい菌）</text>
+    <!-- 室内（段差アップ） -->
+    <rect x="-20" y="-15" width="330" height="140" rx="8" fill="#e6f5ed" stroke="${C.accent}" stroke-width="4"/>
+    <text x="145" y="70" text-anchor="middle" font-size="26" font-weight="900" fill="${C.accent}">へやの中（ピカピカ！）</text>
+    <!-- バリアシールド -->
+    <line x1="-20" y1="-115" x2="-20" y2="35" stroke="${C.accent}" stroke-width="7" stroke-dasharray="12 8"/>
+    <g transform="translate(-20 -75)">
+      <path d="M 0 -40 L 34 -24 L 30 14 Q 0 38 0 38 Q 0 38 -30 14 L -34 -24 Z" fill="${C.accent}" stroke="#fff" stroke-width="4"/>
+      <text x="0" y="6" text-anchor="middle" font-size="17" font-weight="900" fill="#fff">ブロック</text>
+    </g>
+    <!-- 靴＋泥・花粉の粒子が跳ね返る -->
+    <g transform="translate(-185 -10)">
+      <path d="M -52 24 Q -42 -22 8 -14 L 44 6 Q 58 10 56 26 L -52 26 Z" fill="${C.blueUi}" stroke="#1e1d19" stroke-width="4"/>
+      <rect x="-54" y="24" width="112" height="12" rx="5" fill="#fff" stroke="#1e1d19" stroke-width="3"/>
+    </g>
+    <circle cx="${(-95 + Math.sin(p * Math.PI) * 42).toFixed(1)}" cy="${(-20 - Math.sin(p * Math.PI) * 18).toFixed(1)}" r="10" fill="${C.ochre}"/>
+    <circle cx="${(-75 + Math.sin(p * Math.PI) * 26).toFixed(1)}" cy="${(8 + Math.sin(p * Math.PI) * 14).toFixed(1)}" r="8" fill="${C.redUi}"/>
+    <!-- キラキラ -->
+    <text x="30" y="-66" text-anchor="start" font-size="21" font-weight="900" fill="${C.accent}">玄関の段差でしっかりガード！</text>
   </g>`;
 }
 
-function shoeShelfIcon(x, y, s = 1) {
-  return `<g transform="translate(${x} ${y}) scale(${s})">
-    <rect x="-38" y="-30" width="76" height="62" rx="6" fill="#e5c088" stroke="#4a3529" stroke-width="4"/>
-    <line x1="-38" y1="0" x2="38" y2="0" stroke="#4a3529" stroke-width="4"/>
-    <line x1="0" y1="-30" x2="0" y2="32" stroke="#4a3529" stroke-width="4"/>
-    <rect x="-28" y="-18" width="18" height="10" rx="3" fill="${C.blueUi}"/>
-    <rect x="10" y="-18" width="18" height="10" rx="3" fill="${C.redUi}"/>
-    <rect x="-28" y="12" width="18" height="10" rx="3" fill="${C.accent}"/>
-    <rect x="10" y="12" width="18" height="10" rx="3" fill="${C.ochre}"/>
-  </g>`;
-}
-
-function pencilCaseIcon(x, y, s = 1) {
-  return `<g transform="translate(${x} ${y}) scale(${s})">
-    <rect x="-38" y="-16" width="76" height="36" rx="10" fill="${C.accent}" stroke="#4a3529" stroke-width="4"/>
-    <line x1="-22" y1="2" x2="18" y2="2" stroke="${C.gold}" stroke-width="7" stroke-linecap="round"/>
-    <polygon points="18,-2 28,2 18,6" fill="#fde3c8" stroke="#4a3529" stroke-width="2"/>
-  </g>`;
-}
-
-function puddleGetaIcon(x, y, s = 1) {
-  return `<g transform="translate(${x} ${y}) scale(${s})">
-    <ellipse cx="0" cy="26" rx="40" ry="8" fill="${C.blueSoft}" stroke="${C.blueUi}" stroke-width="3"/>
-    <rect x="-32" y="-10" width="64" height="12" rx="4" fill="#d9a66b" stroke="#4a3529" stroke-width="3.8"/>
-    <rect x="-20" y="2" width="10" height="22" rx="2" fill="${C.ochre}" stroke="#4a3529" stroke-width="3"/>
-    <rect x="10" y="2" width="10" height="22" rx="2" fill="${C.ochre}" stroke="#4a3529" stroke-width="3"/>
-    <path d="M -18 -10 Q 0 -26 18 -10" fill="none" stroke="${C.redUi}" stroke-width="5.5" stroke-linecap="round"/>
-  </g>`;
-}
-
-// ---------- 2. 導入（hook） ----------
+// ---------- 2. フック（hook） ----------
 SCENES.push({
   id: 'hook',
   draw(t) {
-    let o = paperBg();
-    const kCard = back(clamp((t - 0.4) / 0.6));
-    o += g(
-      card(1180, 320, { fill: '#fff', stroke: C.line, sw: 4 }) +
-      g(badge('きょうの みぢかなことば', { fill: C.ochre, color: '#fff', size: 32, pad: 28 }), { x: 0, y: -120 }) +
-      text(-45, 14, 'げたばこ（下駄箱）', { size: 64, w: 900, fill: C.accent, ls: 0.04 }) +
-      text(0, 108, 'くつを 入れるのに どうして「げた」なの？', { size: 34, w: 700, fill: C.redUi }),
-      { x: 960, y: 315, s: Math.max(kCard, 0.001) }
-    );
-    const kMotif = back(clamp((t - cue(1)) / 0.55));
-    if (kMotif > 0.01) {
-      o += g(shoeShelfIcon(0, 4, 1.08), { x: 1480, y: 315, s: kMotif });
-      o += g(bubble(130, 100, '？', { size: 60, fill: C.goldSoft, color: C.accent }), { x: 1620, y: 205, s: kMotif });
-    }
-    o += kidShow('B', t, 1740, 795, { s: 0.48, start: cue(2) - 0.35, side: 'left' });
-    return o;
+    let out = paperBg();
+    out += g(badge('げたばこの ふしぎ', { fill: C.accent, size: 32, pad: 24 }), { x: 960, y: 126, o: prog(t, 0.1, 0.3) });
+    out += pop(card(1340, 470, { fill: '#fffaf0', stroke: C.accent }), t, 0.25, 960, 445);
+    out += pop(getaShelfSvg(0, 0, t, 1.38), t, 0.45, 700, 445);
+    out += pop(
+      card(460, 290, { fill: '#fff', stroke: C.redUi }) +
+      text(0, -80, '中はスニーカーばかり', { size: 32, w: 900, fill: C.blueUi }) +
+      text(0, -10, 'なのに なぜ', { size: 34, w: 900, fill: C.ink }) +
+      text(0, 68, '「げたばこ」！？', { size: 46, w: 900, fill: C.redUi }),
+      t, 0.8, 1270, 445);
+    out += kidShow('S', t, 1735, 845, { s: 0.48, start: cue(2) - 0.35, side: 'left', size: 26 });
+    
+    return out;
   }
 });
 
-// ---------- 3. 3たくクイズ（guess） ----------
+// ---------- 3. クイズ（guess） ----------
 SCENES.push({
   id: 'guess',
   draw(t) {
-    let o = paperBg();
-    o += pop(badge('3たくクイズ：「げたばこ」と よぶ わけは どれ？', { fill: C.accent, size: 34, pad: 34 }), t, 0.2, 960, 165);
-    const choices = [
-      { n: '1', title: 'げんきに たたく はこ', sub: 'トントン たいこ みたい？', icon: drumBoxIcon(0, -48, 0.98) },
-      { n: '2', title: '昔はみんな下駄を履いた', sub: 'きの はきもの を しまった！', icon: getaShoeIcon(0, -48, 0.98) },
-      { n: '3', title: 'げたみたいな形の箱', sub: 'は の ついた たな？', icon: shoeShelfIcon(0, -48, 0.96) },
-    ];
-    choices.forEach((c, i) => {
-      const cx = 420 + i * 540, cy = 475;
-      const st = cue(i + 1) - 0.15;
-      const k = back(clamp((t - st) / 0.48));
-      if (k <= 0.01) return;
-      const active = curLine() === i + 1;
-      const body = card(480, 345, { fill: '#fff', stroke: active ? C.ochre : C.line, sw: active ? 7 : 3 }) +
-        `<circle cx="-185" cy="-120" r="34" fill="${active ? C.ochre : C.accent}"/>` +
-        text(-185, -118, c.n, { size: 38, w: 900, fill: '#fff' }) +
-        c.icon +
-        text(0, 62, c.title, { size: 28, w: 900, fill: C.ink }) +
-        text(0, 118, c.sub, { size: 24, w: 700, fill: C.muted });
-      o += g(body, { x: cx, y: cy, s: k });
-    });
-    const tEnd = cueE(3), tWait = cue(4) - tEnd;
-    if (t >= tEnd && t < cue(4) && tWait > 0.2) {
-      const remain = clamp(1 - (t - tEnd) / 3.2);
-      o += countdownBar(960, 720, 720, 26, remain, { color: C.ochre });
-    }
-    return o;
+    return quizScene(t, '江戸の銭湯で 下駄を預けたとき\nもらった 木の番号札は どれ？', [
+      ['1', 'くつ チケット', '江戸の銭湯に あったかな？'],
+      ['2', '下足札（げそくふだ）', '番号つきの 木札カギ！'],
+      ['3', 'げた パスポート', '旅行みたいで おもしろいね'],
+    ]);
   }
 });
 
-// ---------- 4. 由来：昔は下駄→今はスニーカー（origin） ----------
+// ---------- 4. 由来（origin） ----------
 SCENES.push({
   id: 'origin',
   draw(t) {
-    let o = paperBg();
-    o += pop(badge('むかし みんな「げた」を はいていた 名残が 残っているよ！', { fill: C.blueUi, size: 33, pad: 32 }), t, 0.2, 960, 152);
-
-    const k1 = back(clamp((t - 0.45) / 0.55));
-    if (k1 > 0.01) {
-      const body = card(690, 380, { fill: C.blueSoft, stroke: C.blueUi, sw: 5 }) +
-        g(badge('むかしの げんかん', { fill: C.blueUi, size: 28, pad: 24 }), { x: 0, y: -136 }) +
-        getaShoeIcon(0, -14, 1.38) +
-        text(0, 92, 'おとなも こどもも 木の「げた」！', { size: 29, w: 900, fill: C.ink }) +
-        text(0, 140, 'げんかん で しまう たなを「げたばこ」と呼んだよ', { size: 22, w: 700, fill: C.muted });
-      o += g(body, { x: 520, y: 425, s: k1 });
-    }
-
-    const k2 = back(clamp((t - cue(2) + 0.15) / 0.55));
-    if (k2 > 0.01) {
-      const body = card(690, 380, { fill: C.greenSoft, stroke: C.accent, sw: 5 }) +
-        g(badge('いまの げんかん', { fill: C.accent, size: 28, pad: 24 }), { x: 0, y: -136 }) +
-        sneakerIcon(0, -14, 1.38) +
-        text(0, 92, 'くつに 変わっても 呼びかたは そのまま！', { size: 27, w: 900, fill: C.ink }) +
-        text(0, 140, 'ことば の なかに れきし が のこって いるんだね', { size: 22, w: 700, fill: C.muted });
-      o += g(body, { x: 1380, y: 425, s: k2 });
-    }
-
-    o += kidShow('K', t, 1710, 1005, { s: 0.48, start: cue(3) - 0.35, side: 'left', size: 33 });
-    return o;
+    let out = paperBg();
+    out += g(badge('ヒミツ①：江戸の銭湯「下足札」の大発明！', { fill: C.ochre, size: 30, pad: 24 }), { x: 960, y: 126, o: prog(t, 0.1, 0.3) });
+    out += pop(
+      card(540, 450, { fill: '#fffaf0', stroke: C.ochre }) +
+      g(badge('江戸の銭湯・芝居小屋', { fill: C.ochre, size: 24, pad: 18 }), { x: 0, y: -175 }) +
+      getaShelfSvg(0, 12, t, 1.0) +
+      text(0, 168, 'そっくりな下駄の 取り違え防止！', { size: 24, w: 900, fill: C.ink }),
+      t, 0.3, 620, 445);
+    out += g(arrowH(120, C.redUi), { x: 905, y: 445, o: prog(t, 0.9, 0.35) });
+    out += pop(
+      card(540, 450, { fill: '#fffaf0', stroke: C.redUi }) +
+      g(badge('木札システム誕生！', { fill: C.redUi, size: 24, pad: 18 }), { x: 0, y: -175 }) +
+      gesokufudaSvg(0, 18, t, 0.96) +
+      text(0, 168, '靴の時代も「げたばこ」の名が残った', { size: 24, w: 900, fill: C.redUi }),
+      t, 1.0, 1300, 445);
+    out += kidShow('K', t, 200, 845, { s: 0.46, start: cue(3) - 0.3, side: 'right', size: 26 });
+    return out;
   }
 });
 
-// ---------- 5. 深掘り：下駄の2本の「歯」の知恵（geta） ----------
+// ---------- 5. 衛生の科学（hygiene） ----------
 SCENES.push({
-  id: 'geta',
+  id: 'hygiene',
   draw(t) {
-    let o = paperBg();
-    o += pop(badge('げた の したの 2ほんの「は」には、すごい くふうが！', { fill: C.accent, size: 34, pad: 34 }), t, 0.2, 960, 152);
-
-    const k1 = back(clamp((t - 0.45) / 0.55));
-    if (k1 > 0.01) {
-      const body = card(690, 380, { fill: '#fff', stroke: C.ochre, sw: 5 }) +
-        g(badge('① たかい 2ほんの「歯（は）」', { fill: C.ochre, color: '#fff', size: 26, pad: 22 }), { x: 0, y: -136 }) +
-        puddleGetaIcon(0, -14, 1.35) +
-        text(0, 92, 'どろ や 水たまり が つきにくい！', { size: 29, w: 900, fill: C.ink }) +
-        text(0, 140, 'あめの ひ の ながぐつ みたいな 役わり だったよ', { size: 22, w: 700, fill: C.muted });
-      o += g(body, { x: 520, y: 425, s: k1 });
-    }
-
-    const k2 = back(clamp((t - cue(1) + 0.15) / 0.55));
-    if (k2 > 0.01) {
-      const body = card(690, 380, { fill: C.blueSoft, stroke: C.blueUi, sw: 5 }) +
-        g(badge('② かぜとおし バツグン！', { fill: C.blueUi, size: 26, pad: 22 }), { x: 0, y: -136 }) +
-        getaShoeIcon(0, -14, 1.35) +
-        text(0, 92, 'あつい なつも すずしく はける！', { size: 29, w: 900, fill: C.ink }) +
-        text(0, 140, 'にほんの きこう に ぴったりな むかしの 知恵だね', { size: 22, w: 700, fill: C.muted });
-      o += g(body, { x: 1380, y: 425, s: k2 });
-    }
-
-    o += kidShow('S', t, 220, 1005, { s: 0.48, start: cue(2) - 0.35, side: 'right', size: 33 });
-    return o;
+    let out = paperBg();
+    out += g(badge('ヒミツ②：靴を脱ぐ「衛生の科学」', { fill: C.accent, size: 30, pad: 24 }), { x: 960, y: 126, o: prog(t, 0.1, 0.3) });
+    out += pop(card(1380, 470, { fill: '#fff', stroke: C.accent }), t, 0.25, 960, 445);
+    out += pop(hygieneShieldSvg(0, 15, t, 1.72), t, 0.45, 960, 455);
+    out += kidShow('B', t, 1735, 845, { s: 0.48, start: cue(2) - 0.35, side: 'left', size: 26 });
+    
+    return out;
   }
 });
 
-// ---------- 6. はかせのまめちしき（trivia） ----------
+// ---------- 6. まめちしき（trivia） ----------
 SCENES.push({
   id: 'trivia',
   draw(t) {
-    let o = paperBg();
-    o += pop(badge('はかせの まめちしき（おうちのかたも「へえ！」）', { fill: C.ochre, color: '#fff', size: 36, pad: 34 }), t, 0.2, 960, 162);
-
-    const k1 = back(clamp((t - 0.5) / 0.55));
-    if (k1 > 0.01) {
-      const body = card(690, 400, { fill: '#fff', stroke: C.accent, sw: 5 }) +
-        g(badge('「ふでばこ」も おなじ なごり！', { fill: C.accent, size: 26, pad: 22 }), { x: 0, y: -145 }) +
-        pencilCaseIcon(0, -16, 1.38) +
-        text(0, 92, 'いまは えんぴつを 入れるのに「筆箱」！', { size: 27, w: 900, fill: C.ink }) +
-        text(0, 142, 'むかし ふで を 入れていた 名前が 残っているよ', { size: 22, w: 700, fill: C.muted });
-      o += g(body, { x: 520, y: 470, s: k1 });
-    }
-
-    const k2 = back(clamp((t - cue(2) + 0.15) / 0.55));
-    if (k2 > 0.01) {
-      const body = card(690, 400, { fill: '#fff', stroke: C.blueUi, sw: 5 }) +
-        g(badge('さいきん の 呼びかた も！', { fill: C.blueUi, size: 26, pad: 22 }), { x: 0, y: -145 }) +
-        g(badge('げたばこ ／ くつばこ ／ シューズボックス', { fill: C.ochre, color: '#fff', size: 23, pad: 18 }), { x: 0, y: -22 }) +
-        text(0, 92, 'ことば は 時代と いっしょに 変わるね', { size: 28, w: 900, fill: C.ink }) +
-        text(0, 142, 'おうちや 学校 では なんて よんで いるかな？', { size: 22, w: 700, fill: C.muted });
-      o += g(body, { x: 1380, y: 470, s: k2 });
-    }
-    return o;
+    let out = paperBg();
+    out += g(badge('はかせの まめちしき：言葉のタイムカプセル', { fill: C.blueUi, size: 30, pad: 24 }), { x: 960, y: 126, o: prog(t, 0.1, 0.3) });
+    out += pop(
+      card(1360, 470, { fill: '#fffaf0', stroke: C.blueUi }) +
+      text(0, -172, '中身が変わっても 昔のなまえが残る「言葉の化石」！', { size: 34, w: 900, fill: C.blueUi }),
+      t, 0.25, 960, 445);
+    const items = [
+      [-410, 'げたばこ', '下駄 → スニーカー', C.redUi],
+      [0,    'ふでばこ', '筆 → ペン・えんぴつ', C.accent],
+      [410,  'こくばん', '黒 → 深みどり色', C.blueUi],
+    ];
+    items.forEach(([dx, title, sub, col], idx) => {
+      out += pop(
+        card(360, 230, { fill: '#fff', stroke: col }) +
+        text(0, -44, title, { size: 42, w: 900, fill: col }) +
+        text(0, 36, sub, { size: 26, w: 900, fill: C.ink }),
+        t, 0.55 + idx * 0.4, 960 + dx, 485);
+    });
+    out += pop(owl(t, { holdBook: true }), t, 0.4, 1735, 860, { s: 0.50 });
+    return out;
   }
 });
 
-// ---------- 7. 正解とチャレンジ（answer） ----------
+// ---------- 7. こたえ＋チャレンジ（answer） ----------
 SCENES.push({
   id: 'answer',
   draw(t) {
-    let o = paperBg();
-    const t2 = cue(1) - 0.2;
-    const o1 = clamp((t2 - t) / 0.45);
-    if (o1 > 0.01) {
-      let p1 = '';
-      p1 += text(380, 215, 'せいかい！', { size: 54, w: 900, fill: C.redUi });
-      p1 += g(
-        card(1360, 185, { fill: '#fff', stroke: C.green, sw: 6 }) +
-        `<circle cx="-565" cy="0" r="56" fill="${C.green}"/>` +
-        text(-565, 4, '2', { size: 58, w: 900, fill: '#fff' }) +
-        getaShoeIcon(-425, 0, 0.85) +
-        text(70, 4, '「むかしは みんな『げた』を はいて いたから」でした！', { size: 32, w: 900, fill: C.ink }),
-        { x: 960, y: 360 }
-      );
-      p1 += chipsRow([
-        ['昔の下駄の名残', C.accent],
-        ['2本の歯で泥よけ', C.blueUi],
-        ['筆箱も同じ仲間', C.ochre],
-      ], t, 960, 565, { size: 32, gap: 28, start: 0.7, step: 0.35 });
-      o += `<g opacity="${o1}">${p1}</g>`;
-    }
-
-    const o2 = clamp((t - t2) / 0.45);
-    if (o2 > 0.01) {
-      let p2 = '';
-      p2 += g(badge('きょうの チャレンジ！', { fill: C.ochre, color: '#fff', size: 42, pad: 36 }), { x: 960, y: 155 });
-      p2 += text(960, 226, 'げんかんで じぶんの くつを ピシッと きれいに そろえよう！', { size: 32, w: 700, fill: C.muted });
-
-      const k1 = back(clamp((t - cue(1) + 0.1) / 0.5));
-      if (k1 > 0.01) {
-        const c1 = card(640, 355, { fill: '#fff', stroke: C.accent, sw: 5 }) +
-          sneakerIcon(0, -56, 1.28) +
-          text(0, 62, '① かかとを ピシッと揃える', { size: 30, w: 900, fill: C.ink }) +
-          text(0, 118, 'ぬいだ あとに そっと 向きを なおしてみよう！', { size: 22, w: 700, fill: C.muted });
-        p2 += g(c1, { x: 580, y: 500, s: k1 });
-      }
-      const k2 = back(clamp((t - cue(2) + 0.1) / 0.5));
-      if (k2 > 0.01) {
-        const c2 = card(640, 355, { fill: '#fff', stroke: C.blueUi, sw: 5 }) +
-          shoeShelfIcon(0, -56, 1.25) +
-          text(0, 62, '② あしたのお出かけも快適！', { size: 30, w: 900, fill: C.ink }) +
-          text(0, 118, 'げんかん が きれいだと 気もち も スッキリ だよ', { size: 22, w: 700, fill: C.muted });
-        p2 += g(c2, { x: 1340, y: 500, s: k2 });
-      }
-      p2 += kidShow('S', t, 145, 800, { s: 0.40, start: cue(1), bubble: false, pose: 'cheer' });
-      p2 += kidShow('B', t, 1775, 805, { s: 0.42, start: cue(2), bubble: false, pose: 'wave' });
-      o += `<g opacity="${o2}">${p2}</g>`;
-    }
-    return o;
+    let out = paperBg();
+    out += g(badge('せいかいは 2ばん！', { fill: C.redUi, size: 36, pad: 30 }), { x: 960, y: 126, o: prog(t, 0.1, 0.3) });
+    out += pop(
+      card(1340, 215, { fill: '#fffaf0', stroke: C.redUi }) +
+      text(0, -28, '② 下足札（げそくふだ）', { size: 54, w: 900, fill: C.redUi }) +
+      text(0, 46, '江戸の銭湯・芝居小屋で生まれた 番号つきの木札！', { size: 30, w: 900, fill: C.ink }),
+      t, 0.3, 960, 295);
+    out += pop(
+      card(1340, 240, { fill: '#eef8f3', stroke: C.accent }) +
+      g(badge('きょうの チャレンジ！', { fill: C.accent, size: 28, pad: 22 }), { x: 0, y: -76 }) +
+      text(0, 8, '玄関で 脱いだ靴の かかとを ピタッと そろえよう！', { size: 36, w: 900, fill: C.ink }) +
+      text(0, 68, 'つぎに はきやすくて、玄関も スッキリ 気持ちいいよ！', { size: 28, w: 700, fill: C.accent }),
+      t, 1.4, 960, 560);
+    out += kidShow('S', t, 195, 855, { s: 0.46, start: 0.5, bubble: false });
+    out += kidShow('B', t, 1725, 855, { s: 0.46, start: 0.7, bubble: false });
+    return out;
   }
 });
 
-// ---------- 8. おわり（end） ----------
+// ---------- 8. エンディング（end） ----------
 SCENES.push({
   id: 'end',
   draw(t) {
@@ -276,7 +233,7 @@ SCENES.push({
       text(393, -76, 'ず か ん', { size: 28, w: 900, fill: '#cce7dc', ls: 0.16 }) +
       text(0, 0, 'みぢかなことば図鑑', { size: 108, w: 900, fill: '#fff' }),
       t, 0.3, 960, 355);
-    out += g(badge(TOPIC, { fill: '#fffaf0', color: C.accent, size: 34, pad: 32 }), { x: 960, y: 458, o: prog(t, 0.7, 0.4) });
+    out += g(badge('げたばこ', { fill: '#fffaf0', color: C.accent, size: 34, pad: 30 }), { x: 960, y: 458, o: prog(t, 0.7, 0.4) });
     out += g(text(0, 0, 'ことばの ふしぎ、いっしょに のぞこう！', { size: 44, w: 700, fill: '#e8f5ef' }), { x: 960, y: 552, o: prog(t, 0.9, 0.5) });
     out += g(text(0, 0, 'さんこうしりょう・しゅってんは がいようらんに まとめています', { size: 30, w: 700, fill: '#cce7dc' }), { x: 960, y: 685, o: prog(t, 1.6, 0.5) });
     const [kL, kR] = END_SWAP ? ['B', 'S'] : ['S', 'B'];
@@ -287,7 +244,7 @@ SCENES.push({
     out += talkBubble(kL, 210, headTop(kL) - 110, 185, headTop(kL) - 8) + talkBubble(kR, 635, face(kR), 430, face(kR));
     out += `<rect width="1920" height="1080" fill="#000" opacity="${prog(t, D - 1.0, 1.0)}"/>`;
     return out;
-  },
+  }
 });
 
 // ---------- 描く ----------
@@ -302,6 +259,8 @@ function show(i, t) {
   svg.innerHTML = DEFS + sc.draw(t) + (edge < 1 ? `<rect width="1920" height="1080" fill="${C.paper}" opacity="${1 - edge}"/>` : '');
   const L = SL().find(l => l.who === 'N' && l.text && t >= l.start - 0.15 && t < l.end + 0.35);
   capEl.textContent = L ? L.text : '';
+  const capMax = L ? Math.max(...L.text.split('\n').map(x => x.length)) : 0;
+  capEl.style.fontSize = capMax > 28 ? Math.floor(1552 / (capMax * 1.04)) + 'px' : '';
   capEl.className = sc.night ? 'night' : '';
   capEl.style.opacity = L ? String(win(t, L.start - 0.15, L.end + 0.35, 0.15)) : '0';
 }
