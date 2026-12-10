@@ -1,58 +1,49 @@
 // ------------------------------------------------------------
-// かさ（傘）
+// かさ の ひみつ（深掘り図解版：和傘のえごま油防水・こうもり傘・日本発ビニール傘）
 // ------------------------------------------------------------
 const paperBg = () => `<rect width="1920" height="1080" fill="${C.paper}"/>` + topBadge();
 
-function umbrellaIcon(x, y, s = 1) {
+// 和傘（蛇の目傘）イラスト
+function wagasaSvg(x, y, s = 1) {
   return `<g transform="translate(${x} ${y}) scale(${s})">
-    <path d="M -36 2 A 36 32 0 0 1 36 2 Z" fill="${C.redUi}" stroke="#4a3529" stroke-width="4" stroke-linejoin="round"/>
-    <path d="M -14 2 Q 0 -30 14 2" fill="${C.goldSoft}" stroke="#4a3529" stroke-width="3"/>
-    <line x1="0" y1="2" x2="0" y2="28" stroke="#4a3529" stroke-width="4.5" stroke-linecap="round"/>
-    <path d="M 0 28 A 7 7 0 0 1 -14 28" fill="none" stroke="${C.ochre}" stroke-width="4.5" stroke-linecap="round"/>
+    <path d="M -88 10 L 0 -58 L 88 10 Z" fill="#d95d39" stroke="#7a2c17" stroke-width="4" stroke-linejoin="round"/>
+    <path d="M -64 -9 L 0 -58 L 64 -9 L 48 10 L -48 10 Z" fill="#fffaf0"/>
+    <path d="M -32 -33 L 0 -58 L 32 -33 L 22 10 L -22 10 Z" fill="#d95d39"/>
+    <line x1="0" y1="-58" x2="-44" y2="10" stroke="#7a2c17" stroke-width="2.5"/>
+    <line x1="0" y1="-58" x2="0" y2="10" stroke="#7a2c17" stroke-width="2.5"/>
+    <line x1="0" y1="-58" x2="44" y2="10" stroke="#7a2c17" stroke-width="2.5"/>
+    <line x1="0" y1="10" x2="0" y2="76" stroke="#855a2c" stroke-width="8" stroke-linecap="round"/>
   </g>`;
 }
 
-function sedgeHatIcon(x, y, s = 1) {
+// こうもり傘（洋傘）イラスト
+function komoriGasaSvg(x, y, s = 1, clear = false) {
+  const fill = clear ? '#e8f5fc' : '#2b3440';
+  const op = clear ? '0.62' : '1';
+  const str = clear ? '#4f9dc7' : '#181d24';
   return `<g transform="translate(${x} ${y}) scale(${s})">
-    <path d="M -40 12 L 0 -22 L 40 12 Z" fill="#e5c088" stroke="#4a3529" stroke-width="4" stroke-linejoin="round"/>
-    <line x1="-22" y1="-2" x2="22" y2="-2" stroke="${C.ochre}" stroke-width="3"/>
-    <path d="M -14 12 Q 0 32 14 12" fill="none" stroke="${C.redUi}" stroke-width="3.5"/>
+    <path d="M -84 12 A 84 68 0 0 1 84 12 Q 56 0 28 12 Q 0 0 -28 12 Q -56 0 -84 12 Z" fill="${fill}" fill-opacity="${op}" stroke="${str}" stroke-width="4" stroke-linejoin="round"/>
+    <path d="M 0 -56 Q -28 -24 -28 12 M 0 -56 Q 28 -24 28 12" fill="none" stroke="${str}" stroke-width="2.5"/>
+    <path d="M 0 8 L 0 64 A 14 14 0 0 1 -28 64" fill="none" stroke="#5c391e" stroke-width="7" stroke-linecap="round"/>
   </g>`;
 }
 
-function rustleLeafIcon(x, y, s = 1) {
+function qPasteIcon(x, y, s = 1) {
   return `<g transform="translate(${x} ${y}) scale(${s})">
-    <path d="M -28 16 C -26 -14 4 -28 28 -18 C 24 10 4 26 -28 16 Z" fill="${C.ochre}" stroke="#4a3529" stroke-width="4"/>
-    <line x1="-20" y1="12" x2="18" y2="-10" stroke="#4a3529" stroke-width="3"/>
-    <path d="M 24 8 L 36 14 M 26 -2 L 38 0" stroke="${C.redUi}" stroke-width="3.5" stroke-linecap="round"/>
+    <rect x="-32" y="-20" width="64" height="58" rx="12" fill="#fffdf6" stroke="${C.blueUi}" stroke-width="4"/>
+    <text x="0" y="14" font-size="22" font-weight="900" fill="${C.blueUi}" text-anchor="middle">のり</text>
   </g>`;
 }
-
-function frogRainIcon(x, y, s = 1) {
+function qOilIcon(x, y, s = 1) {
   return `<g transform="translate(${x} ${y}) scale(${s})">
-    <ellipse cx="0" cy="10" rx="28" ry="20" fill="${C.accent}" stroke="#4a3529" stroke-width="4"/>
-    <circle cx="-14" cy="-12" r="10" fill="${C.accent}" stroke="#4a3529" stroke-width="3.5"/>
-    <circle cx="14" cy="-12" r="10" fill="${C.accent}" stroke="#4a3529" stroke-width="3.5"/>
-    <circle cx="-14" cy="-12" r="4" fill="#1e1d19"/><circle cx="14" cy="-12" r="4" fill="#1e1d19"/>
-    <path d="M -12 12 Q 0 20 12 12" fill="none" stroke="#4a3529" stroke-width="3.5" stroke-linecap="round"/>
+    <path d="M 0 -44 C 24 -12 34 6 34 22 A 34 34 0 1 1 -34 22 C -34 6 -24 -12 0 -44 Z" fill="#f5ca45" stroke="#a67717" stroke-width="4"/>
+    <text x="0" y="24" font-size="22" font-weight="900" fill="#70441d" text-anchor="middle">油</text>
   </g>`;
 }
-
-function kanjiKasaIcon(x, y, s = 1) {
+function qHoneyIcon(x, y, s = 1) {
   return `<g transform="translate(${x} ${y}) scale(${s})">
-    <rect x="-34" y="-34" width="68" height="68" rx="12" fill="#fffdf8" stroke="${C.accent}" stroke-width="4"/>
-    <text x="0" y="5" font-size="48" font-weight="900" fill="${C.accent}" text-anchor="middle" dominant-baseline="middle">傘</text>
-  </g>`;
-}
-
-function wagasaDropIcon(x, y, s = 1) {
-  return `<g transform="translate(${x} ${y}) scale(${s})">
-    <path d="M -36 10 L 0 -20 L 36 10 Z" fill="${C.ochre}" stroke="#4a3529" stroke-width="4" stroke-linejoin="round"/>
-    <line x1="0" y1="-20" x2="-16" y2="10" stroke="#fff5e0" stroke-width="2.5"/>
-    <line x1="0" y1="-20" x2="16" y2="10" stroke="#fff5e0" stroke-width="2.5"/>
-    <circle cx="-22" cy="-22" r="6" fill="${C.blueUi}"/>
-    <circle cx="24" cy="-24" r="5" fill="${C.blueUi}"/>
-    <circle cx="0" cy="-32" r="5" fill="${C.blueUi}"/>
+    <rect x="-32" y="-18" width="64" height="58" rx="14" fill="#f2b830" stroke="#8f5c14" stroke-width="4"/>
+    <rect x="-24" y="-32" width="48" height="16" rx="4" fill="#8f5c14"/>
   </g>`;
 }
 
@@ -61,20 +52,32 @@ SCENES.push({
   id: 'hook',
   draw(t) {
     let o = paperBg();
-    const kCard = back(clamp((t - 0.4) / 0.6));
+    const kCard = back(clamp((t - 0.3) / 0.55));
     o += g(
-      card(1180, 320, { fill: '#fff', stroke: C.line, sw: 4 }) +
-      g(badge('きょうの みぢかなことば', { fill: C.ochre, color: '#fff', size: 32, pad: 28 }), { x: 0, y: -120 }) +
-      text(-45, 14, 'かさ（傘）', { size: 74, w: 900, fill: C.accent, ls: 0.05 }) +
-      text(0, 108, 'どうして「かさ」って よぶのかな？', { size: 34, w: 700, fill: C.redUi }),
-      { x: 960, y: 315, s: Math.max(kCard, 0.001) }
+      card(1260, 210, { fill: '#fff', stroke: C.line, sw: 4 }) +
+      g(badge('きょうの どうぐ・かがく', { fill: C.ochre, color: '#fff', size: 28, pad: 24 }), { x: 0, y: -96 }) +
+      text(0, 6, 'かさ の ひみつ', { size: 58, w: 900, fill: C.accent, ls: 0.05 }) +
+      text(0, 72, '和紙なのに雨がしみないワザ＆日本発ビニール傘！？', { size: 32, w: 800, fill: C.redUi }),
+      { x: 960, y: 205, s: Math.max(kCard, 0.001) }
     );
-    const kMotif = back(clamp((t - cue(1)) / 0.55));
-    if (kMotif > 0.01) {
-      o += g(umbrellaIcon(0, 4, 1.08), { x: 1480, y: 315, s: kMotif });
-      o += g(bubble(130, 100, '？', { size: 60, fill: C.goldSoft, color: C.accent }), { x: 1620, y: 205, s: kMotif });
-    }
-    o += kidShow('S', t, 1740, 795, { s: 0.48, start: cue(2) - 0.35, side: 'left' });
+
+    const kStage = eo(prog(t, 0.5, 0.6));
+    o += g(
+      card(1420, 410, { fill: '#f3fafe', stroke: '#b8ddf0', sw: 4, rx: 32 }) +
+      wagasaSvg(-410, -4, 1.35) +
+      ctext(-410, 134, '江戸の和傘（和紙なのに防水！）', { size: 24, w: 900, fill: C.redUi }) +
+      arrow(-240, -10, -130, -10, { color: C.ochre, width: 9, head: 22, progress: eo(prog(t, 0.9, 0.7)) }) +
+      komoriGasaSvg(0, -4, 1.35, false) +
+      ctext(0, 134, '幕末の「こうもり傘」', { size: 24, w: 900, fill: C.ink }) +
+      arrow(135, -10, 245, -10, { color: C.blueUi, width: 9, head: 22, progress: eo(prog(t, 1.5, 0.7)) }) +
+      komoriGasaSvg(410, -4, 1.35, true) +
+      ctext(410, 134, '1958年・日本発ビニール傘！', { size: 24, w: 900, fill: C.blueUi }),
+      { x: 960, y: 555, o: kStage }
+    );
+
+    const kQ = back(clamp((t - cue(1)) / 0.5));
+    if (kQ > 0.01) o += g(bubble(132, 102, '？', { size: 62, fill: C.goldSoft, color: C.accent }), { x: 1640, y: 200, s: kQ });
+    o += kidShow('S', t, 1735, 845, { s: 0.48, start: cue(2) - 0.35, side: 'left', size: 26 });
     return o;
   }
 });
@@ -84,186 +87,185 @@ SCENES.push({
   id: 'guess',
   draw(t) {
     let o = paperBg();
-    o += pop(badge('3たくクイズ：「かさ」の ことばの ひみつに ちかいのは？', { fill: C.accent, size: 34, pad: 34 }), t, 0.2, 960, 165);
+    o += g(badge('3たくクイズ：和紙の「和傘」が雨をはじくため何を塗った？', { fill: C.accent, color: '#fff', size: 34, pad: 28 }), { x: 960, y: 120, s: back(clamp((t - 0.2) / 0.5)) });
     const choices = [
-      { n: '1', title: '頭にかぶる「笠」と同じ', sub: 'うえから おおって守る！', icon: sedgeHatIcon(0, -48, 0.98) },
-      { n: '2', title: 'カサカサ 音が鳴るから', sub: 'おちば の 音みたい？', icon: rustleLeafIcon(0, -48, 0.98) },
-      { n: '3', title: 'かえる が持っているから', sub: '雨のひ の なかよし？', icon: frogRainIcon(0, -48, 0.98) },
+      { n: '1', icon: qPasteIcon, title: 'お米の真っ白な「のり」', sub: 'のりで紙をコーティング？', col: C.blueUi },
+      { n: '2', icon: qOilIcon, title: '植物の「えごま油」などの油', sub: '水と油ははじきあう！？', col: C.redUi },
+      { n: '3', icon: qHoneyIcon, title: 'あまい「はちみつ」', sub: 'とろっと雨をはじく？', col: C.ochre },
     ];
-    choices.forEach((c, i) => {
-      const cx = 420 + i * 540, cy = 475;
-      const st = cue(i + 1) - 0.15;
-      const k = back(clamp((t - st) / 0.48));
+    choices.forEach((ch, idx) => {
+      const k = back(clamp((t - cue(idx + 1)) / 0.5));
       if (k <= 0.01) return;
-      const active = curLine() === i + 1;
-      const body = card(480, 345, { fill: '#fff', stroke: active ? C.ochre : C.line, sw: active ? 7 : 3 }) +
-        `<circle cx="-185" cy="-120" r="34" fill="${active ? C.ochre : C.accent}"/>` +
-        text(-185, -118, c.n, { size: 38, w: 900, fill: '#fff' }) +
-        c.icon +
-        text(0, 62, c.title, { size: 28, w: 900, fill: C.ink }) +
-        text(0, 118, c.sub, { size: 24, w: 700, fill: C.muted });
-      o += g(body, { x: cx, y: cy, s: k });
+      o += g(
+        card(530, 500, { fill: '#fff', stroke: ch.col, sw: 4.5, rx: 30 }) +
+        `<circle cx="-200" cy="-190" r="38" fill="${ch.col}"/>` +
+        ctext(-200, -188, ch.n, { size: 40, w: 900, fill: '#fff' }) +
+        ch.icon(0, -35, 1.4) +
+        ctext(0, 128, ch.title, { size: 26, w: 900, fill: C.ink }) +
+        ctext(0, 186, ch.sub, { size: 24, w: 700, fill: C.muted }),
+        { x: 360 + idx * 600, y: 470, s: k }
+      );
     });
-    const tEnd = cueE(3), tWait = cue(4) - tEnd;
-    if (t >= tEnd && t < cue(4) && tWait > 0.2) {
-      const remain = clamp(1 - (t - tEnd) / 3.2);
-      o += countdownBar(960, 720, 720, 26, remain, { color: C.ochre });
-    }
+    const thinkStart = cueE(3) + 0.15;
+    if (t >= thinkStart) o += countdownBar(960, 775, 760, 22, clamp(1 - (t - thinkStart) / 3.2), { color: C.ochre, bg: C.line });
     return o;
   }
 });
 
-// ---------- 4. 由来：かぶる笠 → さす傘（origin） ----------
+// ---------- 4. ヒミツ①：日よけ→和紙＋えごま油防水（origin） ----------
 SCENES.push({
   id: 'origin',
   draw(t) {
     let o = paperBg();
-    o += pop(badge('あたまの うえに かぶる「笠（かさ）」が もとに なったよ！', { fill: C.blueUi, size: 33, pad: 32 }), t, 0.2, 960, 152);
+    o += g(badge('ヒミツ①：和紙なのに防水！「えごま油」×「竹の折り紙力学」', { fill: C.blueUi, color: '#fff', size: 32, pad: 24 }), { x: 960, y: 126, s: back(clamp((t - 0.15) / 0.45)) });
 
-    const k1 = back(clamp((t - 0.45) / 0.55));
-    if (k1 > 0.01) {
-      const body = card(690, 380, { fill: C.blueSoft, stroke: C.blueUi, sw: 5 }) +
-        g(badge('むかしの「笠（かさ）」', { fill: C.blueUi, size: 28, pad: 24 }), { x: 0, y: -136 }) +
-        sedgeHatIcon(0, -14, 1.35) +
-        text(0, 92, 'うえから おおって「かさねる」！', { size: 29, w: 900, fill: C.ink }) +
-        text(0, 140, 'あめ や ひざし を ふせぐ まるい ぼうし だよ', { size: 23, w: 700, fill: C.muted });
-      o += g(body, { x: 520, y: 425, s: k1 });
+    const kL = back(clamp((t - cue(0)) / 0.5));
+    o += g(
+      card(730, 500, { fill: '#fff8ec', stroke: C.ochre, sw: 4.5, rx: 30 }) +
+      g(badge('① えごま油・きり油で完全防水！', { fill: C.ochre, color: '#fff', size: 27, pad: 20 }), { x: 0, y: -190 }) +
+      wagasaSvg(-95, -18, 1.2) +
+      qOilIcon(110, -24, 1.15) +
+      ctext(0, 128, '和紙に植物の油をしみこませて水をはじく！', { size: 28, w: 900, fill: C.ink }) +
+      ctext(0, 184, '大昔の日よけから、江戸で雨の道具へ大進化！', { size: 23, w: 700, fill: C.muted }),
+      { x: 520, y: 480, s: Math.max(kL, 0.001) }
+    );
+
+    const kR = back(clamp((t - cue(2) + 0.25) / 0.5));
+    if (kR > 0.01) {
+      o += g(
+        card(730, 500, { fill: '#eef7f1', stroke: C.accent, sw: 4.5, rx: 30 }) +
+        g(badge('② 竹の骨40本がピタッとたたまる技！', { fill: C.accent, color: '#fff', size: 27, pad: 20 }), { x: 0, y: -190 }) +
+        wagasaSvg(0, -18, 1.35) +
+        ctext(0, 128, 'しなる竹の骨を細く割って折り紙みたいに収納', { size: 28, w: 900, fill: C.accent }) +
+        ctext(0, 184, '雨粒が和紙をたたく音も美しい伝統工芸だよ', { size: 23, w: 700, fill: C.muted }),
+        { x: 1400, y: 480, s: kR }
+      );
     }
-
-    const k2 = back(clamp((t - cue(2) + 0.15) / 0.55));
-    if (k2 > 0.01) {
-      const body = card(690, 380, { fill: C.greenSoft, stroke: C.accent, sw: 5 }) +
-        g(badge('もちて（ぼう）がついて進化！', { fill: C.accent, size: 27, pad: 24 }), { x: 0, y: -136 }) +
-        umbrellaIcon(0, -12, 1.32) +
-        text(0, 92, 'いまの ひらく「傘（かさ）」へ！', { size: 29, w: 900, fill: C.ink }) +
-        text(0, 140, 'きのこの かさ も うえから おおう 形が おなじだね', { size: 22, w: 700, fill: C.muted });
-      o += g(body, { x: 1380, y: 425, s: k2 });
-    }
-
-    o += kidShow('B', t, 1710, 995, { s: 0.48, start: cue(3) - 0.35, side: 'left', size: 33 });
+    o += kidShow('K', t, 200, 845, { s: 0.46, start: cue(3) - 0.3, side: 'right', size: 26 });
     return o;
   }
 });
 
-// ---------- 5. 深掘り：漢字「傘」のかたち（kanji） ----------
+// ---------- 5. ヒミツ②：和傘 vs こうもり傘（types） ----------
 SCENES.push({
-  id: 'kanji',
+  id: 'types',
   draw(t) {
     let o = paperBg();
-    o += pop(badge('かんじの「傘」は、ひらいた かさの かたち そのまま！', { fill: C.accent, size: 34, pad: 34 }), t, 0.2, 960, 152);
+    o += g(badge('ヒミツ②：和傘 vs 幕末に伝わった「こうもり傘」の違い！', { fill: C.accent, color: '#fff', size: 33, pad: 26 }), { x: 960, y: 126, s: back(clamp((t - 0.15) / 0.45)) });
 
-    const k1 = back(clamp((t - 0.45) / 0.55));
-    if (k1 > 0.01) {
-      const body = card(690, 380, { fill: '#fff', stroke: C.ochre, sw: 5 }) +
-        g(badge('① やねの下に「人」が 4つ！', { fill: C.ochre, color: '#fff', size: 26, pad: 22 }), { x: 0, y: -136 }) +
-        kanjiKasaIcon(0, -14, 1.32) +
-        text(0, 92, 'ほねぐみ が ひろがる すがた！', { size: 30, w: 900, fill: C.ink }) +
-        text(0, 140, 'あめ から みんなを まもる ように 見えるね', { size: 23, w: 700, fill: C.muted });
-      o += g(body, { x: 520, y: 425, s: k1 });
+    const kL = back(clamp((t - cue(0)) / 0.5));
+    o += g(
+      card(730, 500, { fill: '#fdeef3', stroke: C.redUi, sw: 4.5, rx: 30 }) +
+      g(badge('日本の和傘（番傘・蛇の目傘）', { fill: C.redUi, color: '#fff', size: 28, pad: 22 }), { x: 0, y: -190 }) +
+      wagasaSvg(0, -18, 1.4) +
+      ctext(0, 128, '竹の骨が約40本！ 和紙＋えごま油', { size: 30, w: 900, fill: C.redUi }) +
+      ctext(0, 184, '骨が多いから風を受けても美しい丸みになるよ', { size: 23, w: 700, fill: C.muted }),
+      { x: 520, y: 480, s: Math.max(kL, 0.001) }
+    );
+
+    const kR = back(clamp((t - cue(1) + 0.2) / 0.5));
+    if (kR > 0.01) {
+      o += g(
+        card(730, 500, { fill: C.blueSoft, stroke: C.blueUi, sw: 4.5, rx: 30 }) +
+        g(badge('西洋の洋傘（こうもり傘）', { fill: C.blueUi, color: '#fff', size: 28, pad: 22 }), { x: 0, y: -190 }) +
+        komoriGasaSvg(0, -18, 1.4, false) +
+        ctext(0, 128, '黒い布＋8本の鉄骨＝コウモリの羽そっくり！', { size: 28, w: 900, fill: C.blueUi }) +
+        ctext(0, 184, '軽くて丈夫で、あっという間に全国へ広まったよ', { size: 23, w: 700, fill: C.muted }),
+        { x: 1400, y: 480, s: kR }
+      );
     }
-
-    const k2 = back(clamp((t - cue(1) + 0.15) / 0.55));
-    if (k2 > 0.01) {
-      const body = card(690, 380, { fill: C.blueSoft, stroke: C.blueUi, sw: 5 }) +
-        g(badge('② そっくり で おぼえやすい！', { fill: C.blueUi, size: 26, pad: 22 }), { x: 0, y: -136 }) +
-        umbrellaIcon(0, -14, 1.32) +
-        text(0, 92, 'かたち そのまま の 漢字 だよ！', { size: 30, w: 900, fill: C.ink }) +
-        text(0, 140, 'いちど 見たら わすれない ユニークな 漢字だね', { size: 22, w: 700, fill: C.muted });
-      o += g(body, { x: 1380, y: 425, s: k2 });
-    }
-
-    o += kidShow('K', t, 220, 1005, { s: 0.48, start: cue(2) - 0.35, side: 'right', size: 33 });
+    o += kidShow('B', t, 1735, 845, { s: 0.46, start: cue(2) - 0.3, side: 'left', size: 27 });
     return o;
   }
 });
 
-// ---------- 6. はかせのまめちしき（trivia） ----------
+// ---------- 6. はかせのまめちしき（trivia：日本発ビニール傘！） ----------
 SCENES.push({
   id: 'trivia',
   draw(t) {
     let o = paperBg();
-    o += pop(badge('はかせの まめちしき（おうちのかたも「へえ！」）', { fill: C.ochre, color: '#fff', size: 36, pad: 34 }), t, 0.2, 960, 162);
+    o += g(badge('はかせの まめちしき：透明「ビニール傘」は1958年の日本発明！', { fill: C.ochre, color: '#fff', size: 32, pad: 24 }), { x: 960, y: 126, s: back(clamp((t - 0.15) / 0.45)) });
 
-    const k1 = back(clamp((t - 0.5) / 0.55));
-    if (k1 > 0.01) {
-      const body = card(690, 400, { fill: '#fff', stroke: C.accent, sw: 5 }) +
-        g(badge('竹と和紙の「和傘（わがさ）」', { fill: C.accent, size: 26, pad: 22 }), { x: 0, y: -145 }) +
-        wagasaDropIcon(0, -16, 1.32) +
-        text(0, 92, 'あぶら を ぬって 雨を はじく！', { size: 29, w: 900, fill: C.ink }) +
-        text(0, 142, 'かみ でも ぬれない むかしの すごい 知恵 だよ', { size: 22, w: 700, fill: C.muted });
-      o += g(body, { x: 520, y: 470, s: k1 });
-    }
+    const k1 = back(clamp((t - cue(0)) / 0.5));
+    o += g(
+      card(730, 500, { fill: C.blueSoft, stroke: C.blueUi, sw: 4.5, rx: 30 }) +
+      g(badge('① 1958年・東京で世界初誕生！', { fill: C.blueUi, color: '#fff', size: 28, pad: 22 }), { x: 0, y: -190 }) +
+      komoriGasaSvg(0, -18, 1.45, true) +
+      ctext(0, 128, '前がよく見えるから人ごみでもぶつかりにくい！', { size: 28, w: 900, fill: C.blueUi }) +
+      ctext(0, 184, '東京オリンピックをきっかけに世界へ広まったよ', { size: 23, w: 700, fill: C.muted }),
+      { x: 520, y: 480, s: Math.max(k1, 0.001) }
+    );
 
-    const k2 = back(clamp((t - cue(2) + 0.15) / 0.55));
+    const k2 = back(clamp((t - cue(2) + 0.3) / 0.5));
     if (k2 > 0.01) {
-      const body = card(690, 400, { fill: '#fff', stroke: C.blueUi, sw: 5 }) +
-        g(badge('おおむかし は「ひよけ」だった！', { fill: C.blueUi, size: 25, pad: 20 }), { x: 0, y: -145 }) +
-        g(badge('えらい人の しるし・日よけ → 雨よけへ', { fill: C.ochre, color: '#fff', size: 24, pad: 20 }), { x: 0, y: -22 }) +
-        text(0, 92, '最初は 雨よけ じゃなかったんだ！', { size: 29, w: 900, fill: C.ink }) +
-        text(0, 142, 'たいよう の 光を ふせぐ 大切な どうぐ だったよ', { size: 22, w: 700, fill: C.muted });
-      o += g(body, { x: 1380, y: 470, s: k2 });
+      o += g(
+        card(730, 500, { fill: '#eef7f1', stroke: C.accent, sw: 4.5, rx: 30 }) +
+        g(badge('② 雨の日の安全を守る日本の工夫', { fill: C.accent, color: '#fff', size: 28, pad: 22 }), { x: 0, y: -190 }) +
+        wagasaSvg(-115, -18, 1.05) +
+        komoriGasaSvg(115, -18, 1.05, true) +
+        ctext(0, 128, '子ども用の透明窓つき傘もこのアイデアから！', { size: 28, w: 900, fill: C.accent }) +
+        ctext(0, 184, '伝統の和傘からハイテク傘までずっと進化中だね', { size: 23, w: 700, fill: C.muted }),
+        { x: 1400, y: 480, s: k2 }
+      );
     }
     return o;
   }
 });
 
-// ---------- 7. 正解とチャレンジ（answer） ----------
+// ---------- 7. 正解＆チャレンジ（answer） ----------
 SCENES.push({
   id: 'answer',
   draw(t) {
     let o = paperBg();
-    const t2 = cue(1) - 0.2;
-    const o1 = clamp((t2 - t) / 0.45);
-    if (o1 > 0.01) {
-      let p1 = '';
-      p1 += text(380, 215, 'せいかい！', { size: 54, w: 900, fill: C.redUi });
-      p1 += g(
-        card(1360, 185, { fill: '#fff', stroke: C.green, sw: 6 }) +
-        `<circle cx="-565" cy="0" r="56" fill="${C.green}"/>` +
-        text(-565, 4, '1', { size: 58, w: 900, fill: '#fff' }) +
-        sedgeHatIcon(-425, 0, 0.85) +
-        text(70, 4, '「あたまの うえに かぶる『かさ』と おなじ」でした！', { size: 33, w: 900, fill: C.ink }),
-        { x: 960, y: 360 }
+    const kChallenge = prog(t, cue(1) - 0.15, 0.45);
+    if (kChallenge < 0.99) {
+      const aO = 1 - kChallenge;
+      const k1 = back(clamp((t - 0.2) / 0.55));
+      o += g(
+        text(-420, -185, 'せいかい！', { size: 54, w: 900, fill: C.redUi, anchor: 'start' }) +
+        card(1360, 230, { fill: '#fff', stroke: C.accent, sw: 5.5, rx: 30 }) +
+        `<circle cx="-540" cy="0" r="64" fill="${C.redUi}"/>` +
+        ctext(-540, 2, '2', { size: 68, w: 900, fill: '#fff' }) +
+        qOilIcon(-345, 0, 1.05) +
+        text(-170, -18, '植物からしぼった「えごま油」などの油', { size: 40, w: 900, fill: C.ink, anchor: 'start' }) +
+        text(-170, 44, '水と油の科学で和紙の和傘を防水にしたよ！', { size: 28, w: 700, fill: C.accent, anchor: 'start' }),
+        { x: 960, y: 380, s: Math.max(k1, 0.001), o: aO }
       );
-      p1 += chipsRow([
-        ['頭にかぶる笠が由来', C.accent],
-        ['漢字「傘」は形そのまま', C.blueUi],
-        ['竹と和紙の和傘の知恵', C.ochre],
-      ], t, 960, 565, { size: 30, gap: 24, start: 0.7, step: 0.35 });
-      o += `<g opacity="${o1}">${p1}</g>`;
+      o += g(chipsRow([
+        ['和紙＋えごま油防水', C.ochre],
+        ['幕末のこうもり傘', C.blueUi],
+        ['ビニール傘は日本発', C.accent],
+      ], t, 960, 625, { size: 32, gap: 28, start: 0.9, step: 0.45 }), { o: aO });
     }
-
-    const o2 = clamp((t - t2) / 0.45);
-    if (o2 > 0.01) {
-      let p2 = '';
-      p2 += g(badge('きょうの チャレンジ！', { fill: C.ochre, color: '#fff', size: 42, pad: 36 }), { x: 960, y: 155 });
-      p2 += text(960, 226, 'あめの ひに かさの ほねを かぞえて しくみを みてみよう！', { size: 32, w: 700, fill: C.muted });
-
-      const k1 = back(clamp((t - cue(1) + 0.1) / 0.5));
-      if (k1 > 0.01) {
-        const c1 = card(640, 355, { fill: '#fff', stroke: C.accent, sw: 5 }) +
-          umbrellaIcon(0, -56, 1.25) +
-          text(0, 62, '① かさの骨を 数えてみよう', { size: 30, w: 900, fill: C.ink }) +
-          text(0, 118, '8ほん？ 16ほん？ じぶんの かさは なんぼんかな', { size: 22, w: 700, fill: C.muted });
-        p2 += g(c1, { x: 580, y: 500, s: k1 });
-      }
-      const k2 = back(clamp((t - cue(2) + 0.1) / 0.5));
-      if (k2 > 0.01) {
-        const c2 = card(640, 355, { fill: '#fff', stroke: C.blueUi, sw: 5 }) +
-          kanjiKasaIcon(0, -56, 1.25) +
-          text(0, 62, '② ひらく仕組みを 観察！', { size: 31, w: 900, fill: C.ink }) +
-          text(0, 118, 'きれいに ひらく しくみ に きっと びっくり するよ！', { size: 22, w: 700, fill: C.muted });
-        p2 += g(c2, { x: 1340, y: 500, s: k2 });
-      }
-      p2 += kidShow('S', t, 145, 800, { s: 0.40, start: cue(1), bubble: false, pose: 'cheer' });
-      p2 += kidShow('B', t, 1775, 805, { s: 0.42, start: cue(2), bubble: false, pose: 'wave' });
-      o += `<g opacity="${o2}">${p2}</g>`;
+    if (kChallenge > 0.01) {
+      const kL = back(clamp((t - cue(1)) / 0.5));
+      const kR = back(clamp((t - cue(2)) / 0.5));
+      o += g(
+        g(badge('きょうの チャレンジ！ 傘のしくみ探偵になろう', { fill: C.ochre, color: '#fff', size: 36, pad: 30 }), { x: 960, y: 126 }) +
+        g(
+          card(720, 455, { fill: '#fff', stroke: C.accent, sw: 4.5, rx: 28 }) +
+          g(badge('① 下から骨の「関節」を観察しよう！', { fill: C.accent, color: '#fff', size: 27, pad: 20 }), { x: 0, y: -172 }) +
+          komoriGasaSvg(0, -14, 1.35, true) +
+          ctext(0, 152, 'ゆっくり開いて骨が連動するしくみを見よう！', { size: 25, w: 800, fill: C.ink }),
+          { x: 525, y: 475, s: Math.max(kL, 0.001) }
+        ) +
+        (kR > 0.01 ? g(
+          card(720, 455, { fill: '#fff', stroke: C.redUi, sw: 4.5, rx: 28 }) +
+          g(badge('② 骨の本数を数えてみよう！', { fill: C.redUi, color: '#fff', size: 28, pad: 22 }), { x: 0, y: -172 }) +
+          wagasaSvg(0, -14, 1.3) +
+          ctext(0, 152, '自分の傘は8本？16本？和傘は40本もあるよ', { size: 25, w: 800, fill: C.redUi }),
+          { x: 1395, y: 475, s: kR }
+        ) : '') +
+        g(rabbit(t, { pose: 'cheer', eyes: 'smile', mouth: 'open', hop: 0.4 }), { x: 120, y: 845, s: 0.45 }) +
+        g(shiba(t, { pose: 'wave', eyes: 'smile', mouth: 'open', hop: 0.4 }), { x: 1805, y: 845, s: 0.44 }),
+        { o: kChallenge }
+      );
     }
     return o;
   }
 });
 
-// ---------- 8. おわり（end） ----------
+// ---------- 8. エンディング（end） ----------
 SCENES.push({
   id: 'end',
   draw(t) {
@@ -273,7 +275,7 @@ SCENES.push({
       text(393, -76, 'ず か ん', { size: 28, w: 900, fill: '#cce7dc', ls: 0.16 }) +
       text(0, 0, 'みぢかなことば図鑑', { size: 108, w: 900, fill: '#fff' }),
       t, 0.3, 960, 355);
-    out += g(badge(TOPIC, { fill: '#fffaf0', color: C.accent, size: 34, pad: 32 }), { x: 960, y: 458, o: prog(t, 0.7, 0.4) });
+    out += g(badge('かさ の ひみつ', { fill: '#fffaf0', color: C.accent, size: 34, pad: 30 }), { x: 960, y: 458, o: prog(t, 0.7, 0.4) });
     out += g(text(0, 0, 'ことばの ふしぎ、いっしょに のぞこう！', { size: 44, w: 700, fill: '#e8f5ef' }), { x: 960, y: 552, o: prog(t, 0.9, 0.5) });
     out += g(text(0, 0, 'さんこうしりょう・しゅってんは がいようらんに まとめています', { size: 30, w: 700, fill: '#cce7dc' }), { x: 960, y: 685, o: prog(t, 1.6, 0.5) });
     const [kL, kR] = END_SWAP ? ['B', 'S'] : ['S', 'B'];
@@ -284,7 +286,7 @@ SCENES.push({
     out += talkBubble(kL, 210, headTop(kL) - 110, 185, headTop(kL) - 8) + talkBubble(kR, 635, face(kR), 430, face(kR));
     out += `<rect width="1920" height="1080" fill="#000" opacity="${prog(t, D - 1.0, 1.0)}"/>`;
     return out;
-  },
+  }
 });
 
 // ---------- 描く ----------
@@ -299,6 +301,8 @@ function show(i, t) {
   svg.innerHTML = DEFS + sc.draw(t) + (edge < 1 ? `<rect width="1920" height="1080" fill="${C.paper}" opacity="${1 - edge}"/>` : '');
   const L = SL().find(l => l.who === 'N' && l.text && t >= l.start - 0.15 && t < l.end + 0.35);
   capEl.textContent = L ? L.text : '';
+  const capMax = L ? Math.max(...L.text.split('\n').map(x => x.length)) : 0;
+  capEl.style.fontSize = capMax > 28 ? Math.floor(1552 / (capMax * 1.04)) + 'px' : '';
   capEl.className = sc.night ? 'night' : '';
   capEl.style.opacity = L ? String(win(t, L.start - 0.15, L.end + 0.35, 0.15)) : '0';
 }

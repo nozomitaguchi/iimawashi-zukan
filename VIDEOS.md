@@ -144,14 +144,14 @@
 | donburi-yurai | 「どんぶり」昔は食器じゃなく財布だった！？（江戸職人の腹掛けポケット×芝居の幕間うな丼革命×「どんぶり勘定」の伏線回収図解） | ナレーション待ち |
 | e-ni-kaita-mochi | 「絵に描いた餅」って、どうしておなかがいっぱいにならないの？（計画だけでなく実行する大切さ）（[ことわざ・台本パック](ideas/gemini_packs/e-ni-kaita-mochi/)） | 完成 |
 | ato-no-matsuri | 「あとの祭り」って、お祭りが終わったあとに何かあるの？（タイミングを逃して間に合わないたとえ）（[ことわざ・台本パック](ideas/gemini_packs/ato-no-matsuri/)） | 完成 |
-| uma-no-mimi-ni-nenbutsu | 「馬の耳に念仏」って、どうしてウマに聞かせてもダメなの？（聞く気がない相手に話しても届かないたとえ）（[ことわざ・台本パック](ideas/gemini_packs/uma-no-mimi-ni-nenbutsu/)） | ナレーション待ち |
+| uma-no-mimi-ni-nenbutsu | 「馬の耳に念仏」じつは馬の耳は超レーダー耳だった！？（左右独立180度回転の聴力×耳の感情サイン×本当に伝えるコツ図解） | ナレーション待ち |
 | ryoyaku-wa-kuchi-ni-nigashi | 「良薬は口に苦し」って、どうして苦いお薬のほうが効くの？（ためになる注意は耳が痛いけれど大切）（[ことわざ・台本パック](ideas/gemini_packs/ryoyaku-wa-kuchi-ni-nigashi/)） | 完成 |
 | shippai-wa-seikou-no-moto | 「失敗は成功のもと」って、どうして失敗するといいことがあるの？（失敗から学んで次に活かすしくみ）（[ことわざ・台本パック](ideas/gemini_packs/shippai-wa-seikou-no-moto/)） | 完成 |
 | noren-ni-udeoshi | 「のれんに腕押し」って、どうして手ごたえがないの？（ふわふわの暖簾を押しても反応がないたとえ）（[ことわざ・台本パック](ideas/gemini_packs/noren-ni-udeoshi/)） | 完成 |
 | nuka-ni-kugi | 「ぬかに釘」って、どうして「ぬか」に釘を打つの？（やわらかい米ぬかに釘を打っても効き目がないたとえ）（[ことわざ・台本パック](ideas/gemini_packs/nuka-ni-kugi/)） | 完成 |
 | ken-en-no-naka | 「犬猿の仲」って、どうしてイヌとサルは仲が悪いことになったの？（ケンカばかりのたとえと桃太郎の豆知識）（[ことわざ・台本パック](ideas/gemini_packs/ken-en-no-naka/)） | 完成 |
-| toki-wa-kane-nari | 「時は金なり」って、時間がお金に変身するってこと？（戻らない時間の大切さを学ぶことわざ）（[ことわざ・台本パック](ideas/gemini_packs/toki-wa-kane-nari/)） | ナレーション待ち |
-| hyakubun-wa-ikken-ni-shikazu | 「百聞は一見に如かず」って、100回聞くより1回見るほうがすごい？（自分の目で確かめる大切さ）（[ことわざ・台本パック](ideas/gemini_packs/hyakubun-wa-ikken-ni-shikazu/)） | ナレーション待ち |
+| toki-wa-kane-nari | 「時は金なり」広めたのは100ドル札の天才発明家！？（フランクリンの手紙×お金は戻るが時間は戻らない×避雷針の発明図解） | ナレーション待ち |
+| hyakubun-wa-ikken-ni-shikazu | 「百聞は一見に如かず」2000年前の76歳将軍のリアル実話！？（現場観察で戦わず国を救った歴史×脳の情報8割は視覚の科学図解） | ナレーション待ち |
 | kubi-wo-nagaku-suru | 「首を長くして待つ」って、ほんとうに首がのびるの？（楽しみで背伸びして遠くを見る姿と鶴首の豆知識）（[体の言葉・台本パック](ideas/gemini_packs/kubi-wo-nagaku-suru/)） | 完成 |
 | hoppeta-ga-ochiru | 「ほっぺたが落ちる」って、おいしいと本当に落ちちゃうの？（ほっぺがとろけるほど美味しい表現）（[体の言葉・台本パック](ideas/gemini_packs/hoppeta-ga-ochiru/)） | 完成 |
 | nodo-kara-te-ga-deru | 「のどから手が出る」って、どうしてのどから手が出てくるの？（ほしくてたまらない強い気持ちのたとえ）（[体の言葉・台本パック](ideas/gemini_packs/nodo-kara-te-ga-deru/)） | 完成 |
@@ -165,7 +165,7 @@
 | janken-yurai | 「じゃんけん」昔はカエル・ヘビ・ナメクジだった！？（江戸の虫拳→三すくみループの数学的公平さ×世界共通ルールのヒミツ図解） | ナレーション待ち |
 | kakurenbo-yurai | 「かくれんぼ」の「ぼ」って、どうして「ぼ」がつくの？（「隠れ坊」が変化したかわいい言葉）（[遊び・生活・台本パック](ideas/gemini_packs/kakurenbo-yurai/)） | ナレーション待ち |
 | kendama-yurai | 日本の「けんだま」って、じつは外国からやってきた遊びなの？（剣と玉の名前＆フランスからの伝来）（[遊び・生活・台本パック](ideas/gemini_packs/kendama-yurai/)） | ナレーション待ち |
-| kasa-no-yurai | 雨の日の「かさ（傘）」って、どうして「かさ」っていうの？（頭の上にかぶる笠と重なる傘のひみつ）（[遊び・生活・台本パック](ideas/gemini_packs/kasa-no-yurai/)） | ナレーション待ち |
+| kasa-no-yurai | 「和傘」和紙なのに雨がしみないヒミツ＆ビニール傘は日本発明！？（えごま油防水×和傘40本骨vsこうもり傘×1958年日本発ビニール傘図解） | ナレーション待ち |
 | getabako-yurai | くつを入れるのに、どうして「げたばこ（下駄箱）」っていうの？（昔はみんな木の下駄を履いていた名残）（[遊び・生活・台本パック](ideas/gemini_packs/getabako-yurai/)） | ナレーション待ち |
 | shabon-dama-yurai | 「シャボン玉」四角いわっかで吹いても丸くなる！？（表面張力×光の干渉で虹色になる科学×ポルトガル語「サボン」図解） | ナレーション待ち |
 | hanabi-yurai | 「花火」の赤や青、じつは金属を燃やしてる！？（割玉の断面図×炎色反応の科学×江戸隅田川「玉屋vs鍵屋」＆音速距離計算図解） | ナレーション待ち |
