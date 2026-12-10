@@ -427,275 +427,191 @@ SCENES.push({
     return out;
   },
 });
-// ------------------------------------------------------------
-// かばん（鞄）
-// ------------------------------------------------------------
 const paperBg = () => `<rect width="1920" height="1080" fill="${C.paper}"/>` + topBadge();
+function arrowH(len, col) { return arrow(-len / 2, 0, len / 2, 0, { color: col, width: 10, head: 24, progress: 1 }); }
+function quizScene(t, qText, items) {
+  let o = paperBg();
+  const title1 = qText.replace(/\n/g, ' ');
+  o += g(badge('3たくクイズ：' + title1, { fill: C.accent, color: '#fff', size: 30, pad: 24 }), { x: 960, y: 126, s: back(clamp((t - 0.2) / 0.5)) });
+  const cols = [C.redUi, C.ochre, C.blueUi];
+  items.forEach(([num, head, sub], idx) => {
+    const k = back(clamp((t - cue(idx + 1)) / 0.5));
+    if (k <= 0.01) return;
+    const col = cols[idx % 3];
+    o += g(
+      card(530, 480, { fill: '#fff', stroke: col, sw: 4.5, rx: 30 }) +
+      `<circle cx="0" cy="-130" r="56" fill="${col}"/>` +
+      ctext(0, -126, num, { size: 58, w: 900, fill: '#fff' }) +
+      ctext(0, 20, head, { size: 32, w: 900, fill: C.ink }) +
+      ctext(0, 110, sub, { size: 24, w: 700, fill: C.muted }),
+      { x: 360 + idx * 600, y: 470, s: k }
+    );
+  });
+  const thinkStart = cueE(3) + 0.15;
+  if (t >= thinkStart) o += countdownBar(960, 775, 760, 22, clamp(1 - (t - thinkStart) / 3.2), { color: C.ochre, bg: C.line });
+  return o;
+}
 
-function kabanBagIcon(x, y, s = 1) {
-  return `<g transform="translate(${x} ${y}) scale(${s})">
-    <path d="M -10 -14 C -10 -24 10 -24 10 -14" fill="none" stroke="#4a3529" stroke-width="4"/>
-    <rect x="-24" y="-14" width="48" height="34" rx="6" fill="${C.ochre}" stroke="#4a3529" stroke-width="3.5"/>
-    <path d="M -24 -2 H 24" stroke="#4a3529" stroke-width="3"/>
-    <rect x="-5" y="-6" width="10" height="9" rx="2" fill="${C.gold}" stroke="#4a3529" stroke-width="2.5"/>
+const DEEP_TOPIC = 'かばんのゆらい';
+
+function bagGravitySvg(x, y, t, sc = 1) {
+  const pulse = 1 + 0.04 * Math.sin(t * 2.5);
+  return `<g transform="translate(${x} ${y}) scale(${sc})">
+    <rect x="-110" y="-92" width="120" height="175" rx="22" fill="${C.redUi}" stroke="${C.ink}" stroke-width="5"/>
+    <rect x="-98" y="-76" width="44" height="142" rx="10" fill="${C.blueUi}" stroke="#fff" stroke-width="3"/>
+    <text x="-76" y="-4" text-anchor="middle" font-size="18" font-weight="900" fill="#fff">重い</text>
+    <text x="-76" y="20" text-anchor="middle" font-size="18" font-weight="900" fill="#fff">本</text>
+    <rect x="-46" y="-76" width="42" height="142" rx="10" fill="#ffe6df" stroke="#fff" stroke-width="3"/>
+    <text x="-25" y="-4" text-anchor="middle" font-size="17" font-weight="900" fill="${C.redUi}">軽い</text>
+    <text x="-25" y="20" text-anchor="middle" font-size="17" font-weight="900" fill="${C.redUi}">物</text>
+    <path d="M-110 -56 L-134 -56 L-134 54 L-110 54" fill="none" stroke="${C.ink}" stroke-width="7" stroke-linecap="round"/>
+    <g transform="translate(82 0) scale(${pulse.toFixed(3)})">
+      <text x="0" y="-36" text-anchor="middle" font-size="22" font-weight="900" fill="${C.blueUi}">←背中側が</text>
+      <text x="0" y="0" text-anchor="middle" font-size="24" font-weight="900" fill="${C.accent}">重心に近い！</text>
+      <text x="0" y="38" text-anchor="middle" font-size="20" font-weight="800" fill="${C.muted}">軽く感じるコツ</text>
+    </g>
   </g>`;
 }
 
-function hippoIcon(x, y, s = 1) {
-  return `<g transform="translate(${x} ${y}) scale(${s})">
-    <ellipse cx="0" cy="4" rx="22" ry="17" fill="#c7b8d6" stroke="#4a3529" stroke-width="3.5"/>
-    <circle cx="-14" cy="-12" r="5" fill="#c7b8d6" stroke="#4a3529" stroke-width="3"/>
-    <circle cx="14" cy="-12" r="5" fill="#c7b8d6" stroke="#4a3529" stroke-width="3"/>
-    <ellipse cx="0" cy="10" rx="14" ry="8" fill="#dfd5eb" stroke="#4a3529" stroke-width="2.5"/>
-    <circle cx="-7" cy="-2" r="2.5" fill="#4a3529"/>
-    <circle cx="7" cy="-2" r="2.5" fill="#4a3529"/>
-    <circle cx="-5" cy="10" r="2" fill="#4a3529"/>
-    <circle cx="5" cy="10" r="2" fill="#4a3529"/>
-  </g>`;
-}
-
-function wallHookIcon(x, y, s = 1) {
-  return `<g transform="translate(${x} ${y}) scale(${s})">
-    <rect x="-22" y="-18" width="44" height="36" rx="4" fill="${C.goldSoft}" stroke="#4a3529" stroke-width="3.2"/>
-    <circle cx="0" cy="-6" r="5" fill="${C.redUi}"/>
-    <path d="M 0 -1 V 10 C 0 14 7 14 7 9" fill="none" stroke="#4a3529" stroke-width="3.5" stroke-linecap="round"/>
-  </g>`;
-}
-
-function worldShipIcon(x, y, s = 1) {
-  return `<g transform="translate(${x} ${y}) scale(${s})">
-    <circle cx="0" cy="0" r="22" fill="${C.blueSoft}" stroke="${C.blueUi}" stroke-width="3.5"/>
-    <path d="M -21 0 H 21 M 0 -21 V 21" stroke="${C.blueUi}" stroke-width="2.5"/>
-    <ellipse cx="0" cy="0" rx="11" ry="21" fill="none" stroke="${C.accent}" stroke-width="3"/>
-  </g>`;
-}
-
-function furoshikiIcon(x, y, s = 1) {
-  return `<g transform="translate(${x} ${y}) scale(${s})">
-    <path d="M -22 14 Q -24 -6 0 -10 Q 24 -6 22 14 Q 0 22 -22 14 Z" fill="${C.greenSoft}" stroke="${C.accent}" stroke-width="3.5"/>
-    <path d="M -8 -10 L -14 -22 L 0 -14 L 14 -22 L 8 -10" fill="${C.accent}" stroke="#4a3529" stroke-width="2.5" stroke-linejoin="round"/>
-    <circle cx="0" cy="-11" r="4" fill="${C.gold}"/>
-  </g>`;
-}
-
-function checkListBagIcon(x, y, s = 1) {
-  return `<g transform="translate(${x} ${y}) scale(${s})">
-    <rect x="-18" y="-22" width="36" height="44" rx="5" fill="#fffaf0" stroke="${C.accent}" stroke-width="3.5"/>
-    <path d="M -10 -8 L -5 -3 L 4 -12" fill="none" stroke="${C.redUi}" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
-    <path d="M -10 8 L -5 13 L 4 4" fill="none" stroke="${C.accent}" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
-    <line x1="8" y1="-7" x2="12" y2="-7" stroke="#4a3529" stroke-width="3" stroke-linecap="round"/>
-    <line x1="8" y1="9" x2="12" y2="9" stroke="#4a3529" stroke-width="3" stroke-linecap="round"/>
-  </g>`;
-}
-
-// ---------- 2. 導入（hook） ----------
+// 1. フック
 SCENES.push({
   id: 'hook',
   draw(t) {
     let o = paperBg();
-    const kCard = back(clamp((t - 0.4) / 0.6));
-    o += g(
-      card(1180, 320, { fill: '#fff', stroke: C.line, sw: 4 }) +
-      g(badge('きょうの せいかつことば', { fill: C.ochre, color: '#fff', size: 32, pad: 28 }), { x: 0, y: -120 }) +
-      text(-45, 14, 'かばん（鞄）', { size: 58, w: 900, fill: C.accent, ls: 0.04 }) +
-      text(0, 108, 'どうして「かばん」っていうの？', { size: 34, w: 700, fill: C.redUi }),
-      { x: 960, y: 315, s: Math.max(kCard, 0.001) }
-    );
-    const kMotif = back(clamp((t - cue(1)) / 0.55));
-    if (kMotif > 0.01) {
-      o += g(kabanBagIcon(0, 2, 1.15), { x: 1480, y: 315, s: kMotif });
-      o += g(bubble(130, 100, '？', { size: 60, fill: C.goldSoft, color: C.accent }), { x: 1620, y: 205, s: kMotif });
+    o += g(badge(DEEP_TOPIC, { fill: C.accent, color: '#fff', size: 32, pad: 24 }), { x: 960, y: 126, s: back(clamp(t / 0.5)) });
+    o += g(card(1160, 445, { fill: '#fffcf4', stroke: C.line, sw: 4, rx: 34 }), { x: 960, y: 465, s: back(clamp((t - 0.2) / 0.5)) });
+    o += bagGravitySvg(710, 465, t, 1.12);
+    if (t >= cue(1) - 0.1) {
+      const k = back(clamp((t - cue(1) + 0.1) / 0.5));
+      o += g(
+        card(455, 275, { fill: '#fff', stroke: C.blueUi, sw: 4, rx: 24 }) +
+        ctext(0, -68, '重い本は背中側で', { size: 28, w: 900, fill: C.ink }) +
+        ctext(0, -10, 'ぐっと軽くなる！？', { size: 32, w: 900, fill: C.blueUi }) +
+        ctext(0, 56, '「夾板」からの語源＆', { size: 23, w: 800, fill: C.accent }) +
+        ctext(0, 96, '重心の人間工学パワー！', { size: 22, w: 700, fill: C.muted }),
+        { x: 1230, y: 465, s: k }
+      );
     }
-    o += kidShow('K', t, 1720, 815, { s: 0.48, start: cue(2) - 0.35, side: 'left', size: 28 });
+    o += kidShow('S', t, 1680, 1020, { s: 0.58, start: cue(2) - 0.3, n: 0 });
     return o;
   }
 });
 
-// ---------- 3. 3たくクイズ（guess） ----------
+// 2. 3たくクイズ
 SCENES.push({
   id: 'guess',
   draw(t) {
-    let o = paperBg();
-    o += pop(badge('3たくクイズ：「かばん」の なまえの ゆらいは どれ？', { fill: C.accent, size: 32, pad: 32 }), t, 0.2, 960, 165);
-    const choices = [
-      { n: '1', title: 'カバみたいに大きな口', sub: 'がばっと ひらく から？', icon: hippoIcon(0, -48, 0.98) },
-      { n: '2', title: '壁に掛ける板だから', sub: 'かべ の ばん だから？', icon: wallHookIcon(0, -48, 0.98) },
-      { n: '3', title: '外国の言葉から諸説あり', sub: 'せかい と つながる！？', icon: worldShipIcon(0, -48, 0.98) },
-    ];
-    choices.forEach((c, i) => {
-      const cx = 420 + i * 540, cy = 475;
-      const st = cue(i + 1) - 0.15;
-      const k = back(clamp((t - st) / 0.48));
-      if (k <= 0.01) return;
-      const active = curLine() === i + 1;
-      const body = card(480, 345, { fill: '#fff', stroke: active ? C.ochre : C.line, sw: active ? 7 : 3 }) +
-        `<circle cx="-185" cy="-120" r="34" fill="${active ? C.ochre : C.accent}"/>` +
-        text(-185, -118, c.n, { size: 38, w: 900, fill: '#fff' }) +
-        c.icon +
-        text(0, 62, c.title, { size: 25, w: 900, fill: C.ink }) +
-        text(0, 118, c.sub, { size: 24, w: 700, fill: C.muted });
-      o += g(body, { x: cx, y: cy, s: k });
-    });
-    const tEnd = cueE(3), tWait = cue(4) - tEnd;
-    if (t >= tEnd && t < cue(4) && tWait > 0.2) {
-      const remain = clamp(1 - (t - tEnd) / 3.2);
-      o += countdownBar(960, 720, 720, 26, remain, { color: C.ochre });
-    }
-    return o;
+    return quizScene(t, '「かばん」の語源の1つ「夾板」は、もともと何をする道具だった？', [
+      ['1', '川を渡る木のいかだ', '荷物を浮かべて運んだ？'],
+      ['2', '書類を2枚の板ではさむ道具', 'パタンとはさんで運ぶ板！'],
+      ['3', 'お弁当をつつむ大きな布袋', 'きゅっと結んで持ち歩いた？'],
+    ]);
   }
 });
 
-// ---------- 4. 由来：オランダ語「カバス」・中国語「夾板」など諸説（origin） ----------
+// 3. ヒミツ1（origin）
 SCENES.push({
   id: 'origin',
   draw(t) {
     let o = paperBg();
-    o += pop(badge('オランダ語「カバス」や中国の「夾板」など面白い諸説！', { fill: C.blueUi, size: 29, pad: 26 }), t, 0.2, 960, 152);
-
-    const k1 = back(clamp((t - 0.45) / 0.55));
-    if (k1 > 0.01) {
-      const body = card(690, 380, { fill: C.blueSoft, stroke: C.blueUi, sw: 5 }) +
-        g(badge('オランダ語「カバス」・中国「夾板」', { fill: C.blueUi, size: 23, pad: 18 }), { x: 0, y: -136 }) +
-        worldShipIcon(0, -14, 1.42) +
-        text(0, 92, '世界の言葉とつながる語源の諸説！', { size: 27, w: 900, fill: C.ink }) +
-        text(0, 140, 'てさげぶくろ「カバス」や にもつをはさむ「きゃばん」など', { size: 19, w: 700, fill: C.muted });
-      o += g(body, { x: 520, y: 425, s: k1 });
+    o += g(badge('ヒミツ1：書類をはさむ「夾板」＆オランダ語「カバス」！', { fill: C.ochre, color: '#fff', size: 29, pad: 22 }), { x: 960, y: 126, s: back(clamp(t / 0.5)) });
+    o += g(
+      card(540, 445, { fill: '#fffdf7', stroke: C.ochre, sw: 4, rx: 28 }) +
+      g(badge('有力な2つの語源説', { fill: C.ochre, color: '#fff', size: 24, pad: 18 }), { x: 0, y: -175 }) +
+      ctext(0, -54, '① 夾板（きゃばん）', { size: 29, w: 900, fill: C.ochre }) +
+      ctext(0, -8, '書類を2枚の木の板ではさむ道具', { size: 22, w: 800, fill: C.ink }) +
+      ctext(0, 56, '② オランダ語「カバス」', { size: 29, w: 900, fill: C.blueUi }) +
+      ctext(0, 102, '手提げ袋を意味する外国語！', { size: 22, w: 800, fill: C.ink }),
+      { x: 645, y: 475, s: back(clamp((t - 0.15) / 0.5)) }
+    );
+    if (t >= cue(1) - 0.1) {
+      const k = back(clamp((t - cue(1) + 0.1) / 0.5));
+      o += g(arrowH(86, C.redUi), { x: 960, y: 475, s: k });
+      o += g(
+        card(540, 445, { fill: '#fff6f2', stroke: C.redUi, sw: 4, rx: 28 }) +
+        g(badge('明治に「鞄（かばん）」大流行！', { fill: C.redUi, color: '#fff', size: 22, pad: 16 }), { x: 0, y: -175 }) +
+        ctext(0, -52, '洋服文化といっしょに定着！', { size: 28, w: 900, fill: C.redUi }) +
+        ctext(0, 18, '革へん＋包む ＝「鞄」！', { size: 27, w: 900, fill: C.ink }) +
+        ctext(0, 66, '風呂敷からカバンへ大変身！', { size: 24, w: 800, fill: C.ink }) +
+        ctext(0, 130, '幕末〜明治の国際交流の証だよ', { size: 21, w: 700, fill: C.muted }),
+        { x: 1275, y: 475, s: k }
+      );
     }
-
-    const k2 = back(clamp((t - cue(2) + 0.15) / 0.55));
-    if (k2 > 0.01) {
-      const body = card(690, 380, { fill: C.greenSoft, stroke: C.accent, sw: 5 }) +
-        g(badge('明治時代に洋服と一緒に広まった！', { fill: C.accent, size: 23, pad: 18 }), { x: 0, y: -136 }) +
-        kabanBagIcon(0, -14, 1.42) +
-        text(0, 92, '新しい時代に「かばん」がデビュー！', { size: 26, w: 900, fill: C.ink }) +
-        text(0, 140, 'めいじじだい に ようふく と いっしょ に ひろまったんだよ', { size: 20, w: 700, fill: C.muted });
-      o += g(body, { x: 1380, y: 425, s: k2 });
-    }
-
-    o += kidShow('B', t, 220, 1005, { s: 0.48, start: cue(3) - 0.35, side: 'right', size: 30 });
+    o += kidShow('B', t, 220, 1020, { s: 0.56, start: cue(3) - 0.3, n: 0 });
     return o;
   }
 });
 
-// ---------- 5. 深掘り：漢字「鞄」＝革＋包（kanji） ----------
+// 4. ヒミツ2（design）
 SCENES.push({
-  id: 'kanji',
+  id: 'design',
   draw(t) {
     let o = paperBg();
-    o += pop(badge('漢字の「鞄」は「革（かわ）」＋「包（つつむ）」！', { fill: C.accent, size: 31, pad: 30 }), t, 0.2, 960, 152);
-
-    const k1 = back(clamp((t - 0.45) / 0.55));
-    if (k1 > 0.01) {
-      const body = card(690, 380, { fill: '#fff', stroke: C.ochre, sw: 5 }) +
-        g(badge('① 左に「革」、右に「包」！', { fill: C.ochre, color: '#fff', size: 26, pad: 22 }), { x: 0, y: -136 }) +
-        text(0, -12, '革 ＋ 包 ＝ 鞄', { size: 62, w: 900, fill: C.accent, ls: 0.06 }) +
-        text(0, 92, '丈夫な革で大切な荷物を包む！', { size: 28, w: 900, fill: C.ink }) +
-        text(0, 140, 'かたち と はたらき が そのまま かんじ に なっているね', { size: 20, w: 700, fill: C.muted });
-      o += g(body, { x: 520, y: 425, s: k1 });
-    }
-
-    const k2 = back(clamp((t - cue(1) + 0.15) / 0.55));
-    if (k2 > 0.01) {
-      const body = card(690, 380, { fill: C.blueSoft, stroke: C.blueUi, sw: 5 }) +
-        g(badge('② イメージしやすいぴったりの漢字', { fill: C.blueUi, size: 23, pad: 18 }), { x: 0, y: -136 }) +
-        kabanBagIcon(0, -14, 1.42) +
-        text(0, 92, '大事な持ち物をぎゅっと守る！', { size: 28, w: 900, fill: C.ink }) +
-        text(0, 140, 'かわ で つつむ から「鞄」、おぼえやすい すてき な かんじ だね', { size: 19, w: 700, fill: C.muted });
-      o += g(body, { x: 1380, y: 425, s: k2 });
-    }
-
-    o += kidShow('S', t, 1735, 995, { s: 0.48, start: cue(2) - 0.35, side: 'left', size: 30 });
+    o += g(badge('ヒミツ2：重い物は背中側！「重心とてこ」の物理！', { fill: C.blueUi, color: '#fff', size: 30, pad: 24 }), { x: 960, y: 126, s: back(clamp(t / 0.5)) });
+    o += g(
+      card(1160, 445, { fill: '#f4f9ff', stroke: C.blueUi, sw: 4, rx: 32 }) +
+      ctext(0, -162, '同じ重さなのに、入れ方だけで体感の重さが変わる物理！', { size: 28, w: 900, fill: C.blueUi }) +
+      bagGravitySvg(-260, 22, t, 0.98) +
+      g(card(480, 260, { fill: '#fff', stroke: C.accent, sw: 3.5, rx: 22 }) +
+        ctext(0, -76, 'なぜ背中側だと軽いの？', { size: 26, w: 900, fill: C.accent }) +
+        ctext(0, -16, '× 外側：てこの腕が長くなり', { size: 22, w: 800, fill: C.redUi }) +
+        ctext(0, 22, '　後ろへグイッと引っ張られる！', { size: 21, w: 700, fill: C.ink }) +
+        ctext(0, 68, '◎ 背中側：体の重心にピタッと近く', { size: 22, w: 900, fill: C.blueUi }) +
+        ctext(0, 104, '　姿勢もラクで軽く感じる！', { size: 21, w: 800, fill: C.accent }), { x: 285, y: 20 }),
+      { x: 960, y: 475, s: back(clamp((t - 0.15) / 0.5)) }
+    );
+    o += kidShow('S', t, 1680, 1020, { s: 0.56, start: cue(2) - 0.3, n: 0 });
     return o;
   }
 });
 
-// ---------- 6. はかせのまめちしき（trivia） ----------
+// 5. まめちしき（trivia）
 SCENES.push({
   id: 'trivia',
   draw(t) {
     let o = paperBg();
-    o += pop(badge('はかせの まめちしき（おうちのかたも「へえ！」）', { fill: C.ochre, color: '#fff', size: 36, pad: 34 }), t, 0.2, 960, 162);
-
-    const k1 = back(clamp((t - 0.5) / 0.55));
-    if (k1 > 0.01) {
-      const body = card(690, 400, { fill: '#fff', stroke: C.accent, sw: 5 }) +
-        g(badge('昔は「風呂敷」や「巾着」が大活躍！', { fill: C.accent, size: 23, pad: 18 }), { x: 0, y: -145 }) +
-        furoshikiIcon(0, -16, 1.42) +
-        text(0, 92, '明治にかばん屋さんができて普及！', { size: 27, w: 900, fill: C.ink }) +
-        text(0, 142, 'その ころ「鞄」の かんじ も ひろまった という おはなし だよ', { size: 19, w: 700, fill: C.muted });
-      o += g(body, { x: 520, y: 470, s: k1 });
-    }
-
-    const k2 = back(clamp((t - cue(2) + 0.15) / 0.55));
-    if (k2 > 0.01) {
-      const body = card(690, 400, { fill: '#fff', stroke: C.blueUi, sw: 5 }) +
-        g(badge('今はいろんなかばんがいっぱい！', { fill: C.blueUi, size: 25, pad: 20 }), { x: 0, y: -145 }) +
-        kabanBagIcon(0, -16, 1.42) +
-        text(0, 92, 'リュック・トート・ランドセル！', { size: 28, w: 900, fill: C.ink }) +
-        text(0, 142, 'おでかけ や がっこう に あわせて いろんな かばん が あるね', { size: 20, w: 700, fill: C.muted });
-      o += g(body, { x: 1380, y: 470, s: k2 });
-    }
+    o += g(badge('はかせの まめちしき：「ランドセル」もオランダ語だった！', { fill: C.accent, color: '#fff', size: 29, pad: 22 }), { x: 960, y: 126, s: back(clamp(t / 0.5)) });
+    o += g(
+      card(1100, 430, { fill: '#f3fbf7', stroke: C.accent, sw: 4, rx: 30 }) +
+      ctext(0, -135, 'オランダ語「ランセル（ransel＝背のう）」→ ランドセル！', { size: 32, w: 900, fill: C.accent }) +
+      ctext(0, -52, '明治時代に学習院で「両手が空いて安全な通学かばん」として採用！', { size: 26, w: 800, fill: C.ink }) +
+      ctext(0, 22, '両肩に重さを均等に分け、6年間こわれない世界トップクラスの丈夫さ！', { size: 26, w: 900, fill: C.redUi }) +
+      ctext(0, 106, '毎日のカバンにも、歴史の出会いと体を守る知恵がいっぱいだね！', { size: 24, w: 700, fill: C.muted }),
+      { x: 960, y: 475, s: back(clamp((t - 0.15) / 0.5)) }
+    );
+    o += pop(owl(t, { holdBook: true }), t, 0.3, 1715, 1020, { s: 0.72 });
     return o;
   }
 });
 
-// ---------- 7. 正解とチャレンジ（answer） ----------
+// 6. せいかい＆チャレンジ（answer）
 SCENES.push({
   id: 'answer',
   draw(t) {
     let o = paperBg();
-    const t2 = cue(1) - 0.2;
-    const o1 = clamp((t2 - t) / 0.45);
-    if (o1 > 0.01) {
-      let p1 = '';
-      p1 += text(380, 215, 'せいかい！', { size: 54, w: 900, fill: C.redUi });
-      p1 += g(
-        card(1360, 185, { fill: '#fff', stroke: C.green, sw: 6 }) +
-        `<circle cx="-565" cy="0" r="56" fill="${C.green}"/>` +
-        text(-565, 4, '3', { size: 58, w: 900, fill: '#fff' }) +
-        worldShipIcon(-425, 0, 0.88) +
-        text(70, 4, '「外国のことばがかわったなど いろいろ」でした！', { size: 30, w: 900, fill: C.ink }),
-        { x: 960, y: 360 }
+    o += g(badge('せいかいは 2ばん！', { fill: C.redUi, color: '#fff', size: 36, pad: 28 }), { x: 960, y: 126, s: back(clamp(t / 0.5)) });
+    o += g(
+      card(1160, 220, { fill: '#fff8ec', stroke: C.redUi, sw: 5, rx: 30 }) +
+      ctext(0, -34, '② 書類を2枚の木の板でパタンとはさんで運ぶ道具（夾板）！', { size: 33, w: 900, fill: C.redUi }) +
+      ctext(0, 38, '幕末〜明治の国際交流＋重心を近づけて軽くなる物理の知恵！', { size: 24, w: 800, fill: C.ink }),
+      { x: 960, y: 315, s: back(clamp((t - 0.15) / 0.5)) }
+    );
+    if (t >= cue(1) - 0.1) {
+      o += g(
+        card(1160, 235, { fill: '#f3fbf7', stroke: C.accent, sw: 4.5, rx: 30 }) +
+        g(badge('きょうの チャレンジ！', { fill: C.accent, color: '#fff', size: 26, pad: 20 }), { x: 0, y: -115 }) +
+        ctext(0, -14, '明日使うリュックは、重い本を背中側に入れて軽さを比べよう！', { size: 30, w: 900, fill: C.ink }) +
+        ctext(0, 52, '入れ方をちょっと工夫するだけで、毎日の登下校がぐっと軽やかになるよ！', { size: 23, w: 700, fill: C.accent }),
+        { x: 960, y: 605, s: back(clamp((t - cue(1) + 0.1) / 0.5)) }
       );
-      p1 += chipsRow([
-        ['カバス・夾板など諸説', C.accent],
-        ['漢字は革＋包で「鞄」', C.blueUi],
-        ['明治に洋服と普及', C.ochre],
-      ], t, 960, 565, { size: 28, gap: 22, start: 0.7, step: 0.35 });
-      o += `<g opacity="${o1}">${p1}</g>`;
     }
-
-    const o2 = clamp((t - t2) / 0.45);
-    if (o2 > 0.01) {
-      let p2 = '';
-      p2 += g(badge('きょうの チャレンジ！', { fill: C.ochre, color: '#fff', size: 42, pad: 36 }), { x: 960, y: 155 });
-      p2 += text(960, 226, 'かばんの なかを みて、わすれものを チェック しよう！', { size: 30, w: 700, fill: C.muted });
-
-      const k1 = back(clamp((t - cue(1) + 0.1) / 0.5));
-      if (k1 > 0.01) {
-        const c1 = card(640, 355, { fill: '#fff', stroke: C.accent, sw: 5 }) +
-          checkListBagIcon(0, -56, 1.32) +
-          text(0, 62, '① 中をのぞいて忘れ物チェック！', { size: 28, w: 900, fill: C.ink }) +
-          text(0, 118, 'あした の もちもの を じぶん で たしかめて みよう', { size: 21, w: 700, fill: C.muted });
-        p2 += g(c1, { x: 580, y: 500, s: k1 });
-      }
-      const k2 = back(clamp((t - cue(2) + 0.1) / 0.5));
-      if (k2 > 0.01) {
-        const c2 = card(640, 355, { fill: '#fff', stroke: C.blueUi, sw: 5 }) +
-          kabanBagIcon(0, -56, 1.32) +
-          text(0, 62, '② 毎日守ってくれてありがとう！', { size: 28, w: 900, fill: C.ink }) +
-          text(0, 118, 'だいじ な もちもの を つつむ かばん に かんしゃ だね！', { size: 21, w: 700, fill: C.muted });
-        p2 += g(c2, { x: 1340, y: 500, s: k2 });
-      }
-      p2 += kidShow('S', t, 145, 800, { s: 0.40, start: cue(1), bubble: false, pose: 'cheer' });
-      p2 += kidShow('B', t, 1775, 805, { s: 0.42, start: cue(2), bubble: false, pose: 'wave' });
-      o += `<g opacity="${o2}">${p2}</g>`;
-    }
+    o += kidShow('S', t, 200, 1025, { s: 0.55, start: 0.3, n: 0, bubble: false });
+    o += kidShow('B', t, 1720, 1025, { s: 0.55, start: 0.5, n: 1, bubble: false });
     return o;
   }
 });
 
-// ---------- 8. おわり（end） ----------
+// ---------- 8. エンディング（end） ----------
 SCENES.push({
   id: 'end',
   draw(t) {
@@ -705,7 +621,7 @@ SCENES.push({
       text(393, -76, 'ず か ん', { size: 28, w: 900, fill: '#cce7dc', ls: 0.16 }) +
       text(0, 0, 'みぢかなことば図鑑', { size: 108, w: 900, fill: '#fff' }),
       t, 0.3, 960, 355);
-    out += g(badge(TOPIC, { fill: '#fffaf0', color: C.accent, size: 34, pad: 32 }), { x: 960, y: 458, o: prog(t, 0.7, 0.4) });
+    out += g(badge('かばんのゆらい', { fill: '#fffaf0', color: C.accent, size: 34, pad: 30 }), { x: 960, y: 458, o: prog(t, 0.7, 0.4) });
     out += g(text(0, 0, 'ことばの ふしぎ、いっしょに のぞこう！', { size: 44, w: 700, fill: '#e8f5ef' }), { x: 960, y: 552, o: prog(t, 0.9, 0.5) });
     out += g(text(0, 0, 'さんこうしりょう・しゅってんは がいようらんに まとめています', { size: 30, w: 700, fill: '#cce7dc' }), { x: 960, y: 685, o: prog(t, 1.6, 0.5) });
     const [kL, kR] = END_SWAP ? ['B', 'S'] : ['S', 'B'];
@@ -716,7 +632,7 @@ SCENES.push({
     out += talkBubble(kL, 210, headTop(kL) - 110, 185, headTop(kL) - 8) + talkBubble(kR, 635, face(kR), 430, face(kR));
     out += `<rect width="1920" height="1080" fill="#000" opacity="${prog(t, D - 1.0, 1.0)}"/>`;
     return out;
-  },
+  }
 });
 
 // ---------- 描く ----------
@@ -731,6 +647,8 @@ function show(i, t) {
   svg.innerHTML = DEFS + sc.draw(t) + (edge < 1 ? `<rect width="1920" height="1080" fill="${C.paper}" opacity="${1 - edge}"/>` : '');
   const L = SL().find(l => l.who === 'N' && l.text && t >= l.start - 0.15 && t < l.end + 0.35);
   capEl.textContent = L ? L.text : '';
+  const capMax = L ? Math.max(...L.text.split('\n').map(x => x.length)) : 0;
+  capEl.style.fontSize = capMax > 28 ? Math.floor(1552 / (capMax * 1.04)) + 'px' : '';
   capEl.className = sc.night ? 'night' : '';
   capEl.style.opacity = L ? String(win(t, L.start - 0.15, L.end + 0.35, 0.15)) : '0';
 }
