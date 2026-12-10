@@ -1,231 +1,191 @@
-// ------------------------------------------------------------
-// 一生懸命
-// ------------------------------------------------------------
 const paperBg = () => `<rect width="1920" height="1080" fill="${C.paper}"/>` + topBadge();
-
-function landGuardIcon(x, y, s = 1) {
-  return `<g transform="translate(${x} ${y}) scale(${s})">
-    <path d="M -20 12 L -6 -8 L 6 6 L 14 -4 L 22 12 Z" fill="${C.accent}" stroke="#4a3529" stroke-width="2.6" stroke-linejoin="round"/>
-    <path d="M -8 -16 L 8 -16 L 8 -6 Q 0 2 -8 -6 Z" fill="${C.gold}" stroke="#4a3529" stroke-width="2.4"/>
-  </g>`;
-}
-function fullPowerIcon(x, y, s = 1) {
-  return `<g transform="translate(${x} ${y}) scale(${s})">
-    <path d="M 0 14 C -14 10 -14 -4 0 -16 C 14 -4 14 10 0 14 Z" fill="${C.redUi}" stroke="#4a3529" stroke-width="2.6"/>
-    <path d="M 0 11 C -6 8 -6 0 0 -6 C 6 0 6 8 0 11 Z" fill="${C.gold}"/>
-  </g>`;
-}
-function firstJobIcon(x, y, s = 1) {
-  return `<g transform="translate(${x} ${y}) scale(${s})">
-    <rect x="-16" y="-8" width="32" height="22" rx="4" fill="${C.ochre}" stroke="#4a3529" stroke-width="2.6"/>
-    <path d="M -6 -8 L -6 -14 L 6 -14 L 6 -8" fill="none" stroke="#4a3529" stroke-width="2.6"/>
-  </g>`;
-}
-function eatTogetherIcon(x, y, s = 1) {
-  return `<g transform="translate(${x} ${y}) scale(${s})">
-    <circle cx="-8" cy="2" r="9" fill="#fff" stroke="#4a3529" stroke-width="2.4"/>
-    <circle cx="9" cy="2" r="9" fill="${C.goldSoft}" stroke="#4a3529" stroke-width="2.4"/>
-  </g>`;
+function arrowH(len, col) { return arrow(-len / 2, 0, len / 2, 0, { color: col, width: 10, head: 24, progress: 1 }); }
+function quizScene(t, qText, items) {
+  let o = paperBg();
+  const title1 = qText.replace(/\n/g, ' ');
+  o += g(badge('3たくクイズ：' + title1, { fill: C.accent, color: '#fff', size: 30, pad: 24 }), { x: 960, y: 126, s: back(clamp((t - 0.2) / 0.5)) });
+  const cols = [C.redUi, C.ochre, C.blueUi];
+  items.forEach(([num, head, sub], idx) => {
+    const k = back(clamp((t - cue(idx + 1)) / 0.5));
+    if (k <= 0.01) return;
+    const col = cols[idx % 3];
+    o += g(
+      card(530, 480, { fill: '#fff', stroke: col, sw: 4.5, rx: 30 }) +
+      `<circle cx="0" cy="-130" r="56" fill="${col}"/>` +
+      ctext(0, -126, num, { size: 58, w: 900, fill: '#fff' }) +
+      ctext(0, 20, head, { size: 32, w: 900, fill: C.ink }) +
+      ctext(0, 110, sub, { size: 24, w: 700, fill: C.muted }),
+      { x: 360 + idx * 600, y: 470, s: k }
+    );
+  });
+  const thinkStart = cueE(3) + 0.15;
+  if (t >= thinkStart) o += countdownBar(960, 775, 760, 22, clamp(1 - (t - thinkStart) / 3.2), { color: C.ochre, bg: C.line });
+  return o;
 }
 
-// ---------- 2. 導入（hook） ----------
+const DEEP_TOPIC = 'いっしょうけんめい';
+
+function kanjiShiftSvg(x, y, t, sc = 1) {
+  const glow = 0.65 + 0.35 * Math.sin(t * 2.8);
+  return `<g transform="translate(${x} ${y}) scale(${sc})">
+    <rect x="-152" y="-66" width="132" height="114" rx="20" fill="#fff3e0" stroke="${C.ochre}" stroke-width="4.5"/>
+    <text x="-86" y="-26" text-anchor="middle" font-size="18" font-weight="900" fill="${C.ochre}">鎌倉時代</text>
+    <text x="-86" y="20" text-anchor="middle" font-size="38" font-weight="900" fill="${C.ink}">一<tspan fill="${C.redUi}">所</tspan></text>
+    <path d="M-12 -10 L22 -10" stroke="${C.accent}" stroke-width="6" stroke-linecap="round"/>
+    <polygon points="16,-20 34,-10 16,0" fill="${C.accent}"/>
+    <rect x="40" y="-66" width="132" height="114" rx="20" fill="#e8f7ef" stroke="${C.accent}" stroke-width="4.5"/>
+    <text x="106" y="-26" text-anchor="middle" font-size="18" font-weight="900" fill="${C.accent}">江戸〜現代</text>
+    <text x="106" y="20" text-anchor="middle" font-size="38" font-weight="900" fill="${C.ink}" opacity="${glow.toFixed(2)}">一<tspan fill="${C.accent}">生</tspan></text>
+    <text x="10" y="92" text-anchor="middle" font-size="20" font-weight="900" fill="${C.redUi}">「1つの土地」から「一生」へ進化！</text>
+  </g>`;
+}
+
+// 1. フック
 SCENES.push({
   id: 'hook',
   draw(t) {
     let o = paperBg();
-    const kCard = back(clamp((t - 0.4) / 0.6));
-    o += g(
-      card(1180, 320, { fill: '#fff', stroke: C.line, sw: 4 }) +
-      g(badge('きょうの よじじゅくご', { fill: C.ochre, color: '#fff', size: 32, pad: 28 }), { x: 0, y: -120 }) +
-      text(-45, 14, '一生懸命', { size: 58, w: 900, fill: C.accent, ls: 0.04 }) +
-      text(0, 108, '昔は「一所懸命」って書いたってホント？', { size: 34, w: 700, fill: C.redUi }),
-      { x: 960, y: 315, s: Math.max(kCard, 0.001) }
-    );
-    const kMotif = back(clamp((t - cue(1)) / 0.55));
-    if (kMotif > 0.01) {
-      o += g(landGuardIcon(0, 2, 1.15), { x: 1480, y: 315, s: kMotif });
-      o += g(bubble(130, 100, '？', { size: 60, fill: C.goldSoft, color: C.accent }), { x: 1620, y: 205, s: kMotif });
+    o += g(badge(DEEP_TOPIC, { fill: C.accent, color: '#fff', size: 32, pad: 24 }), { x: 960, y: 126, s: back(clamp(t / 0.5)) });
+    o += g(card(1160, 445, { fill: '#fffcf4', stroke: C.line, sw: 4, rx: 34 }), { x: 960, y: 465, s: back(clamp((t - 0.2) / 0.5)) });
+    o += kanjiShiftSvg(700, 470, t, 0.96);
+    if (t >= cue(1) - 0.1) {
+      const k = back(clamp((t - cue(1) + 0.1) / 0.5));
+      o += g(
+        card(455, 275, { fill: '#fff', stroke: C.redUi, sw: 4, rx: 24 }) +
+        ctext(0, -68, '800年前は「一生」じゃなく', { size: 25, w: 900, fill: C.ink }) +
+        ctext(0, -10, '「一所懸命」だった！？', { size: 30, w: 900, fill: C.redUi }) +
+        ctext(0, 56, '鎌倉武士の領地と御恩と奉公＆', { size: 22, w: 800, fill: C.accent }) +
+        ctext(0, 96, '言葉が進化した歴史ミステリー！', { size: 21, w: 700, fill: C.muted }),
+        { x: 1230, y: 465, s: k }
+      );
     }
-    o += kidShow('S', t, 1720, 845, { s: 0.48, start: cue(2) - 0.35, side: 'left', size: 28 });
+    o += kidShow('S', t, 1680, 1020, { s: 0.58, start: cue(2) - 0.3, n: 0 });
     return o;
   }
 });
 
-// ---------- 3. 3たくクイズ（guess） ----------
+// 2. 3たくクイズ
 SCENES.push({
   id: 'guess',
   draw(t) {
-    let o = paperBg();
-    o += pop(badge('3たくクイズ：「一所懸命」の「一所」って なにの こと？', { fill: C.accent, size: 30, pad: 28 }), t, 0.2, 960, 165);
-    const choices = [
-      { n: '1', title: '武士が守った「ひとつの土地」', sub: '「一所」＝1つの場所！', icon: landGuardIcon(0, -48, 0.98) },
-      { n: '2', title: '一番さいしょのお仕事', sub: 'はじめて の おしごと？', icon: firstJobIcon(0, -48, 0.98) },
-      { n: '3', title: 'みんなで一緒にごはん', sub: 'いっしょ の 意味 かな？', icon: eatTogetherIcon(0, -48, 0.98) }
-    ];
-    choices.forEach((c, i) => {
-      const cx = 420 + i * 540, cy = 475;
-      const st = cue(i + 1) - 0.15;
-      const k = back(clamp((t - st) / 0.48));
-      if (k <= 0.01) return;
-      const active = curLine() === i + 1;
-      const body = card(480, 345, { fill: '#fff', stroke: active ? C.ochre : C.line, sw: active ? 7 : 3 }) +
-        `<circle cx="-185" cy="-120" r="34" fill="${active ? C.ochre : C.accent}"/>` +
-        text(-185, -118, c.n, { size: 38, w: 900, fill: '#fff' }) +
-        c.icon +
-        text(0, 62, c.title, { size: 25, w: 900, fill: C.ink }) +
-        text(0, 118, c.sub, { size: 24, w: 700, fill: C.muted });
-      o += g(body, { x: cx, y: cy, s: k });
-    });
-    const tEnd = cueE(3), tWait = cue(4) - tEnd;
-    if (t >= tEnd && t < cue(4) && tWait > 0.2) {
-      const remain = clamp(1 - (t - tEnd) / 3.2);
-      o += countdownBar(960, 720, 720, 26, remain, { color: C.ochre });
-    }
-    return o;
+    return quizScene(t, 'もとの漢字「一所懸命」の「一所」とは、何のこと？', [
+      ['1', '武士が守った1つの土地', '暮らしを支える大切な領地！'],
+      ['2', '毎日お祈りする1つの神社', 'お参りの場所のこと？'],
+      ['3', '家族みんなで囲む1つの食卓', 'ごはんを食べる場所？'],
+    ]);
   }
 });
 
-// ---------- 4. 由来・しくみ（origin） ----------
+// 3. ヒミツ1：一所懸命の由来（origin）
 SCENES.push({
   id: 'origin',
   draw(t) {
     let o = paperBg();
-    o += pop(badge('元は「一所懸命（1つの土地に命をかける）」→「一生懸命」！', { fill: C.blueUi, size: 30, pad: 26 }), t, 0.2, 960, 152);
-    const k1 = back(clamp((t - 0.45) / 0.55));
-    if (k1 > 0.01) {
-      const body = card(690, 380, { fill: C.blueSoft, stroke: C.blueUi, sw: 5 }) +
-        g(badge('鎌倉時代：「一所懸命」', { fill: C.blueUi, size: 23, pad: 18 }), { x: 0, y: -136 }) +
-        landGuardIcon(0, -14, 1.48) +
-        text(0, 92, '大切な1つの土地を全力で守る！', { size: 27, w: 900, fill: C.ink }) +
-        text(0, 140, '家族 の くらし を ささえる 土地 を まもりぬいた ぶし の 言葉！', { size: 19, w: 700, fill: C.muted });
-      o += g(body, { x: 520, y: 425, s: k1 });
+    o += g(badge('ヒミツ 1：武士の命そのもの「1つの領地（一所）」！', { fill: C.ochre, color: '#fff', size: 29, pad: 22 }), { x: 960, y: 126, s: back(clamp(t / 0.5)) });
+    o += g(
+      card(500, 410, { fill: '#fffcf2', stroke: C.ochre, sw: 4, rx: 28 }) +
+      g(badge('鎌倉武士の宝物', { fill: C.ochre, color: '#fff', size: 22, pad: 14 }), { x: 0, y: -175 }) +
+      ctext(0, -56, '先祖伝来の「一所（領地）」', { size: 29, w: 900, fill: C.ochre }) +
+      ctext(0, 16, '田んぼや畑から収穫するお米が', { size: 25, w: 800, fill: C.ink }) +
+      ctext(0, 62, '家族と家来を食べさせる命綱！', { size: 26, w: 900, fill: C.redUi }) +
+      ctext(0, 120, '土地を奪われたら暮らしが終わる時代', { size: 22, w: 700, fill: C.muted }),
+      { x: 520, y: 470, s: back(clamp((t - 0.2) / 0.5)) }
+    );
+    if (t >= cue(1) - 0.1) {
+      o += g(arrowH(110, C.redUi), { x: 865, y: 470, s: back(clamp((t - cue(1) + 0.1) / 0.4)) });
+      o += g(
+        card(540, 410, { fill: '#fff7f0', stroke: C.redUi, sw: 4.5, rx: 28 }) +
+        g(badge('文字どおり命を懸ける！', { fill: C.redUi, color: '#fff', size: 22, pad: 14 }), { x: 0, y: -175 }) +
+        ctext(0, -56, '「一所」＋「懸命」', { size: 36, w: 900, fill: C.redUi }) +
+        ctext(0, 16, 'たった1つの土地に命を懸けて', { size: 25, w: 800, fill: C.ink }) +
+        ctext(0, 62, '全力で守り抜く覚悟の言葉！', { size: 26, w: 900, fill: C.accent }) +
+        ctext(0, 120, 'もともとは「いっしょけんめい」だったよ', { size: 23, w: 800, fill: C.muted }),
+        { x: 1220, y: 470, s: back(clamp((t - cue(1) + 0.1) / 0.5)) }
+      );
     }
-    const k2 = back(clamp((t - cue(2) + 0.15) / 0.55));
-    if (k2 > 0.01) {
-      const body = card(690, 380, { fill: C.greenSoft, stroke: C.accent, sw: 5 }) +
-        g(badge('今：「一生懸命」も定番に！', { fill: C.accent, size: 23, pad: 18 }), { x: 0, y: -136 }) +
-        fullPowerIcon(0, -14, 1.48) +
-        text(0, 92, '「一生をかけて全力で」に変化', { size: 27, w: 900, fill: C.ink }) +
-        text(0, 140, 'じしょ に は 「一所」 も 「一生」 も どちらも のっているよ', { size: 19, w: 700, fill: C.muted });
-      o += g(body, { x: 1380, y: 425, s: k2 });
-    }
-    o += kidShow('B', t, 220, 1005, { s: 0.48, start: cue(3) - 0.35, side: 'right', size: 28 });
+    o += kidShow('B', t, 1715, 1020, { s: 0.56, start: cue(3) - 0.2, n: 0 });
     return o;
   }
 });
 
-// ---------- 5. 深掘り（samurai） ----------
+// 4. ヒミツ2：御恩と奉公→一生懸命へ（history）
 SCENES.push({
-  id: 'samurai',
+  id: 'history',
   draw(t) {
     let o = paperBg();
-    o += pop(badge('1つのことに集中するパワーは今も昔も変わらない！', { fill: C.accent, size: 30, pad: 28 }), t, 0.2, 960, 152);
-    const k1 = back(clamp((t - 0.45) / 0.55));
-    if (k1 > 0.01) {
-      const body = card(690, 380, { fill: '#fff', stroke: C.ochre, sw: 5 }) +
-        g(badge('① 「懸命」＝命をかける本気', { fill: C.ochre, color: '#fff', size: 23, pad: 18 }), { x: 0, y: -136 }) +
-        fullPowerIcon(0, -14, 1.48) +
-        text(0, 92, '心をこめて全力で向き合うこと', { size: 27, w: 900, fill: C.ink }) +
-        text(0, 140, 'スポーツ も べんきょう も 1つ に しゅうちゅう する と 伸びるよ', { size: 19, w: 700, fill: C.muted });
-      o += g(body, { x: 520, y: 425, s: k1 });
+    o += g(badge('ヒミツ 2：「御恩と奉公」から江戸の漢字進化！', { fill: C.blueUi, color: '#fff', size: 29, pad: 22 }), { x: 960, y: 126, s: back(clamp(t / 0.5)) });
+    o += g(
+      card(540, 420, { fill: '#f2f7ff', stroke: C.blueUi, sw: 4.5, rx: 28 }) +
+      g(badge('鎌倉：御恩と奉公', { fill: C.blueUi, color: '#fff', size: 22, pad: 14 }), { x: 0, y: -180 }) +
+      ctext(0, -64, '将軍が「一所」を守る（御恩）', { size: 27, w: 900, fill: C.blueUi }) +
+      ctext(0, 6, '武士は戦場で命がけで戦う（奉公）', { size: 25, w: 900, fill: C.ink }) +
+      ctext(0, 62, '土地＝人生そのものだったため', { size: 25, w: 800, fill: C.ink }) +
+      ctext(0, 114, '「一所懸命」という言葉が大定着！', { size: 25, w: 900, fill: C.redUi }),
+      { x: 560, y: 475, s: back(clamp((t - 0.2) / 0.5)) }
+    );
+    if (t >= cue(1) - 0.1) {
+      o += g(
+        card(620, 420, { fill: '#f3fbf7', stroke: C.accent, sw: 4.5, rx: 28 }) +
+        g(badge('江戸〜現代：「一生懸命」の誕生！', { fill: C.accent, color: '#fff', size: 22, pad: 14 }), { x: 0, y: -180 }) +
+        ctext(0, -64, '平和な江戸時代に戦がなくなる！', { size: 28, w: 900, fill: C.accent }) +
+        ctext(0, 6, '土地を守るより「一生をかけて頑張る」', { size: 25, w: 900, fill: C.ink }) +
+        ctext(0, 62, 'イメージがピンと来るようになり', { size: 25, w: 800, fill: C.ink }) +
+        ctext(0, 114, '「一生懸命」という漢字も広まったよ！', { size: 25, w: 900, fill: C.redUi }),
+        { x: 1230, y: 475, s: back(clamp((t - cue(1) + 0.1) / 0.5)) }
+      );
     }
-    const k2 = back(clamp((t - cue(1) + 0.15) / 0.55));
-    if (k2 > 0.01) {
-      const body = card(690, 380, { fill: C.blueSoft, stroke: C.blueUi, sw: 5 }) +
-        g(badge('② 漢字が変わる日本語のおもしろさ', { fill: C.blueUi, size: 23, pad: 18 }), { x: 0, y: -136 }) +
-        landGuardIcon(0, -14, 1.48) +
-        text(0, 92, '音と意味が似て自然に変化！', { size: 27, w: 900, fill: C.ink }) +
-        text(0, 140, 'むかし の 字 を しる と れきし の つながり が みえて 楽しいね', { size: 19, w: 700, fill: C.muted });
-      o += g(body, { x: 1380, y: 425, s: k2 });
-    }
-    o += kidShow('K', t, 1735, 995, { s: 0.48, start: cue(2) - 0.35, side: 'left', size: 28 });
+    o += kidShow('K', t, 1715, 1020, { s: 0.56, start: cue(2) - 0.2, n: 0 });
     return o;
   }
 });
 
-// ---------- 6. はかせのまめちしき（trivia） ----------
+// 5. はかせのまめちしき（trivia）
 SCENES.push({
   id: 'trivia',
   draw(t) {
     let o = paperBg();
-    o += pop(badge('はかせの まめちしき（おうちのかたも「へえ！」）', { fill: C.ochre, color: '#fff', size: 36, pad: 34 }), t, 0.2, 960, 162);
-    const k1 = back(clamp((t - 0.5) / 0.55));
-    if (k1 > 0.01) {
-      const body = card(690, 400, { fill: '#fff', stroke: C.accent, sw: 5 }) +
-        g(badge('「一所懸命」は今も使うよ！', { fill: C.accent, size: 23, pad: 18 }), { x: 0, y: -145 }) +
-        landGuardIcon(0, -16, 1.48) +
-        text(0, 92, '「ひとつの場所に全力」の原点', { size: 26, w: 900, fill: C.ink }) +
-        text(0, 142, 'ニュース や 本 で 「一所懸命」 を みつけたら 博士級 だよ！', { size: 19, w: 700, fill: C.muted });
-      o += g(body, { x: 520, y: 470, s: k1 });
-    }
-    const k2 = back(clamp((t - cue(2) + 0.15) / 0.55));
-    if (k2 > 0.01) {
-      const body = card(690, 400, { fill: '#fff', stroke: C.blueUi, sw: 5 }) +
-        g(badge('「一生懸命」は江戸時代ごろから', { fill: C.blueUi, size: 23, pad: 18 }), { x: 0, y: -145 }) +
-        fullPowerIcon(0, -16, 1.48) +
-        text(0, 92, '「一生」の字でより身近な言葉へ', { size: 26, w: 900, fill: C.ink }) +
-        text(0, 142, 'だれ でも 「がんばる！」 の とき に つかえる 応援 ワード だね', { size: 19, w: 700, fill: C.muted });
-      o += g(body, { x: 1380, y: 470, s: k2 });
-    }
+    o += g(badge('はかせの まめちしき：辞書には両方載っている！', { fill: C.accent, color: '#fff', size: 28, pad: 22 }), { x: 960, y: 126, s: back(clamp(t / 0.5)) });
+    o += g(
+      card(1100, 430, { fill: '#f3fbf7', stroke: C.accent, sw: 4, rx: 30 }) +
+      ctext(0, -135, '今の国語辞典には「一所懸命」も「一生懸命」も両方ちゃんと載ってるよ！', { size: 28, w: 900, fill: C.accent }) +
+      ctext(0, -52, 'しかも「懸命」の「懸」は、命をそこにぶら下げるほど強く結ぶ意味！', { size: 25, w: 900, fill: C.redUi }) +
+      ctext(0, 22, '時代に合わせて言葉が変化しながら、熱い気持ちはずっと残ったんだね！', { size: 24, w: 800, fill: C.ink }) +
+      ctext(0, 106, '800年前の武士の覚悟が、今の私たちの応援の言葉に生きているよ！', { size: 24, w: 700, fill: C.muted }),
+      { x: 960, y: 475, s: back(clamp((t - 0.15) / 0.5)) }
+    );
+    o += pop(owl(t, { holdBook: true }), t, 0.3, 1715, 1020, { s: 0.72 });
     return o;
   }
 });
 
-// ---------- 7. 正解とチャレンジ（answer） ----------
+// 6. せいかい＆チャレンジ（answer）
 SCENES.push({
   id: 'answer',
   draw(t) {
     let o = paperBg();
-    const t2 = cue(1) - 0.2;
-    const o1 = clamp((t2 - t) / 0.45);
-    if (o1 > 0.01) {
-      let p1 = '';
-      p1 += text(380, 215, 'せいかい！', { size: 54, w: 900, fill: C.redUi });
-      p1 += g(
-        card(1360, 185, { fill: '#fff', stroke: C.green, sw: 6 }) +
-        `<circle cx="-565" cy="0" r="56" fill="${C.green}"/>` +
-        text(-565, 4, '1', { size: 58, w: 900, fill: '#fff' }) +
-        landGuardIcon(-425, 0, 0.88) +
-        text(70, 4, '「武士がいのちがけで守った『ひとつの土地』のこと」でした！', { size: 28, w: 900, fill: C.ink }),
-        { x: 960, y: 360 }
+    o += g(badge('せいかいは 1ばん！', { fill: C.redUi, color: '#fff', size: 36, pad: 28 }), { x: 960, y: 126, s: back(clamp(t / 0.5)) });
+    o += g(
+      card(1160, 220, { fill: '#fff8ec', stroke: C.redUi, sw: 5, rx: 30 }) +
+      ctext(0, -34, '① 武士が命をかけて守った、たった1つの土地！', { size: 34, w: 900, fill: C.redUi }) +
+      ctext(0, 38, '鎌倉時代の「一所懸命」が江戸時代に「一生懸命」へ進化した歴史！', { size: 24, w: 800, fill: C.ink }),
+      { x: 960, y: 315, s: back(clamp((t - 0.15) / 0.5)) }
+    );
+    if (t >= cue(1) - 0.1) {
+      o += g(
+        card(1160, 235, { fill: '#f3fbf7', stroke: C.accent, sw: 4.5, rx: 30 }) +
+        g(badge('きょうの チャレンジ！', { fill: C.accent, color: '#fff', size: 26, pad: 20 }), { x: 0, y: -115 }) +
+        ctext(0, -14, '国語辞典で「一所懸命」と「一生懸命」を引き比べてみよう！', { size: 29, w: 900, fill: C.ink }) +
+        ctext(0, 52, '1つのことに集中する「一所」の気持ちも、家族と話してみてね！', { size: 23, w: 700, fill: C.accent }),
+        { x: 960, y: 605, s: back(clamp((t - cue(1) + 0.1) / 0.5)) }
       );
-      p1 += chipsRow([
-        ['元は「一所懸命」', C.ochre],
-        ['1つの土地を守る', C.accent],
-        ['今は両方の漢字OK', C.redUi]
-      ], t, 960, 565, { size: 28, gap: 22, start: 0.7, step: 0.35 });
-      o += `<g opacity="${o1}">${p1}</g>`;
     }
-    const o2 = clamp((t - t2) / 0.45);
-    if (o2 > 0.01) {
-      let p2 = '';
-      p2 += g(badge('きょうの チャレンジ！', { fill: C.ochre, color: '#fff', size: 42, pad: 36 }), { x: 960, y: 155 });
-      p2 += text(960, 226, 'きょう 1つだけ「これだけは いっしょうけんめい やるぞ！」を きめて やってみよう！', { size: 30, w: 700, fill: C.muted });
-      const k1 = back(clamp((t - cue(1) + 0.1) / 0.5));
-      if (k1 > 0.01) {
-        const c1 = card(640, 355, { fill: '#fff', stroke: C.accent, sw: 5 }) +
-          landGuardIcon(0, -56, 1.32) +
-          text(0, 62, '① 今日の「一所」を決めよう！', { size: 28, w: 900, fill: C.ink }) +
-          text(0, 118, 'おてつだい・れんしゅう・お絵かき、1つ に 集中 してみよう！', { size: 20, w: 700, fill: C.muted });
-        p2 += g(c1, { x: 580, y: 500, s: k1 });
-      }
-      const k2 = back(clamp((t - cue(2) + 0.1) / 0.5));
-      if (k2 > 0.01) {
-        const c2 = card(640, 355, { fill: '#fff', stroke: C.blueUi, sw: 5 }) +
-          fullPowerIcon(0, -56, 1.32) +
-          text(0, 62, '② 家族にクイズを出してみよう！', { size: 28, w: 900, fill: C.ink }) +
-          text(0, 118, '「一生懸命 の むかし の 漢字 は？」 と きくと おどろくよ！', { size: 20, w: 700, fill: C.muted });
-        p2 += g(c2, { x: 1340, y: 500, s: k2 });
-      }
-      p2 += kidShow('S', t, 145, 800, { s: 0.40, start: cue(1), bubble: false, pose: 'cheer' });
-      p2 += kidShow('B', t, 1775, 805, { s: 0.42, start: cue(2), bubble: false, pose: 'wave' });
-      o += `<g opacity="${o2}">${p2}</g>`;
-    }
+    o += kidShow('S', t, 200, 1025, { s: 0.55, start: 0.3, n: 0, bubble: false });
+    o += kidShow('B', t, 1720, 1025, { s: 0.55, start: 0.5, n: 1, bubble: false });
     return o;
   }
 });
 
-// ---------- 8. おわり（end） ----------
+// ---------- 8. エンディング（end） ----------
 SCENES.push({
   id: 'end',
   draw(t) {
@@ -235,7 +195,7 @@ SCENES.push({
       text(393, -76, 'ず か ん', { size: 28, w: 900, fill: '#cce7dc', ls: 0.16 }) +
       text(0, 0, 'みぢかなことば図鑑', { size: 108, w: 900, fill: '#fff' }),
       t, 0.3, 960, 355);
-    out += g(badge(TOPIC, { fill: '#fffaf0', color: C.accent, size: 34, pad: 32 }), { x: 960, y: 458, o: prog(t, 0.7, 0.4) });
+    out += g(badge('いっしょうけんめい', { fill: '#fffaf0', color: C.accent, size: 34, pad: 30 }), { x: 960, y: 458, o: prog(t, 0.7, 0.4) });
     out += g(text(0, 0, 'ことばの ふしぎ、いっしょに のぞこう！', { size: 44, w: 700, fill: '#e8f5ef' }), { x: 960, y: 552, o: prog(t, 0.9, 0.5) });
     out += g(text(0, 0, 'さんこうしりょう・しゅってんは がいようらんに まとめています', { size: 30, w: 700, fill: '#cce7dc' }), { x: 960, y: 685, o: prog(t, 1.6, 0.5) });
     const [kL, kR] = END_SWAP ? ['B', 'S'] : ['S', 'B'];
@@ -246,7 +206,7 @@ SCENES.push({
     out += talkBubble(kL, 210, headTop(kL) - 110, 185, headTop(kL) - 8) + talkBubble(kR, 635, face(kR), 430, face(kR));
     out += `<rect width="1920" height="1080" fill="#000" opacity="${prog(t, D - 1.0, 1.0)}"/>`;
     return out;
-  },
+  }
 });
 
 // ---------- 描く ----------
@@ -261,6 +221,8 @@ function show(i, t) {
   svg.innerHTML = DEFS + sc.draw(t) + (edge < 1 ? `<rect width="1920" height="1080" fill="${C.paper}" opacity="${1 - edge}"/>` : '');
   const L = SL().find(l => l.who === 'N' && l.text && t >= l.start - 0.15 && t < l.end + 0.35);
   capEl.textContent = L ? L.text : '';
+  const capMax = L ? Math.max(...L.text.split('\n').map(x => x.length)) : 0;
+  capEl.style.fontSize = capMax > 28 ? Math.floor(1552 / (capMax * 1.04)) + 'px' : '';
   capEl.className = sc.night ? 'night' : '';
   capEl.style.opacity = L ? String(win(t, L.start - 0.15, L.end + 0.35, 0.15)) : '0';
 }

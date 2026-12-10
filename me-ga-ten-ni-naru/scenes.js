@@ -427,239 +427,191 @@ SCENES.push({
     return out;
   },
 });
-// ------------------------------------------------------------
-// 目が点になる
-// ------------------------------------------------------------
 const paperBg = () => `<rect width="1920" height="1080" fill="${C.paper}"/>` + topBadge();
-
-function dotEyeIcon(x, y, s = 1) {
-  return `<g transform="translate(${x} ${y}) scale(${s})">
-    <circle cx="0" cy="0" r="16" fill="#fffaf0" stroke="#4a3529" stroke-width="2.8"/>
-    <circle cx="-6" cy="-2" r="2.2" fill="#4a3529"/>
-    <circle cx="6" cy="-2" r="2.2" fill="#4a3529"/>
-    <line x1="-5" y1="7" x2="5" y2="7" stroke="#4a3529" stroke-width="2.4" stroke-linecap="round"/>
-  </g>`;
-}
-function mangaBookIcon(x, y, s = 1) {
-  return `<g transform="translate(${x} ${y}) scale(${s})">
-    <rect x="-18" y="-14" width="36" height="28" rx="4" fill="#fff" stroke="#4a3529" stroke-width="2.6"/>
-    <line x1="0" y1="-14" x2="0" y2="14" stroke="#4a3529" stroke-width="2.4"/>
-    <rect x="-13" y="-9" width="9" height="8" fill="${C.goldSoft}" stroke="#4a3529" stroke-width="1.8"/>
-    <rect x="4" y="1" width="9" height="8" fill="${C.blueSoft}" stroke="#4a3529" stroke-width="1.8"/>
-  </g>`;
-}
-function squintIcon(x, y, s = 1) {
-  return `<g transform="translate(${x} ${y}) scale(${s})">
-    <circle cx="0" cy="0" r="15" fill="${C.goldSoft}" stroke="#4a3529" stroke-width="2.6"/>
-    <line x1="-10" y1="-2" x2="-3" y2="-2" stroke="#4a3529" stroke-width="3" stroke-linecap="round"/>
-    <line x1="3" y1="-2" x2="10" y2="-2" stroke="#4a3529" stroke-width="3" stroke-linecap="round"/>
-  </g>`;
-}
-function score100Icon(x, y, s = 1) {
-  return `<g transform="translate(${x} ${y}) scale(${s})">
-    <rect x="-18" y="-14" width="36" height="28" rx="4" fill="#fff" stroke="#4a3529" stroke-width="2.6"/>
-    <text x="0" y="6" text-anchor="middle" font-size="14" font-weight="900" fill="${C.redUi}">100</text>
-  </g>`;
+function arrowH(len, col) { return arrow(-len / 2, 0, len / 2, 0, { color: col, width: 10, head: 24, progress: 1 }); }
+function quizScene(t, qText, items) {
+  let o = paperBg();
+  const title1 = qText.replace(/\n/g, ' ');
+  o += g(badge('3たくクイズ：' + title1, { fill: C.accent, color: '#fff', size: 30, pad: 24 }), { x: 960, y: 126, s: back(clamp((t - 0.2) / 0.5)) });
+  const cols = [C.redUi, C.ochre, C.blueUi];
+  items.forEach(([num, head, sub], idx) => {
+    const k = back(clamp((t - cue(idx + 1)) / 0.5));
+    if (k <= 0.01) return;
+    const col = cols[idx % 3];
+    o += g(
+      card(530, 480, { fill: '#fff', stroke: col, sw: 4.5, rx: 30 }) +
+      `<circle cx="0" cy="-130" r="56" fill="${col}"/>` +
+      ctext(0, -126, num, { size: 58, w: 900, fill: '#fff' }) +
+      ctext(0, 20, head, { size: 32, w: 900, fill: C.ink }) +
+      ctext(0, 110, sub, { size: 24, w: 700, fill: C.muted }),
+      { x: 360 + idx * 600, y: 470, s: k }
+    );
+  });
+  const thinkStart = cueE(3) + 0.15;
+  if (t >= thinkStart) o += countdownBar(960, 775, 760, 22, clamp(1 - (t - thinkStart) / 3.2), { color: C.ochre, bg: C.line });
+  return o;
 }
 
-// ---------- 2. 導入（hook） ----------
+const DEEP_TOPIC = 'めがてんになる';
+
+function dotEyesSvg(x, y, t, sc = 1) {
+  const blink = Math.sin(t * 2.2) > -0.7;
+  return `<g transform="translate(${x} ${y}) scale(${sc})">
+    <circle cx="0" cy="-10" r="82" fill="#ffe7c2" stroke="${C.ink}" stroke-width="5"/>
+    <circle cx="-30" cy="-18" r="${blink ? 7 : 2}" fill="${C.ink}"/>
+    <circle cx="30" cy="-18" r="${blink ? 7 : 2}" fill="${C.ink}"/>
+    <line x1="-22" y1="28" x2="22" y2="28" stroke="${C.ink}" stroke-width="5" stroke-linecap="round"/>
+    <path d="M72 -58 Q88 -36 72 -20 Q56 -36 72 -58 Z" fill="${C.blueUi}" stroke="${C.ink}" stroke-width="3"/>
+    <text x="0" y="106" text-anchor="middle" font-size="20" font-weight="900" fill="${C.blueUi}">思考停止の瞬間を「点目」で翻訳！</text>
+  </g>`;
+}
+
+// 1. フック
 SCENES.push({
   id: 'hook',
   draw(t) {
     let o = paperBg();
-    const kCard = back(clamp((t - 0.4) / 0.6));
-    o += g(
-      card(1180, 320, { fill: '#fff', stroke: C.line, sw: 4 }) +
-      g(badge('きょうの ことば', { fill: C.ochre, color: '#fff', size: 32, pad: 28 }), { x: 0, y: -120 }) +
-      text(-45, 14, '目が点になる', { size: 56, w: 900, fill: C.accent, ls: 0.04 }) +
-      text(0, 108, '本当に目が点みたいに小さくなるの？', { size: 34, w: 700, fill: C.redUi }),
-      { x: 960, y: 315, s: Math.max(kCard, 0.001) }
-    );
-    const kMotif = back(clamp((t - cue(1)) / 0.55));
-    if (kMotif > 0.01) {
-      o += g(dotEyeIcon(0, 2, 1.15), { x: 1480, y: 315, s: kMotif });
-      o += g(bubble(130, 100, '？', { size: 60, fill: C.goldSoft, color: C.accent }), { x: 1620, y: 205, s: kMotif });
+    o += g(badge(DEEP_TOPIC, { fill: C.accent, color: '#fff', size: 32, pad: 24 }), { x: 960, y: 126, s: back(clamp(t / 0.5)) });
+    o += g(card(1160, 445, { fill: '#fffcf4', stroke: C.line, sw: 4, rx: 34 }), { x: 960, y: 465, s: back(clamp((t - 0.2) / 0.5)) });
+    o += dotEyesSvg(705, 470, t, 1.02);
+    if (t >= cue(1) - 0.1) {
+      const k = back(clamp((t - cue(1) + 0.1) / 0.5));
+      o += g(
+        card(455, 275, { fill: '#fff', stroke: C.blueUi, sw: 4, rx: 24 }) +
+        ctext(0, -68, '江戸の言葉じゃない！？', { size: 26, w: 900, fill: C.ink }) +
+        ctext(0, -10, 'マンガ発祥の慣用句！', { size: 30, w: 900, fill: C.blueUi }) +
+        ctext(0, 56, '1980年代に辞書入りした歴史＆', { size: 22, w: 800, fill: C.accent }) +
+        ctext(0, 96, '予想外で固まる脳の心理学！', { size: 22, w: 700, fill: C.muted }),
+        { x: 1230, y: 465, s: k }
+      );
     }
-    o += kidShow('B', t, 1720, 845, { s: 0.48, start: cue(2) - 0.35, side: 'left', size: 28 });
+    o += kidShow('B', t, 1680, 1020, { s: 0.58, start: cue(2) - 0.3, n: 0 });
     return o;
   }
 });
 
-// ---------- 3. 3たくクイズ（guess） ----------
+// 2. 3たくクイズ
 SCENES.push({
   id: 'guess',
   draw(t) {
-    let o = paperBg();
-    o += pop(badge('3たくクイズ：「目が 点に なる」って どんな ようす？', { fill: C.accent, size: 30, pad: 28 }), t, 0.2, 960, 165);
-    const choices = [
-      { n: '1', title: '予想外でびっくり＆ぽかん！', sub: 'マンガの「・ ・」の目！', icon: dotEyeIcon(0, -48, 0.98) },
-      { n: '2', title: '遠くを見ようと目を細める', sub: 'よく みようと してる？', icon: squintIcon(0, -48, 0.98) },
-      { n: '3', title: 'テストで100点をとる', sub: 'てんすう の 「てん」？', icon: score100Icon(0, -48, 0.98) }
-    ];
-    choices.forEach((c, i) => {
-      const cx = 420 + i * 540, cy = 475;
-      const st = cue(i + 1) - 0.15;
-      const k = back(clamp((t - st) / 0.48));
-      if (k <= 0.01) return;
-      const active = curLine() === i + 1;
-      const body = card(480, 345, { fill: '#fff', stroke: active ? C.ochre : C.line, sw: active ? 7 : 3 }) +
-        `<circle cx="-185" cy="-120" r="34" fill="${active ? C.ochre : C.accent}"/>` +
-        text(-185, -118, c.n, { size: 38, w: 900, fill: '#fff' }) +
-        c.icon +
-        text(0, 62, c.title, { size: 25, w: 900, fill: C.ink }) +
-        text(0, 118, c.sub, { size: 24, w: 700, fill: C.muted });
-      o += g(body, { x: cx, y: cy, s: k });
-    });
-    const tEnd = cueE(3), tWait = cue(4) - tEnd;
-    if (t >= tEnd && t < cue(4) && tWait > 0.2) {
-      const remain = clamp(1 - (t - tEnd) / 3.2);
-      o += countdownBar(960, 720, 720, 26, remain, { color: C.ochre });
-    }
-    return o;
+    return quizScene(t, '「めがてんになる」は、じつは何の文化から生まれた言葉？', [
+      ['1', '日本のマンガやアニメ', '驚いた顔の「点目」表現！'],
+      ['2', '昔のそろばんの玉の形', '計算道具から生まれた？'],
+      ['3', '夜空の星が点に見える姿', '星座の観察から来た？'],
+    ]);
   }
 });
 
-// ---------- 4. 由来・しくみ（origin） ----------
+// 3. ヒミツ1：マンガ発祥の辞書入り（origin）
 SCENES.push({
   id: 'origin',
   draw(t) {
     let o = paperBg();
-    o += pop(badge('マンガ・アニメの「ぽかんとした点目（・ ・）」から誕生！', { fill: C.blueUi, size: 30, pad: 26 }), t, 0.2, 960, 152);
-    const k1 = back(clamp((t - 0.45) / 0.55));
-    if (k1 > 0.01) {
-      const body = card(690, 380, { fill: C.blueSoft, stroke: C.blueUi, sw: 5 }) +
-        g(badge('マンガの表情「・ ・」', { fill: C.blueUi, size: 23, pad: 18 }), { x: 0, y: -136 }) +
-        dotEyeIcon(0, -14, 1.48) +
-        text(0, 92, 'あまりの予想外に頭が真っ白！', { size: 27, w: 900, fill: C.ink }) +
-        text(0, 140, 'びっくり しすぎて こえ も 動き も とまった かお だよ', { size: 19, w: 700, fill: C.muted });
-      o += g(body, { x: 520, y: 425, s: k1 });
+    o += g(badge('ヒミツ 1：日本のマンガの「点目」が国語辞典入り！', { fill: C.ochre, color: '#fff', size: 29, pad: 22 }), { x: 960, y: 126, s: back(clamp(t / 0.5)) });
+    o += g(
+      card(500, 410, { fill: '#fffcf2', stroke: C.ochre, sw: 4, rx: 28 }) +
+      g(badge('1980年代のポップ文化', { fill: C.ochre, color: '#fff', size: 22, pad: 14 }), { x: 0, y: -175 }) +
+      ctext(0, -56, '（・＿・）← 点目の発明！', { size: 32, w: 900, fill: C.ochre }) +
+      ctext(0, 16, '予想外の出来事にあっけにとられた', { size: 25, w: 800, fill: C.ink }) +
+      ctext(0, 62, 'キャラの目をちょこんと「点」で描く！', { size: 25, w: 900, fill: C.redUi }) +
+      ctext(0, 120, '一目で伝わる最高のユーモア表現！', { size: 23, w: 700, fill: C.muted }),
+      { x: 520, y: 470, s: back(clamp((t - 0.2) / 0.5)) }
+    );
+    if (t >= cue(1) - 0.1) {
+      o += g(arrowH(110, C.accent), { x: 865, y: 470, s: back(clamp((t - cue(1) + 0.1) / 0.4)) });
+      o += g(
+        card(540, 410, { fill: '#f3fbf7', stroke: C.accent, sw: 4.5, rx: 28 }) +
+        g(badge('ついに正式な日本語に！', { fill: C.accent, color: '#fff', size: 22, pad: 14 }), { x: 0, y: -175 }) +
+        ctext(0, -56, '絵から「言葉」へ逆輸入！', { size: 30, w: 900, fill: C.accent }) +
+        ctext(0, 16, 'テレビや日常会話でどんどん広まり', { size: 25, w: 800, fill: C.ink }) +
+        ctext(0, 62, '現代の国語辞典にも堂々と収録！', { size: 26, w: 900, fill: C.ink }) +
+        ctext(0, 120, '生きている言葉の進化そのものだね！', { size: 23, w: 800, fill: C.muted }),
+        { x: 1220, y: 470, s: back(clamp((t - cue(1) + 0.1) / 0.5)) }
+      );
     }
-    const k2 = back(clamp((t - cue(2) + 0.15) / 0.55));
-    if (k2 > 0.01) {
-      const body = card(690, 380, { fill: C.greenSoft, stroke: C.accent, sw: 5 }) +
-        g(badge('昭和〜平成に広まった新しい言葉', { fill: C.accent, size: 23, pad: 18 }), { x: 0, y: -136 }) +
-        mangaBookIcon(0, -14, 1.48) +
-        text(0, 92, '絵の表現がそのまま日本語に！', { size: 27, w: 900, fill: C.ink }) +
-        text(0, 140, 'テレビ や マンガ の ぶんか から みんな が つかう 言葉 に なったよ', { size: 19, w: 700, fill: C.muted });
-      o += g(body, { x: 1380, y: 425, s: k2 });
-    }
-    o += kidShow('K', t, 220, 1005, { s: 0.48, start: cue(3) - 0.35, side: 'right', size: 28 });
+    o += kidShow('K', t, 1715, 1020, { s: 0.56, start: cue(3) - 0.2, n: 0 });
     return o;
   }
 });
 
-// ---------- 5. 深掘り（manga） ----------
+// 4. ヒミツ2：脳のフリーズ心理学（psychology）
 SCENES.push({
-  id: 'manga',
+  id: 'psychology',
   draw(t) {
     let o = paperBg();
-    o += pop(badge('目の形で気持ちが変わる！「目」の表現くらべ', { fill: C.accent, size: 30, pad: 28 }), t, 0.2, 960, 152);
-    const k1 = back(clamp((t - 0.45) / 0.55));
-    if (k1 > 0.01) {
-      const body = card(690, 380, { fill: '#fff', stroke: C.ochre, sw: 5 }) +
-        g(badge('① 目が点になる vs 目が飛び出る', { fill: C.ochre, color: '#fff', size: 23, pad: 18 }), { x: 0, y: -136 }) +
-        dotEyeIcon(0, -14, 1.48) +
-        text(0, 92, 'ぽかんと呆気 vs ドキッと大驚き', { size: 27, w: 900, fill: C.ink }) +
-        text(0, 140, 'にほんご は おどろき の 種類 も べつべつ に いいわけられるよ', { size: 19, w: 700, fill: C.muted });
-      o += g(body, { x: 520, y: 425, s: k1 });
+    o += g(badge('ヒミツ 2：予想外で思考停止する「脳フリーズ」の科学！', { fill: C.blueUi, color: '#fff', size: 28, pad: 22 }), { x: 960, y: 126, s: back(clamp(t / 0.5)) });
+    o += g(
+      card(540, 420, { fill: '#f2f7ff', stroke: C.blueUi, sw: 4.5, rx: 28 }) +
+      g(badge('予想が外れた瞬間の脳', { fill: C.blueUi, color: '#fff', size: 22, pad: 14 }), { x: 0, y: -180 }) +
+      ctext(0, -64, '脳の情報処理が一瞬ストップ！', { size: 29, w: 900, fill: C.blueUi }) +
+      ctext(0, 6, '「えっ、どういうこと？」と計算中で', { size: 25, w: 900, fill: C.ink }) +
+      ctext(0, 58, '視線が1点に止まり表情筋がピタッ！', { size: 25, w: 900, fill: C.redUi }) +
+      ctext(0, 114, '心理学で「予期違反のフリーズ」と言うよ', { size: 22, w: 800, fill: C.muted }),
+      { x: 560, y: 475, s: back(clamp((t - 0.2) / 0.5)) }
+    );
+    if (t >= cue(1) - 0.1) {
+      o += g(
+        card(620, 420, { fill: '#f3fbf7', stroke: C.accent, sw: 4.5, rx: 28 }) +
+        g(badge('なぜ「点」だけで伝わるの？', { fill: C.accent, color: '#fff', size: 22, pad: 14 }), { x: 0, y: -180 }) +
+        ctext(0, -64, '人間の脳は「目」の情報を最優先！', { size: 29, w: 900, fill: C.accent }) +
+        ctext(0, 6, '感情のハイライトを全部消して', { size: 25, w: 900, fill: C.ink }) +
+        ctext(0, 58, 'ただの「点」にする記号化デザインで', { size: 25, w: 900, fill: C.blueUi }) +
+        ctext(0, 114, '思考停止のポカーンを一瞬で表現したよ！', { size: 24, w: 900, fill: C.redUi }),
+        { x: 1230, y: 475, s: back(clamp((t - cue(1) + 0.1) / 0.5)) }
+      );
     }
-    const k2 = back(clamp((t - cue(1) + 0.15) / 0.55));
-    if (k2 > 0.01) {
-      const body = card(690, 380, { fill: C.blueSoft, stroke: C.blueUi, sw: 5 }) +
-        g(badge('② 目を丸くする・目を輝かせる', { fill: C.blueUi, size: 23, pad: 18 }), { x: 0, y: -136 }) +
-        mangaBookIcon(0, -14, 1.48) +
-        text(0, 92, '目の形だけで気持ちが伝わる！', { size: 27, w: 900, fill: C.ink }) +
-        text(0, 140, 'え を かく とき も 目 の かたち を 変える と 表情 ゆたか に！', { size: 19, w: 700, fill: C.muted });
-      o += g(body, { x: 1380, y: 425, s: k2 });
-    }
-    o += kidShow('S', t, 1735, 995, { s: 0.48, start: cue(2) - 0.35, side: 'left', size: 28 });
+    o += kidShow('S', t, 1715, 1020, { s: 0.56, start: cue(2) - 0.2, n: 0 });
     return o;
   }
 });
 
-// ---------- 6. はかせのまめちしき（trivia） ----------
+// 5. はかせのまめちしき（trivia）
 SCENES.push({
   id: 'trivia',
   draw(t) {
     let o = paperBg();
-    o += pop(badge('はかせの まめちしき（おうちのかたも「へえ！」）', { fill: C.ochre, color: '#fff', size: 36, pad: 34 }), t, 0.2, 960, 162);
-    const k1 = back(clamp((t - 0.5) / 0.55));
-    if (k1 > 0.01) {
-      const body = card(690, 400, { fill: '#fff', stroke: C.accent, sw: 5 }) +
-        g(badge('辞書にも載っている現代の慣用句', { fill: C.accent, size: 23, pad: 18 }), { x: 0, y: -145 }) +
-        dotEyeIcon(0, -16, 1.48) +
-        text(0, 92, '国語辞典でもしっかり紹介！', { size: 26, w: 900, fill: C.ink }) +
-        text(0, 142, 'あたらしく 生まれた 言葉 も みんな が 使えば 辞書 に のるんだよ', { size: 19, w: 700, fill: C.muted });
-      o += g(body, { x: 520, y: 470, s: k1 });
-    }
-    const k2 = back(clamp((t - cue(2) + 0.15) / 0.55));
-    if (k2 > 0.01) {
-      const body = card(690, 400, { fill: '#fff', stroke: C.blueUi, sw: 5 }) +
-        g(badge('「目は口ほどに物を言う」', { fill: C.blueUi, size: 23, pad: 18 }), { x: 0, y: -145 }) +
-        mangaBookIcon(0, -16, 1.48) +
-        text(0, 92, '目には気持ちがぜんぶ出る！', { size: 26, w: 900, fill: C.ink }) +
-        text(0, 142, 'ともだち の め の 表情 を みる と きもち が わかりやすいね', { size: 19, w: 700, fill: C.muted });
-      o += g(body, { x: 1380, y: 470, s: k2 });
-    }
+    o += g(badge('はかせの まめちしき：世界に広がる日本のマンガ記号！', { fill: C.accent, color: '#fff', size: 28, pad: 22 }), { x: 960, y: 126, s: back(clamp(t / 0.5)) });
+    o += g(
+      card(1100, 430, { fill: '#f3fbf7', stroke: C.accent, sw: 4, rx: 30 }) +
+      ctext(0, -135, '日本のマンガが生んだ感情記号（漫符）は今や世界共通語！', { size: 29, w: 900, fill: C.accent }) +
+      ctext(0, -52, '焦りの「汗マーク」・怒りの「青筋」・ショックの「縦線」も大人気！', { size: 25, w: 800, fill: C.ink }) +
+      ctext(0, 22, '絵文字（Emoji）文化にもつながり、世界中の会話で使われているよ！', { size: 25, w: 900, fill: C.blueUi }) +
+      ctext(0, 106, '言葉は昔だけじゃなく、今の文化からもどんどん生まれて進化するんだね！', { size: 24, w: 700, fill: C.muted }),
+      { x: 960, y: 475, s: back(clamp((t - 0.15) / 0.5)) }
+    );
+    o += pop(owl(t, { holdBook: true }), t, 0.3, 1715, 1020, { s: 0.72 });
     return o;
   }
 });
 
-// ---------- 7. 正解とチャレンジ（answer） ----------
+// 6. せいかい＆チャレンジ（answer）
 SCENES.push({
   id: 'answer',
   draw(t) {
     let o = paperBg();
-    const t2 = cue(1) - 0.2;
-    const o1 = clamp((t2 - t) / 0.45);
-    if (o1 > 0.01) {
-      let p1 = '';
-      p1 += text(380, 215, 'せいかい！', { size: 54, w: 900, fill: C.redUi });
-      p1 += g(
-        card(1360, 185, { fill: '#fff', stroke: C.green, sw: 6 }) +
-        `<circle cx="-565" cy="0" r="56" fill="${C.green}"/>` +
-        text(-565, 4, '1', { size: 58, w: 900, fill: '#fff' }) +
-        dotEyeIcon(-425, 0, 0.88) +
-        text(70, 4, '「あまりに予想外でびっくりしてぽかんとかたまってしまう様子」でした！', { size: 28, w: 900, fill: C.ink }),
-        { x: 960, y: 360 }
+    o += g(badge('せいかいは 1ばん！', { fill: C.redUi, color: '#fff', size: 36, pad: 28 }), { x: 960, y: 126, s: back(clamp(t / 0.5)) });
+    o += g(
+      card(1160, 220, { fill: '#fff8ec', stroke: C.redUi, sw: 5, rx: 30 }) +
+      ctext(0, -34, '① 日本のマンガやアニメの顔の描き方（点目）！', { size: 34, w: 900, fill: C.redUi }) +
+      ctext(0, 38, '1980年代マンガから辞書入り＋思考停止の脳フリーズ＆世界共通の漫符！', { size: 24, w: 800, fill: C.ink }),
+      { x: 960, y: 315, s: back(clamp((t - 0.15) / 0.5)) }
+    );
+    if (t >= cue(1) - 0.1) {
+      o += g(
+        card(1160, 235, { fill: '#f3fbf7', stroke: C.accent, sw: 4.5, rx: 30 }) +
+        g(badge('きょうの チャレンジ！', { fill: C.accent, color: '#fff', size: 26, pad: 20 }), { x: 0, y: -115 }) +
+        ctext(0, -14, '紙に「びっくり」「にっこり」「目が点」の3つの顔を描いてみよう！', { size: 29, w: 900, fill: C.ink }) +
+        ctext(0, 52, 'たった2つの点と線の違いだけで気持ちが伝わる不思議を楽しんでね！', { size: 23, w: 700, fill: C.accent }),
+        { x: 960, y: 605, s: back(clamp((t - cue(1) + 0.1) / 0.5)) }
       );
-      p1 += chipsRow([
-        ['マンガの点目が由来', C.blueUi],
-        ['予想外でぽかん', C.redUi],
-        ['現代生まれの慣用句', C.accent]
-      ], t, 960, 565, { size: 28, gap: 22, start: 0.7, step: 0.35 });
-      o += `<g opacity="${o1}">${p1}</g>`;
     }
-    const o2 = clamp((t - t2) / 0.45);
-    if (o2 > 0.01) {
-      let p2 = '';
-      p2 += g(badge('きょうの チャレンジ！', { fill: C.ochre, color: '#fff', size: 42, pad: 36 }), { x: 960, y: 155 });
-      p2 += text(960, 226, 'かみ に ニコニコ顔・びっくり顔・目が点の顔を かきくらべて みよう！', { size: 30, w: 700, fill: C.muted });
-      const k1 = back(clamp((t - cue(1) + 0.1) / 0.5));
-      if (k1 > 0.01) {
-        const c1 = card(640, 355, { fill: '#fff', stroke: C.accent, sw: 5 }) +
-          dotEyeIcon(0, -56, 1.32) +
-          text(0, 62, '① 3つの顔をかいてみよう！', { size: 28, w: 900, fill: C.ink }) +
-          text(0, 118, 'め を まる・にっこり・てん に かえる だけ で 大変身！', { size: 20, w: 700, fill: C.muted });
-        p2 += g(c1, { x: 580, y: 500, s: k1 });
-      }
-      const k2 = back(clamp((t - cue(2) + 0.1) / 0.5));
-      if (k2 > 0.01) {
-        const c2 = card(640, 355, { fill: '#fff', stroke: C.blueUi, sw: 5 }) +
-          mangaBookIcon(0, -56, 1.32) +
-          text(0, 62, '② ほかにも目の言葉を探そう！', { size: 28, w: 900, fill: C.ink }) +
-          text(0, 118, '目を丸くする・目が回る・目が飛び出る… いくつ しってる かな？', { size: 20, w: 700, fill: C.muted });
-        p2 += g(c2, { x: 1340, y: 500, s: k2 });
-      }
-      p2 += kidShow('S', t, 145, 800, { s: 0.40, start: cue(1), bubble: false, pose: 'cheer' });
-      p2 += kidShow('B', t, 1775, 805, { s: 0.42, start: cue(2), bubble: false, pose: 'wave' });
-      o += `<g opacity="${o2}">${p2}</g>`;
-    }
+    o += kidShow('B', t, 200, 1025, { s: 0.55, start: 0.3, n: 0, bubble: false });
+    o += kidShow('S', t, 1720, 1025, { s: 0.55, start: 0.5, n: 1, bubble: false });
     return o;
   }
 });
 
-// ---------- 8. おわり（end） ----------
+// ---------- 8. エンディング（end） ----------
 SCENES.push({
   id: 'end',
   draw(t) {
@@ -669,7 +621,7 @@ SCENES.push({
       text(393, -76, 'ず か ん', { size: 28, w: 900, fill: '#cce7dc', ls: 0.16 }) +
       text(0, 0, 'みぢかなことば図鑑', { size: 108, w: 900, fill: '#fff' }),
       t, 0.3, 960, 355);
-    out += g(badge(TOPIC, { fill: '#fffaf0', color: C.accent, size: 34, pad: 32 }), { x: 960, y: 458, o: prog(t, 0.7, 0.4) });
+    out += g(badge('めがてんになる', { fill: '#fffaf0', color: C.accent, size: 34, pad: 30 }), { x: 960, y: 458, o: prog(t, 0.7, 0.4) });
     out += g(text(0, 0, 'ことばの ふしぎ、いっしょに のぞこう！', { size: 44, w: 700, fill: '#e8f5ef' }), { x: 960, y: 552, o: prog(t, 0.9, 0.5) });
     out += g(text(0, 0, 'さんこうしりょう・しゅってんは がいようらんに まとめています', { size: 30, w: 700, fill: '#cce7dc' }), { x: 960, y: 685, o: prog(t, 1.6, 0.5) });
     const [kL, kR] = END_SWAP ? ['B', 'S'] : ['S', 'B'];
@@ -680,7 +632,7 @@ SCENES.push({
     out += talkBubble(kL, 210, headTop(kL) - 110, 185, headTop(kL) - 8) + talkBubble(kR, 635, face(kR), 430, face(kR));
     out += `<rect width="1920" height="1080" fill="#000" opacity="${prog(t, D - 1.0, 1.0)}"/>`;
     return out;
-  },
+  }
 });
 
 // ---------- 描く ----------
@@ -695,6 +647,8 @@ function show(i, t) {
   svg.innerHTML = DEFS + sc.draw(t) + (edge < 1 ? `<rect width="1920" height="1080" fill="${C.paper}" opacity="${1 - edge}"/>` : '');
   const L = SL().find(l => l.who === 'N' && l.text && t >= l.start - 0.15 && t < l.end + 0.35);
   capEl.textContent = L ? L.text : '';
+  const capMax = L ? Math.max(...L.text.split('\n').map(x => x.length)) : 0;
+  capEl.style.fontSize = capMax > 28 ? Math.floor(1552 / (capMax * 1.04)) + 'px' : '';
   capEl.className = sc.night ? 'night' : '';
   capEl.style.opacity = L ? String(win(t, L.start - 0.15, L.end + 0.35, 0.15)) : '0';
 }

@@ -30,9 +30,9 @@ speech = np.zeros(N)
 for sid, (st, s) in SC.items():
     for l in s['lines']:
         if l['who'] != 'N':
-            continue  # キャラクターは吹き出しだけ（声なし）
+            continue
         f = here / 'lines' / l['file']
-        if not f.exists():  # ナレーションがまだない（下書き）：声は入れず、BGM を下げる区間だけ作る
+        if not f.exists():
             i = int((st + l['start']) * SR)
             j = min(N, int((st + l['end']) * SR))
             speech[max(0, i - int(0.15 * SR)):j + int(0.25 * SR)] = 1
@@ -54,10 +54,9 @@ def add(buf, start, y):
 
 mus = np.zeros(N)
 sfx_buf = np.zeros(N)
-amb_buf = np.zeros(N)  # 風・水・足音などの環境・情景音（ナレーション中はやさしく下げる）
+amb_buf = np.zeros(N)
 IDENT = TL['scenes'][0]['dur']
 
-# BGM：動画ごとに変える（bgm.py の PRESETS から選ぶ。SEED でメロディが変わる）
 BGM_PRESET, BGM_SEED = 'musicbox', 1868
 rng = np.random.default_rng(BGM_SEED)
 mus += bgm.render(BGM_PRESET, BGM_SEED, N, SR, IDENT, TOTAL)
@@ -72,7 +71,6 @@ def smooth(x, sec):
     return (c[hi] - c[lo]) / np.maximum(hi - lo, 1)
 
 
-# ナレーション中は BGM をやさしく下げる
 gain_bgm = smooth(1.0 - 0.62 * speech, 0.35)
 gain_amb = smooth(1.0 - 0.42 * speech, 0.25)
 fade = np.ones(N)
@@ -82,10 +80,8 @@ fade[end_i - fl:end_i] = np.linspace(1, 0, fl)
 fade[end_i:] = 0
 mus *= gain_bgm * fade
 
-# サウンドロゴ（みぢかなことば図鑑 オリジナル：絵本ひらき＋木琴＋すず）
 sfxlib.opening_logo(lambda t0, y: add(sfx_buf, t0, y), SR, rng)
 
-# 場面の切りかえ：絵本をめくるやさしい音
 for sid in list(SC)[2:]:
     add(sfx_buf, SC[sid][0] + 0.04, sfxlib.page_turn(0.14, SR, rng))
 
@@ -101,9 +97,19 @@ def cueE(sid, k, off=0.0):
     return st + s['lines'][k]['end'] + off
 
 
-# ---- 場面ごとの効果音（動画の場面に合わせて書きかえる） ----
-if 'hook' in SC and len(SC['hook'][1]['lines']) >= 4:
-    add(sfx_buf, cueE('hook', 3, 0.25), sfxlib.sparkle(0.15, SR))
+# ---- 場面ごとの情景音・効果音 ----
+if 'hook' in SC:
+    add(sfx_buf, cue('hook', 0, 0.2), sfxlib.woodblock(760, 0.18, SR))
+    add(sfx_buf, cue('hook', 1, 0.2), sfxlib.sparkle(0.18, SR))
+if 'origin' in SC:
+    add(sfx_buf, cue('origin', 0, 0.2), sfxlib.woodblock(680, 0.18, SR))
+    add(sfx_buf, cue('origin', 1, 0.1), sfxlib.bell(sfxlib.hz(72), 1.0, 0.14, SR))
+if 'history' in SC:
+    add(sfx_buf, cue('history', 0, 0.2), sfxlib.pop_soft(560, 0.18, SR))
+    add(sfx_buf, cue('history', 1, 0.2), sfxlib.sparkle(0.18, SR))
+if 'trivia' in SC:
+    add(sfx_buf, cue('trivia', 0, 0.1), sfxlib.bell(sfxlib.hz(76), 1.0, 0.14, SR))
+
 if 'guess' in SC and len(SC['guess'][1]['lines']) >= 5:
     add(sfx_buf, SC['guess'][0] + 0.15, sfxlib.quiz_start(0.20, SR))
     for k in range(1, 4):
@@ -111,19 +117,21 @@ if 'guess' in SC and len(SC['guess'][1]['lines']) >= 5:
     for k in range(3):
         add(sfx_buf, cueE('guess', 3, 0.35 + k * 0.95), sfxlib.quiz_tick(k, 0.19, SR))
     add(sfx_buf, cueE('guess', 3, 3.2), sfxlib.quiz_done(0.18, SR))
-if 'answer' in SC and len(SC['answer'][1]['lines']) >= 1:
-    add(sfx_buf, cue('answer', 0, 0.75), sfxlib.correct_fanfare(0.24, SR))
+
+if 'answer' in SC and len(SC['answer'][1]['lines']) >= 3:
+    add(sfx_buf, cue('answer', 0, 0.7), sfxlib.correct_fanfare(0.24, SR))
+    add(sfx_buf, cue('answer', 1, 0.0), sfxlib.pop_soft(560, 0.18, SR))
+    add(sfx_buf, cue('answer', 2, 0.0), sfxlib.pop_soft(640, 0.18, SR))
+
 if 'end' in SC:
     add(sfx_buf, cue('end', -1, -5.5), sfxlib.bell(sfxlib.hz(72), 1.5, 0.14, SR))
     add(sfx_buf, cue('end', -1, -5.3), sfxlib.bell(sfxlib.hz(79), 1.6, 0.12, SR))
 
-# キャラクター吹き出し音（みみ＝ぴょん♪、まめ＝ぽんっ、はかせ＝ほっほー♪）
 for sid, (st, s_) in SC.items():
     for l in s_['lines']:
         if l['who'] != 'N':
             add(sfx_buf, st + l['start'], sfxlib.char_blip(l['who'], 0.22, SR))
 
-# BGM・効果音・環境音をそれぞれ聴きやすく整えてから混ぜる
 mus_out = mus / (np.abs(mus).max() + 1e-9) * 0.15 if np.abs(mus).max() > 1e-6 else mus
 amb_out = amb_buf * gain_amb * fade
 amb_out = np.tanh(amb_out * 1.1) / np.tanh(1.1) * 0.65
