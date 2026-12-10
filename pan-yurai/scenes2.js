@@ -1,271 +1,192 @@
-// ------------------------------------------------------------
-// パン
-// ------------------------------------------------------------
 const paperBg = () => `<rect width="1920" height="1080" fill="${C.paper}"/>` + topBadge();
+function arrowH(len, col) { return arrow(-len / 2, 0, len / 2, 0, { color: col, width: 10, head: 24, progress: 1 }); }
+function quizScene(t, qText, items) {
+  let o = paperBg();
+  const title1 = qText.replace(/\n/g, ' ');
+  o += g(badge('3たくクイズ：' + title1, { fill: C.accent, color: '#fff', size: 30, pad: 24 }), { x: 960, y: 126, s: back(clamp((t - 0.2) / 0.5)) });
+  const cols = [C.redUi, C.ochre, C.blueUi];
+  items.forEach(([num, head, sub], idx) => {
+    const k = back(clamp((t - cue(idx + 1)) / 0.5));
+    if (k <= 0.01) return;
+    const col = cols[idx % 3];
+    o += g(
+      card(530, 480, { fill: '#fff', stroke: col, sw: 4.5, rx: 30 }) +
+      `<circle cx="0" cy="-130" r="56" fill="${col}"/>` +
+      ctext(0, -126, num, { size: 58, w: 900, fill: '#fff' }) +
+      ctext(0, 20, head, { size: 32, w: 900, fill: C.ink }) +
+      ctext(0, 110, sub, { size: 24, w: 700, fill: C.muted }),
+      { x: 360 + idx * 600, y: 470, s: k }
+    );
+  });
+  const thinkStart = cueE(3) + 0.15;
+  if (t >= thinkStart) o += countdownBar(960, 775, 760, 22, clamp(1 - (t - thinkStart) / 3.2), { color: C.ochre, bg: C.line });
+  return o;
+}
+// ------------------------------------------------------------
+// パン（深掘り図解版：ポルトガル語Pão・イースト菌風船科学・日本発パン）
+// ------------------------------------------------------------
 
-function breadLoafIcon(x, y, s = 1) {
-  return `<g transform="translate(${x} ${y}) scale(${s})">
-    <path d="M -24 -4 C -30 -24 30 -24 24 -4 L 22 24 H -22 Z" fill="#d99a4e" stroke="#4a3529" stroke-width="3.5" stroke-linejoin="round"/>
-    <path d="M -17 -2 C -21 -15 21 -15 17 -2 L 15 18 H -15 Z" fill="#fffaf0"/>
+// こんがり食パン＋断面気泡イラスト
+function breadSliceSvg(x, y, t, s = 1) {
+  const puff = 1 + 0.03 * Math.sin(t * 3.5);
+  return `<g transform="translate(${x} ${y}) scale(${(s * puff).toFixed(2)})">
+    <path d="M -86 -16 C -108 -74 -58 -102 0 -92 C 58 -102 108 -74 86 -16 L 80 86 Q 80 100 64 100 L -64 100 Q -80 100 -80 86 Z" fill="#c77b34" stroke="#7c4714" stroke-width="5.5"/>
+    <path d="M -72 -12 C -90 -60 -48 -84 0 -76 C 48 -84 90 -60 72 -12 L 68 76 Q 68 86 56 86 L -56 86 Q -68 86 -68 76 Z" fill="#fff7e2"/>
+    <!-- 気泡（二酸化炭素の風船あと！） -->
+    ${[[-34,-32,9],[26,-40,8],[-16,18,11],[34,12,9],[-42,46,7],[16,52,8],[4,-12,7]].map(([cx,cy,r]) =>
+      `<circle cx="${cx}" cy="${cy}" r="${r}" fill="#f2deb4" stroke="#d9b87c" stroke-width="2"/>`
+    ).join('')}
   </g>`;
 }
 
-function shipVoyageIcon(x, y, s = 1) {
+// イースト菌の二酸化炭素風船科学図解
+function yeastBalloonSvg(x, y, t, s = 1) {
+  const expand = 1 + 0.1 * Math.sin(t * 3);
   return `<g transform="translate(${x} ${y}) scale(${s})">
-    <path d="M -28 10 H 28 L 20 24 H -20 Z" fill="${C.ochre}" stroke="#4a3529" stroke-width="3.5" stroke-linejoin="round"/>
-    <line x1="0" y1="10" x2="0" y2="-24" stroke="#4a3529" stroke-width="4"/>
-    <polygon points="0,-22 22,-4 0,-2" fill="#fff" stroke="#4a3529" stroke-width="3" stroke-linejoin="round"/>
-    <polygon points="-2,-18 -18,-2 -2,-2" fill="${C.redUi}" stroke="#4a3529" stroke-width="2.5" stroke-linejoin="round"/>
-    <path d="M -32 28 Q -16 22 0 28 T 32 28" fill="none" stroke="${C.blueUi}" stroke-width="3.5" stroke-linecap="round"/>
+    <g transform="translate(-255 5)">
+      <rect x="-185" y="-175" width="370" height="350" rx="22" fill="#fffaf0" stroke="${C.ochre}" stroke-width="4.5"/>
+      <text x="0" y="-132" text-anchor="middle" font-size="27" font-weight="900" fill="${C.ochre}">① イースト菌がパクッ！</text>
+      <circle cx="-55" cy="-12" r="42" fill="#fde3a7" stroke="${C.ochre}" stroke-width="4"/>
+      <text x="-55" y="-4" text-anchor="middle" font-size="22" font-weight="900" fill="${C.ochre}">イースト</text>
+      <text x="15" y="-4" text-anchor="middle" font-size="30" font-weight="900" fill="${C.redUi}">→</text>
+      <circle cx="78" cy="-42" r="20" fill="#d9eefc" stroke="${C.blueUi}" stroke-width="3.5"/>
+      <circle cx="96" cy="12" r="24" fill="#d9eefc" stroke="${C.blueUi}" stroke-width="3.5"/>
+      <text x="90" y="18" text-anchor="middle" font-size="16" font-weight="900" fill="${C.blueUi}">CO2</text>
+      <text x="0" y="102" text-anchor="middle" font-size="25" font-weight="900" fill="${C.ink}">糖を食べて 二酸化炭素の</text>
+      <text x="0" y="138" text-anchor="middle" font-size="25" font-weight="900" fill="${C.blueUi}">プクプク泡を 発生！</text>
+    </g>
+    <g transform="translate(-40 5)">${arrowH(88, C.redUi)}</g>
+    <g transform="translate(245 5)">
+      <rect x="-200" y="-175" width="400" height="350" rx="22" fill="#fff5f2" stroke="${C.redUi}" stroke-width="4.5"/>
+      <text x="0" y="-132" text-anchor="middle" font-size="27" font-weight="900" fill="${C.redUi}">② グルテン膜でフワッと！</text>
+      <g transform="translate(0 -12) scale(${expand.toFixed(2)})">
+        ${breadSliceSvg(0, 0, t, 0.72)}
+      </g>
+      <text x="0" y="110" text-anchor="middle" font-size="24" font-weight="900" fill="${C.redUi}">伸びる膜が泡を閉じこめて</text>
+      <text x="0" y="144" text-anchor="middle" font-size="25" font-weight="900" fill="${C.ink}">オーブンで大きくフワフワ！</text>
+    </g>
   </g>`;
 }
 
-function fryingPanIcon(x, y, s = 1) {
-  return `<g transform="translate(${x} ${y}) scale(${s})">
-    <circle cx="-8" cy="2" r="20" fill="#5d6d7e" stroke="#4a3529" stroke-width="3.5"/>
-    <circle cx="-8" cy="2" r="13" fill="#34495e"/>
-    <line x1="12" y1="2" x2="34" y2="2" stroke="#4a3529" stroke-width="7" stroke-linecap="round"/>
-  </g>`;
-}
-
-function pandaFaceIcon(x, y, s = 1) {
-  return `<g transform="translate(${x} ${y}) scale(${s})">
-    <circle cx="-18" cy="-16" r="8" fill="#2c2c2c"/>
-    <circle cx="18" cy="-16" r="8" fill="#2c2c2c"/>
-    <circle cx="0" cy="2" r="22" fill="#fff" stroke="#4a3529" stroke-width="3.5"/>
-    <ellipse cx="-8" cy="0" rx="6" ry="5" fill="#2c2c2c" transform="rotate(-15 -8 0)"/>
-    <ellipse cx="8" cy="0" rx="6" ry="5" fill="#2c2c2c" transform="rotate(15 8 0)"/>
-    <circle cx="-7" cy="-1" r="2" fill="#fff"/>
-    <circle cx="7" cy="-1" r="2" fill="#fff"/>
-    <ellipse cx="0" cy="9" rx="4" ry="2.8" fill="#2c2c2c"/>
-  </g>`;
-}
-
-function melonpanIcon(x, y, s = 1) {
-  return `<g transform="translate(${x} ${y}) scale(${s})">
-    <ellipse cx="0" cy="4" rx="28" ry="22" fill="#f3c669" stroke="#4a3529" stroke-width="3.5"/>
-    <path d="M -16 -12 L 16 18 M 0 -17 L 24 6 M -24 2 L 0 24 M 16 -12 L -16 18 M 0 -17 L -24 6 M 24 2 L 0 24" stroke="#c9853b" stroke-width="2.5" stroke-linecap="round"/>
-  </g>`;
-}
-
-function globePanIcon(x, y, s = 1) {
-  return `<g transform="translate(${x} ${y}) scale(${s})">
-    <circle cx="0" cy="0" r="26" fill="${C.blueSoft}" stroke="${C.blueUi}" stroke-width="4"/>
-    <ellipse cx="0" cy="0" rx="12" ry="26" fill="none" stroke="${C.blueUi}" stroke-width="2.8"/>
-    <line x1="-26" y1="0" x2="26" y2="0" stroke="${C.blueUi}" stroke-width="2.8"/>
-    <circle cx="-9" cy="-7" r="6" fill="${C.accent}"/>
-    <circle cx="11" cy="7" r="7" fill="${C.accent}"/>
-  </g>`;
-}
-
-// ---------- 2. 導入（hook） ----------
+// ---------- 2. フック（hook） ----------
 SCENES.push({
   id: 'hook',
   draw(t) {
-    let o = paperBg();
-    const kCard = back(clamp((t - 0.4) / 0.6));
-    o += g(
-      card(1180, 320, { fill: '#fff', stroke: C.line, sw: 4 }) +
-      g(badge('きょうの たべものことば', { fill: C.ochre, color: '#fff', size: 32, pad: 28 }), { x: 0, y: -120 }) +
-      text(-45, 14, 'パン', { size: 70, w: 900, fill: C.accent, ls: 0.12 }) +
-      text(0, 108, '英語はブレッドなのに なんで「パン」？', { size: 34, w: 700, fill: C.redUi }),
-      { x: 960, y: 315, s: Math.max(kCard, 0.001) }
-    );
-    const kMotif = back(clamp((t - cue(1)) / 0.55));
-    if (kMotif > 0.01) {
-      o += g(breadLoafIcon(0, 4, 1.12), { x: 1480, y: 315, s: kMotif });
-      o += g(bubble(130, 100, '？', { size: 60, fill: C.goldSoft, color: C.accent }), { x: 1620, y: 205, s: kMotif });
-    }
-    o += kidShow('S', t, 1740, 815, { s: 0.48, start: cue(2) - 0.35, side: 'left' });
-    return o;
+    let out = paperBg();
+    out += g(badge('パンの ふしぎ', { fill: C.accent, size: 32, pad: 24 }), { x: 960, y: 126, o: prog(t, 0.1, 0.3) });
+    out += pop(card(1340, 470, { fill: '#fffaf0', stroke: C.ochre }), t, 0.25, 960, 445);
+    out += pop(breadSliceSvg(0, 0, t, 1.38), t, 0.45, 700, 445);
+    out += pop(
+      card(480, 290, { fill: '#fff', stroke: C.redUi }) +
+      text(0, -76, '英語はブレッドなのに', { size: 32, w: 900, fill: C.blueUi }) +
+      text(0, -4, 'なぜ「パン」？', { size: 46, w: 900, fill: C.redUi }) +
+      text(0, 72, '＆フワフワの秘密！', { size: 38, w: 900, fill: C.ochre }),
+      t, 0.8, 1260, 445);
+    out += kidShow('B', t, 1735, 845, { s: 0.48, start: cue(2) - 0.35, side: 'left', size: 26 });
+    return out;
   }
 });
 
-// ---------- 3. 3たくクイズ（guess） ----------
+// ---------- 3. クイズ（guess） ----------
 SCENES.push({
   id: 'guess',
   draw(t) {
-    let o = paperBg();
-    o += pop(badge('3たくクイズ：「パン」という言葉は どこからきた？', { fill: C.accent, size: 34, pad: 34 }), t, 0.2, 960, 165);
-    const choices = [
-      { n: '1', title: 'ポルトガル語「パォン」から', sub: 'ふねで うみを わたってきた！', icon: shipVoyageIcon(0, -48, 0.98) },
-      { n: '2', title: 'フライパンで焼いたから', sub: 'フライパン の パン？', icon: fryingPanIcon(0, -48, 0.98) },
-      { n: '3', title: 'パンダが食べていたから', sub: 'パンダ の パン？', icon: pandaFaceIcon(0, -48, 0.98) },
-    ];
-    choices.forEach((c, i) => {
-      const cx = 420 + i * 540, cy = 475;
-      const st = cue(i + 1) - 0.15;
-      const k = back(clamp((t - st) / 0.48));
-      if (k <= 0.01) return;
-      const active = curLine() === i + 1;
-      const body = card(480, 345, { fill: '#fff', stroke: active ? C.ochre : C.line, sw: active ? 7 : 3 }) +
-        `<circle cx="-185" cy="-120" r="34" fill="${active ? C.ochre : C.accent}"/>` +
-        text(-185, -118, c.n, { size: 38, w: 900, fill: '#fff' }) +
-        c.icon +
-        text(0, 62, c.title, { size: 25, w: 900, fill: C.ink }) +
-        text(0, 118, c.sub, { size: 24, w: 700, fill: C.muted });
-      o += g(body, { x: cx, y: cy, s: k });
-    });
-    const tEnd = cueE(3), tWait = cue(4) - tEnd;
-    if (t >= tEnd && t < cue(4) && tWait > 0.2) {
-      const remain = clamp(1 - (t - tEnd) / 3.2);
-      o += countdownBar(960, 720, 720, 26, remain, { color: C.ochre });
-    }
-    return o;
+    return quizScene(t, '日本語の「パン」は 約480年まえ\nどの国の 言葉から 伝わった？', [
+      ['1', 'ポルトガル語「パオ」', 'カステラと 同じ仲間！'],
+      ['2', '英語「フライパン」', '焼く道具から 来た？'],
+      ['3', '中国語「パンダ」', '白黒で ふっくら？'],
+    ]);
   }
 });
 
-// ---------- 4. 由来：ポルトガル語「パォン」→「パン」（origin） ----------
+// ---------- 4. 由来（origin） ----------
 SCENES.push({
   id: 'origin',
   draw(t) {
-    let o = paperBg();
-    o += pop(badge('450年前、ポルトガルの船が「パォン」を運んできたよ！', { fill: C.blueUi, size: 32, pad: 30 }), t, 0.2, 960, 152);
-
-    const k1 = back(clamp((t - 0.45) / 0.55));
-    if (k1 > 0.01) {
-      const body = card(690, 380, { fill: C.blueSoft, stroke: C.blueUi, sw: 5 }) +
-        g(badge('ポルトガル語「パォン」→ パン', { fill: C.blueUi, size: 26, pad: 22 }), { x: 0, y: -136 }) +
-        shipVoyageIcon(0, -14, 1.38) +
-        text(0, 92, '海を渡ってきた 外国の言葉！', { size: 29, w: 900, fill: C.ink }) +
-        text(0, 140, 'にほんご の おと に なじんで「パン」に なったよ', { size: 21, w: 700, fill: C.muted });
-      o += g(body, { x: 520, y: 425, s: k1 });
-    }
-
-    const k2 = back(clamp((t - cue(2) + 0.15) / 0.55));
-    if (k2 > 0.01) {
-      const body = card(690, 380, { fill: C.greenSoft, stroke: C.accent, sw: 5 }) +
-        g(badge('カステラ・こんぺいとうも仲間！', { fill: C.accent, size: 25, pad: 20 }), { x: 0, y: -136 }) +
-        breadLoafIcon(0, -14, 1.38) +
-        text(0, 92, '同じ時代に届いた なかまたち！', { size: 28, w: 900, fill: C.ink }) +
-        text(0, 140, 'おおむかし から にほん で したしまれて きたんだね', { size: 21, w: 700, fill: C.muted });
-      o += g(body, { x: 1380, y: 425, s: k2 });
-    }
-
-    o += kidShow('B', t, 1710, 995, { s: 0.48, start: cue(3) - 0.35, side: 'left', size: 32 });
-    return o;
+    let out = paperBg();
+    out += g(badge('ヒミツ①：戦国時代に伝わったポルトガル語「Pão」！', { fill: C.ochre, size: 30, pad: 24 }), { x: 960, y: 126, o: prog(t, 0.1, 0.3) });
+    out += pop(
+      card(560, 450, { fill: '#fffaf0', stroke: C.ochre }) +
+      g(badge('1543年ごろ・戦国時代', { fill: C.ochre, size: 24, pad: 18 }), { x: 0, y: -172 }) +
+      text(0, -44, 'ポルトガル語「Pão」', { size: 42, w: 900, fill: C.redUi }) +
+      text(0, 34, '鉄砲と一緒に 海をこえて伝来！', { size: 29, w: 900, fill: C.ink }) +
+      text(0, 106, '英語よりずっと先に定着したよ', { size: 27, w: 700, fill: C.accent }),
+      t, 0.3, 620, 445);
+    out += pop(
+      card(560, 450, { fill: '#eef8f3', stroke: C.accent }) +
+      g(badge('ぜんぶポルトガル語の仲間！', { fill: C.accent, size: 24, pad: 18 }), { x: 0, y: -172 }) +
+      text(0, -52, 'カステラ・こんぺいとう', { size: 34, w: 900, fill: C.ochre }) +
+      text(0, 22, 'かるた・ボタン・コップ', { size: 34, w: 900, fill: C.blueUi }) +
+      text(0, 102, '身近な言葉にいっぱい隠れてる！', { size: 27, w: 900, fill: C.accent }),
+      t, 0.9, 1300, 445);
+    out += kidShow('S', t, 200, 845, { s: 0.46, start: cue(3) - 0.3, side: 'right', size: 26 });
+    return out;
   }
 });
 
-// ---------- 5. 深掘り：日本生まれのユニークなパン！（japan） ----------
+// ---------- 5. イースト菌の科学（yeast） ----------
 SCENES.push({
-  id: 'japan',
+  id: 'yeast',
   draw(t) {
-    let o = paperBg();
-    o += pop(badge('あんぱん・メロンパン・カレーパンは日本生まれの進化！', { fill: C.accent, size: 31, pad: 28 }), t, 0.2, 960, 152);
-
-    const k1 = back(clamp((t - 0.45) / 0.55));
-    if (k1 > 0.01) {
-      const body = card(690, 380, { fill: '#fff', stroke: C.ochre, sw: 5 }) +
-        g(badge('① あんぱん・クリームパン', { fill: C.ochre, color: '#fff', size: 26, pad: 22 }), { x: 0, y: -136 }) +
-        breadLoafIcon(0, -14, 1.38) +
-        text(0, 92, 'あんこを入れて 日本風に大変身！', { size: 28, w: 900, fill: C.ink }) +
-        text(0, 140, 'わがし の ちえ と パン が がったい したんだよ', { size: 22, w: 700, fill: C.muted });
-      o += g(body, { x: 520, y: 425, s: k1 });
-    }
-
-    const k2 = back(clamp((t - cue(1) + 0.15) / 0.55));
-    if (k2 > 0.01) {
-      const body = card(690, 380, { fill: C.blueSoft, stroke: C.blueUi, sw: 5 }) +
-        g(badge('② メロンパン・カレーパン！', { fill: C.blueUi, size: 26, pad: 22 }), { x: 0, y: -136 }) +
-        melonpanIcon(0, -14, 1.38) +
-        text(0, 92, '日本人のアイデアで どんどん進化！', { size: 28, w: 900, fill: C.ink }) +
-        text(0, 140, 'やきそばパン など せかい も びっくり の アイデア だよ', { size: 20, w: 700, fill: C.muted });
-      o += g(body, { x: 1380, y: 425, s: k2 });
-    }
-
-    o += kidShow('K', t, 220, 1005, { s: 0.48, start: cue(2) - 0.35, side: 'right', size: 31 });
-    return o;
+    let out = paperBg();
+    out += g(badge('ヒミツ②：イースト菌の泡×グルテン風船の科学！', { fill: C.redUi, size: 30, pad: 24 }), { x: 960, y: 126, o: prog(t, 0.1, 0.3) });
+    out += pop(yeastBalloonSvg(0, 0, t, 1.24), t, 0.3, 960, 445);
+    out += kidShow('K', t, 1735, 845, { s: 0.48, start: cue(2) - 0.35, side: 'left', size: 26 });
+    return out;
   }
 });
 
-// ---------- 6. はかせのまめちしき（trivia） ----------
+// ---------- 6. まめちしき（trivia） ----------
 SCENES.push({
   id: 'trivia',
   draw(t) {
-    let o = paperBg();
-    o += pop(badge('はかせの まめちしき（おうちのかたも「へえ！」）', { fill: C.ochre, color: '#fff', size: 36, pad: 34 }), t, 0.2, 960, 162);
-
-    const k1 = back(clamp((t - 0.5) / 0.55));
-    if (k1 > 0.01) {
-      const body = card(690, 400, { fill: '#fff', stroke: C.blueUi, sw: 5 }) +
-        g(badge('フランスもスペインも「パン」！', { fill: C.blueUi, size: 26, pad: 22 }), { x: 0, y: -145 }) +
-        globePanIcon(0, -16, 1.38) +
-        text(0, 92, 'もとはラテン語「パーニス」！', { size: 28, w: 900, fill: C.ink }) +
-        text(0, 142, 'おなじ ことば から ヨーロッパ 各地 へ わかれたんだね', { size: 20, w: 700, fill: C.muted });
-      o += g(body, { x: 520, y: 470, s: k1 });
-    }
-
-    const k2 = back(clamp((t - cue(2) + 0.15) / 0.55));
-    if (k2 > 0.01) {
-      const body = card(690, 400, { fill: '#fff', stroke: C.accent, sw: 5 }) +
-        g(badge('世界で似た音で 呼ばれているよ！', { fill: C.accent, size: 25, pad: 20 }), { x: 0, y: -145 }) +
-        shipVoyageIcon(0, -16, 1.38) +
-        text(0, 92, '言葉がつなぐ 世界の旅！', { size: 29, w: 900, fill: C.ink }) +
-        text(0, 142, 'ちがう くに でも にた 音 を みつける と おもしろいね', { size: 21, w: 700, fill: C.muted });
-      o += g(body, { x: 1380, y: 470, s: k2 });
-    }
-    return o;
+    let out = paperBg();
+    out += g(badge('はかせの まめちしき：日本生まれのパンが大集合！', { fill: C.accent, size: 30, pad: 24 }), { x: 960, y: 126, o: prog(t, 0.1, 0.3) });
+    out += pop(
+      card(1360, 470, { fill: '#fffaf0', stroke: C.redUi }) +
+      text(0, -168, '海をこえたパンを 日本の職人さんが大進化させたよ！', { size: 34, w: 900, fill: C.redUi }),
+      t, 0.25, 960, 445);
+    const items = [
+      [-410, 'あんパン', '酒種酵母＋和のあんこ', C.redUi],
+      [0,    'メロンパン', 'クッキー生地のサクふわ', C.accent],
+      [410,  'カレーパン', '揚げてアツアツ大発明', C.ochre],
+    ];
+    items.forEach(([dx, title, sub, col], idx) => {
+      out += pop(
+        card(360, 230, { fill: '#fff', stroke: col }) +
+        text(0, -34, title, { size: 42, w: 900, fill: col }) +
+        text(0, 46, sub, { size: 25, w: 900, fill: C.ink }),
+        t, 0.55 + idx * 0.4, 960 + dx, 485);
+    });
+    out += pop(owl(t, { holdBook: true }), t, 0.4, 1735, 860, { s: 0.50 });
+    return out;
   }
 });
 
-// ---------- 7. 正解とチャレンジ（answer） ----------
+// ---------- 7. こたえ＋チャレンジ（answer） ----------
 SCENES.push({
   id: 'answer',
   draw(t) {
-    let o = paperBg();
-    const t2 = cue(1) - 0.2;
-    const o1 = clamp((t2 - t) / 0.45);
-    if (o1 > 0.01) {
-      let p1 = '';
-      p1 += text(380, 215, 'せいかい！', { size: 54, w: 900, fill: C.redUi });
-      p1 += g(
-        card(1360, 185, { fill: '#fff', stroke: C.green, sw: 6 }) +
-        `<circle cx="-565" cy="0" r="56" fill="${C.green}"/>` +
-        text(-565, 4, '1', { size: 58, w: 900, fill: '#fff' }) +
-        shipVoyageIcon(-425, 0, 0.85) +
-        text(70, 4, '「ポルトガルの ことば『パォン』から」でした！', { size: 32, w: 900, fill: C.ink }),
-        { x: 960, y: 360 }
-      );
-      p1 += chipsRow([
-        ['ポルトガル語「パォン」', C.accent],
-        ['あんぱん等は日本生まれ', C.blueUi],
-        ['ラテン語「パーニス」', C.ochre],
-      ], t, 960, 565, { size: 30, gap: 24, start: 0.7, step: 0.35 });
-      o += `<g opacity="${o1}">${p1}</g>`;
-    }
-
-    const o2 = clamp((t - t2) / 0.45);
-    if (o2 > 0.01) {
-      let p2 = '';
-      p2 += g(badge('きょうの チャレンジ！', { fill: C.ochre, color: '#fff', size: 42, pad: 36 }), { x: 960, y: 155 });
-      p2 += text(960, 226, 'パンやさんで にほんうまれの パンを さがしてみよう！', { size: 32, w: 700, fill: C.muted });
-
-      const k1 = back(clamp((t - cue(1) + 0.1) / 0.5));
-      if (k1 > 0.01) {
-        const c1 = card(640, 355, { fill: '#fff', stroke: C.accent, sw: 5 }) +
-          melonpanIcon(0, -56, 1.32) +
-          text(0, 62, '① 日本生まれパンを発見！', { size: 31, w: 900, fill: C.ink }) +
-          text(0, 118, 'あんぱん・メロンパン・やきそばパン！', { size: 23, w: 700, fill: C.muted });
-        p2 += g(c1, { x: 580, y: 500, s: k1 });
-      }
-      const k2 = back(clamp((t - cue(2) + 0.1) / 0.5));
-      if (k2 > 0.01) {
-        const c2 = card(640, 355, { fill: '#fff', stroke: C.blueUi, sw: 5 }) +
-          breadLoafIcon(0, -56, 1.32) +
-          text(0, 62, '② お気に入りを味わおう！', { size: 31, w: 900, fill: C.ink }) +
-          text(0, 118, 'ふわふわ やきたて を かぞく と たのしもう！', { size: 22, w: 700, fill: C.muted });
-        p2 += g(c2, { x: 1340, y: 500, s: k2 });
-      }
-      p2 += kidShow('S', t, 145, 800, { s: 0.40, start: cue(1), bubble: false, pose: 'cheer' });
-      p2 += kidShow('B', t, 1775, 805, { s: 0.42, start: cue(2), bubble: false, pose: 'wave' });
-      o += `<g opacity="${o2}">${p2}</g>`;
-    }
-    return o;
+    let out = paperBg();
+    out += g(badge('せいかいは 1ばん！', { fill: C.redUi, size: 36, pad: 30 }), { x: 960, y: 126, o: prog(t, 0.1, 0.3) });
+    out += pop(
+      card(1340, 215, { fill: '#fffaf0', stroke: C.redUi }) +
+      text(0, -28, '① ポルトガル語の「パオ（Pão）」！', { size: 48, w: 900, fill: C.redUi }) +
+      text(0, 46, '戦国時代に海をこえて伝わり 日本流に大進化したよ！', { size: 30, w: 900, fill: C.ink }),
+      t, 0.3, 960, 295);
+    out += pop(
+      card(1340, 240, { fill: '#eef8f3', stroke: C.accent }) +
+      g(badge('きょうの チャレンジ！', { fill: C.accent, size: 28, pad: 22 }), { x: 0, y: -76 }) +
+      text(0, 8, '食パンをちぎって、断面の小さな穴をじっくり見てみよう！', { size: 34, w: 900, fill: C.ink }) +
+      text(0, 68, 'イースト菌が膨らませた「二酸化炭素の風船あと」が見えるよ！', { size: 27, w: 700, fill: C.accent }),
+      t, 1.4, 960, 560);
+    out += kidShow('B', t, 195, 855, { s: 0.46, start: 0.5, bubble: false });
+    out += kidShow('S', t, 1725, 855, { s: 0.46, start: 0.7, bubble: false });
+    return out;
   }
 });
 
-// ---------- 8. おわり（end） ----------
+// ---------- 8. エンディング（end） ----------
 SCENES.push({
   id: 'end',
   draw(t) {
@@ -275,7 +196,7 @@ SCENES.push({
       text(393, -76, 'ず か ん', { size: 28, w: 900, fill: '#cce7dc', ls: 0.16 }) +
       text(0, 0, 'みぢかなことば図鑑', { size: 108, w: 900, fill: '#fff' }),
       t, 0.3, 960, 355);
-    out += g(badge(TOPIC, { fill: '#fffaf0', color: C.accent, size: 34, pad: 32 }), { x: 960, y: 458, o: prog(t, 0.7, 0.4) });
+    out += g(badge('パン', { fill: '#fffaf0', color: C.accent, size: 34, pad: 30 }), { x: 960, y: 458, o: prog(t, 0.7, 0.4) });
     out += g(text(0, 0, 'ことばの ふしぎ、いっしょに のぞこう！', { size: 44, w: 700, fill: '#e8f5ef' }), { x: 960, y: 552, o: prog(t, 0.9, 0.5) });
     out += g(text(0, 0, 'さんこうしりょう・しゅってんは がいようらんに まとめています', { size: 30, w: 700, fill: '#cce7dc' }), { x: 960, y: 685, o: prog(t, 1.6, 0.5) });
     const [kL, kR] = END_SWAP ? ['B', 'S'] : ['S', 'B'];
@@ -286,7 +207,7 @@ SCENES.push({
     out += talkBubble(kL, 210, headTop(kL) - 110, 185, headTop(kL) - 8) + talkBubble(kR, 635, face(kR), 430, face(kR));
     out += `<rect width="1920" height="1080" fill="#000" opacity="${prog(t, D - 1.0, 1.0)}"/>`;
     return out;
-  },
+  }
 });
 
 // ---------- 描く ----------
@@ -301,6 +222,8 @@ function show(i, t) {
   svg.innerHTML = DEFS + sc.draw(t) + (edge < 1 ? `<rect width="1920" height="1080" fill="${C.paper}" opacity="${1 - edge}"/>` : '');
   const L = SL().find(l => l.who === 'N' && l.text && t >= l.start - 0.15 && t < l.end + 0.35);
   capEl.textContent = L ? L.text : '';
+  const capMax = L ? Math.max(...L.text.split('\n').map(x => x.length)) : 0;
+  capEl.style.fontSize = capMax > 28 ? Math.floor(1552 / (capMax * 1.04)) + 'px' : '';
   capEl.className = sc.night ? 'night' : '';
   capEl.style.opacity = L ? String(win(t, L.start - 0.15, L.end + 0.35, 0.15)) : '0';
 }

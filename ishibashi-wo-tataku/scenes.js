@@ -427,275 +427,196 @@ SCENES.push({
     return out;
   },
 });
-// ------------------------------------------------------------
-// 石橋を叩いて渡る
-// ------------------------------------------------------------
 const paperBg = () => `<rect width="1920" height="1080" fill="${C.paper}"/>` + topBadge();
-
-function stoneBridgeIcon(x, y, s = 1) {
-  return `<g transform="translate(${x} ${y}) scale(${s})">
-    <path d="M -36 16 Q -18 22 0 16 Q 18 22 36 16" fill="none" stroke="${C.blueUi}" stroke-width="4" stroke-linecap="round"/>
-    <path d="M -34 12 C -26 -14 26 -14 34 12 L 22 12 C 16 -2 -16 -2 -22 12 Z" fill="#b8b2a6" stroke="#4a3529" stroke-width="3.5" stroke-linejoin="round"/>
-    <line x1="-14" y1="-4" x2="-10" y2="5" stroke="#4a3529" stroke-width="2.5"/>
-    <line x1="0" y1="-8" x2="0" y2="2" stroke="#4a3529" stroke-width="2.5"/>
-    <line x1="14" y1="-4" x2="10" y2="5" stroke="#4a3529" stroke-width="2.5"/>
-    <line x1="4" y1="-10" x2="22" y2="-28" stroke="${C.ochre}" stroke-width="4.5" stroke-linecap="round"/>
-    <path d="M -2 -14 L -8 -20 M 6 -16 L 10 -23" stroke="${C.redUi}" stroke-width="3" stroke-linecap="round"/>
-  </g>`;
+function arrowH(len, col) { return arrow(-len / 2, 0, len / 2, 0, { color: col, width: 10, head: 24, progress: 1 }); }
+function quizScene(t, qText, items) {
+  let o = paperBg();
+  const title1 = qText.replace(/\n/g, ' ');
+  o += g(badge('3たくクイズ：' + title1, { fill: C.accent, color: '#fff', size: 30, pad: 24 }), { x: 960, y: 126, s: back(clamp((t - 0.2) / 0.5)) });
+  const cols = [C.redUi, C.ochre, C.blueUi];
+  items.forEach(([num, head, sub], idx) => {
+    const k = back(clamp((t - cue(idx + 1)) / 0.5));
+    if (k <= 0.01) return;
+    const col = cols[idx % 3];
+    o += g(
+      card(530, 480, { fill: '#fff', stroke: col, sw: 4.5, rx: 30 }) +
+      `<circle cx="0" cy="-130" r="56" fill="${col}"/>` +
+      ctext(0, -126, num, { size: 58, w: 900, fill: '#fff' }) +
+      ctext(0, 20, head, { size: 32, w: 900, fill: C.ink }) +
+      ctext(0, 110, sub, { size: 24, w: 700, fill: C.muted }),
+      { x: 360 + idx * 600, y: 470, s: k }
+    );
+  });
+  const thinkStart = cueE(3) + 0.15;
+  if (t >= thinkStart) o += countdownBar(960, 775, 760, 22, clamp(1 - (t - thinkStart) / 3.2), { color: C.ochre, bg: C.line });
+  return o;
 }
+// ------------------------------------------------------------
+// いしばしをたたいてわたる（深掘り図解版：石橋×打音検査科学×叩きすぎ注意）
+// ------------------------------------------------------------
 
-function hammerBreakIcon(x, y, s = 1) {
+// アーチ石橋＋コンコン点検イラスト
+function stoneBridgeSvg(x, y, t, s = 1) {
+  const tap = Math.sin(t * 6) * 8;
   return `<g transform="translate(${x} ${y}) scale(${s})">
-    <rect x="-24" y="6" width="48" height="18" rx="4" fill="#b8b2a6" stroke="#4a3529" stroke-width="3.5"/>
-    <path d="M -2 6 L 4 15 L -3 24" fill="none" stroke="${C.redUi}" stroke-width="3"/>
-    <g transform="rotate(-30)">
-      <rect x="-4" y="-20" width="8" height="28" rx="3" fill="${C.ochre}" stroke="#4a3529" stroke-width="3"/>
-      <rect x="-18" y="-28" width="36" height="14" rx="4" fill="#777" stroke="#4a3529" stroke-width="3"/>
+    <!-- 川 -->
+    <rect x="-155" y="45" width="310" height="58" rx="12" fill="#9cd8f5"/>
+    <!-- 石橋アーチ -->
+    <path d="M -145 55 L -145 -22 Q 0 -76 145 -22 L 145 55 L 92 55 Q 0 -32 -92 55 Z" fill="#b8b2a6" stroke="#59534a" stroke-width="5"/>
+    <!-- 石の目地線 -->
+    <line x1="-80" y1="-44" x2="-68" y2="12" stroke="#59534a" stroke-width="3"/>
+    <line x1="0" y1="-52" x2="0" y2="-4" stroke="#59534a" stroke-width="3"/>
+    <line x1="80" y1="-44" x2="68" y2="12" stroke="#59534a" stroke-width="3"/>
+    <!-- コンコン波紋 -->
+    <g transform="translate(0 ${(-64 + tap * 0.4).toFixed(1)})">
+      <path d="M -28 -10 Q 0 -32 28 -10" fill="none" stroke="${C.redUi}" stroke-width="5" stroke-linecap="round"/>
+      <text x="0" y="-36" text-anchor="middle" font-size="24" font-weight="900" fill="${C.redUi}">コンコン！</text>
     </g>
   </g>`;
 }
 
-function shieldCheckIcon(x, y, s = 1) {
+// 打音検査（高い音カンカン＝安全 vs 低い音ボコボコ＝空洞）図解
+function tapSoundScienceSvg(x, y, t, s = 1) {
   return `<g transform="translate(${x} ${y}) scale(${s})">
-    <path d="M 0 -28 L 24 -18 V 2 C 24 16 12 25 0 30 C -12 25 -24 16 -24 2 V -18 Z" fill="${C.greenSoft}" stroke="${C.accent}" stroke-width="4" stroke-linejoin="round"/>
-    <path d="M -10 1 L -2 10 L 13 -8" fill="none" stroke="${C.accent}" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+    <g transform="translate(-255 5)">
+      <rect x="-185" y="-175" width="370" height="350" rx="22" fill="#eef8f3" stroke="${C.accent}" stroke-width="4.5"/>
+      <text x="0" y="-132" text-anchor="middle" font-size="27" font-weight="900" fill="${C.accent}">中身ぎっしり（安全！）</text>
+      <rect x="-110" y="-42" width="220" height="88" rx="10" fill="#b8b2a6" stroke="#59534a" stroke-width="4"/>
+      <!-- 細かい高い音波 -->
+      <path d="M -95 -68 Q -80 -94 -65 -68 T -35 -68 T -5 -68 T 25 -68 T 55 -68 T 85 -68" fill="none" stroke="${C.accent}" stroke-width="5"/>
+      <text x="0" y="96" text-anchor="middle" font-size="30" font-weight="900" fill="${C.accent}">カンカン！（高い音）</text>
+      <text x="0" y="136" text-anchor="middle" font-size="23" font-weight="900" fill="${C.ink}">しっかり固くて異常なし！</text>
+    </g>
+    <g transform="translate(245 5)">
+      <rect x="-200" y="-175" width="400" height="350" rx="22" fill="#fff5f2" stroke="${C.redUi}" stroke-width="4.5"/>
+      <text x="0" y="-132" text-anchor="middle" font-size="27" font-weight="900" fill="${C.redUi}">中にヒビ・空洞あり！</text>
+      <rect x="-110" y="-42" width="220" height="88" rx="10" fill="#b8b2a6" stroke="#59534a" stroke-width="4"/>
+      <ellipse cx="0" cy="4" rx="54" ry="24" fill="#3a352e"/>
+      <!-- ゆっくり低い音波 -->
+      <path d="M -95 -68 Q -45 -98 5 -68 T 105 -68" fill="none" stroke="${C.redUi}" stroke-width="6"/>
+      <text x="0" y="96" text-anchor="middle" font-size="30" font-weight="900" fill="${C.redUi}">ボコボコ…（低い音）</text>
+      <text x="0" y="136" text-anchor="middle" font-size="23" font-weight="900" fill="${C.ink}">見えない危険を音でキャッチ！</text>
+    </g>
   </g>`;
 }
 
-function stoneNoteIcon(x, y, s = 1) {
-  return `<g transform="translate(${x} ${y}) scale(${s})">
-    <ellipse cx="0" cy="14" rx="26" ry="12" fill="#b8b2a6" stroke="#4a3529" stroke-width="3.5"/>
-    <path d="M -6 0 V -22 L 16 -26 V -4" fill="none" stroke="${C.blueUi}" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
-    <circle cx="-10" cy="1" r="5" fill="${C.blueUi}"/>
-    <circle cx="12" cy="-3" r="5" fill="${C.blueUi}"/>
-  </g>`;
-}
-
-function crosswalkIcon(x, y, s = 1) {
-  return `<g transform="translate(${x} ${y}) scale(${s})">
-    <rect x="-32" y="-18" width="64" height="40" rx="6" fill="#5e646e" stroke="#4a3529" stroke-width="3.5"/>
-    <rect x="-24" y="-12" width="12" height="28" rx="2" fill="#fffaf0"/>
-    <rect x="-6" y="-12" width="12" height="28" rx="2" fill="#fffaf0"/>
-    <rect x="12" y="-12" width="12" height="28" rx="2" fill="#fffaf0"/>
-    <path d="M -26 -26 L -34 -22 L -26 -18 M 26 -26 L 34 -22 L 26 -18" fill="none" stroke="${C.redUi}" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
-  </g>`;
-}
-
-function stepForwardIcon(x, y, s = 1) {
-  return `<g transform="translate(${x} ${y}) scale(${s})">
-    <circle cx="0" cy="0" r="26" fill="${C.goldSoft}" stroke="${C.ochre}" stroke-width="4"/>
-    <path d="M -12 0 H 12 M 3 -10 L 14 0 L 3 10" fill="none" stroke="${C.accent}" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"/>
-  </g>`;
-}
-
-// ---------- 2. 導入（hook） ----------
+// ---------- 2. フック（hook） ----------
 SCENES.push({
   id: 'hook',
   draw(t) {
-    let o = paperBg();
-    const kCard = back(clamp((t - 0.4) / 0.6));
-    o += g(
-      card(1180, 320, { fill: '#fff', stroke: C.line, sw: 4 }) +
-      g(badge('きょうの ことわざ', { fill: C.ochre, color: '#fff', size: 32, pad: 28 }), { x: 0, y: -120 }) +
-      text(-45, 14, '石橋を叩いて渡る', { size: 60, w: 900, fill: C.accent, ls: 0.04 }) +
-      text(0, 108, 'じょうぶな石の橋なのに なぜ叩くの？', { size: 34, w: 700, fill: C.redUi }),
-      { x: 960, y: 315, s: Math.max(kCard, 0.001) }
-    );
-    const kMotif = back(clamp((t - cue(1)) / 0.55));
-    if (kMotif > 0.01) {
-      o += g(stoneBridgeIcon(0, 4, 1.15), { x: 1480, y: 315, s: kMotif });
-      o += g(bubble(130, 100, '？', { size: 60, fill: C.goldSoft, color: C.accent }), { x: 1620, y: 205, s: kMotif });
-    }
-    o += kidShow('B', t, 220, 815, { s: 0.48, start: cue(2) - 0.35, side: 'right' });
-    return o;
+    let out = paperBg();
+    out += g(badge('いしばしをたたいてわたる', { fill: C.accent, size: 32, pad: 24 }), { x: 960, y: 126, o: prog(t, 0.1, 0.3) });
+    out += pop(card(1340, 470, { fill: '#fffaf0', stroke: C.accent }), t, 0.25, 960, 445);
+    out += pop(stoneBridgeSvg(0, 16, t, 1.32), t, 0.45, 700, 445);
+    out += pop(
+      card(480, 290, { fill: '#fff', stroke: C.redUi }) +
+      text(0, -76, '石橋をコンコン叩く', { size: 34, w: 900, fill: C.ink }) +
+      text(0, -4, 'じつは 新幹線も使う', { size: 36, w: 900, fill: C.blueUi }) +
+      text(0, 72, 'すごい科学ワザ！？', { size: 42, w: 900, fill: C.redUi }),
+      t, 0.8, 1260, 445);
+    out += kidShow('B', t, 1735, 845, { s: 0.48, start: cue(2) - 0.35, side: 'left', size: 26 });
+    return out;
   }
 });
 
-// ---------- 3. 3たくクイズ（guess） ----------
+// ---------- 3. クイズ（guess） ----------
 SCENES.push({
   id: 'guess',
   draw(t) {
-    let o = paperBg();
-    o += pop(badge('3たくクイズ：「いしばしを たたいて わたる」は どんな ようす？', { fill: C.accent, size: 31, pad: 30 }), t, 0.2, 960, 165);
-    const choices = [
-      { n: '1', title: '橋をこわして遊ぶこと', sub: 'トントン こわしちゃう？', icon: hammerBreakIcon(0, -48, 0.98) },
-      { n: '2', title: '安全を確かめてから進む', sub: 'だいじょうぶか チェック！', icon: shieldCheckIcon(0, -48, 0.98) },
-      { n: '3', title: '石の音を楽しむ音楽', sub: 'コンコン りずむ あそび？', icon: stoneNoteIcon(0, -48, 0.98) },
-    ];
-    choices.forEach((c, i) => {
-      const cx = 420 + i * 540, cy = 475;
-      const st = cue(i + 1) - 0.15;
-      const k = back(clamp((t - st) / 0.48));
-      if (k <= 0.01) return;
-      const active = curLine() === i + 1;
-      const body = card(480, 345, { fill: '#fff', stroke: active ? C.ochre : C.line, sw: active ? 7 : 3 }) +
-        `<circle cx="-185" cy="-120" r="34" fill="${active ? C.ochre : C.accent}"/>` +
-        text(-185, -118, c.n, { size: 38, w: 900, fill: '#fff' }) +
-        c.icon +
-        text(0, 62, c.title, { size: 26, w: 900, fill: C.ink }) +
-        text(0, 118, c.sub, { size: 24, w: 700, fill: C.muted });
-      o += g(body, { x: cx, y: cy, s: k });
-    });
-    const tEnd = cueE(3), tWait = cue(4) - tEnd;
-    if (t >= tEnd && t < cue(4) && tWait > 0.2) {
-      const remain = clamp(1 - (t - tEnd) / 3.2);
-      o += countdownBar(960, 720, 720, 26, remain, { color: C.ochre });
-    }
-    return o;
+    return quizScene(t, '新幹線のトンネルを プロがハンマーで\n叩いて調べる 理由は？', [
+      ['1', '壁のほこりを落とす', 'おそうじのため？'],
+      ['2', '動物を驚かせてどかす', '安全に走らせるため？'],
+      ['3', '音の高さでヒビ・空洞を発見', '目に見えない異常がわかる！'],
+    ]);
   }
 });
 
-// ---------- 4. 由来：念には念を入れて確認する姿（origin） ----------
+// ---------- 4. 由来（origin） ----------
 SCENES.push({
   id: 'origin',
   draw(t) {
-    let o = paperBg();
-    o += pop(badge('じょうぶに見える石橋でも、コンコン叩いて確かめる！', { fill: C.blueUi, size: 32, pad: 30 }), t, 0.2, 960, 152);
-
-    const k1 = back(clamp((t - 0.45) / 0.55));
-    if (k1 > 0.01) {
-      const body = card(690, 380, { fill: C.blueSoft, stroke: C.blueUi, sw: 5 }) +
-        g(badge('ひびはないかな？コンコン！', { fill: C.blueUi, size: 26, pad: 22 }), { x: 0, y: -136 }) +
-        stoneBridgeIcon(0, -14, 1.42) +
-        text(0, 92, '見た目が丈夫でも しっかり確認！', { size: 28, w: 900, fill: C.ink }) +
-        text(0, 140, 'いし の はし を わざわざ たたいて あんぜん を チェック', { size: 21, w: 700, fill: C.muted });
-      o += g(body, { x: 520, y: 425, s: k1 });
-    }
-
-    const k2 = back(clamp((t - cue(2) + 0.15) / 0.55));
-    if (k2 > 0.01) {
-      const body = card(690, 380, { fill: C.greenSoft, stroke: C.accent, sw: 5 }) +
-        g(badge('念には念を入れる慎重さ！', { fill: C.accent, size: 26, pad: 22 }), { x: 0, y: -136 }) +
-        shieldCheckIcon(0, -14, 1.42) +
-        text(0, 92, 'とても用心深く 動くたとえ！', { size: 29, w: 900, fill: C.ink }) +
-        text(0, 140, 'だいじょうぶ に みえても たしかめる ようじんぶかさ だね', { size: 21, w: 700, fill: C.muted });
-      o += g(body, { x: 1380, y: 425, s: k2 });
-    }
-
-    o += kidShow('K', t, 1710, 995, { s: 0.48, start: cue(3) - 0.35, side: 'left', size: 31 });
-    return o;
+    let out = paperBg();
+    out += g(badge('ヒミツ①：念には念を入れる慎重さのことわざ！', { fill: C.ochre, size: 30, pad: 24 }), { x: 960, y: 126, o: prog(t, 0.1, 0.3) });
+    out += pop(
+      card(560, 450, { fill: '#fffaf0', stroke: C.ochre }) +
+      g(badge('ことわざの場面', { fill: C.ochre, size: 24, pad: 18 }), { x: 0, y: -172 }) +
+      stoneBridgeSvg(0, 14, t, 0.95) +
+      text(0, 152, '丈夫そうな石橋も コンコン確認！', { size: 27, w: 900, fill: C.ink }),
+      t, 0.3, 620, 445);
+    out += g(arrowH(110, C.accent), { x: 960, y: 445, o: prog(t, 0.9, 0.35) });
+    out += pop(
+      card(560, 450, { fill: '#eef8f3', stroke: C.accent }) +
+      g(badge('じつは科学でも大正解！', { fill: C.accent, size: 24, pad: 18 }), { x: 0, y: -172 }) +
+      text(0, -44, '用心ぶかく確かめる心', { size: 38, w: 900, fill: C.accent }) +
+      text(0, 34, '＝ 現代のプロの点検技術', { size: 30, w: 900, fill: C.ink }) +
+      text(0, 106, '「打音検査」と同じ原理だよ！', { size: 30, w: 900, fill: C.redUi }),
+      t, 1.0, 1300, 445);
+    out += kidShow('S', t, 200, 845, { s: 0.46, start: cue(3) - 0.3, side: 'right', size: 26 });
+    return out;
   }
 });
 
-// ---------- 5. 暮らしでのバランス（balance） ----------
+// ---------- 5. 打音検査の科学（sound） ----------
 SCENES.push({
-  id: 'balance',
+  id: 'sound',
   draw(t) {
-    let o = paperBg();
-    o += pop(badge('確認することと、勇気を出して進むこと！', { fill: C.accent, size: 34, pad: 34 }), t, 0.2, 960, 152);
-
-    const k1 = back(clamp((t - 0.45) / 0.55));
-    if (k1 > 0.01) {
-      const body = card(690, 380, { fill: '#fff', stroke: C.ochre, sw: 5 }) +
-        g(badge('① 右・左をしっかり確認！', { fill: C.ochre, color: '#fff', size: 26, pad: 22 }), { x: 0, y: -136 }) +
-        crosswalkIcon(0, -14, 1.42) +
-        text(0, 92, 'すてきな「石橋たたき」だね！', { size: 29, w: 900, fill: C.ink }) +
-        text(0, 140, 'おうだんほどう で みぎ・ひだり を みる のも だいじ だよ', { size: 20, w: 700, fill: C.muted });
-      o += g(body, { x: 520, y: 425, s: k1 });
-    }
-
-    const k2 = back(clamp((t - cue(1) + 0.15) / 0.55));
-    if (k2 > 0.01) {
-      const body = card(690, 380, { fill: C.blueSoft, stroke: C.blueUi, sw: 5 }) +
-        g(badge('② 確かめたら 前に進もう！', { fill: C.blueUi, size: 26, pad: 22 }), { x: 0, y: -136 }) +
-        stepForwardIcon(0, -14, 1.42) +
-        text(0, 92, '叩きすぎず 勇気を出して一歩！', { size: 28, w: 900, fill: C.ink }) +
-        text(0, 140, 'たしかめたら じしん を もって わたって みようね', { size: 21, w: 700, fill: C.muted });
-      o += g(body, { x: 1380, y: 425, s: k2 });
-    }
-
-    o += kidShow('S', t, 1740, 1005, { s: 0.48, start: cue(2) - 0.35, side: 'left', size: 32 });
-    return o;
+    let out = paperBg();
+    out += g(badge('ヒミツ②：新幹線も守る「打音検査」の科学！', { fill: C.blueUi, size: 30, pad: 24 }), { x: 960, y: 126, o: prog(t, 0.1, 0.3) });
+    out += pop(tapSoundScienceSvg(0, 0, t, 1.24), t, 0.3, 960, 445);
+    out += kidShow('K', t, 1735, 845, { s: 0.48, start: cue(2) - 0.35, side: 'left', size: 26 });
+    return out;
   }
 });
 
-// ---------- 6. はかせのまめちしき（trivia） ----------
+// ---------- 6. まめちしき（trivia） ----------
 SCENES.push({
   id: 'trivia',
   draw(t) {
-    let o = paperBg();
-    o += pop(badge('はかせの まめちしき（おうちのかたも「へえ！」）', { fill: C.ochre, color: '#fff', size: 36, pad: 34 }), t, 0.2, 960, 162);
-
-    const k1 = back(clamp((t - 0.5) / 0.55));
-    if (k1 > 0.01) {
-      const body = card(690, 400, { fill: '#fff', stroke: C.accent, sw: 5 }) +
-        g(badge('石橋を叩いて「渡らない」！？', { fill: C.accent, size: 25, pad: 20 }), { x: 0, y: -145 }) +
-        stoneBridgeIcon(0, -16, 1.42) +
-        text(0, 92, '慎重すぎる人のユーモア表現！', { size: 28, w: 900, fill: C.ink }) +
-        text(0, 142, 'たたく だけ で チャレンジ できない ようす の じょうだん だよ', { size: 20, w: 700, fill: C.muted });
-      o += g(body, { x: 520, y: 470, s: k1 });
-    }
-
-    const k2 = back(clamp((t - cue(2) + 0.15) / 0.55));
-    if (k2 > 0.01) {
-      const body = card(690, 400, { fill: '#fff', stroke: C.blueUi, sw: 5 }) +
-        g(badge('確認＋勇気＝最強バランス！', { fill: C.blueUi, size: 25, pad: 20 }), { x: 0, y: -145 }) +
-        stepForwardIcon(0, -16, 1.42) +
-        text(0, 92, 'どっちも大切にしようね！', { size: 29, w: 900, fill: C.ink }) +
-        text(0, 142, 'あんぜん かくにん と いっぽ ふみだす ゆうき が たいせつ', { size: 20, w: 700, fill: C.muted });
-      o += g(body, { x: 1380, y: 470, s: k2 });
-    }
-    return o;
+    let out = paperBg();
+    out += g(badge('はかせの まめちしき：「叩きすぎ」には気をつけよう！', { fill: C.redUi, size: 30, pad: 24 }), { x: 960, y: 126, o: prog(t, 0.1, 0.3) });
+    out += pop(
+      card(580, 450, { fill: '#fff5f2', stroke: C.redUi }) +
+      g(badge('やりすぎ注意！', { fill: C.redUi, size: 24, pad: 18 }), { x: 0, y: -172 }) +
+      text(0, -40, '石橋を叩きすぎて割る', { size: 38, w: 900, fill: C.redUi }) +
+      text(0, 38, '石橋を叩いて渡らない', { size: 38, w: 900, fill: C.ochre }) +
+      text(0, 112, '慎重すぎてチャンスを逃す戒め！', { size: 26, w: 700, fill: C.ink }),
+      t, 0.3, 620, 445);
+    out += pop(
+      card(580, 450, { fill: '#eef8f3', stroke: C.accent }) +
+      g(badge('本当の知恵', { fill: C.accent, size: 24, pad: 18 }), { x: 0, y: -172 }) +
+      text(0, -40, 'しっかり確認したら', { size: 38, w: 900, fill: C.ink }) +
+      text(0, 38, '勇気を出して一歩！', { size: 44, w: 900, fill: C.accent }) +
+      text(0, 112, '準備とチャレンジのバランスが大事！', { size: 26, w: 700, fill: C.blueUi }),
+      t, 0.9, 1300, 445);
+    out += pop(owl(t, { holdBook: true }), t, 0.4, 1735, 860, { s: 0.50 });
+    return out;
   }
 });
 
-// ---------- 7. 正解とチャレンジ（answer） ----------
+// ---------- 7. こたえ＋チャレンジ（answer） ----------
 SCENES.push({
   id: 'answer',
   draw(t) {
-    let o = paperBg();
-    const t2 = cue(1) - 0.2;
-    const o1 = clamp((t2 - t) / 0.45);
-    if (o1 > 0.01) {
-      let p1 = '';
-      p1 += text(380, 215, 'せいかい！', { size: 54, w: 900, fill: C.redUi });
-      p1 += g(
-        card(1360, 185, { fill: '#fff', stroke: C.green, sw: 6 }) +
-        `<circle cx="-565" cy="0" r="56" fill="${C.green}"/>` +
-        text(-565, 4, '2', { size: 58, w: 900, fill: '#fff' }) +
-        shieldCheckIcon(-425, 0, 0.88) +
-        text(70, 4, '「あんぜんを しっかり たしかめてから すすむ」でした！', { size: 30, w: 900, fill: C.ink }),
-        { x: 960, y: 360 }
-      );
-      p1 += chipsRow([
-        ['丈夫でも安全確認', C.accent],
-        ['確かめたら前へ進む', C.blueUi],
-        ['確認と勇気の両立', C.ochre],
-      ], t, 960, 565, { size: 30, gap: 24, start: 0.7, step: 0.35 });
-      o += `<g opacity="${o1}">${p1}</g>`;
-    }
-
-    const o2 = clamp((t - t2) / 0.45);
-    if (o2 > 0.01) {
-      let p2 = '';
-      p2 += g(badge('きょうの チャレンジ！', { fill: C.ochre, color: '#fff', size: 42, pad: 36 }), { x: 960, y: 155 });
-      p2 += text(960, 226, 'みちを わたる まえに、みぎ・ひだりを みてみよう！', { size: 32, w: 700, fill: C.muted });
-
-      const k1 = back(clamp((t - cue(1) + 0.1) / 0.5));
-      if (k1 > 0.01) {
-        const c1 = card(640, 355, { fill: '#fff', stroke: C.accent, sw: 5 }) +
-          crosswalkIcon(0, -56, 1.32) +
-          text(0, 62, '① 止まって 右・左をチェック！', { size: 29, w: 900, fill: C.ink }) +
-          text(0, 118, 'ちょっと の かくにん で あんぜん を まもれるよ', { size: 22, w: 700, fill: C.muted });
-        p2 += g(c1, { x: 580, y: 500, s: k1 });
-      }
-      const k2 = back(clamp((t - cue(2) + 0.1) / 0.5));
-      if (k2 > 0.01) {
-        const c2 = card(640, 355, { fill: '#fff', stroke: C.blueUi, sw: 5 }) +
-          stepForwardIcon(0, -56, 1.32) +
-          text(0, 62, '② 元気に安心して歩こう！', { size: 30, w: 900, fill: C.ink }) +
-          text(0, 118, 'まいにち あんぜん に たのしく すごそうね！', { size: 22, w: 700, fill: C.muted });
-        p2 += g(c2, { x: 1340, y: 500, s: k2 });
-      }
-      p2 += kidShow('S', t, 145, 800, { s: 0.40, start: cue(1), bubble: false, pose: 'cheer' });
-      p2 += kidShow('B', t, 1775, 805, { s: 0.42, start: cue(2), bubble: false, pose: 'wave' });
-      o += `<g opacity="${o2}">${p2}</g>`;
-    }
-    return o;
+    let out = paperBg();
+    out += g(badge('せいかいは 3ばん！', { fill: C.redUi, size: 36, pad: 30 }), { x: 960, y: 126, o: prog(t, 0.1, 0.3) });
+    out += pop(
+      card(1340, 215, { fill: '#fffaf0', stroke: C.redUi }) +
+      text(0, -28, '③ 中身のヒビや空洞で 音の高さが変わり異常がわかる！', { size: 42, w: 900, fill: C.redUi }) +
+      text(0, 46, '昔のことわざと現代の「打音検査」は同じ音の科学だった！', { size: 30, w: 900, fill: C.ink }),
+      t, 0.3, 960, 295);
+    out += pop(
+      card(1340, 240, { fill: '#eef8f3', stroke: C.accent }) +
+      g(badge('きょうの チャレンジ！', { fill: C.accent, size: 28, pad: 22 }), { x: 0, y: -76 }) +
+      text(0, 8, '水が入ったボトルと 空のボトルを指で叩いて 音をくらべよう！', { size: 33, w: 900, fill: C.ink }) +
+      text(0, 68, '中身のちがいで響きが変わる「打音検査」の科学を聴いてみてね！', { size: 27, w: 700, fill: C.accent }),
+      t, 1.4, 960, 560);
+    out += kidShow('B', t, 195, 855, { s: 0.46, start: 0.5, bubble: false });
+    out += kidShow('S', t, 1725, 855, { s: 0.46, start: 0.7, bubble: false });
+    return out;
   }
 });
 
-// ---------- 8. おわり（end） ----------
+// ---------- 8. エンディング（end） ----------
 SCENES.push({
   id: 'end',
   draw(t) {
@@ -705,7 +626,7 @@ SCENES.push({
       text(393, -76, 'ず か ん', { size: 28, w: 900, fill: '#cce7dc', ls: 0.16 }) +
       text(0, 0, 'みぢかなことば図鑑', { size: 108, w: 900, fill: '#fff' }),
       t, 0.3, 960, 355);
-    out += g(badge(TOPIC, { fill: '#fffaf0', color: C.accent, size: 34, pad: 32 }), { x: 960, y: 458, o: prog(t, 0.7, 0.4) });
+    out += g(badge('いしばしをたたいてわたる', { fill: '#fffaf0', color: C.accent, size: 34, pad: 30 }), { x: 960, y: 458, o: prog(t, 0.7, 0.4) });
     out += g(text(0, 0, 'ことばの ふしぎ、いっしょに のぞこう！', { size: 44, w: 700, fill: '#e8f5ef' }), { x: 960, y: 552, o: prog(t, 0.9, 0.5) });
     out += g(text(0, 0, 'さんこうしりょう・しゅってんは がいようらんに まとめています', { size: 30, w: 700, fill: '#cce7dc' }), { x: 960, y: 685, o: prog(t, 1.6, 0.5) });
     const [kL, kR] = END_SWAP ? ['B', 'S'] : ['S', 'B'];
@@ -716,7 +637,7 @@ SCENES.push({
     out += talkBubble(kL, 210, headTop(kL) - 110, 185, headTop(kL) - 8) + talkBubble(kR, 635, face(kR), 430, face(kR));
     out += `<rect width="1920" height="1080" fill="#000" opacity="${prog(t, D - 1.0, 1.0)}"/>`;
     return out;
-  },
+  }
 });
 
 // ---------- 描く ----------
@@ -731,6 +652,8 @@ function show(i, t) {
   svg.innerHTML = DEFS + sc.draw(t) + (edge < 1 ? `<rect width="1920" height="1080" fill="${C.paper}" opacity="${1 - edge}"/>` : '');
   const L = SL().find(l => l.who === 'N' && l.text && t >= l.start - 0.15 && t < l.end + 0.35);
   capEl.textContent = L ? L.text : '';
+  const capMax = L ? Math.max(...L.text.split('\n').map(x => x.length)) : 0;
+  capEl.style.fontSize = capMax > 28 ? Math.floor(1552 / (capMax * 1.04)) + 'px' : '';
   capEl.className = sc.night ? 'night' : '';
   capEl.style.opacity = L ? String(win(t, L.start - 0.15, L.end + 0.35, 0.15)) : '0';
 }
