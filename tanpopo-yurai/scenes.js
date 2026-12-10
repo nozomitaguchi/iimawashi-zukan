@@ -427,244 +427,198 @@ SCENES.push({
     return out;
   },
 });
-// ------------------------------------------------------------
-// たんぽぽ の ひみつ
-// ------------------------------------------------------------
 const paperBg = () => `<rect width="1920" height="1080" fill="${C.paper}"/>` + topBadge();
-
-function dandelionIcon(x, y, s = 1) {
-  return `<g transform="translate(${x} ${y}) scale(${s})">
-    <path d="M 0 16 L 0 2" stroke="${C.accent}" stroke-width="3.6" stroke-linecap="round"/>
-    <circle cx="0" cy="-4" r="14" fill="${C.gold}" stroke="#4a3529" stroke-width="2.6"/>
-    <path d="M -8 -4 L 8 -4 M 0 -12 L 0 4 M -6 -10 L 6 2 M 6 -10 L -6 2" stroke="${C.ochre}" stroke-width="2.2" stroke-linecap="round"/>
-  </g>`;
-}
-function tsuzumiDrumIcon(x, y, s = 1) {
-  return `<g transform="translate(${x} ${y}) scale(${s})">
-    <path d="M -16 -12 L 16 -12 L 6 0 L 16 12 L -16 12 L -6 0 Z" fill="${C.ochre}" stroke="#4a3529" stroke-width="2.8" stroke-linejoin="round"/>
-    <line x1="-10" y1="-12" x2="-10" y2="12" stroke="${C.redUi}" stroke-width="2.4"/>
-    <line x1="10" y1="-12" x2="10" y2="12" stroke="${C.redUi}" stroke-width="2.4"/>
-  </g>`;
-}
-function fluffSeedIcon(x, y, s = 1) {
-  return `<g transform="translate(${x} ${y}) scale(${s})">
-    <line x1="0" y1="-8" x2="0" y2="10" stroke="#4a3529" stroke-width="2.4"/>
-    <path d="M -12 -10 Q 0 -20 12 -10" fill="none" stroke="#4a3529" stroke-width="2.6" stroke-linecap="round"/>
-    <path d="M -8 -6 L 0 -10 L 8 -6" fill="none" stroke="#4a3529" stroke-width="2.2"/>
-    <ellipse cx="0" cy="12" rx="3.5" ry="5" fill="${C.ochre}" stroke="#4a3529" stroke-width="2"/>
-  </g>`;
-}
-function frogJumpIcon(x, y, s = 1) {
-  return `<g transform="translate(${x} ${y}) scale(${s})">
-    <ellipse cx="0" cy="4" rx="14" ry="10" fill="${C.accent}" stroke="#4a3529" stroke-width="2.6"/>
-    <circle cx="-6" cy="-6" r="4" fill="#fff" stroke="#4a3529" stroke-width="2"/>
-    <circle cx="6" cy="-6" r="4" fill="#fff" stroke="#4a3529" stroke-width="2"/>
-  </g>`;
-}
-function shoeTapIcon(x, y, s = 1) {
-  return `<g transform="translate(${x} ${y}) scale(${s})">
-    <path d="M -16 10 L -16 -6 L -4 -6 L 2 2 L 18 4 L 18 10 Z" fill="${C.redUi}" stroke="#4a3529" stroke-width="2.6" stroke-linejoin="round"/>
-  </g>`;
+function arrowH(len, col) { return arrow(-len / 2, 0, len / 2, 0, { color: col, width: 10, head: 24, progress: 1 }); }
+function quizScene(t, qText, items) {
+  let o = paperBg();
+  const title1 = qText.replace(/\n/g, ' ');
+  o += g(badge('3たくクイズ：' + title1, { fill: C.accent, color: '#fff', size: 30, pad: 24 }), { x: 960, y: 126, s: back(clamp((t - 0.2) / 0.5)) });
+  const cols = [C.redUi, C.ochre, C.blueUi];
+  items.forEach(([num, head, sub], idx) => {
+    const k = back(clamp((t - cue(idx + 1)) / 0.5));
+    if (k <= 0.01) return;
+    const col = cols[idx % 3];
+    o += g(
+      card(530, 480, { fill: '#fff', stroke: col, sw: 4.5, rx: 30 }) +
+      `<circle cx="0" cy="-130" r="56" fill="${col}"/>` +
+      ctext(0, -126, num, { size: 58, w: 900, fill: '#fff' }) +
+      ctext(0, 20, head, { size: 32, w: 900, fill: C.ink }) +
+      ctext(0, 110, sub, { size: 24, w: 700, fill: C.muted }),
+      { x: 360 + idx * 600, y: 470, s: k }
+    );
+  });
+  const thinkStart = cueE(3) + 0.15;
+  if (t >= thinkStart) o += countdownBar(960, 775, 760, 22, clamp(1 - (t - thinkStart) / 3.2), { color: C.ochre, bg: C.line });
+  return o;
 }
 
-// ---------- 2. 導入（hook） ----------
+const DEEP_TOPIC = 'たんぽぽのゆらい';
+
+function dandelionSeedSvg(x, y, t, sc = 1) {
+  const bob = Math.sin(t * 2.2) * 8;
+  const swirl = (t * 40) % 360;
+  let hairs = '';
+  for (let i = -5; i <= 5; i++) {
+    const ang = i * 11;
+    hairs += `<line x1="0" y1="-22" x2="${(Math.sin(ang * Math.PI / 180) * 68).toFixed(1)}" y2="${(-22 - Math.cos(ang * Math.PI / 180) * 56).toFixed(1)}" stroke="${C.ink}" stroke-width="2.5" opacity="0.8"/>`;
+  }
+  return `<g transform="translate(${x} ${(y + bob).toFixed(1)}) scale(${sc})">
+    <ellipse cx="-26" cy="-94" rx="22" ry="12" fill="none" stroke="${C.blueUi}" stroke-width="3.5" stroke-dasharray="10 6" transform="rotate(${(swirl * 0.4).toFixed(0)} -26 -94)"/>
+    <ellipse cx="26" cy="-94" rx="22" ry="12" fill="none" stroke="${C.blueUi}" stroke-width="3.5" stroke-dasharray="10 6" transform="rotate(${(-swirl * 0.4).toFixed(0)} 26 -94)"/>
+    <text x="0" y="-114" text-anchor="middle" font-size="18" font-weight="900" fill="${C.blueUi}">ドーナツ型の空気の渦（揚力）</text>
+    ${hairs}
+    <line x1="0" y1="-22" x2="0" y2="54" stroke="${C.ochre}" stroke-width="4" stroke-linecap="round"/>
+    <ellipse cx="0" cy="68" rx="10" ry="20" fill="#a66f34" stroke="${C.ink}" stroke-width="3.5"/>
+    <text x="0" y="114" text-anchor="middle" font-size="20" font-weight="900" fill="${C.accent}">パラシュートの4倍浮く！</text>
+  </g>`;
+}
+
+// 1. フック
 SCENES.push({
   id: 'hook',
   draw(t) {
     let o = paperBg();
-    const kCard = back(clamp((t - 0.4) / 0.6));
-    o += g(
-      card(1180, 320, { fill: '#fff', stroke: C.line, sw: 4 }) +
-      g(badge('きょうの しぜん', { fill: C.ochre, color: '#fff', size: 32, pad: 28 }), { x: 0, y: -120 }) +
-      text(-45, 14, 'たんぽぽ の ひみつ', { size: 56, w: 900, fill: C.accent, ls: 0.04 }) +
-      text(0, 108, 'どうしてポンポンかわいい名前なの？', { size: 34, w: 700, fill: C.redUi }),
-      { x: 960, y: 315, s: Math.max(kCard, 0.001) }
-    );
-    const kMotif = back(clamp((t - cue(1)) / 0.55));
-    if (kMotif > 0.01) {
-      o += g(dandelionIcon(0, 2, 1.15), { x: 1480, y: 315, s: kMotif });
-      o += g(bubble(130, 100, '？', { size: 60, fill: C.goldSoft, color: C.accent }), { x: 1620, y: 205, s: kMotif });
+    o += g(badge(DEEP_TOPIC, { fill: C.accent, color: '#fff', size: 32, pad: 24 }), { x: 960, y: 126, s: back(clamp(t / 0.5)) });
+    o += g(card(1160, 445, { fill: '#fffcf4', stroke: C.line, sw: 4, rx: 34 }), { x: 960, y: 465, s: back(clamp((t - 0.2) / 0.5)) });
+    o += dandelionSeedSvg(705, 475, t, 1.02);
+    if (t >= cue(1) - 0.1) {
+      const k = back(clamp((t - cue(1) + 0.1) / 0.5));
+      o += g(
+        card(455, 275, { fill: '#fff', stroke: C.ochre, sw: 4, rx: 24 }) +
+        ctext(0, -68, '名前の正体は', { size: 26, w: 900, fill: C.ink }) +
+        ctext(0, -10, '「楽器の音」！？', { size: 32, w: 900, fill: C.ochre }) +
+        ctext(0, 56, '鼓草（つづみぐさ）の由来＆', { size: 23, w: 800, fill: C.accent }) +
+        ctext(0, 96, '綿毛が作る空気の渦の科学！', { size: 22, w: 700, fill: C.muted }),
+        { x: 1230, y: 465, s: k }
+      );
     }
-    o += kidShow('B', t, 1720, 845, { s: 0.48, start: cue(2) - 0.35, side: 'left', size: 28 });
+    o += kidShow('B', t, 1680, 1020, { s: 0.58, start: cue(2) - 0.3, n: 0 });
     return o;
   }
 });
 
-// ---------- 3. 3たくクイズ（guess） ----------
+// 2. 3たくクイズ
 SCENES.push({
   id: 'guess',
   draw(t) {
-    let o = paperBg();
-    o += pop(badge('3たくクイズ：「たんぽぽ」の名前の もとに なった おとは？', { fill: C.accent, size: 30, pad: 28 }), t, 0.2, 960, 165);
-    const choices = [
-      { n: '1', title: 'カエルが池にとびこむ音', sub: 'ぽちゃん の おと？', icon: frogJumpIcon(0, -48, 0.98) },
-      { n: '2', title: '靴でとんとん歩く音', sub: 'あしおと かな？', icon: shoeTapIcon(0, -48, 0.98) },
-      { n: '3', title: '昔の太鼓「鼓」をたたく音', sub: '「たん・ぽん」の音！', icon: tsuzumiDrumIcon(0, -48, 0.98) }
-    ];
-    choices.forEach((c, i) => {
-      const cx = 420 + i * 540, cy = 475;
-      const st = cue(i + 1) - 0.15;
-      const k = back(clamp((t - st) / 0.48));
-      if (k <= 0.01) return;
-      const active = curLine() === i + 1;
-      const body = card(480, 345, { fill: '#fff', stroke: active ? C.ochre : C.line, sw: active ? 7 : 3 }) +
-        `<circle cx="-185" cy="-120" r="34" fill="${active ? C.ochre : C.accent}"/>` +
-        text(-185, -118, c.n, { size: 38, w: 900, fill: '#fff' }) +
-        c.icon +
-        text(0, 62, c.title, { size: 25, w: 900, fill: C.ink }) +
-        text(0, 118, c.sub, { size: 24, w: 700, fill: C.muted });
-      o += g(body, { x: cx, y: cy, s: k });
-    });
-    const tEnd = cueE(3), tWait = cue(4) - tEnd;
-    if (t >= tEnd && t < cue(4) && tWait > 0.2) {
-      const remain = clamp(1 - (t - tEnd) / 3.2);
-      o += countdownBar(960, 720, 720, 26, remain, { color: C.ochre });
-    }
-    return o;
+    return quizScene(t, 'たんぽぽの名前になった「たん・ぽぽ」とは、何の音？', [
+      ['1', '綿毛が風に飛ぶ音', 'フワフワ舞うときの音から？'],
+      ['2', '昔の楽器「つづみ」の音', '鼓草を叩く音から来た！？'],
+      ['3', '池でカエルが鳴く声', '春の田んぼの鳴き声から？'],
+    ]);
   }
 });
 
-// ---------- 4. 由来・しくみ（origin） ----------
+// 3. ヒミツ1：つづみぐさの由来（origin）
 SCENES.push({
   id: 'origin',
   draw(t) {
     let o = paperBg();
-    o += pop(badge('古名「鼓草（つづみぐさ）」＋鼓の音「たん・ぽん」！', { fill: C.blueUi, size: 30, pad: 26 }), t, 0.2, 960, 152);
-    const k1 = back(clamp((t - 0.45) / 0.55));
-    if (k1 > 0.01) {
-      const body = card(690, 380, { fill: C.blueSoft, stroke: C.blueUi, sw: 5 }) +
-        g(badge('昔の呼び名「鼓草」', { fill: C.blueUi, size: 23, pad: 18 }), { x: 0, y: -136 }) +
-        tsuzumiDrumIcon(0, -14, 1.48) +
-        text(0, 92, '茎を水につけると鼓の形に！', { size: 27, w: 900, fill: C.ink }) +
-        text(0, 140, 'むかし の こども たち の たのしい 草あそび から きたんだよ', { size: 19, w: 700, fill: C.muted });
-      o += g(body, { x: 520, y: 425, s: k1 });
+    o += g(badge('ヒミツ 1：昔の名前は「鼓草（つづみぐさ）」！', { fill: C.ochre, color: '#fff', size: 30, pad: 22 }), { x: 960, y: 126, s: back(clamp(t / 0.5)) });
+    o += g(
+      card(500, 410, { fill: '#fffcf2', stroke: C.ochre, sw: 4, rx: 28 }) +
+      g(badge('ステップ1：茎を水で丸める', { fill: C.ochre, color: '#fff', size: 22, pad: 14 }), { x: 0, y: -175 }) +
+      `<path d="M-85 -70 Q-25 -25 -85 20 M85 -70 Q25 -25 85 20" fill="none" stroke="${C.accent}" stroke-width="10" stroke-linecap="round"/>` +
+      `<rect x="-42" y="-44" width="84" height="38" rx="14" fill="#6aa876" stroke="${C.ink}" stroke-width="3.5"/>` +
+      `<circle cx="-90" cy="-76" r="14" fill="none" stroke="${C.accent}" stroke-width="6"/><circle cx="90" cy="-76" r="14" fill="none" stroke="${C.accent}" stroke-width="6"/>` +
+      `<circle cx="-90" cy="26" r="14" fill="none" stroke="${C.accent}" stroke-width="6"/><circle cx="90" cy="26" r="14" fill="none" stroke="${C.accent}" stroke-width="6"/>` +
+      ctext(0, 88, '両はしを裂いて水につけると', { size: 23, w: 800, fill: C.ink }) +
+      ctext(0, 128, 'クルッと丸まり「鼓」そっくり！', { size: 24, w: 900, fill: C.ochre }),
+      { x: 520, y: 470, s: back(clamp((t - 0.2) / 0.5)) }
+    );
+    if (t >= cue(1) - 0.1) {
+      o += g(arrowH(110, C.redUi), { x: 865, y: 470, s: back(clamp((t - cue(1) + 0.1) / 0.4)) });
+      o += g(
+        card(540, 410, { fill: '#fff7f0', stroke: C.redUi, sw: 4.5, rx: 28 }) +
+        g(badge('ステップ2：鼓を打つ音！', { fill: C.redUi, color: '#fff', size: 22, pad: 14 }), { x: 0, y: -175 }) +
+        ctext(0, -68, '「たん、ぽぽ！」', { size: 46, w: 900, fill: C.redUi }) +
+        ctext(0, 12, '日本の伝統楽器「鼓」を叩く音が', { size: 25, w: 900, fill: C.ink }) +
+        ctext(0, 56, 'そのまま「たんぽぽ」の名前に！', { size: 26, w: 900, fill: C.accent }) +
+        ctext(0, 118, '江戸時代の図鑑にも載る有名な由来！', { size: 22, w: 700, fill: C.muted }),
+        { x: 1220, y: 470, s: back(clamp((t - cue(1) + 0.1) / 0.5)) }
+      );
     }
-    const k2 = back(clamp((t - cue(2) + 0.15) / 0.55));
-    if (k2 > 0.01) {
-      const body = card(690, 380, { fill: C.greenSoft, stroke: C.accent, sw: 5 }) +
-        g(badge('鼓の音「たん・ぽん・ぽん」', { fill: C.accent, size: 23, pad: 18 }), { x: 0, y: -136 }) +
-        dandelionIcon(0, -14, 1.48) +
-        text(0, 92, 'リズムがそのまま「たんぽぽ」に', { size: 27, w: 900, fill: C.ink }) +
-        text(0, 140, 'たいこ の 音 が そのまま 花 の 名前 に なる なんて すてき！', { size: 19, w: 700, fill: C.muted });
-      o += g(body, { x: 1380, y: 425, s: k2 });
-    }
-    o += kidShow('K', t, 220, 1005, { s: 0.48, start: cue(3) - 0.35, side: 'right', size: 28 });
+    o += kidShow('K', t, 1715, 1020, { s: 0.56, start: cue(3) - 0.2, n: 0 });
     return o;
   }
 });
 
-// ---------- 5. 深掘り（fluff） ----------
+// 4. ヒミツ2：綿毛の空気の渦（physics）
 SCENES.push({
-  id: 'fluff',
+  id: 'physics',
   draw(t) {
     let o = paperBg();
-    o += pop(badge('たおれて→起き上がる！綿毛パラシュートの旅', { fill: C.accent, size: 30, pad: 28 }), t, 0.2, 960, 152);
-    const k1 = back(clamp((t - 0.45) / 0.55));
-    if (k1 > 0.01) {
-      const body = card(690, 380, { fill: '#fff', stroke: C.ochre, sw: 5 }) +
-        g(badge('① 一度倒れて種を育てる！', { fill: C.ochre, color: '#fff', size: 23, pad: 18 }), { x: 0, y: -136 }) +
-        dandelionIcon(0, -14, 1.48) +
-        text(0, 92, '踏まれないように低くガード', { size: 27, w: 900, fill: C.ink }) +
-        text(0, 140, 'じゅんび が できる と ぐーん と 高く おきあがるんだよ', { size: 19, w: 700, fill: C.muted });
-      o += g(body, { x: 520, y: 425, s: k1 });
+    o += g(badge('ヒミツ 2：綿毛が作る「空気の渦」の流体力学！', { fill: C.blueUi, color: '#fff', size: 29, pad: 22 }), { x: 960, y: 126, s: back(clamp(t / 0.5)) });
+    o += g(
+      card(540, 420, { fill: '#f2f7ff', stroke: C.blueUi, sw: 4.5, rx: 28 }) +
+      g(badge('2018年ネイチャー誌の大発見', { fill: C.blueUi, color: '#fff', size: 21, pad: 14 }), { x: 0, y: -180 }) +
+      dandelionSeedSvg(0, 35, t, 0.92),
+      { x: 560, y: 475, s: back(clamp((t - 0.2) / 0.5)) }
+    );
+    if (t >= cue(1) - 0.1) {
+      o += g(
+        card(620, 420, { fill: '#f3fbf7', stroke: C.accent, sw: 4.5, rx: 28 }) +
+        g(badge('なぜスカスカの毛のほうが飛ぶ？', { fill: C.accent, color: '#fff', size: 22, pad: 14 }), { x: 0, y: -180 }) +
+        ctext(0, -82, '① 綿毛のスキマを風が通り抜ける', { size: 25, w: 900, fill: C.ink }) +
+        ctext(0, -24, '② すぐ上にドーナツ型の低圧の渦が発生', { size: 25, w: 900, fill: C.blueUi }) +
+        ctext(0, 34, '③ 渦がタネを上へ吸い上げ続ける！', { size: 26, w: 900, fill: C.redUi }) +
+        ctext(0, 102, 'ふつうのパラシュートの4倍の揚力で', { size: 23, w: 800, fill: C.accent }) +
+        ctext(0, 140, '何キロも先まで空の旅ができるよ！', { size: 23, w: 800, fill: C.muted }),
+        { x: 1230, y: 475, s: back(clamp((t - cue(1) + 0.1) / 0.5)) }
+      );
     }
-    const k2 = back(clamp((t - cue(1) + 0.15) / 0.55));
-    if (k2 > 0.01) {
-      const body = card(690, 380, { fill: C.blueSoft, stroke: C.blueUi, sw: 5 }) +
-        g(badge('② 風に乗るパラシュート綿毛', { fill: C.blueUi, size: 23, pad: 18 }), { x: 0, y: -136 }) +
-        fluffSeedIcon(0, -14, 1.48) +
-        text(0, 92, '雨の日は閉じて晴れの日だけ飛ぶ', { size: 27, w: 900, fill: C.ink }) +
-        text(0, 140, 'いちばん 遠く まで 飛べる 日 を ちゃんと 選んで いるんだね', { size: 19, w: 700, fill: C.muted });
-      o += g(body, { x: 1380, y: 425, s: k2 });
-    }
-    o += kidShow('S', t, 1735, 995, { s: 0.48, start: cue(2) - 0.35, side: 'left', size: 28 });
+    o += kidShow('S', t, 1715, 1020, { s: 0.56, start: cue(2) - 0.2, n: 0 });
     return o;
   }
 });
 
-// ---------- 6. はかせのまめちしき（trivia） ----------
+// 5. はかせのまめちしき（trivia）
 SCENES.push({
   id: 'trivia',
   draw(t) {
     let o = paperBg();
-    o += pop(badge('はかせの まめちしき（おうちのかたも「へえ！」）', { fill: C.ochre, color: '#fff', size: 36, pad: 34 }), t, 0.2, 960, 162);
-    const k1 = back(clamp((t - 0.5) / 0.55));
-    if (k1 > 0.01) {
-      const body = card(690, 400, { fill: '#fff', stroke: C.accent, sw: 5 }) +
-        g(badge('日本タンポポと西洋タンポポ', { fill: C.accent, size: 23, pad: 18 }), { x: 0, y: -145 }) +
-        dandelionIcon(0, -16, 1.48) +
-        text(0, 92, '花の下のがくが反るかで見分け！', { size: 26, w: 900, fill: C.ink }) +
-        text(0, 142, 'そりかえって いたら 西洋、ぴたっと 閉じていたら 日本 だよ', { size: 19, w: 700, fill: C.muted });
-      o += g(body, { x: 520, y: 470, s: k1 });
-    }
-    const k2 = back(clamp((t - cue(2) + 0.15) / 0.55));
-    if (k2 > 0.01) {
-      const body = card(690, 400, { fill: '#fff', stroke: C.blueUi, sw: 5 }) +
-        g(badge('漢字では「蒲公英」と書く！', { fill: C.blueUi, size: 23, pad: 18 }), { x: 0, y: -145 }) +
-        fluffSeedIcon(0, -16, 1.48) +
-        text(0, 92, '中国では昔から薬草として有名', { size: 26, w: 900, fill: C.ink }) +
-        text(0, 142, 'ねっこ から つくる たんぽぽコーヒー も あるんだって！', { size: 19, w: 700, fill: C.muted });
-      o += g(body, { x: 1380, y: 470, s: k2 });
-    }
+    o += g(badge('はかせの まめちしき：日本 vs 西洋の見分け方！', { fill: C.accent, color: '#fff', size: 28, pad: 22 }), { x: 960, y: 126, s: back(clamp(t / 0.5)) });
+    o += g(
+      card(1100, 430, { fill: '#f3fbf7', stroke: C.accent, sw: 4, rx: 30 }) +
+      ctext(0, -135, '黄色い1輪＝100個以上の小さな花（頭状花序）の束！', { size: 29, w: 900, fill: C.accent }) +
+      ctext(0, -52, '日本たんぽぽ：花の下のガク（総苞片）がピタッと閉じている！', { size: 24, w: 900, fill: C.ink }) +
+      ctext(0, 22, '西洋たんぽぽ：花の下のガクがクルンと反り返っている！', { size: 25, w: 900, fill: C.redUi }) +
+      ctext(0, 106, '鼓の遊び×最先端の航空物理を合わせ持つ春のスーパー植物だね！', { size: 24, w: 700, fill: C.muted }),
+      { x: 960, y: 475, s: back(clamp((t - 0.15) / 0.5)) }
+    );
+    o += pop(owl(t, { holdBook: true }), t, 0.3, 1715, 1020, { s: 0.72 });
     return o;
   }
 });
 
-// ---------- 7. 正解とチャレンジ（answer） ----------
+// 6. せいかい＆チャレンジ（answer）
 SCENES.push({
   id: 'answer',
   draw(t) {
     let o = paperBg();
-    const t2 = cue(1) - 0.2;
-    const o1 = clamp((t2 - t) / 0.45);
-    if (o1 > 0.01) {
-      let p1 = '';
-      p1 += text(380, 215, 'せいかい！', { size: 54, w: 900, fill: C.redUi });
-      p1 += g(
-        card(1360, 185, { fill: '#fff', stroke: C.green, sw: 6 }) +
-        `<circle cx="-565" cy="0" r="56" fill="${C.green}"/>` +
-        text(-565, 4, '3', { size: 58, w: 900, fill: '#fff' }) +
-        tsuzumiDrumIcon(-425, 0, 0.88) +
-        text(70, 4, '「昔のたいこ『鼓（つづみ）』をたたく音」でした！', { size: 28, w: 900, fill: C.ink }),
-        { x: 960, y: 360 }
+    o += g(badge('せいかいは 2ばん！', { fill: C.redUi, color: '#fff', size: 36, pad: 28 }), { x: 960, y: 126, s: back(clamp(t / 0.5)) });
+    o += g(
+      card(1160, 220, { fill: '#fff8ec', stroke: C.redUi, sw: 5, rx: 30 }) +
+      ctext(0, -34, '② 昔の楽器「つづみ（鼓）」を打つ音！', { size: 34, w: 900, fill: C.redUi }) +
+      ctext(0, 38, '「鼓草」の茎遊び＋綿毛が作る空気の渦（4倍の浮力）の科学！', { size: 24, w: 800, fill: C.ink }),
+      { x: 960, y: 315, s: back(clamp((t - 0.15) / 0.5)) }
+    );
+    if (t >= cue(1) - 0.1) {
+      o += g(
+        card(1160, 235, { fill: '#f3fbf7', stroke: C.accent, sw: 4.5, rx: 30 }) +
+        g(badge('きょうの チャレンジ！', { fill: C.accent, color: '#fff', size: 26, pad: 20 }), { x: 0, y: -115 }) +
+        ctext(0, -14, 'たんぽぽの花の下のガクが反り返るか調べてみよう！', { size: 29, w: 900, fill: C.ink }) +
+        ctext(0, 52, '綿毛にそっと息を吹きかけて、空気の渦で浮く動きも観察してね！', { size: 23, w: 700, fill: C.accent }),
+        { x: 960, y: 605, s: back(clamp((t - cue(1) + 0.1) / 0.5)) }
       );
-      p1 += chipsRow([
-        ['古名＝鼓草', C.ochre],
-        ['鼓の音たんぽん', C.ochre],
-        ['綿毛パラシュート', C.accent]
-      ], t, 960, 565, { size: 28, gap: 22, start: 0.7, step: 0.35 });
-      o += `<g opacity="${o1}">${p1}</g>`;
     }
-    const o2 = clamp((t - t2) / 0.45);
-    if (o2 > 0.01) {
-      let p2 = '';
-      p2 += g(badge('きょうの チャレンジ！', { fill: C.ochre, color: '#fff', size: 42, pad: 36 }), { x: 960, y: 155 });
-      p2 += text(960, 226, 'はるに たんぽぽを 見つけたら、花や 綿毛を そっと かんさつ してみよう！', { size: 30, w: 700, fill: C.muted });
-      const k1 = back(clamp((t - cue(1) + 0.1) / 0.5));
-      if (k1 > 0.01) {
-        const c1 = card(640, 355, { fill: '#fff', stroke: C.accent, sw: 5 }) +
-          fluffSeedIcon(0, -56, 1.32) +
-          text(0, 62, '① 綿毛をふーっと吹こう！', { size: 28, w: 900, fill: C.ink }) +
-          text(0, 118, 'ちいさな パラシュート が ふわふわ 風 に のって 飛ぶよ！', { size: 20, w: 700, fill: C.muted });
-        p2 += g(c1, { x: 580, y: 500, s: k1 });
-      }
-      const k2 = back(clamp((t - cue(2) + 0.1) / 0.5));
-      if (k2 > 0.01) {
-        const c2 = card(640, 355, { fill: '#fff', stroke: C.blueUi, sw: 5 }) +
-          dandelionIcon(0, -56, 1.32) +
-          text(0, 62, '② 花の下のがくを見よう！', { size: 28, w: 900, fill: C.ink }) +
-          text(0, 118, 'そりかえってる かな？ ぴたっと とじてる かな？ チェック！', { size: 20, w: 700, fill: C.muted });
-        p2 += g(c2, { x: 1340, y: 500, s: k2 });
-      }
-      p2 += kidShow('S', t, 145, 800, { s: 0.40, start: cue(1), bubble: false, pose: 'cheer' });
-      p2 += kidShow('B', t, 1775, 805, { s: 0.42, start: cue(2), bubble: false, pose: 'wave' });
-      o += `<g opacity="${o2}">${p2}</g>`;
-    }
+    o += kidShow('B', t, 200, 1025, { s: 0.55, start: 0.3, n: 0, bubble: false });
+    o += kidShow('S', t, 1720, 1025, { s: 0.55, start: 0.5, n: 1, bubble: false });
     return o;
   }
 });
 
-// ---------- 8. おわり（end） ----------
+// ---------- 8. エンディング（end） ----------
 SCENES.push({
   id: 'end',
   draw(t) {
@@ -674,7 +628,7 @@ SCENES.push({
       text(393, -76, 'ず か ん', { size: 28, w: 900, fill: '#cce7dc', ls: 0.16 }) +
       text(0, 0, 'みぢかなことば図鑑', { size: 108, w: 900, fill: '#fff' }),
       t, 0.3, 960, 355);
-    out += g(badge(TOPIC, { fill: '#fffaf0', color: C.accent, size: 34, pad: 32 }), { x: 960, y: 458, o: prog(t, 0.7, 0.4) });
+    out += g(badge('たんぽぽのゆらい', { fill: '#fffaf0', color: C.accent, size: 34, pad: 30 }), { x: 960, y: 458, o: prog(t, 0.7, 0.4) });
     out += g(text(0, 0, 'ことばの ふしぎ、いっしょに のぞこう！', { size: 44, w: 700, fill: '#e8f5ef' }), { x: 960, y: 552, o: prog(t, 0.9, 0.5) });
     out += g(text(0, 0, 'さんこうしりょう・しゅってんは がいようらんに まとめています', { size: 30, w: 700, fill: '#cce7dc' }), { x: 960, y: 685, o: prog(t, 1.6, 0.5) });
     const [kL, kR] = END_SWAP ? ['B', 'S'] : ['S', 'B'];
@@ -685,7 +639,7 @@ SCENES.push({
     out += talkBubble(kL, 210, headTop(kL) - 110, 185, headTop(kL) - 8) + talkBubble(kR, 635, face(kR), 430, face(kR));
     out += `<rect width="1920" height="1080" fill="#000" opacity="${prog(t, D - 1.0, 1.0)}"/>`;
     return out;
-  },
+  }
 });
 
 // ---------- 描く ----------
@@ -700,6 +654,8 @@ function show(i, t) {
   svg.innerHTML = DEFS + sc.draw(t) + (edge < 1 ? `<rect width="1920" height="1080" fill="${C.paper}" opacity="${1 - edge}"/>` : '');
   const L = SL().find(l => l.who === 'N' && l.text && t >= l.start - 0.15 && t < l.end + 0.35);
   capEl.textContent = L ? L.text : '';
+  const capMax = L ? Math.max(...L.text.split('\n').map(x => x.length)) : 0;
+  capEl.style.fontSize = capMax > 28 ? Math.floor(1552 / (capMax * 1.04)) + 'px' : '';
   capEl.className = sc.night ? 'night' : '';
   capEl.style.opacity = L ? String(win(t, L.start - 0.15, L.end + 0.35, 0.15)) : '0';
 }

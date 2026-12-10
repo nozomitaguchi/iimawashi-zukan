@@ -427,238 +427,198 @@ SCENES.push({
     return out;
   },
 });
-// ------------------------------------------------------------
-// 蛙の面に水
-// ------------------------------------------------------------
 const paperBg = () => `<rect width="1920" height="1080" fill="${C.paper}"/>` + topBadge();
-
-function frogSplashIcon(x, y, s = 1) {
-  return `<g transform="translate(${x} ${y}) scale(${s})">
-    <ellipse cx="0" cy="4" rx="16" ry="12" fill="${C.accent}" stroke="#4a3529" stroke-width="2.6"/>
-    <circle cx="-7" cy="-8" r="5" fill="${C.accent}" stroke="#4a3529" stroke-width="2.4"/>
-    <circle cx="7" cy="-8" r="5" fill="${C.accent}" stroke="#4a3529" stroke-width="2.4"/>
-    <circle cx="-7" cy="-8" r="2.2" fill="#4a3529"/><circle cx="7" cy="-8" r="2.2" fill="#4a3529"/>
-    <path d="M -6 6 Q 0 10 6 6" fill="none" stroke="#4a3529" stroke-width="2.2" stroke-linecap="round"/>
-    <path d="M 16 -12 C 20 -6 20 0 16 1 C 12 0 12 -6 16 -12 Z" fill="${C.blueUi}" stroke="#4a3529" stroke-width="1.8"/>
-  </g>`;
-}
-function earPassIcon(x, y, s = 1) {
-  return `<g transform="translate(${x} ${y}) scale(${s})">
-    <circle cx="0" cy="0" r="15" fill="${C.goldSoft}" stroke="#4a3529" stroke-width="2.6"/>
-    <path d="M -22 0 L 22 0" stroke="${C.blueUi}" stroke-width="3.6" stroke-linecap="round"/>
-    <polygon points="24,0 16,-5 16,5" fill="${C.blueUi}"/>
-  </g>`;
-}
-function growDropIcon(x, y, s = 1) {
-  return `<g transform="translate(${x} ${y}) scale(${s})">
-    <path d="M 0 -16 C 12 -2 14 14 0 16 C -14 14 -12 -2 0 -16 Z" fill="${C.blueUi}" stroke="#4a3529" stroke-width="2.6"/>
-  </g>`;
-}
-function rainSingIcon(x, y, s = 1) {
-  return `<g transform="translate(${x} ${y}) scale(${s})">
-    <circle cx="-6" cy="8" r="6" fill="${C.redUi}" stroke="#4a3529" stroke-width="2.4"/>
-    <path d="M 0 8 L 0 -12 L 14 -16 L 14 -6" fill="none" stroke="#4a3529" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
-  </g>`;
+function arrowH(len, col) { return arrow(-len / 2, 0, len / 2, 0, { color: col, width: 10, head: 24, progress: 1 }); }
+function quizScene(t, qText, items) {
+  let o = paperBg();
+  const title1 = qText.replace(/\n/g, ' ');
+  o += g(badge('3たくクイズ：' + title1, { fill: C.accent, color: '#fff', size: 30, pad: 24 }), { x: 960, y: 126, s: back(clamp((t - 0.2) / 0.5)) });
+  const cols = [C.redUi, C.ochre, C.blueUi];
+  items.forEach(([num, head, sub], idx) => {
+    const k = back(clamp((t - cue(idx + 1)) / 0.5));
+    if (k <= 0.01) return;
+    const col = cols[idx % 3];
+    o += g(
+      card(530, 480, { fill: '#fff', stroke: col, sw: 4.5, rx: 30 }) +
+      `<circle cx="0" cy="-130" r="56" fill="${col}"/>` +
+      ctext(0, -126, num, { size: 58, w: 900, fill: '#fff' }) +
+      ctext(0, 20, head, { size: 32, w: 900, fill: C.ink }) +
+      ctext(0, 110, sub, { size: 24, w: 700, fill: C.muted }),
+      { x: 360 + idx * 600, y: 470, s: k }
+    );
+  });
+  const thinkStart = cueE(3) + 0.15;
+  if (t >= thinkStart) o += countdownBar(960, 775, 760, 22, clamp(1 - (t - thinkStart) / 3.2), { color: C.ochre, bg: C.line });
+  return o;
 }
 
-// ---------- 2. 導入（hook） ----------
+const DEEP_TOPIC = 'かえるのつらにみず';
+
+function frogEyeSvg(x, y, t, sc = 1) {
+  const blink = Math.max(0, Math.sin(t * 2.1));
+  const lidY = (1 - blink) * 26;
+  return `<g transform="translate(${x} ${y}) scale(${sc})">
+    <ellipse cx="0" cy="22" rx="108" ry="68" fill="#63b56c" stroke="${C.ink}" stroke-width="5"/>
+    <circle cx="-54" cy="-42" r="34" fill="#63b56c" stroke="${C.ink}" stroke-width="4.5"/>
+    <circle cx="54" cy="-42" r="34" fill="#63b56c" stroke="${C.ink}" stroke-width="4.5"/>
+    <circle cx="-54" cy="-42" r="24" fill="#fff7cc" stroke="${C.ink}" stroke-width="3.5"/>
+    <circle cx="54" cy="-42" r="24" fill="#fff7cc" stroke="${C.ink}" stroke-width="3.5"/>
+    <ellipse cx="-54" cy="-42" rx="12" ry="8" fill="${C.ink}"/>
+    <ellipse cx="54" cy="-42" rx="12" ry="8" fill="${C.ink}"/>
+    <rect x="-78" y="${(-42 + lidY - 12).toFixed(1)}" width="48" height="${(34 - lidY).toFixed(1)}" rx="10" fill="${C.blueUi}" opacity="0.38"/>
+    <rect x="30" y="${(-42 + lidY - 12).toFixed(1)}" width="48" height="${(34 - lidY).toFixed(1)}" rx="10" fill="${C.blueUi}" opacity="0.38"/>
+    <path d="M-56 26 Q0 52 56 26" fill="none" stroke="${C.ink}" stroke-width="5" stroke-linecap="round"/>
+    <circle cx="-92" cy="-70" r="7" fill="${C.blueUi}"/><circle cx="96" cy="-64" r="6" fill="${C.blueUi}"/>
+    <text x="0" y="114" text-anchor="middle" font-size="20" font-weight="900" fill="${C.blueUi}">透明な「第3のまぶた（瞬膜）」！</text>
+  </g>`;
+}
+
+// 1. フック
 SCENES.push({
   id: 'hook',
   draw(t) {
     let o = paperBg();
-    const kCard = back(clamp((t - 0.4) / 0.6));
-    o += g(
-      card(1180, 320, { fill: '#fff', stroke: C.line, sw: 4 }) +
-      g(badge('きょうの ことわざ', { fill: C.ochre, color: '#fff', size: 32, pad: 28 }), { x: 0, y: -120 }) +
-      text(-45, 14, '蛙の面に水', { size: 58, w: 900, fill: C.accent, ls: 0.04 }) +
-      text(0, 108, 'カエルに水をかけても平気なの？', { size: 34, w: 700, fill: C.redUi }),
-      { x: 960, y: 315, s: Math.max(kCard, 0.001) }
-    );
-    const kMotif = back(clamp((t - cue(1)) / 0.55));
-    if (kMotif > 0.01) {
-      o += g(frogSplashIcon(0, 2, 1.15), { x: 1480, y: 315, s: kMotif });
-      o += g(bubble(130, 100, '？', { size: 60, fill: C.goldSoft, color: C.accent }), { x: 1620, y: 205, s: kMotif });
+    o += g(badge(DEEP_TOPIC, { fill: C.accent, color: '#fff', size: 32, pad: 24 }), { x: 960, y: 126, s: back(clamp(t / 0.5)) });
+    o += g(card(1160, 445, { fill: '#fffcf4', stroke: C.line, sw: 4, rx: 34 }), { x: 960, y: 465, s: back(clamp((t - 0.2) / 0.5)) });
+    o += frogEyeSvg(705, 470, t, 1.02);
+    if (t >= cue(1) - 0.1) {
+      const k = back(clamp((t - cue(1) + 0.1) / 0.5));
+      o += g(
+        card(455, 275, { fill: '#fff', stroke: C.accent, sw: 4, rx: 24 }) +
+        ctext(0, -68, '顔に水をかけても', { size: 26, w: 900, fill: C.ink }) +
+        ctext(0, -10, '本当に平気なの！？', { size: 31, w: 900, fill: C.accent }) +
+        ctext(0, 56, '天然ゴーグル「瞬膜」＆', { size: 23, w: 800, fill: C.blueUi }) +
+        ctext(0, 96, '皮膚で水を飲む体の科学！', { size: 22, w: 700, fill: C.muted }),
+        { x: 1230, y: 465, s: k }
+      );
     }
-    o += kidShow('S', t, 1720, 845, { s: 0.48, start: cue(2) - 0.35, side: 'left', size: 28 });
+    o += kidShow('S', t, 1680, 1020, { s: 0.58, start: cue(2) - 0.3, n: 0 });
     return o;
   }
 });
 
-// ---------- 3. 3たくクイズ（guess） ----------
+// 2. 3たくクイズ
 SCENES.push({
   id: 'guess',
   draw(t) {
-    let o = paperBg();
-    o += pop(badge('3たくクイズ：「かえるの つらに みず」は どんな たとえ？', { fill: C.accent, size: 30, pad: 28 }), t, 0.2, 960, 165);
-    const choices = [
-      { n: '1', title: '水をあげると大きくなる', sub: 'ぐんぐん せいちょう？', icon: growDropIcon(0, -48, 0.98) },
-      { n: '2', title: '何を言われても平気な顔', sub: 'ケロッと 気にしない！', icon: frogSplashIcon(0, -48, 0.98) },
-      { n: '3', title: '雨の日に元気にうたう', sub: 'ケロケロ 合唱 かな？', icon: rainSingIcon(0, -48, 0.98) }
-    ];
-    choices.forEach((c, i) => {
-      const cx = 420 + i * 540, cy = 475;
-      const st = cue(i + 1) - 0.15;
-      const k = back(clamp((t - st) / 0.48));
-      if (k <= 0.01) return;
-      const active = curLine() === i + 1;
-      const body = card(480, 345, { fill: '#fff', stroke: active ? C.ochre : C.line, sw: active ? 7 : 3 }) +
-        `<circle cx="-185" cy="-120" r="34" fill="${active ? C.ochre : C.accent}"/>` +
-        text(-185, -118, c.n, { size: 38, w: 900, fill: '#fff' }) +
-        c.icon +
-        text(0, 62, c.title, { size: 25, w: 900, fill: C.ink }) +
-        text(0, 118, c.sub, { size: 24, w: 700, fill: C.muted });
-      o += g(body, { x: cx, y: cy, s: k });
-    });
-    const tEnd = cueE(3), tWait = cue(4) - tEnd;
-    if (t >= tEnd && t < cue(4) && tWait > 0.2) {
-      const remain = clamp(1 - (t - tEnd) / 3.2);
-      o += countdownBar(960, 720, 720, 26, remain, { color: C.ochre });
-    }
-    return o;
+    return quizScene(t, 'カエルが顔に水をかけられても目を開けたまま平気な理由は？', [
+      ['1', '目が見えていないから', '音だけで動いている？'],
+      ['2', '透明な第3のまぶたがある', '水中ゴーグルみたい！'],
+      ['3', '水がかかるとすぐ眠る', 'びっくりして寝ちゃう？'],
+    ]);
   }
 });
 
-// ---------- 4. 由来・しくみ（origin） ----------
+// 3. ヒミツ1：ことわざの意味と観察眼（origin）
 SCENES.push({
   id: 'origin',
   draw(t) {
     let o = paperBg();
-    o += pop(badge('カエルの顔に水をかけても「ケロッ！」＝全く平気な様子！', { fill: C.blueUi, size: 30, pad: 26 }), t, 0.2, 960, 152);
-    const k1 = back(clamp((t - 0.45) / 0.55));
-    if (k1 > 0.01) {
-      const body = card(690, 380, { fill: C.blueSoft, stroke: C.blueUi, sw: 5 }) +
-        g(badge('水が大好きなカエル', { fill: C.blueUi, size: 23, pad: 18 }), { x: 0, y: -136 }) +
-        frogSplashIcon(0, -14, 1.48) +
-        text(0, 92, '顔に水がかかってもへっちゃら！', { size: 27, w: 900, fill: C.ink }) +
-        text(0, 140, '「つら」 は 顔 の こと、みず を かけても びくとも しないよ', { size: 19, w: 700, fill: C.muted });
-      o += g(body, { x: 520, y: 425, s: k1 });
+    o += g(badge('ヒミツ 1：江戸時代から使われる「観察眼」のことわざ！', { fill: C.ochre, color: '#fff', size: 29, pad: 22 }), { x: 960, y: 126, s: back(clamp(t / 0.5)) });
+    o += g(
+      card(500, 410, { fill: '#fffcf2', stroke: C.ochre, sw: 4, rx: 28 }) +
+      g(badge('ことわざの意味', { fill: C.ochre, color: '#fff', size: 22, pad: 14 }), { x: 0, y: -175 }) +
+      ctext(0, -56, '「かえるの つらに みず」', { size: 32, w: 900, fill: C.ochre }) +
+      ctext(0, 18, 'どれだけ注意や批判をされても', { size: 25, w: 800, fill: C.ink }) +
+      ctext(0, 62, 'まったく気にせずケロッと平気！', { size: 25, w: 900, fill: C.accent }) +
+      ctext(0, 120, '「つら」＝昔のことばで「顔」だよ', { size: 23, w: 700, fill: C.muted }),
+      { x: 520, y: 470, s: back(clamp((t - 0.2) / 0.5)) }
+    );
+    if (t >= cue(1) - 0.1) {
+      o += g(arrowH(110, C.accent), { x: 865, y: 470, s: back(clamp((t - cue(1) + 0.1) / 0.4)) });
+      o += g(
+        card(540, 410, { fill: '#f3fbf7', stroke: C.accent, sw: 4.5, rx: 28 }) +
+        g(badge('昔の人のすごい観察力！', { fill: C.accent, color: '#fff', size: 22, pad: 14 }), { x: 0, y: -175 }) +
+        ctext(0, -56, '人ならバシャッと驚くのに', { size: 27, w: 900, fill: C.ink }) +
+        ctext(0, 4, 'カエルは目も閉じず平気！', { size: 30, w: 900, fill: C.redUi }) +
+        ctext(0, 76, 'そこには両生類ならではの', { size: 24, w: 800, fill: C.ink }) +
+        ctext(0, 118, 'すごい体のメカニズムがあったよ！', { size: 24, w: 900, fill: C.accent }),
+        { x: 1220, y: 470, s: back(clamp((t - cue(1) + 0.1) / 0.5)) }
+      );
     }
-    const k2 = back(clamp((t - cue(2) + 0.15) / 0.55));
-    if (k2 > 0.01) {
-      const body = card(690, 380, { fill: C.greenSoft, stroke: C.accent, sw: 5 }) +
-        g(badge('注意しても気にしないたとえ', { fill: C.accent, size: 23, pad: 18 }), { x: 0, y: -136 }) +
-        earPassIcon(0, -14, 1.48) +
-        text(0, 92, '何を言われてもケロッとしている', { size: 27, w: 900, fill: C.ink }) +
-        text(0, 140, 'たいせつ な ちゅうい が つうじない とき に つかうよ', { size: 19, w: 700, fill: C.muted });
-      o += g(body, { x: 1380, y: 425, s: k2 });
-    }
-    o += kidShow('B', t, 220, 1005, { s: 0.48, start: cue(3) - 0.35, side: 'right', size: 28 });
+    o += kidShow('B', t, 1715, 1020, { s: 0.56, start: cue(3) - 0.2, n: 0 });
     return o;
   }
 });
 
-// ---------- 5. 深掘り（listen） ----------
+// 4. ヒミツ2：瞬膜＆皮膚給水（biology）
 SCENES.push({
-  id: 'listen',
+  id: 'biology',
   draw(t) {
     let o = paperBg();
-    o += pop(badge('カエルは水が味方！人間はアドバイスを味方にしよう', { fill: C.accent, size: 30, pad: 28 }), t, 0.2, 960, 152);
-    const k1 = back(clamp((t - 0.45) / 0.55));
-    if (k1 > 0.01) {
-      const body = card(690, 380, { fill: '#fff', stroke: C.ochre, sw: 5 }) +
-        g(badge('① カエルには水が大事', { fill: C.ochre, color: '#fff', size: 23, pad: 18 }), { x: 0, y: -136 }) +
-        frogSplashIcon(0, -14, 1.48) +
-        text(0, 92, 'ぬれた皮膚で呼吸もしている！', { size: 27, w: 900, fill: C.ink }) +
-        text(0, 140, 'だから カエル に とって は 水 を かけられて ちょうどいいんだ', { size: 19, w: 700, fill: C.muted });
-      o += g(body, { x: 520, y: 425, s: k1 });
+    o += g(badge('ヒミツ 2：天然ゴーグル「瞬膜」＆皮膚で水を飲む体！', { fill: C.blueUi, color: '#fff', size: 29, pad: 22 }), { x: 960, y: 126, s: back(clamp(t / 0.5)) });
+    o += g(
+      card(540, 420, { fill: '#f2f7ff', stroke: C.blueUi, sw: 4.5, rx: 28 }) +
+      g(badge('装備① 透明な第3のまぶた「瞬膜」', { fill: C.blueUi, color: '#fff', size: 21, pad: 14 }), { x: 0, y: -180 }) +
+      ctext(0, -64, '下からスッと閉じる透明膜！', { size: 30, w: 900, fill: C.blueUi }) +
+      ctext(0, 6, '水中ゴーグルのように目を守りつつ', { size: 25, w: 900, fill: C.ink }) +
+      ctext(0, 58, '前がちゃんと見えるスーパー機能！', { size: 25, w: 900, fill: C.accent }) +
+      ctext(0, 110, '水がかかっても一瞬でガードするよ', { size: 23, w: 700, fill: C.muted }),
+      { x: 560, y: 475, s: back(clamp((t - 0.2) / 0.5)) }
+    );
+    if (t >= cue(1) - 0.1) {
+      o += g(
+        card(620, 420, { fill: '#f3fbf7', stroke: C.accent, sw: 4.5, rx: 28 }) +
+        g(badge('装備② 口で飲まず皮膚で水を吸う！', { fill: C.accent, color: '#fff', size: 21, pad: 14 }), { x: 0, y: -180 }) +
+        ctext(0, -64, '水しぶきはカエルに大歓迎！', { size: 30, w: 900, fill: C.accent }) +
+        ctext(0, 6, 'おなかや全身の皮膚から水分を吸収！', { size: 25, w: 900, fill: C.ink }) +
+        ctext(0, 58, '皮膚が乾くと「皮膚呼吸」できないため', { size: 24, w: 900, fill: C.redUi }) +
+        ctext(0, 110, '水をかけられるとむしろ嬉しいんだ！', { size: 24, w: 800, fill: C.ink }),
+        { x: 1230, y: 475, s: back(clamp((t - cue(1) + 0.1) / 0.5)) }
+      );
     }
-    const k2 = back(clamp((t - cue(1) + 0.15) / 0.55));
-    if (k2 > 0.01) {
-      const body = card(690, 380, { fill: C.blueSoft, stroke: C.blueUi, sw: 5 }) +
-        g(badge('② 人の話はしっかり聞こう', { fill: C.blueUi, size: 23, pad: 18 }), { x: 0, y: -136 }) +
-        earPassIcon(0, -14, 1.48) +
-        text(0, 92, 'アドバイスを受け止めると成長！', { size: 27, w: 900, fill: C.ink }) +
-        text(0, 140, 'ケロッと ながさず 聞く と どんどん じょうず に なれるよ', { size: 19, w: 700, fill: C.muted });
-      o += g(body, { x: 1380, y: 425, s: k2 });
-    }
-    o += kidShow('S', t, 1735, 995, { s: 0.48, start: cue(2) - 0.35, side: 'left', size: 28 });
+    o += kidShow('S', t, 1715, 1020, { s: 0.56, start: cue(2) - 0.2, n: 0 });
     return o;
   }
 });
 
-// ---------- 6. はかせのまめちしき（trivia） ----------
+// 5. はかせのまめちしき（trivia）
 SCENES.push({
   id: 'trivia',
   draw(t) {
     let o = paperBg();
-    o += pop(badge('はかせの まめちしき（おうちのかたも「へえ！」）', { fill: C.ochre, color: '#fff', size: 36, pad: 34 }), t, 0.2, 960, 162);
-    const k1 = back(clamp((t - 0.5) / 0.55));
-    if (k1 > 0.01) {
-      const body = card(690, 400, { fill: '#fff', stroke: C.accent, sw: 5 }) +
-        g(badge('似たことわざもいっぱい！', { fill: C.accent, size: 23, pad: 18 }), { x: 0, y: -145 }) +
-        earPassIcon(0, -16, 1.48) +
-        text(0, 92, '馬の耳に念仏・ぬかにくぎ', { size: 26, w: 900, fill: C.ink }) +
-        text(0, 142, 'どれも 「ききめ が ない」 こと を ゆかい に たとえた 言葉 だよ', { size: 19, w: 700, fill: C.muted });
-      o += g(body, { x: 520, y: 470, s: k1 });
-    }
-    const k2 = back(clamp((t - cue(2) + 0.15) / 0.55));
-    if (k2 > 0.01) {
-      const body = card(690, 400, { fill: '#fff', stroke: C.blueUi, sw: 5 }) +
-        g(badge('「蛙」がつくことわざの仲間', { fill: C.blueUi, size: 23, pad: 18 }), { x: 0, y: -145 }) +
-        frogSplashIcon(0, -16, 1.48) +
-        text(0, 92, '井の中の蛙・蛙の子は蛙', { size: 26, w: 900, fill: C.ink }) +
-        text(0, 142, 'みぢか な 生きもの だから たくさん の ことわざ に 登場 するよ', { size: 19, w: 700, fill: C.muted });
-      o += g(body, { x: 1380, y: 470, s: k2 });
-    }
+    o += g(badge('はかせの まめちしき：英語では「アヒルの背中の水」！', { fill: C.accent, color: '#fff', size: 28, pad: 22 }), { x: 960, y: 126, s: back(clamp(t / 0.5)) });
+    o += g(
+      card(1100, 430, { fill: '#f3fbf7', stroke: C.accent, sw: 4, rx: 30 }) +
+      ctext(0, -135, '英語で同じ意味のことわざは「アヒルの背中の水」！', { size: 30, w: 900, fill: C.accent }) +
+      ctext(0, -52, 'アヒルの羽は脂（あぶら）で水をコロコロはじくから、水がかかっても平気！', { size: 24, w: 800, fill: C.ink }) +
+      ctext(0, 22, '日本＝皮膚で水を吸うカエル ／ 英語圏＝羽で水をはじくアヒル！', { size: 25, w: 900, fill: C.blueUi }) +
+      ctext(0, 106, '国によって選んだ動物と科学のしくみがちがって面白いね！', { size: 24, w: 700, fill: C.muted }),
+      { x: 960, y: 475, s: back(clamp((t - 0.15) / 0.5)) }
+    );
+    o += pop(owl(t, { holdBook: true }), t, 0.3, 1715, 1020, { s: 0.72 });
     return o;
   }
 });
 
-// ---------- 7. 正解とチャレンジ（answer） ----------
+// 6. せいかい＆チャレンジ（answer）
 SCENES.push({
   id: 'answer',
   draw(t) {
     let o = paperBg();
-    const t2 = cue(1) - 0.2;
-    const o1 = clamp((t2 - t) / 0.45);
-    if (o1 > 0.01) {
-      let p1 = '';
-      p1 += text(380, 215, 'せいかい！', { size: 54, w: 900, fill: C.redUi });
-      p1 += g(
-        card(1360, 185, { fill: '#fff', stroke: C.green, sw: 6 }) +
-        `<circle cx="-565" cy="0" r="56" fill="${C.green}"/>` +
-        text(-565, 4, '2', { size: 58, w: 900, fill: '#fff' }) +
-        frogSplashIcon(-425, 0, 0.88) +
-        text(70, 4, '「何を言われても気にせず平気な顔でいること」でした！', { size: 28, w: 900, fill: C.ink }),
-        { x: 960, y: 360 }
+    o += g(badge('せいかいは 2ばん！', { fill: C.redUi, color: '#fff', size: 36, pad: 28 }), { x: 960, y: 126, s: back(clamp(t / 0.5)) });
+    o += g(
+      card(1160, 220, { fill: '#fff8ec', stroke: C.redUi, sw: 5, rx: 30 }) +
+      ctext(0, -34, '② 目を守る透明な「第3のまぶた（瞬膜）」があるから！', { size: 33, w: 900, fill: C.redUi }) +
+      ctext(0, 38, '天然ゴーグル瞬膜＋皮膚から水を吸収する体＋英語のアヒル比較！', { size: 24, w: 800, fill: C.ink }),
+      { x: 960, y: 315, s: back(clamp((t - 0.15) / 0.5)) }
+    );
+    if (t >= cue(1) - 0.1) {
+      o += g(
+        card(1160, 235, { fill: '#f3fbf7', stroke: C.accent, sw: 4.5, rx: 30 }) +
+        g(badge('きょうの チャレンジ！', { fill: C.accent, color: '#fff', size: 26, pad: 20 }), { x: 0, y: -115 }) +
+        ctext(0, -14, '図鑑や水族館でカエルのまぶたが下から動くか探してみよう！', { size: 29, w: 900, fill: C.ink }) +
+        ctext(0, 52, '英語の「アヒルの背中の水」とどっちが面白いかな？家族と話してね！', { size: 23, w: 700, fill: C.accent }),
+        { x: 960, y: 605, s: back(clamp((t - cue(1) + 0.1) / 0.5)) }
       );
-      p1 += chipsRow([
-        ['つら＝顔', C.accent],
-        ['ケロッと平気', C.blueUi],
-        ['馬の耳に念仏仲間', C.ochre]
-      ], t, 960, 565, { size: 28, gap: 22, start: 0.7, step: 0.35 });
-      o += `<g opacity="${o1}">${p1}</g>`;
     }
-    const o2 = clamp((t - t2) / 0.45);
-    if (o2 > 0.01) {
-      let p2 = '';
-      p2 += g(badge('きょうの チャレンジ！', { fill: C.ochre, color: '#fff', size: 42, pad: 36 }), { x: 960, y: 155 });
-      p2 += text(960, 226, 'だれかに アドバイスや ちゅういを もらったら、めを みて「ありがとう！」と きいてみよう！', { size: 30, w: 700, fill: C.muted });
-      const k1 = back(clamp((t - cue(1) + 0.1) / 0.5));
-      if (k1 > 0.01) {
-        const c1 = card(640, 355, { fill: '#fff', stroke: C.accent, sw: 5 }) +
-          earPassIcon(0, -56, 1.32) +
-          text(0, 62, '① 目を見て話を聞こう！', { size: 28, w: 900, fill: C.ink }) +
-          text(0, 118, 'あいて の ことば を ちゃんと うけとめる と かっこいいよ', { size: 20, w: 700, fill: C.muted });
-        p2 += g(c1, { x: 580, y: 500, s: k1 });
-      }
-      const k2 = back(clamp((t - cue(2) + 0.1) / 0.5));
-      if (k2 > 0.01) {
-        const c2 = card(640, 355, { fill: '#fff', stroke: C.blueUi, sw: 5 }) +
-          frogSplashIcon(0, -56, 1.32) +
-          text(0, 62, '② 似たことわざも思い出そう！', { size: 28, w: 900, fill: C.ink }) +
-          text(0, 118, '「馬の耳に念仏」 も おなじ なかま だったね！', { size: 20, w: 700, fill: C.muted });
-        p2 += g(c2, { x: 1340, y: 500, s: k2 });
-      }
-      p2 += kidShow('S', t, 145, 800, { s: 0.40, start: cue(1), bubble: false, pose: 'cheer' });
-      p2 += kidShow('B', t, 1775, 805, { s: 0.42, start: cue(2), bubble: false, pose: 'wave' });
-      o += `<g opacity="${o2}">${p2}</g>`;
-    }
+    o += kidShow('S', t, 200, 1025, { s: 0.55, start: 0.3, n: 0, bubble: false });
+    o += kidShow('B', t, 1720, 1025, { s: 0.55, start: 0.5, n: 1, bubble: false });
     return o;
   }
 });
 
-// ---------- 8. おわり（end） ----------
+// ---------- 8. エンディング（end） ----------
 SCENES.push({
   id: 'end',
   draw(t) {
@@ -668,7 +628,7 @@ SCENES.push({
       text(393, -76, 'ず か ん', { size: 28, w: 900, fill: '#cce7dc', ls: 0.16 }) +
       text(0, 0, 'みぢかなことば図鑑', { size: 108, w: 900, fill: '#fff' }),
       t, 0.3, 960, 355);
-    out += g(badge(TOPIC, { fill: '#fffaf0', color: C.accent, size: 34, pad: 32 }), { x: 960, y: 458, o: prog(t, 0.7, 0.4) });
+    out += g(badge('かえるのつらにみず', { fill: '#fffaf0', color: C.accent, size: 34, pad: 30 }), { x: 960, y: 458, o: prog(t, 0.7, 0.4) });
     out += g(text(0, 0, 'ことばの ふしぎ、いっしょに のぞこう！', { size: 44, w: 700, fill: '#e8f5ef' }), { x: 960, y: 552, o: prog(t, 0.9, 0.5) });
     out += g(text(0, 0, 'さんこうしりょう・しゅってんは がいようらんに まとめています', { size: 30, w: 700, fill: '#cce7dc' }), { x: 960, y: 685, o: prog(t, 1.6, 0.5) });
     const [kL, kR] = END_SWAP ? ['B', 'S'] : ['S', 'B'];
@@ -679,7 +639,7 @@ SCENES.push({
     out += talkBubble(kL, 210, headTop(kL) - 110, 185, headTop(kL) - 8) + talkBubble(kR, 635, face(kR), 430, face(kR));
     out += `<rect width="1920" height="1080" fill="#000" opacity="${prog(t, D - 1.0, 1.0)}"/>`;
     return out;
-  },
+  }
 });
 
 // ---------- 描く ----------
@@ -694,6 +654,8 @@ function show(i, t) {
   svg.innerHTML = DEFS + sc.draw(t) + (edge < 1 ? `<rect width="1920" height="1080" fill="${C.paper}" opacity="${1 - edge}"/>` : '');
   const L = SL().find(l => l.who === 'N' && l.text && t >= l.start - 0.15 && t < l.end + 0.35);
   capEl.textContent = L ? L.text : '';
+  const capMax = L ? Math.max(...L.text.split('\n').map(x => x.length)) : 0;
+  capEl.style.fontSize = capMax > 28 ? Math.floor(1552 / (capMax * 1.04)) + 'px' : '';
   capEl.className = sc.night ? 'night' : '';
   capEl.style.opacity = L ? String(win(t, L.start - 0.15, L.end + 0.35, 0.15)) : '0';
 }
