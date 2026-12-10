@@ -1,231 +1,192 @@
-// ------------------------------------------------------------
-// 手を焼く
-// ------------------------------------------------------------
 const paperBg = () => `<rect width="1920" height="1080" fill="${C.paper}"/>` + topBadge();
-
-function hotHandleIcon(x, y, s = 1) {
-  return `<g transform="translate(${x} ${y}) scale(${s})">
-    <path d="M 0 14 C -13 10 -13 -3 0 -16 C 13 -3 13 10 0 14 Z" fill="${C.redUi}" stroke="#4a3529" stroke-width="2.6"/>
-    <path d="M 0 10 C -6 7 -6 0 0 -6 C 6 0 6 7 0 10 Z" fill="${C.gold}"/>
-  </g>`;
-}
-function helpTeamIcon(x, y, s = 1) {
-  return `<g transform="translate(${x} ${y}) scale(${s})">
-    <circle cx="-10" cy="-6" r="6" fill="${C.goldSoft}" stroke="#4a3529" stroke-width="2.4"/>
-    <circle cx="10" cy="-6" r="6" fill="${C.goldSoft}" stroke="#4a3529" stroke-width="2.4"/>
-    <path d="M -18 14 Q -10 2 -2 14 M 2 14 Q 10 2 18 14" fill="none" stroke="${C.accent}" stroke-width="3.6" stroke-linecap="round"/>
-  </g>`;
-}
-function sweetPotatoIcon(x, y, s = 1) {
-  return `<g transform="translate(${x} ${y}) scale(${s})">
-    <ellipse cx="0" cy="2" rx="18" ry="10" transform="rotate(-15 0 2)" fill="${C.redUi}" stroke="#4a3529" stroke-width="2.6"/>
-  </g>`;
-}
-function sunTanIcon(x, y, s = 1) {
-  return `<g transform="translate(${x} ${y}) scale(${s})">
-    <circle cx="0" cy="0" r="11" fill="${C.gold}" stroke="#4a3529" stroke-width="2.6"/>
-    <path d="M 0 -18 L 0 -14 M 0 14 L 0 18 M -18 0 L -14 0 M 14 0 L 18 0" stroke="${C.ochre}" stroke-width="2.6" stroke-linecap="round"/>
-  </g>`;
+function arrowH(len, col) { return arrow(-len / 2, 0, len / 2, 0, { color: col, width: 10, head: 24, progress: 1 }); }
+function quizScene(t, qText, items) {
+  let o = paperBg();
+  const title1 = qText.replace(/\n/g, ' ');
+  o += g(badge('3たくクイズ：' + title1, { fill: C.accent, color: '#fff', size: 30, pad: 24 }), { x: 960, y: 126, s: back(clamp((t - 0.2) / 0.5)) });
+  const cols = [C.redUi, C.ochre, C.blueUi];
+  items.forEach(([num, head, sub], idx) => {
+    const k = back(clamp((t - cue(idx + 1)) / 0.5));
+    if (k <= 0.01) return;
+    const col = cols[idx % 3];
+    o += g(
+      card(530, 480, { fill: '#fff', stroke: col, sw: 4.5, rx: 30 }) +
+      `<circle cx="0" cy="-130" r="56" fill="${col}"/>` +
+      ctext(0, -126, num, { size: 58, w: 900, fill: '#fff' }) +
+      ctext(0, 20, head, { size: 32, w: 900, fill: C.ink }) +
+      ctext(0, 110, sub, { size: 24, w: 700, fill: C.muted }),
+      { x: 360 + idx * 600, y: 470, s: k }
+    );
+  });
+  const thinkStart = cueE(3) + 0.15;
+  if (t >= thinkStart) o += countdownBar(960, 775, 760, 22, clamp(1 - (t - thinkStart) / 3.2), { color: C.ochre, bg: C.line });
+  return o;
 }
 
-// ---------- 2. 導入（hook） ----------
+const DEEP_TOPIC = 'てをやく';
+
+function reflexArcSvg(x, y, t, sc = 1) {
+  const step = (t * 2.0) % 2;
+  const pull = step > 1 ? -18 : 0;
+  return `<g transform="translate(${x} ${y}) scale(${sc})">
+    <path d="M-95 45 Q-82 -22 -54 14 Q-40 -36 -18 14 Q-4 -20 12 45 Z" fill="${C.redUi}" stroke="${C.ink}" stroke-width="4"/>
+    <path d="M-76 45 Q-64 8 -46 28 Q-36 2 -24 45 Z" fill="#ffd230"/>
+    <g transform="translate(${(45 + pull).toFixed(1)} -12)">
+      <rect x="-10" y="-12" width="95" height="34" rx="16" fill="#ffd4a8" stroke="${C.ink}" stroke-width="4.5"/>
+      <circle cx="-10" cy="5" r="14" fill="#ffd4a8" stroke="${C.ink}" stroke-width="4"/>
+    </g>
+    <path d="M35 -46 Q78 -72 118 -42" fill="none" stroke="${C.blueUi}" stroke-width="5" stroke-dasharray="8 6"/>
+    <text x="72" y="-76" text-anchor="middle" font-size="19" font-weight="900" fill="${C.blueUi}">脊髄へ直行 0.1秒！</text>
+    <text x="0" y="96" text-anchor="middle" font-size="20" font-weight="900" fill="${C.redUi}">脳に届く前にパッと引っ込む！</text>
+  </g>`;
+}
+
+// 1. フック
 SCENES.push({
   id: 'hook',
   draw(t) {
     let o = paperBg();
-    const kCard = back(clamp((t - 0.4) / 0.6));
-    o += g(
-      card(1180, 320, { fill: '#fff', stroke: C.line, sw: 4 }) +
-      g(badge('きょうの かんようく', { fill: C.ochre, color: '#fff', size: 32, pad: 28 }), { x: 0, y: -120 }) +
-      text(-45, 14, '手を焼く', { size: 58, w: 900, fill: C.accent, ls: 0.04 }) +
-      text(0, 108, 'やけどするわけじゃないのにどうして？', { size: 34, w: 700, fill: C.redUi }),
-      { x: 960, y: 315, s: Math.max(kCard, 0.001) }
-    );
-    const kMotif = back(clamp((t - cue(1)) / 0.55));
-    if (kMotif > 0.01) {
-      o += g(hotHandleIcon(0, 2, 1.15), { x: 1480, y: 315, s: kMotif });
-      o += g(bubble(130, 100, '？', { size: 60, fill: C.goldSoft, color: C.accent }), { x: 1620, y: 205, s: kMotif });
+    o += g(badge(DEEP_TOPIC, { fill: C.accent, color: '#fff', size: 32, pad: 24 }), { x: 960, y: 126, s: back(clamp(t / 0.5)) });
+    o += g(card(1160, 445, { fill: '#fffcf4', stroke: C.line, sw: 4, rx: 34 }), { x: 960, y: 465, s: back(clamp((t - 0.2) / 0.5)) });
+    o += reflexArcSvg(705, 475, t, 1.02);
+    if (t >= cue(1) - 0.1) {
+      const k = back(clamp((t - cue(1) + 0.1) / 0.5));
+      o += g(
+        card(455, 275, { fill: '#fff', stroke: C.redUi, sw: 4, rx: 24 }) +
+        ctext(0, -68, '熱い！と考える前に', { size: 26, w: 900, fill: C.ink }) +
+        ctext(0, -10, '手が勝手に動く！？', { size: 31, w: 900, fill: C.redUi }) +
+        ctext(0, 56, '0.1秒の「脊髄反射」＆', { size: 23, w: 800, fill: C.blueUi }) +
+        ctext(0, 96, '指先センサーと英語表現！', { size: 22, w: 700, fill: C.muted }),
+        { x: 1230, y: 465, s: k }
+      );
     }
-    o += kidShow('B', t, 1720, 845, { s: 0.48, start: cue(2) - 0.35, side: 'left', size: 28 });
+    o += kidShow('B', t, 1680, 1020, { s: 0.58, start: cue(2) - 0.3, n: 0 });
     return o;
   }
 });
 
-// ---------- 3. 3たくクイズ（guess） ----------
+// 2. 3たくクイズ
 SCENES.push({
   id: 'guess',
   draw(t) {
-    let o = paperBg();
-    o += pop(badge('3たくクイズ：「てを やく」は どんな ようす？', { fill: C.accent, size: 30, pad: 28 }), t, 0.2, 960, 165);
-    const choices = [
-      { n: '1', title: 'やきいもを焼いて食べる', sub: 'おいしい やきいも？', icon: sweetPotatoIcon(0, -48, 0.98) },
-      { n: '2', title: 'お日さまで手が日やけする', sub: 'なつ の ひやけ？', icon: sunTanIcon(0, -48, 0.98) },
-      { n: '3', title: '扱いにくくて困ってしまう', sub: 'あちちっ と お手上げ！', icon: hotHandleIcon(0, -48, 0.98) }
-    ];
-    choices.forEach((c, i) => {
-      const cx = 420 + i * 540, cy = 475;
-      const st = cue(i + 1) - 0.15;
-      const k = back(clamp((t - st) / 0.48));
-      if (k <= 0.01) return;
-      const active = curLine() === i + 1;
-      const body = card(480, 345, { fill: '#fff', stroke: active ? C.ochre : C.line, sw: active ? 7 : 3 }) +
-        `<circle cx="-185" cy="-120" r="34" fill="${active ? C.ochre : C.accent}"/>` +
-        text(-185, -118, c.n, { size: 38, w: 900, fill: '#fff' }) +
-        c.icon +
-        text(0, 62, c.title, { size: 25, w: 900, fill: C.ink }) +
-        text(0, 118, c.sub, { size: 24, w: 700, fill: C.muted });
-      o += g(body, { x: cx, y: cy, s: k });
-    });
-    const tEnd = cueE(3), tWait = cue(4) - tEnd;
-    if (t >= tEnd && t < cue(4) && tWait > 0.2) {
-      const remain = clamp(1 - (t - tEnd) / 3.2);
-      o += countdownBar(960, 720, 720, 26, remain, { color: C.ochre });
-    }
-    return o;
+    return quizScene(t, '扱いに困る「てをやく」は、昔のどんな体験から生まれた？', [
+      ['1', '太陽で手が日焼けした', '夏の畑仕事の体験？'],
+      ['2', '火や炭でやけどして困る', '熱い火の扱いに苦労！'],
+      ['3', 'おもちを焼いて食べた', 'お正月の楽しい思い出？'],
+    ]);
   }
 });
 
-// ---------- 4. 由来・しくみ（origin） ----------
+// 3. ヒミツ1：囲炉裏の火の由来（origin）
 SCENES.push({
   id: 'origin',
   draw(t) {
     let o = paperBg();
-    o += pop(badge('熱すぎて「あちちっ！」と扱いに困る様子＝「手を焼く」！', { fill: C.blueUi, size: 30, pad: 26 }), t, 0.2, 960, 152);
-    const k1 = back(clamp((t - 0.45) / 0.55));
-    if (k1 > 0.01) {
-      const body = card(690, 380, { fill: C.blueSoft, stroke: C.blueUi, sw: 5 }) +
-        g(badge('熱いものは持ちにくい！', { fill: C.blueUi, size: 23, pad: 18 }), { x: 0, y: -136 }) +
-        hotHandleIcon(0, -14, 1.48) +
-        text(0, 92, '「あちちっ！」と困り果てる感覚', { size: 27, w: 900, fill: C.ink }) +
-        text(0, 140, 'どう したら いいか わからなく なる ようす を たとえたんだよ', { size: 19, w: 700, fill: C.muted });
-      o += g(body, { x: 520, y: 425, s: k1 });
+    o += g(badge('ヒミツ 1：囲炉裏や炭火の「やけど」から生まれた言葉！', { fill: C.ochre, color: '#fff', size: 28, pad: 22 }), { x: 960, y: 126, s: back(clamp(t / 0.5)) });
+    o += g(
+      card(500, 410, { fill: '#fffcf2', stroke: C.ochre, sw: 4, rx: 28 }) +
+      g(badge('昔の暮らしは毎日が火との戦い', { fill: C.ochre, color: '#fff', size: 21, pad: 14 }), { x: 0, y: -175 }) +
+      ctext(0, -56, '囲炉裏・かまど・真っ赤な炭', { size: 28, w: 900, fill: C.ochre }) +
+      ctext(0, 16, '火加減や熱い鍋を扱うのは超大変！', { size: 25, w: 800, fill: C.ink }) +
+      ctext(0, 62, 'うっかり手をやけどして「もう無理！」', { size: 24, w: 900, fill: C.redUi }) +
+      ctext(0, 120, 'そこから「扱いに困り果てる」意味に！', { size: 23, w: 800, fill: C.muted }),
+      { x: 520, y: 470, s: back(clamp((t - 0.2) / 0.5)) }
+    );
+    if (t >= cue(1) - 0.1) {
+      o += g(arrowH(110, C.redUi), { x: 865, y: 470, s: back(clamp((t - cue(1) + 0.1) / 0.4)) });
+      o += g(
+        card(540, 410, { fill: '#fff7f0', stroke: C.redUi, sw: 4.5, rx: 28 }) +
+        g(badge('やけどを防ぐ体の超機能！', { fill: C.redUi, color: '#fff', size: 22, pad: 14 }), { x: 0, y: -175 }) +
+        ctext(0, -56, 'もし脳で考えてから動いたら…', { size: 27, w: 900, fill: C.ink }) +
+        ctext(0, 8, '反応が遅れて大やけど！', { size: 30, w: 900, fill: C.redUi }) +
+        ctext(0, 74, 'だから体には脳をスキップする', { size: 24, w: 800, fill: C.ink }) +
+        ctext(0, 118, '超高速のショートカット回路があるよ！', { size: 24, w: 900, fill: C.accent }),
+        { x: 1220, y: 470, s: back(clamp((t - cue(1) + 0.1) / 0.5)) }
+      );
     }
-    const k2 = back(clamp((t - cue(2) + 0.15) / 0.55));
-    if (k2 > 0.01) {
-      const body = card(690, 380, { fill: C.greenSoft, stroke: C.accent, sw: 5 }) +
-        g(badge('扱いに困る人や問題に使う', { fill: C.accent, size: 23, pad: 18 }), { x: 0, y: -136 }) +
-        helpTeamIcon(0, -14, 1.48) +
-        text(0, 92, 'いたずらっ子や難問に「手を焼く」', { size: 27, w: 900, fill: C.ink }) +
-        text(0, 140, 'おもいどおり に いかなくて たいへん な とき に つかうよ', { size: 19, w: 700, fill: C.muted });
-      o += g(body, { x: 1380, y: 425, s: k2 });
-    }
-    o += kidShow('S', t, 220, 1005, { s: 0.48, start: cue(3) - 0.35, side: 'right', size: 28 });
+    o += kidShow('S', t, 1715, 1020, { s: 0.56, start: cue(3) - 0.2, n: 0 });
     return o;
   }
 });
 
-// ---------- 5. 深掘り（solve） ----------
+// 4. ヒミツ2：脊髄反射（biology）
 SCENES.push({
-  id: 'solve',
+  id: 'biology',
   draw(t) {
     let o = paperBg();
-    o += pop(badge('「手を焼く」ときこそ工夫と助け合いの出番！', { fill: C.accent, size: 30, pad: 28 }), t, 0.2, 960, 152);
-    const k1 = back(clamp((t - 0.45) / 0.55));
-    if (k1 > 0.01) {
-      const body = card(690, 380, { fill: '#fff', stroke: C.ochre, sw: 5 }) +
-        g(badge('① 熱い鍋も鍋つかみがあればOK', { fill: C.ochre, color: '#fff', size: 23, pad: 18 }), { x: 0, y: -136 }) +
-        hotHandleIcon(0, -14, 1.48) +
-        text(0, 92, '道具ややり方を変えると解決！', { size: 27, w: 900, fill: C.ink }) +
-        text(0, 140, 'むずかしい こと も やりかた を かえる と スッと できるよ', { size: 19, w: 700, fill: C.muted });
-      o += g(body, { x: 520, y: 425, s: k1 });
+    o += g(badge('ヒミツ 2：脳より速い0.1秒「脊髄反射」＆指先センサー！', { fill: C.blueUi, color: '#fff', size: 28, pad: 22 }), { x: 960, y: 126, s: back(clamp(t / 0.5)) });
+    o += g(
+      card(540, 420, { fill: '#f2f7ff', stroke: C.blueUi, sw: 4.5, rx: 28 }) +
+      g(badge('指先は体で最強のセンサー！', { fill: C.blueUi, color: '#fff', size: 22, pad: 14 }), { x: 0, y: -180 }) +
+      ctext(0, -64, '1cm四方に数千個の神経！', { size: 30, w: 900, fill: C.blueUi }) +
+      ctext(0, 6, '温度・痛み・触覚のセンサーが', { size: 25, w: 900, fill: C.ink }) +
+      ctext(0, 58, '体の中でダントツに密集しているよ！', { size: 25, w: 900, fill: C.accent }) +
+      ctext(0, 114, 'ちょっとした熱さも瞬時にキャッチ！', { size: 23, w: 800, fill: C.muted }),
+      { x: 560, y: 475, s: back(clamp((t - 0.2) / 0.5)) }
+    );
+    if (t >= cue(1) - 0.1) {
+      o += g(
+        card(620, 420, { fill: '#fff7f0', stroke: C.redUi, sw: 4.5, rx: 28 }) +
+        g(badge('脳を飛び越す「脊髄反射」', { fill: C.redUi, color: '#fff', size: 22, pad: 14 }), { x: 0, y: -180 }) +
+        ctext(0, -64, '指先 → 背骨（脊髄） → すぐ腕の筋肉！', { size: 25, w: 900, fill: C.redUi }) +
+        ctext(0, 6, '「熱い！」と脳が感じるより先に', { size: 25, w: 900, fill: C.ink }) +
+        ctext(0, 58, 'わずか約0.1秒でパッと手を引っ込める！', { size: 25, w: 900, fill: C.blueUi }) +
+        ctext(0, 114, '命を守る自動セーフティシステムだよ！', { size: 24, w: 900, fill: C.accent }),
+        { x: 1230, y: 475, s: back(clamp((t - cue(1) + 0.1) / 0.5)) }
+      );
     }
-    const k2 = back(clamp((t - cue(1) + 0.15) / 0.55));
-    if (k2 > 0.01) {
-      const body = card(690, 380, { fill: C.blueSoft, stroke: C.blueUi, sw: 5 }) +
-        g(badge('② 困ったら「手を貸して！」', { fill: C.blueUi, size: 23, pad: 18 }), { x: 0, y: -136 }) +
-        helpTeamIcon(0, -14, 1.48) +
-        text(0, 92, '仲間と相談すれば乗りこえられる', { size: 27, w: 900, fill: C.ink }) +
-        text(0, 140, 'ひとり で かかえこまず、みんなで ちえ を だそうね！', { size: 19, w: 700, fill: C.muted });
-      o += g(body, { x: 1380, y: 425, s: k2 });
-    }
-    o += kidShow('B', t, 1735, 995, { s: 0.48, start: cue(2) - 0.35, side: 'left', size: 28 });
+    o += kidShow('B', t, 1715, 1020, { s: 0.56, start: cue(2) - 0.2, n: 0 });
     return o;
   }
 });
 
-// ---------- 6. はかせのまめちしき（trivia） ----------
+// 5. はかせのまめちしき（trivia）
 SCENES.push({
   id: 'trivia',
   draw(t) {
     let o = paperBg();
-    o += pop(badge('はかせの まめちしき（おうちのかたも「へえ！」）', { fill: C.ochre, color: '#fff', size: 36, pad: 34 }), t, 0.2, 960, 162);
-    const k1 = back(clamp((t - 0.5) / 0.55));
-    if (k1 > 0.01) {
-      const body = card(690, 400, { fill: '#fff', stroke: C.accent, sw: 5 }) +
-        g(badge('「手」の困った慣用句トリオ', { fill: C.accent, size: 23, pad: 18 }), { x: 0, y: -145 }) +
-        hotHandleIcon(0, -16, 1.48) +
-        text(0, 92, '手を焼く・手を上げる・手に負えない', { size: 26, w: 900, fill: C.ink }) +
-        text(0, 142, 'どれも 「どうにも ならない！」 の 気持ち を 手 で 表現 するよ', { size: 19, w: 700, fill: C.muted });
-      o += g(body, { x: 520, y: 470, s: k1 });
-    }
-    const k2 = back(clamp((t - cue(2) + 0.15) / 0.55));
-    if (k2 > 0.01) {
-      const body = card(690, 400, { fill: '#fff', stroke: C.blueUi, sw: 5 }) +
-        g(badge('逆の「手慣れた」「手際がいい」', { fill: C.blueUi, size: 23, pad: 18 }), { x: 0, y: -145 }) +
-        helpTeamIcon(0, -16, 1.48) +
-        text(0, 92, '上手にこなせるカッコいい表現！', { size: 26, w: 900, fill: C.ink }) +
-        text(0, 142, 'れんしゅう を つむ と 「手を焼く」 から 「手際がいい」 へ！', { size: 19, w: 700, fill: C.muted });
-      o += g(body, { x: 1380, y: 470, s: k2 });
-    }
+    o += g(badge('はかせの まめちしき：英語でも「指を焼く」！', { fill: C.accent, color: '#fff', size: 28, pad: 22 }), { x: 960, y: 126, s: back(clamp(t / 0.5)) });
+    o += g(
+      card(1100, 430, { fill: '#f3fbf7', stroke: C.accent, sw: 4, rx: 30 }) +
+      ctext(0, -135, '英語でも失敗して痛い目に遭うことを「指を焼く」と言うよ！', { size: 29, w: 900, fill: C.accent }) +
+      ctext(0, -52, '熱い火を扱う大変さは、日本もヨーロッパもまったく同じ体験！', { size: 25, w: 800, fill: C.ink }) +
+      ctext(0, 22, 'そして脊髄反射は、熱い鍋から私たちを毎回守る超スピード防御！', { size: 25, w: 900, fill: C.redUi }) +
+      ctext(0, 106, '昔の暮らしの言葉と人体の安全装置、どちらもすごい知恵だね！', { size: 24, w: 700, fill: C.muted }),
+      { x: 960, y: 475, s: back(clamp((t - 0.15) / 0.5)) }
+    );
+    o += pop(owl(t, { holdBook: true }), t, 0.3, 1715, 1020, { s: 0.72 });
     return o;
   }
 });
 
-// ---------- 7. 正解とチャレンジ（answer） ----------
+// 6. せいかい＆チャレンジ（answer）
 SCENES.push({
   id: 'answer',
   draw(t) {
     let o = paperBg();
-    const t2 = cue(1) - 0.2;
-    const o1 = clamp((t2 - t) / 0.45);
-    if (o1 > 0.01) {
-      let p1 = '';
-      p1 += text(380, 215, 'せいかい！', { size: 54, w: 900, fill: C.redUi });
-      p1 += g(
-        card(1360, 185, { fill: '#fff', stroke: C.green, sw: 6 }) +
-        `<circle cx="-565" cy="0" r="56" fill="${C.green}"/>` +
-        text(-565, 4, '3', { size: 58, w: 900, fill: '#fff' }) +
-        hotHandleIcon(-425, 0, 0.88) +
-        text(70, 4, '「扱いにくくてどうしたらいいか困ってしまうこと」でした！', { size: 28, w: 900, fill: C.ink }),
-        { x: 960, y: 360 }
+    o += g(badge('せいかいは 2ばん！', { fill: C.redUi, color: '#fff', size: 36, pad: 28 }), { x: 960, y: 126, s: back(clamp(t / 0.5)) });
+    o += g(
+      card(1160, 220, { fill: '#fff8ec', stroke: C.redUi, sw: 5, rx: 30 }) +
+      ctext(0, -34, '② 熱い火や炭を扱ってやけどして困り果てた体験！', { size: 33, w: 900, fill: C.redUi }) +
+      ctext(0, 38, '指先の超密集センサー＋脳より速い0.1秒の脊髄反射＋英語の表現！', { size: 24, w: 800, fill: C.ink }),
+      { x: 960, y: 315, s: back(clamp((t - 0.15) / 0.5)) }
+    );
+    if (t >= cue(1) - 0.1) {
+      o += g(
+        card(1160, 235, { fill: '#f3fbf7', stroke: C.accent, sw: 4.5, rx: 30 }) +
+        g(badge('きょうの チャレンジ！', { fill: C.accent, color: '#fff', size: 26, pad: 20 }), { x: 0, y: -115 }) +
+        ctext(0, -14, '温かいお茶碗と冷たいコップを、指先と腕で触り比べてみよう！', { size: 29, w: 900, fill: C.ink }) +
+        ctext(0, 52, 'センサーがびっしり詰まった指先がいかに敏感か体感してみてね！', { size: 23, w: 700, fill: C.accent }),
+        { x: 960, y: 605, s: back(clamp((t - cue(1) + 0.1) / 0.5)) }
       );
-      p1 += chipsRow([
-        ['熱くて扱いに困る', C.redUi],
-        ['工夫と道具で解決', C.ochre],
-        ['困ったら助け合おう', C.accent]
-      ], t, 960, 565, { size: 28, gap: 22, start: 0.7, step: 0.35 });
-      o += `<g opacity="${o1}">${p1}</g>`;
     }
-    const o2 = clamp((t - t2) / 0.45);
-    if (o2 > 0.01) {
-      let p2 = '';
-      p2 += g(badge('きょうの チャレンジ！', { fill: C.ochre, color: '#fff', size: 42, pad: 36 }), { x: 960, y: 155 });
-      p2 += text(960, 226, 'むずかしくて こまった ときは、「ちょっと ヒント ちょうだい！」と そうだん してみよう！', { size: 30, w: 700, fill: C.muted });
-      const k1 = back(clamp((t - cue(1) + 0.1) / 0.5));
-      if (k1 > 0.01) {
-        const c1 = card(640, 355, { fill: '#fff', stroke: C.accent, sw: 5 }) +
-          helpTeamIcon(0, -56, 1.32) +
-          text(0, 62, '① 困ったら声に出そう！', { size: 28, w: 900, fill: C.ink }) +
-          text(0, 118, '「てを やいてるよ〜」 と 話せば みんなで たすけあえるよ！', { size: 20, w: 700, fill: C.muted });
-        p2 += g(c1, { x: 580, y: 500, s: k1 });
-      }
-      const k2 = back(clamp((t - cue(2) + 0.1) / 0.5));
-      if (k2 > 0.01) {
-        const c2 = card(640, 355, { fill: '#fff', stroke: C.blueUi, sw: 5 }) +
-          hotHandleIcon(0, -56, 1.32) +
-          text(0, 62, '② 「手」の言葉を探そう！', { size: 28, w: 900, fill: C.ink }) +
-          text(0, 118, '手を貸す・手に汗を握る・手を焼く… いっぱい あるね！', { size: 20, w: 700, fill: C.muted });
-        p2 += g(c2, { x: 1340, y: 500, s: k2 });
-      }
-      p2 += kidShow('S', t, 145, 800, { s: 0.40, start: cue(1), bubble: false, pose: 'cheer' });
-      p2 += kidShow('B', t, 1775, 805, { s: 0.42, start: cue(2), bubble: false, pose: 'wave' });
-      o += `<g opacity="${o2}">${p2}</g>`;
-    }
+    o += kidShow('B', t, 200, 1025, { s: 0.55, start: 0.3, n: 0, bubble: false });
+    o += kidShow('S', t, 1720, 1025, { s: 0.55, start: 0.5, n: 1, bubble: false });
     return o;
   }
 });
 
-// ---------- 8. おわり（end） ----------
+// ---------- 8. エンディング（end） ----------
 SCENES.push({
   id: 'end',
   draw(t) {
@@ -235,7 +196,7 @@ SCENES.push({
       text(393, -76, 'ず か ん', { size: 28, w: 900, fill: '#cce7dc', ls: 0.16 }) +
       text(0, 0, 'みぢかなことば図鑑', { size: 108, w: 900, fill: '#fff' }),
       t, 0.3, 960, 355);
-    out += g(badge(TOPIC, { fill: '#fffaf0', color: C.accent, size: 34, pad: 32 }), { x: 960, y: 458, o: prog(t, 0.7, 0.4) });
+    out += g(badge('てをやく', { fill: '#fffaf0', color: C.accent, size: 34, pad: 30 }), { x: 960, y: 458, o: prog(t, 0.7, 0.4) });
     out += g(text(0, 0, 'ことばの ふしぎ、いっしょに のぞこう！', { size: 44, w: 700, fill: '#e8f5ef' }), { x: 960, y: 552, o: prog(t, 0.9, 0.5) });
     out += g(text(0, 0, 'さんこうしりょう・しゅってんは がいようらんに まとめています', { size: 30, w: 700, fill: '#cce7dc' }), { x: 960, y: 685, o: prog(t, 1.6, 0.5) });
     const [kL, kR] = END_SWAP ? ['B', 'S'] : ['S', 'B'];
@@ -246,7 +207,7 @@ SCENES.push({
     out += talkBubble(kL, 210, headTop(kL) - 110, 185, headTop(kL) - 8) + talkBubble(kR, 635, face(kR), 430, face(kR));
     out += `<rect width="1920" height="1080" fill="#000" opacity="${prog(t, D - 1.0, 1.0)}"/>`;
     return out;
-  },
+  }
 });
 
 // ---------- 描く ----------
@@ -261,6 +222,8 @@ function show(i, t) {
   svg.innerHTML = DEFS + sc.draw(t) + (edge < 1 ? `<rect width="1920" height="1080" fill="${C.paper}" opacity="${1 - edge}"/>` : '');
   const L = SL().find(l => l.who === 'N' && l.text && t >= l.start - 0.15 && t < l.end + 0.35);
   capEl.textContent = L ? L.text : '';
+  const capMax = L ? Math.max(...L.text.split('\n').map(x => x.length)) : 0;
+  capEl.style.fontSize = capMax > 28 ? Math.floor(1552 / (capMax * 1.04)) + 'px' : '';
   capEl.className = sc.night ? 'night' : '';
   capEl.style.opacity = L ? String(win(t, L.start - 0.15, L.end + 0.35, 0.15)) : '0';
 }
