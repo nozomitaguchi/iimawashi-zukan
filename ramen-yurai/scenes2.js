@@ -1,235 +1,193 @@
-// ------------------------------------------------------------
-// ラーメン の ひみつ
-// ------------------------------------------------------------
 const paperBg = () => `<rect width="1920" height="1080" fill="${C.paper}"/>` + topBadge();
-
-function ramenBowlIcon(x, y, s = 1) {
-  return `<g transform="translate(${x} ${y}) scale(${s})">
-    <path d="M -22 -2 L 22 -2 C 20 18 -20 18 -22 -2 Z" fill="${C.redUi}" stroke="#4a3529" stroke-width="2.8"/>
-    <rect x="-12" y="14" width="24" height="5" rx="2" fill="${C.ochre}" stroke="#4a3529" stroke-width="2.2"/>
-    <path d="M -16 -2 Q 0 -10 16 -2 Z" fill="${C.gold}" stroke="#4a3529" stroke-width="2.4"/>
-    <circle cx="8" cy="-5" r="4.5" fill="#fff" stroke="${C.redUi}" stroke-width="2"/>
-  </g>`;
-}
-function pullNoodleIcon(x, y, s = 1) {
-  return `<g transform="translate(${x} ${y}) scale(${s})">
-    <path d="M -20 -6 Q -6 -16 0 -4 Q 6 8 20 -6" fill="none" stroke="${C.gold}" stroke-width="4.2" stroke-linecap="round"/>
-    <path d="M -20 4 Q -6 -6 0 6 Q 6 18 20 4" fill="none" stroke="${C.ochre}" stroke-width="3.8" stroke-linecap="round"/>
-    <circle cx="-21" cy="-1" r="4" fill="#fffaf0" stroke="#4a3529" stroke-width="2.2"/>
-    <circle cx="21" cy="-1" r="4" fill="#fffaf0" stroke="#4a3529" stroke-width="2.2"/>
-  </g>`;
-}
-function trumpetIcon(x, y, s = 1) {
-  return `<g transform="translate(${x} ${y}) scale(${s})">
-    <path d="M -18 2 L 8 -4 L 18 -12 L 18 12 L 8 4 L -18 2 Z" fill="${C.gold}" stroke="#4a3529" stroke-width="2.6" stroke-linejoin="round"/>
-  </g>`;
-}
-function otterIcon(x, y, s = 1) {
-  return `<g transform="translate(${x} ${y}) scale(${s})">
-    <circle cx="0" cy="0" r="14" fill="${C.ochre}" stroke="#4a3529" stroke-width="2.8"/>
-    <circle cx="-5" cy="-2" r="2" fill="#4a3529"/><circle cx="5" cy="-2" r="2" fill="#4a3529"/>
-    <ellipse cx="0" cy="4" rx="5" ry="3.5" fill="#fffaf0"/>
-  </g>`;
+function arrowH(len, col) { return arrow(-len / 2, 0, len / 2, 0, { color: col, width: 10, head: 24, progress: 1 }); }
+function quizScene(t, qText, items) {
+  let o = paperBg();
+  const title1 = qText.replace(/\n/g, ' ');
+  o += g(badge('3たくクイズ：' + title1, { fill: C.accent, color: '#fff', size: 30, pad: 24 }), { x: 960, y: 126, s: back(clamp((t - 0.2) / 0.5)) });
+  const cols = [C.redUi, C.ochre, C.blueUi];
+  items.forEach(([num, head, sub], idx) => {
+    const k = back(clamp((t - cue(idx + 1)) / 0.5));
+    if (k <= 0.01) return;
+    const col = cols[idx % 3];
+    o += g(
+      card(530, 480, { fill: '#fff', stroke: col, sw: 4.5, rx: 30 }) +
+      `<circle cx="0" cy="-130" r="56" fill="${col}"/>` +
+      ctext(0, -126, num, { size: 58, w: 900, fill: '#fff' }) +
+      ctext(0, 20, head, { size: 32, w: 900, fill: C.ink }) +
+      ctext(0, 110, sub, { size: 24, w: 700, fill: C.muted }),
+      { x: 360 + idx * 600, y: 470, s: k }
+    );
+  });
+  const thinkStart = cueE(3) + 0.15;
+  if (t >= thinkStart) o += countdownBar(960, 775, 760, 22, clamp(1 - (t - thinkStart) / 3.2), { color: C.ochre, bg: C.line });
+  return o;
 }
 
-// ---------- 2. 導入（hook） ----------
+const DEEP_TOPIC = 'ラーメンのゆらい';
+
+function ramenBowlSvg(x, y, t, sc = 1) {
+  const st = Math.sin(t * 2.5) * 6;
+  return `<g transform="translate(${x} ${y}) scale(${sc})">
+    <path d="M-42 -82 Q${(-50 + st).toFixed(1)} -108 -38 -128 M0 -86 Q${(8 - st).toFixed(1)} -112 0 -132 M42 -82 Q${(50 + st).toFixed(1)} -108 38 -128" fill="none" stroke="#ccc" stroke-width="5" stroke-linecap="round"/>
+    <ellipse cx="0" cy="-24" rx="116" ry="38" fill="#f5c969" stroke="${C.ink}" stroke-width="5"/>
+    <path d="M-74 -22 Q-42 -42 -12 -20 Q18 -40 48 -18 Q70 -30 82 -16" fill="none" stroke="#ffe77a" stroke-width="10" stroke-linecap="round"/>
+    <circle cx="-46" cy="-32" r="20" fill="#fff" stroke="${C.redUi}" stroke-width="4"/>
+    <path d="M-54 -32 Q-46 -40 -38 -32 Q-46 -24 -54 -32" fill="none" stroke="${C.redUi}" stroke-width="3.5"/>
+    <ellipse cx="38" cy="-30" rx="28" ry="18" fill="#c9794c" stroke="${C.ink}" stroke-width="3.5"/>
+    <path d="M-116 -24 C-112 68 112 68 116 -24 Z" fill="${C.redUi}" stroke="${C.ink}" stroke-width="5"/>
+    <rect x="-46" y="42" width="92" height="16" rx="5" fill="#b83428" stroke="${C.ink}" stroke-width="4"/>
+    <path d="M-70 2 L70 2" stroke="#f5c969" stroke-width="6" stroke-dasharray="12 8"/>
+    <text x="0" y="96" text-anchor="middle" font-size="21" font-weight="900" fill="${C.ochre}">「かんすい」で黄色＆モチモチに！</text>
+  </g>`;
+}
+
+// 1. フック
 SCENES.push({
   id: 'hook',
   draw(t) {
     let o = paperBg();
-    const kCard = back(clamp((t - 0.4) / 0.6));
-    o += g(
-      card(1180, 320, { fill: '#fff', stroke: C.line, sw: 4 }) +
-      g(badge('きょうの たべもの', { fill: C.ochre, color: '#fff', size: 32, pad: 28 }), { x: 0, y: -120 }) +
-      text(-45, 14, 'ラーメン の ひみつ', { size: 56, w: 900, fill: C.accent, ls: 0.04 }) +
-      text(0, 108, 'どうして「ラーメン」っていうの？', { size: 34, w: 700, fill: C.redUi }),
-      { x: 960, y: 315, s: Math.max(kCard, 0.001) }
-    );
-    const kMotif = back(clamp((t - cue(1)) / 0.55));
-    if (kMotif > 0.01) {
-      o += g(ramenBowlIcon(0, 2, 1.15), { x: 1480, y: 315, s: kMotif });
-      o += g(bubble(130, 100, '？', { size: 60, fill: C.goldSoft, color: C.accent }), { x: 1620, y: 205, s: kMotif });
+    o += g(badge(DEEP_TOPIC, { fill: C.accent, color: '#fff', size: 32, pad: 24 }), { x: 960, y: 126, s: back(clamp(t / 0.5)) });
+    o += g(card(1160, 445, { fill: '#fffcf4', stroke: C.line, sw: 4, rx: 34 }), { x: 960, y: 465, s: back(clamp((t - 0.2) / 0.5)) });
+    o += ramenBowlSvg(710, 480, t, 1.08);
+    if (t >= cue(1) - 0.1) {
+      const k = back(clamp((t - cue(1) + 0.1) / 0.5));
+      o += g(
+        card(455, 275, { fill: '#fff', stroke: C.redUi, sw: 4, rx: 24 }) +
+        ctext(0, -68, 'うどんと同じ小麦粉なのに', { size: 25, w: 900, fill: C.ink }) +
+        ctext(0, -10, 'なぜ黄色＆モチモチ？', { size: 30, w: 900, fill: C.redUi }) +
+        ctext(0, 56, '魔法の水「かんすい」の化学＆', { size: 22, w: 800, fill: C.accent }) +
+        ctext(0, 96, '宇宙ラーメンまでの進化！', { size: 22, w: 700, fill: C.muted }),
+        { x: 1230, y: 465, s: k }
+      );
     }
-    o += kidShow('S', t, 1720, 845, { s: 0.48, start: cue(2) - 0.35, side: 'left', size: 28 });
+    o += kidShow('S', t, 1680, 1020, { s: 0.58, start: cue(2) - 0.3, n: 0 });
     return o;
   }
 });
 
-// ---------- 3. 3たくクイズ（guess） ----------
+// 2. 3たくクイズ
 SCENES.push({
   id: 'guess',
   draw(t) {
-    let o = paperBg();
-    o += pop(badge('3たくクイズ：「ラーメン」の「ラー」は どんな いみ？', { fill: C.accent, size: 30, pad: 28 }), t, 0.2, 960, 165);
-    const choices = [
-      { n: '1', title: 'ラッパを吹いて売っていた', sub: 'チャルメラ の おと？', icon: trumpetIcon(0, -48, 0.98) },
-      { n: '2', title: 'ラッコが大好きな食べもの', sub: 'うみ の ラッコ さん？', icon: otterIcon(0, -48, 0.98) },
-      { n: '3', title: '手でひっぱって伸ばす麺', sub: '漢字で「拉麺」！', icon: pullNoodleIcon(0, -48, 0.98) }
-    ];
-    choices.forEach((c, i) => {
-      const cx = 420 + i * 540, cy = 475;
-      const st = cue(i + 1) - 0.15;
-      const k = back(clamp((t - st) / 0.48));
-      if (k <= 0.01) return;
-      const active = curLine() === i + 1;
-      const body = card(480, 345, { fill: '#fff', stroke: active ? C.ochre : C.line, sw: active ? 7 : 3 }) +
-        `<circle cx="-185" cy="-120" r="34" fill="${active ? C.ochre : C.accent}"/>` +
-        text(-185, -118, c.n, { size: 38, w: 900, fill: '#fff' }) +
-        c.icon +
-        text(0, 62, c.title, { size: 25, w: 900, fill: C.ink }) +
-        text(0, 118, c.sub, { size: 24, w: 700, fill: C.muted });
-      o += g(body, { x: cx, y: cy, s: k });
-    });
-    const tEnd = cueE(3), tWait = cue(4) - tEnd;
-    if (t >= tEnd && t < cue(4) && tWait > 0.2) {
-      const remain = clamp(1 - (t - tEnd) / 3.2);
-      o += countdownBar(960, 720, 720, 26, remain, { color: C.ochre });
-    }
-    return o;
+    return quizScene(t, '小麦粉なのにラーメンの麺だけ黄色くてコシが強い秘密の材料は？', [
+      ['1', 'たっぷりの卵の黄身', '卵の色で黄色くなってる？'],
+      ['2', 'アルカリ性の水「かんすい」', '化学反応で黄色＆コシUP！'],
+      ['3', 'カレーのスパイスを少し', 'ウコンで色をつけている？'],
+    ]);
   }
 });
 
-// ---------- 4. 由来・しくみ（origin） ----------
+// 3. ヒミツ1（origin）
 SCENES.push({
   id: 'origin',
   draw(t) {
     let o = paperBg();
-    o += pop(badge('中国語の「拉麺（ラーミェン）」＝手で引き伸ばす麺！', { fill: C.blueUi, size: 30, pad: 26 }), t, 0.2, 960, 152);
-    const k1 = back(clamp((t - 0.45) / 0.55));
-    if (k1 > 0.01) {
-      const body = card(690, 380, { fill: C.blueSoft, stroke: C.blueUi, sw: 5 }) +
-        g(badge('「拉（ラー）」＝手でひっぱる', { fill: C.blueUi, size: 23, pad: 18 }), { x: 0, y: -136 }) +
-        pullNoodleIcon(0, -14, 1.48) +
-        text(0, 92, '包丁を使わずビヨーンと伸ばす！', { size: 27, w: 900, fill: C.ink }) +
-        text(0, 140, 'こむぎこ の きじ を なんども おって のばす すごい ワザ！', { size: 19, w: 700, fill: C.muted });
-      o += g(body, { x: 520, y: 425, s: k1 });
+    o += g(badge('ヒミツ1：中国語「拉麺（引っ張る麺）」から国民食へ！', { fill: C.ochre, color: '#fff', size: 29, pad: 22 }), { x: 960, y: 126, s: back(clamp(t / 0.5)) });
+    o += g(
+      card(540, 445, { fill: '#fffdf7', stroke: C.ochre, sw: 4, rx: 28 }) +
+      g(badge('語源：拉麺（ラーミェン）', { fill: C.ochre, color: '#fff', size: 24, pad: 18 }), { x: 0, y: -175 }) +
+      ctext(0, -52, '拉 ＝ 手で引っ張って伸ばす！', { size: 26, w: 900, fill: C.ochre }) +
+      ctext(0, 18, '包丁を使わずビヨーンと伸ばす', { size: 24, w: 800, fill: C.ink }) +
+      ctext(0, 62, '中国伝統の手延べ麺がルーツ！', { size: 24, w: 800, fill: C.ink }) +
+      ctext(0, 130, '明治の横浜・浅草から広まったよ', { size: 21, w: 700, fill: C.muted }),
+      { x: 645, y: 475, s: back(clamp((t - 0.15) / 0.5)) }
+    );
+    if (t >= cue(1) - 0.1) {
+      const k = back(clamp((t - cue(1) + 0.1) / 0.5));
+      o += g(arrowH(86, C.redUi), { x: 960, y: 475, s: k });
+      o += g(
+        card(540, 445, { fill: '#fff6f2', stroke: C.redUi, sw: 4, rx: 28 }) +
+        g(badge('日本独自のラーメン進化！', { fill: C.redUi, color: '#fff', size: 24, pad: 18 }), { x: 0, y: -175 }) +
+        ctext(0, -52, '醤油・味噌・塩・豚骨！', { size: 29, w: 900, fill: C.redUi }) +
+        ctext(0, 18, '日本のだし文化と合体して', { size: 25, w: 800, fill: C.ink }) +
+        ctext(0, 62, 'ご当地ラーメンが大誕生！', { size: 25, w: 800, fill: C.ink }) +
+        ctext(0, 130, '今や「RAMEN」は世界共通語！', { size: 21, w: 700, fill: C.muted }),
+        { x: 1275, y: 475, s: k }
+      );
     }
-    const k2 = back(clamp((t - cue(2) + 0.15) / 0.55));
-    if (k2 > 0.01) {
-      const body = card(690, 380, { fill: C.greenSoft, stroke: C.accent, sw: 5 }) +
-        g(badge('日本で独自に大進化！', { fill: C.accent, size: 23, pad: 18 }), { x: 0, y: -136 }) +
-        ramenBowlIcon(0, -14, 1.48) +
-        text(0, 92, '醤油・味噌・塩・とんこつへ！', { size: 27, w: 900, fill: C.ink }) +
-        text(0, 140, 'だし と あわせて せかいじゅう で 大人気 の 料理 に なったよ', { size: 19, w: 700, fill: C.muted });
-      o += g(body, { x: 1380, y: 425, s: k2 });
-    }
-    o += kidShow('B', t, 220, 1005, { s: 0.48, start: cue(3) - 0.35, side: 'right', size: 28 });
+    o += kidShow('B', t, 220, 1020, { s: 0.56, start: cue(3) - 0.3, n: 0 });
     return o;
   }
 });
 
-// ---------- 5. 深掘り（evolve） ----------
+// 4. ヒミツ2（chemistry）
 SCENES.push({
-  id: 'evolve',
+  id: 'chemistry',
   draw(t) {
     let o = paperBg();
-    o += pop(badge('海をこえて日本中で愛されるご当地ラーメンへ！', { fill: C.accent, size: 30, pad: 28 }), t, 0.2, 960, 152);
-    const k1 = back(clamp((t - 0.45) / 0.55));
-    if (k1 > 0.01) {
-      const body = card(690, 380, { fill: '#fff', stroke: C.ochre, sw: 5 }) +
-        g(badge('① 明治時代に日本へ上陸', { fill: C.ochre, color: '#fff', size: 23, pad: 18 }), { x: 0, y: -136 }) +
-        ramenBowlIcon(0, -14, 1.48) +
-        text(0, 92, '横浜や東京から広まったよ！', { size: 27, w: 900, fill: C.ink }) +
-        text(0, 140, 'しょうゆ スープ と ちぢれ麺 が にほん の ていばん に なったんだ', { size: 19, w: 700, fill: C.muted });
-      o += g(body, { x: 520, y: 425, s: k1 });
+    o += g(badge('ヒミツ2：魔法の水「かんすい」が起こす2つの化学反応！', { fill: C.redUi, color: '#fff', size: 29, pad: 22 }), { x: 960, y: 126, s: back(clamp(t / 0.5)) });
+    o += g(
+      card(540, 445, { fill: '#fffdf2', stroke: C.ochre, sw: 4, rx: 28 }) +
+      g(badge('① なぜ黄色くなるの？', { fill: C.ochre, color: '#fff', size: 24, pad: 18 }), { x: 0, y: -175 }) +
+      ctext(0, -48, 'フラボノイド × アルカリ！', { size: 27, w: 900, fill: C.ochre }) +
+      ctext(0, 22, '小麦粉に含まれる天然色素が', { size: 24, w: 800, fill: C.ink }) +
+      ctext(0, 66, 'アルカリと反応し鮮やかな黄色へ！', { size: 23, w: 800, fill: C.ink }) +
+      ctext(0, 130, '卵なしでも黄色になる化学だよ', { size: 21, w: 700, fill: C.muted }),
+      { x: 645, y: 475, s: back(clamp((t - 0.15) / 0.5)) }
+    );
+    if (t >= cue(1) - 0.1) {
+      o += g(
+        card(540, 445, { fill: '#f3fbf7', stroke: C.accent, sw: 4, rx: 28 }) +
+        g(badge('② なぜモチモチ＆いい香り？', { fill: C.accent, color: '#fff', size: 23, pad: 16 }), { x: 0, y: -175 }) +
+        ctext(0, -48, 'グルテンがギュッと結合！', { size: 28, w: 900, fill: C.accent }) +
+        ctext(0, 22, '伸びにくく弾力たっぷりの麺になり', { size: 23, w: 800, fill: C.ink }) +
+        ctext(0, 66, '中華麺ならではの香りも誕生！', { size: 24, w: 800, fill: C.ink }) +
+        ctext(0, 130, 'モンゴルの塩湖の水がルーツだよ', { size: 21, w: 700, fill: C.muted }),
+        { x: 1275, y: 475, s: back(clamp((t - cue(1) + 0.1) / 0.5)) }
+      );
     }
-    const k2 = back(clamp((t - cue(1) + 0.15) / 0.55));
-    if (k2 > 0.01) {
-      const body = card(690, 380, { fill: C.blueSoft, stroke: C.blueUi, sw: 5 }) +
-        g(badge('② 地方ごとに味がちがう！', { fill: C.blueUi, size: 23, pad: 18 }), { x: 0, y: -136 }) +
-        pullNoodleIcon(0, -14, 1.48) +
-        text(0, 92, '札幌味噌・博多とんこつ・喜多方', { size: 27, w: 900, fill: C.ink }) +
-        text(0, 140, 'その まち の しょくざい で いろいろ な ラーメン が うまれたよ', { size: 19, w: 700, fill: C.muted });
-      o += g(body, { x: 1380, y: 425, s: k2 });
-    }
-    o += kidShow('S', t, 1735, 995, { s: 0.48, start: cue(2) - 0.35, side: 'left', size: 28 });
+    o += kidShow('S', t, 1680, 1020, { s: 0.56, start: cue(2) - 0.3, n: 0 });
     return o;
   }
 });
 
-// ---------- 6. はかせのまめちしき（trivia） ----------
+// 5. まめちしき（trivia）
 SCENES.push({
   id: 'trivia',
   draw(t) {
     let o = paperBg();
-    o += pop(badge('はかせの まめちしき（おうちのかたも「へえ！」）', { fill: C.ochre, color: '#fff', size: 36, pad: 34 }), t, 0.2, 960, 162);
-    const k1 = back(clamp((t - 0.5) / 0.55));
-    if (k1 > 0.01) {
-      const body = card(690, 400, { fill: '#fff', stroke: C.accent, sw: 5 }) +
-        g(badge('昔は「中華そば」と呼んだ！', { fill: C.accent, size: 23, pad: 18 }), { x: 0, y: -145 }) +
-        ramenBowlIcon(0, -16, 1.48) +
-        text(0, 92, '1958年の即席麺で「ラーメン」定着', { size: 26, w: 900, fill: C.ink }) +
-        text(0, 142, 'テレビ や おみせ で いっき に みんな が よぶ ように なったよ', { size: 19, w: 700, fill: C.muted });
-      o += g(body, { x: 520, y: 470, s: k1 });
-    }
-    const k2 = back(clamp((t - cue(2) + 0.15) / 0.55));
-    if (k2 > 0.01) {
-      const body = card(690, 400, { fill: '#fff', stroke: C.blueUi, sw: 5 }) +
-        g(badge('チャルメラの音もなつかしい', { fill: C.blueUi, size: 23, pad: 18 }), { x: 0, y: -145 }) +
-        trumpetIcon(0, -16, 1.48) +
-        text(0, 92, '屋台の合図だった木管楽器の音', { size: 26, w: 900, fill: C.ink }) +
-        text(0, 142, 'よる に ラーメンやさん が きた あいず だったんだね', { size: 19, w: 700, fill: C.muted });
-      o += g(body, { x: 1380, y: 470, s: k2 });
-    }
+    o += g(badge('はかせの まめちしき：日本発の即席麺→宇宙ラーメンへ！', { fill: C.blueUi, color: '#fff', size: 28, pad: 22 }), { x: 960, y: 126, s: back(clamp(t / 0.5)) });
+    o += g(
+      card(1100, 430, { fill: '#f4f9ff', stroke: C.blueUi, sw: 4, rx: 30 }) +
+      ctext(0, -135, '1958年：安藤百福さんが世界初の即席ラーメンを大発明！', { size: 30, w: 900, fill: C.blueUi }) +
+      ctext(0, -52, 'お湯を注ぐだけで3分で食べられる「瞬間油熱乾燥法」で世界を驚かせたよ！', { size: 24, w: 800, fill: C.ink }) +
+      ctext(0, 22, '2005年には無重力でも飛び散らない「スペース・ラム」が宇宙へ！', { size: 26, w: 900, fill: C.redUi }) +
+      ctext(0, 106, '1杯のラーメンは、食品化学と日本の発明パワーの結晶なんだね！', { size: 24, w: 700, fill: C.muted }),
+      { x: 960, y: 475, s: back(clamp((t - 0.15) / 0.5)) }
+    );
+    o += pop(owl(t, { holdBook: true }), t, 0.3, 1715, 1020, { s: 0.72 });
     return o;
   }
 });
 
-// ---------- 7. 正解とチャレンジ（answer） ----------
+// 6. せいかい＆チャレンジ（answer）
 SCENES.push({
   id: 'answer',
   draw(t) {
     let o = paperBg();
-    const t2 = cue(1) - 0.2;
-    const o1 = clamp((t2 - t) / 0.45);
-    if (o1 > 0.01) {
-      let p1 = '';
-      p1 += text(380, 215, 'せいかい！', { size: 54, w: 900, fill: C.redUi });
-      p1 += g(
-        card(1360, 185, { fill: '#fff', stroke: C.green, sw: 6 }) +
-        `<circle cx="-565" cy="0" r="56" fill="${C.green}"/>` +
-        text(-565, 4, '3', { size: 58, w: 900, fill: '#fff' }) +
-        pullNoodleIcon(-425, 0, 0.88) +
-        text(70, 4, '「手でびよーんとひっぱって伸ばすから（拉麺）」でした！', { size: 28, w: 900, fill: C.ink }),
-        { x: 960, y: 360 }
+    o += g(badge('せいかいは 2ばん！', { fill: C.redUi, color: '#fff', size: 36, pad: 28 }), { x: 960, y: 126, s: back(clamp(t / 0.5)) });
+    o += g(
+      card(1160, 220, { fill: '#fff8ec', stroke: C.redUi, sw: 5, rx: 30 }) +
+      ctext(0, -34, '② 「かんすい」というアルカリ性の水を加えている！', { size: 35, w: 900, fill: C.redUi }) +
+      ctext(0, 38, '小麦粉が黄色＆モチモチに変わる食品化学＋宇宙へ飛んだ日本の発明！', { size: 24, w: 800, fill: C.ink }),
+      { x: 960, y: 315, s: back(clamp((t - 0.15) / 0.5)) }
+    );
+    if (t >= cue(1) - 0.1) {
+      o += g(
+        card(1160, 235, { fill: '#f3fbf7', stroke: C.accent, sw: 4.5, rx: 30 }) +
+        g(badge('きょうの チャレンジ！', { fill: C.accent, color: '#fff', size: 26, pad: 20 }), { x: 0, y: -115 }) +
+        ctext(0, -14, 'ラーメンとうどんを食べ比べて、色や香りとコシの違いを観察しよう！', { size: 29, w: 900, fill: C.ink }) +
+        ctext(0, 52, '同じ小麦粉から化学の力でこんなに変わるとわかると、ごはんがもっと楽しいよ！', { size: 22, w: 700, fill: C.accent }),
+        { x: 960, y: 605, s: back(clamp((t - cue(1) + 0.1) / 0.5)) }
       );
-      p1 += chipsRow([
-        ['拉＝手でひっぱる', C.redUi],
-        ['麺＝小麦粉のめん', C.ochre],
-        ['日本で多彩に進化', C.accent]
-      ], t, 960, 565, { size: 28, gap: 22, start: 0.7, step: 0.35 });
-      o += `<g opacity="${o1}">${p1}</g>`;
     }
-    const o2 = clamp((t - t2) / 0.45);
-    if (o2 > 0.01) {
-      let p2 = '';
-      p2 += g(badge('きょうの チャレンジ！', { fill: C.ochre, color: '#fff', size: 42, pad: 36 }), { x: 960, y: 155 });
-      p2 += text(960, 226, 'かぞくで すきな ラーメンの あじや ぐざいを いいあって みよう！', { size: 30, w: 700, fill: C.muted });
-      const k1 = back(clamp((t - cue(1) + 0.1) / 0.5));
-      if (k1 > 0.01) {
-        const c1 = card(640, 355, { fill: '#fff', stroke: C.accent, sw: 5 }) +
-          ramenBowlIcon(0, -56, 1.32) +
-          text(0, 62, '① 好きな味を聞いてみよう！', { size: 28, w: 900, fill: C.ink }) +
-          text(0, 118, 'しょうゆ・みそ・しお・とんこつ、だれ と おなじ かな？', { size: 20, w: 700, fill: C.muted });
-        p2 += g(c1, { x: 580, y: 500, s: k1 });
-      }
-      const k2 = back(clamp((t - cue(2) + 0.1) / 0.5));
-      if (k2 > 0.01) {
-        const c2 = card(640, 355, { fill: '#fff', stroke: C.blueUi, sw: 5 }) +
-          pullNoodleIcon(0, -56, 1.32) +
-          text(0, 62, '② 具材のひみつもチェック！', { size: 28, w: 900, fill: C.ink }) +
-          text(0, 118, 'なると や のり、ねぎ も ラーメン を おいしく する チーム だよ！', { size: 20, w: 700, fill: C.muted });
-        p2 += g(c2, { x: 1340, y: 500, s: k2 });
-      }
-      p2 += kidShow('S', t, 145, 800, { s: 0.40, start: cue(1), bubble: false, pose: 'cheer' });
-      p2 += kidShow('B', t, 1775, 805, { s: 0.42, start: cue(2), bubble: false, pose: 'wave' });
-      o += `<g opacity="${o2}">${p2}</g>`;
-    }
+    o += kidShow('S', t, 200, 1025, { s: 0.55, start: 0.3, n: 0, bubble: false });
+    o += kidShow('B', t, 1720, 1025, { s: 0.55, start: 0.5, n: 1, bubble: false });
     return o;
   }
 });
 
-// ---------- 8. おわり（end） ----------
+// ---------- 8. エンディング（end） ----------
 SCENES.push({
   id: 'end',
   draw(t) {
@@ -239,7 +197,7 @@ SCENES.push({
       text(393, -76, 'ず か ん', { size: 28, w: 900, fill: '#cce7dc', ls: 0.16 }) +
       text(0, 0, 'みぢかなことば図鑑', { size: 108, w: 900, fill: '#fff' }),
       t, 0.3, 960, 355);
-    out += g(badge(TOPIC, { fill: '#fffaf0', color: C.accent, size: 34, pad: 32 }), { x: 960, y: 458, o: prog(t, 0.7, 0.4) });
+    out += g(badge('ラーメンのゆらい', { fill: '#fffaf0', color: C.accent, size: 34, pad: 30 }), { x: 960, y: 458, o: prog(t, 0.7, 0.4) });
     out += g(text(0, 0, 'ことばの ふしぎ、いっしょに のぞこう！', { size: 44, w: 700, fill: '#e8f5ef' }), { x: 960, y: 552, o: prog(t, 0.9, 0.5) });
     out += g(text(0, 0, 'さんこうしりょう・しゅってんは がいようらんに まとめています', { size: 30, w: 700, fill: '#cce7dc' }), { x: 960, y: 685, o: prog(t, 1.6, 0.5) });
     const [kL, kR] = END_SWAP ? ['B', 'S'] : ['S', 'B'];
@@ -250,7 +208,7 @@ SCENES.push({
     out += talkBubble(kL, 210, headTop(kL) - 110, 185, headTop(kL) - 8) + talkBubble(kR, 635, face(kR), 430, face(kR));
     out += `<rect width="1920" height="1080" fill="#000" opacity="${prog(t, D - 1.0, 1.0)}"/>`;
     return out;
-  },
+  }
 });
 
 // ---------- 描く ----------
@@ -265,6 +223,8 @@ function show(i, t) {
   svg.innerHTML = DEFS + sc.draw(t) + (edge < 1 ? `<rect width="1920" height="1080" fill="${C.paper}" opacity="${1 - edge}"/>` : '');
   const L = SL().find(l => l.who === 'N' && l.text && t >= l.start - 0.15 && t < l.end + 0.35);
   capEl.textContent = L ? L.text : '';
+  const capMax = L ? Math.max(...L.text.split('\n').map(x => x.length)) : 0;
+  capEl.style.fontSize = capMax > 28 ? Math.floor(1552 / (capMax * 1.04)) + 'px' : '';
   capEl.className = sc.night ? 'night' : '';
   capEl.style.opacity = L ? String(win(t, L.start - 0.15, L.end + 0.35, 0.15)) : '0';
 }
