@@ -7,6 +7,7 @@ on:
       - 'web/**'
       - '**/script.md'
       - '**/narration.json'
+      - '**/youtube-description.txt'
       - 'docs/youtube-map.json'
       - '.github/workflows/pages.yml'
 permissions:
@@ -31,6 +32,7 @@ jobs:
             /docs/youtube-map.json
             /*/script.md
             /*/narration.json
+            /*/youtube-description.txt
       - uses: actions/configure-pages@v5
         with:
           enablement: true
@@ -61,6 +63,18 @@ jobs:
                   if not re.search(r'出典|参考資料',heading): continue
                   body=body.replace('**','').strip()
                   if body: sections.append(dict(heading='出典・参考資料',text=body))
+              # Older scripts only have a storyboard; their public descriptions carry sources.
+              description=folder/'youtube-description.txt'
+              if description.exists() and not any(part['heading']=='出典・参考資料' for part in sections):
+                  rows=description.read_text().splitlines()
+                  for i,line in enumerate(rows):
+                      if not re.match(r'^\s*(?:▼|【)\s*(?:出典|参考資料|さんこうしりょう|しゅってん)',line): continue
+                      refs=[]
+                      for item in rows[i+1:]:
+                          if not item.strip() or re.match(r'^\s*(?:▼|【|#|ナレーション[：:])',item): break
+                          refs.append(item.strip())
+                      if refs: sections.append(dict(heading='出典・参考資料',text='\n'.join(refs)))
+                      break
               if sections: (out/(v['slug']+'.json')).write_text(json.dumps(dict(sections=sections),ensure_ascii=False))
           missing=[v['slug'] for v in data if not (out/(v['slug']+'.json')).exists()]
           print('Generated articles:',len(data)-len(missing),'/',len(data))
