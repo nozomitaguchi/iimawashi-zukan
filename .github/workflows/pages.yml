@@ -5,6 +5,7 @@ on:
     branches: [main]
     paths:
       - 'web/**'
+      - '**/script.md'
       - 'docs/youtube-map.json'
       - '.github/workflows/pages.yml'
 permissions:
@@ -23,9 +24,11 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
+          sparse-checkout-cone-mode: false
           sparse-checkout: |
-            web
-            docs
+            /web/
+            /docs/youtube-map.json
+            /*/script.md
       - uses: actions/configure-pages@v5
         with:
           enablement: true
@@ -39,6 +42,19 @@ jobs:
           s,n=re.subn(r'const videos=.*?;const idioms=',lambda _: 'const videos='+json.dumps(data,ensure_ascii=False).replace('<',r'\u003c')+';const idioms=',p.read_text(),count=1)
           assert n==1
           p.write_text(s)
+          out=pathlib.Path('web/articles'); out.mkdir(exist_ok=True)
+          for v in data:
+              source=pathlib.Path(v['slug'])/'script.md'
+              if not source.exists(): continue
+              raw=source.read_text()
+              sections=[]
+              for heading,body in re.findall(r'^## (.+)\n(.*?)(?=^## |\Z)',raw,re.M|re.S):
+                  if not re.search(r'台本|ナレーション|出典|参考|事実確認',heading): continue
+                  body=re.sub(r'^\s*[-・]\s*\[[^\]]+\]\s*\*\*[A-Z]+\*\*\s*[:：]\s*','',body,flags=re.M)
+                  body=body.replace('**','').strip()
+                  if body: sections.append(dict(heading='ことばのおはなし' if '台本' in heading else heading,text=body))
+              if sections: (out/(v['slug']+'.json')).write_text(json.dumps(dict(sections=sections),ensure_ascii=False))
+          print('Generated articles:',len(list(out.glob('*.json'))))
           PY
       - uses: actions/upload-pages-artifact@v3
         with:
