@@ -6,6 +6,12 @@
 
 `VIDEOS.md` で動画が新しく「完成」になると、Actions の「完成した動画を自動で非公開アップロード」が4K動画と最新サムネイル（`<動画ID>/brand/thumb.jpg`）を書き出し、非公開でアップロードしてカスタムサムネイルまで自動で設定します（子ども向け：はい、リアルな改変・合成コンテンツ：いいえ）。公開操作は YouTube Studio で行います。前から「完成」だった動画は対象外なので、下の手動実行を使います。失敗した回も、下の手動実行でやり直せます。
 
+## 仕上げ前の4K検品（ローカルで書き出せない場合）
+
+[仕上げ検品（4K・サムネイル）](https://github.com/nozomitaguchi/iimawashi-zukan/actions/workflows/finish-review.yml) は、音声レビュー合格済み・`仕上げ中` の動画IDを最大2本まで受け付けます。`Run workflow` の `slugs` に空白区切りで指定してください。4K動画、3秒ごとの静止画一覧、サムネイル、タイムラインをそれぞれの `review-<動画ID>` Artifactに残し、YouTubeへは送信しません。
+
+実際の動画と静止画一覧を検品し、チャプター時刻やサムネイルも確かめてから `VIDEOS.md` を `完成` に変更します。実行中または検品未完了なら `仕上げ中` を維持し、重複起動しないでください。
+
 ## 使い方（手動実行）
 
 [Actionsの「4K書き出し・YouTube非公開アップロード」](https://github.com/nozomitaguchi/iimawashi-zukan/actions/workflows/youtube-private.yml) の **Run workflow** で、ブランチに `main`、動画IDに [VIDEOS.md](../VIDEOS.md) のIDを指定します。
