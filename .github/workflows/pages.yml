@@ -6,6 +6,7 @@ on:
     paths:
       - 'web/**'
       - '**/script.md'
+      - '**/narration.json'
       - 'docs/youtube-map.json'
       - '.github/workflows/pages.yml'
 permissions:
@@ -29,6 +30,7 @@ jobs:
             /web/
             /docs/youtube-map.json
             /*/script.md
+            /*/narration.json
       - uses: actions/configure-pages@v5
         with:
           enablement: true
@@ -44,17 +46,25 @@ jobs:
           p.write_text(s)
           out=pathlib.Path('web/articles'); out.mkdir(exist_ok=True)
           for v in data:
-              source=pathlib.Path(v['slug'])/'script.md'
-              if not source.exists(): continue
-              raw=source.read_text()
+              folder=pathlib.Path(v['slug'])
+              source=folder/'script.md'
+              raw=source.read_text() if source.exists() else ''
               sections=[]
-              for heading,body in re.findall(r'^## (.+)\n(.*?)(?=^## |\Z)',raw,re.M|re.S):
-                  if not re.search(r'台本|ナレーション|出典|参考|事実確認',heading): continue
-                  body=re.sub(r'^\s*[-・]\s*\[[^\]]+\]\s*\*\*[A-Z]+\*\*\s*[:：]\s*','',body,flags=re.M)
+              # Only use actual narrator lines; script.md often contains production notes.
+              narration=folder/'narration.json'
+              if narration.exists():
+                  lines=json.loads(narration.read_text())['lines']
+                  words=[line['text'].strip() for line in lines if line.get('who')=='N' and line.get('text','').strip()]
+                  if words: sections.append(dict(heading='ことばのおはなし',text='\n\n'.join(words)))
+              # A heading must not consume other lines under re.S.
+              for heading,body in re.findall(r'^## ([^\r\n]+)\r?\n(.*?)(?=^## |\Z)',raw,re.M|re.S):
+                  if not re.search(r'出典|参考資料',heading): continue
                   body=body.replace('**','').strip()
-                  if body: sections.append(dict(heading='ことばのおはなし' if '台本' in heading else heading,text=body))
+                  if body: sections.append(dict(heading='出典・参考資料',text=body))
               if sections: (out/(v['slug']+'.json')).write_text(json.dumps(dict(sections=sections),ensure_ascii=False))
-          print('Generated articles:',len(list(out.glob('*.json'))))
+          missing=[v['slug'] for v in data if not (out/(v['slug']+'.json')).exists()]
+          print('Generated articles:',len(data)-len(missing),'/',len(data))
+          if missing: raise SystemExit('Missing public articles: '+', '.join(missing))
           PY
       - uses: actions/upload-pages-artifact@v3
         with:
