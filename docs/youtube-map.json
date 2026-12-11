@@ -1,7 +1,7 @@
 {
   "channel": "https://www.youtube.com/@mijikana-kotoba-zukan",
   "checkedAt": "2026-12-11",
-  "complete": false,
+  "complete": true,
   "reportedVideoCount": 95,
   "videos": {
     "tempura-yurai": {
@@ -123,6 +123,266 @@
     "irasshaimase-yurai": {
       "videoId": "_ZtKimrQP38",
       "title": "おみせの「いらっしゃいませ」って、もともとはどんな言葉？｜みぢかなことば図鑑"
+    },
+    "te-wo-kashite": {
+      "videoId": "wOETGgAht0c",
+      "title": "「手を貸して！」って、ほんとうに手をはずして貸すの？｜みぢかなことば図鑑"
+    },
+    "konpeito-yurai": {
+      "videoId": "eDwHqrBKKi4",
+      "title": "キラキラの「こんぺいとう」って、どうしてトゲトゲで不思議な名前なの？｜みぢかなことば図鑑"
+    },
+    "e-ni-kaita-mochi": {
+      "videoId": "LfmVdnXs04I",
+      "title": "「絵に描いた餅」って、どうしておなかがいっぱいにならないの？｜みぢかなことば図鑑"
+    },
+    "teruteru-bozu": {
+      "videoId": "HsIBp19RJDk",
+      "title": "「てるてるぼうず」って、どうして晴れをねがうお人形なの？｜みぢかなことば図鑑"
+    },
+    "ashi-wo-hipparu": {
+      "videoId": "uZ1WNHsHdyU",
+      "title": "「足を引っ張る」って、ほんとうに足をぐいっと引っ張るの？｜みぢかなことば図鑑"
+    },
+    "dorayaki-yurai": {
+      "videoId": "l6P33EJjk_E",
+      "title": "あまい「どらやき」って、どうして「どら」っていうの？｜みぢかなことば図鑑"
+    },
+    "nihon-kazoekata": {
+      "videoId": "i722ei0JOZ4",
+      "title": "どうして「1ぴき・1とう・1わ・1ほん」って数え方がいっぱいあるの？｜みぢかなことば図鑑"
+    },
+    "castella-yurai": {
+      "videoId": "dsnq3H2pz0s",
+      "title": "「カステラ」って、じつは外国の王国の名前からきたの？｜みぢかなことば図鑑"
+    },
+    "ato-no-matsuri": {
+      "videoId": "XCxr1Ze_CsA",
+      "title": "「あとの祭り」って、お祭りが終わったあとに何かあるの？｜みぢかなことば図鑑"
+    },
+    "i-no-naka-no-kawazu": {
+      "videoId": "fUCBRI1ITVU",
+      "title": "「井の中の蛙」が見ている空って、どれくらい狭い？｜みぢかなことば図鑑 井の中の蛙"
+    },
+    "ki-ga-okenai": {
+      "videoId": "mKK9Om96Imo",
+      "title": "「気が置けない」って、なかがいいこと？こわいこと？｜みぢかなことば図鑑 気が置けない"
+    },
+    "randoseru-yurai": {
+      "videoId": "HxIRDPwtPmE",
+      "title": "「ランドセル」って、じつはオランダ語からきた言葉なの？｜みぢかなことば図鑑"
+    },
+    "me-ga-mawaru": {
+      "videoId": "Pkacj6CzaTU",
+      "title": "「目が回る」って、いそがしいと本当に目がぐるぐるするの？｜みぢかなことば図鑑"
+    },
+    "gyofu-no-ri": {
+      "videoId": "N5Y63nxBb-Y",
+      "title": "「漁夫の利」って、けんかしてたらだれが得をするの？｜みぢかなことば図鑑 漁夫の利"
+    },
+    "isseki-nichou": {
+      "videoId": "x8E8LZExikw",
+      "title": "「一石二鳥（いっせきにちょう）」って、ひとつの工夫で2つうれしいこと？｜みぢかなことば図鑑"
+    },
+    "kata-no-ni-ga-oriru": {
+      "videoId": "B3hzlAcVz6w",
+      "title": "「肩の荷が下りる」って、どんな荷物を下ろすことなの？｜みぢかなことば図鑑"
+    },
+    "kubi-wo-nagaku-suru": {
+      "videoId": "W8kzygu3-Po",
+      "title": "「首を長くして待つ」って、ほんとうに首がのびるの？｜みぢかなことば図鑑"
+    },
+    "mune-ga-ippai": {
+      "videoId": "qaxP_FSn1Mo",
+      "title": "「胸がいっぱい」って、おなかがいっぱいとどう違うの？｜みぢかなことば図鑑"
+    },
+    "hoppeta-ga-ochiru": {
+      "videoId": "KByy5GarZmo",
+      "title": "「ほっぺたが落ちる」って、おいしいと本当に落ちちゃうの？｜みぢかなことば図鑑"
+    },
+    "usagi-ichiwa": {
+      "videoId": "sI5GyUYPd70",
+      "title": "うさぎはなぜ「1わ・2わ」ってかぞえるの？｜みぢかなことば図鑑 うさぎの数え方"
+    },
+    "chiri-mo-tsumoreba": {
+      "videoId": "ohBH6CyD8ps",
+      "title": "「塵も積もれば山となる」って、ちいさなツブでほんとうに山になるの？｜みぢかなことば図鑑 塵も積もれば山となる"
+    },
+    "outa-ko-ni-oshierarete": {
+      "videoId": "heZcIimPeM0",
+      "title": "「負うた子に教えられて浅瀬を渡る」って、どうして子どもが気づいたの？｜みぢかなことば図鑑 負うた子に教えられて浅瀬を渡る"
+    },
+    "neko-ni-koban": {
+      "videoId": "PVCTtZ_3_aM",
+      "title": "「猫に小判」って、どうしてネコはキラキラのお金をほしがらないの？｜みぢかなことば図鑑 猫に小判"
+    },
+    "ame-futte-ji-katamaru": {
+      "videoId": "aF_63zf43o8",
+      "title": "「雨降って地固まる」って、あめがふるとどうして地面がかたくなるの？｜みぢかなことば図鑑 雨降って地固まる"
+    },
+    "saba-wo-yomu": {
+      "videoId": "NqQWzUKvhOY",
+      "title": "「サバを読む」って、どうしてサバなの？｜みぢかなことば図鑑 サバを読む"
+    },
+    "ken-en-no-naka": {
+      "videoId": "YVttABBT5vE",
+      "title": "「犬猿の仲」って、どうしてイヌとサルは仲が悪いことになったの？｜みぢかなことば図鑑"
+    },
+    "karinto-yurai": {
+      "videoId": "t1EvW0T982Y",
+      "title": "カリッと甘い「かりんとう」って、どうして「かりん」なの？｜みぢかなことば図鑑"
+    },
+    "oden-no-yurai": {
+      "videoId": "LknhN7ERTRc",
+      "title": "冬の「おでん」って、どうして「でん」っていうの？｜みぢかなことば図鑑"
+    },
+    "ryoyaku-wa-kuchi-ni-nigashi": {
+      "videoId": "uM7UAVgLOko",
+      "title": "「良薬は口に苦し」って、どうして苦いお薬のほうが効くの？｜みぢかなことば図鑑"
+    },
+    "tsuki-to-suppon": {
+      "videoId": "2P9NyT249o0",
+      "title": "「月とすっぽん」って、どっちも丸いのにどうして大ちがいなの？｜みぢかなことば図鑑"
+    },
+    "tana-kara-botamochi": {
+      "videoId": "Y08GoEaEOxM",
+      "title": "「棚からぼたもち」って、どうして棚の上から落ちてくるの？｜みぢかなことば図鑑"
+    },
+    "niji-no-yurai": {
+      "videoId": "GaUOA7jePsk",
+      "title": "「にじ（虹）」の漢字に、どうして「虫」がついているの？｜みぢかなことば図鑑"
+    },
+    "shippai-wa-seikou-no-moto": {
+      "videoId": "ZsZaltx1x0c",
+      "title": "「失敗は成功のもと」って、どうして失敗するといいことがあるの？｜みぢかなことば図鑑"
+    },
+    "noren-ni-udeoshi": {
+      "videoId": "3oIQIPPIWOQ",
+      "title": "「のれんに腕押し」って、どうして手ごたえがないの？｜みぢかなことば図鑑"
+    },
+    "ohashi-yurai": {
+      "videoId": "U78rnjgxb0Q",
+      "title": "どうしてごはんの「はし」と川の「はし」はおなじ音なの？｜みぢかなことば図鑑"
+    },
+    "nuka-ni-kugi": {
+      "videoId": "JjsgAbFX_II",
+      "title": "「ぬかに釘」って、どうして「ぬか」に釘を打つの？｜みぢかなことば図鑑"
+    },
+    "senri-no-michi": {
+      "videoId": "rL71NYvI4C0",
+      "title": "「千里の道も一歩から」の「千里」って、どれくらい遠いの？｜みぢかなことば図鑑"
+    },
+    "ichi-go-ichi-e": {
+      "videoId": "By2cgyi2kyo",
+      "title": "「一期一会（いちごいちえ）」って、イチゴのことじゃないの？｜みぢかなことば図鑑"
+    },
+    "furoshiki-yurai": {
+      "videoId": "8293PENPuQg",
+      "title": "「ふろしき（風呂敷）」って、どうして「おふろ」の「しきもの」なの？｜みぢかなことば図鑑"
+    },
+    "yubikiri-genman": {
+      "videoId": "EhSFM3zV30k",
+      "title": "「ゆびきりげんまん」の「げんまん」って、じつはなに？｜みぢかなことば図鑑"
+    },
+    "sumimasen-yurai": {
+      "videoId": "TMRI_-zUkVk",
+      "title": "「すみません」って、どうしてありがとうのときにも使うの？｜みぢかなことば図鑑"
+    },
+    "chosan-boshi": {
+      "videoId": "Gz7mFJ-pNMc",
+      "title": "「朝三暮四」でサルが喜んだのはなぜ？｜みぢかなことば図鑑 朝三暮四"
+    },
+    "isogaba-maware": {
+      "videoId": "zBFNFenVDeY",
+      "title": "「急がば回れ」は、もともと何を回ること？｜みぢかなことば図鑑 急がば回れ"
+    },
+    "gomen-nasai": {
+      "videoId": "KQud8g8L_9E",
+      "title": "「ごめんなさい」の「ごめん」って、もともと「ゆるして！」だったの？｜みぢかなことば図鑑"
+    },
+    "tsuyu-no-yurai": {
+      "videoId": "Zu2s3l0ZNxI",
+      "title": "どうして6月の雨を「つゆ（梅雨）」っていうの？｜みぢかなことば図鑑 つゆのひみつ"
+    },
+    "onigiri-omusubi": {
+      "videoId": "4bYzrtvovb4",
+      "title": "「おにぎり」と「おむすび」って、ちがうの？おなじなの？｜みぢかなことば図鑑 おにぎり・おむすび"
+    },
+    "nito-wo-ou-mono": {
+      "videoId": "8lKgfElzwbI",
+      "title": "「二兎を追う者は一兎をも得ず」って、どうして1ぴきもつかまらないの？｜みぢかなことば図鑑 二兎を追う者は一兎をも得ず"
+    },
+    "saru-mo-ki-kara-ochiru": {
+      "videoId": "SulRH2wiMdY",
+      "title": "「猿も木から落ちる」って、ほんとうに落ちることがあるの？｜みぢかなことば図鑑 猿も木から落ちる"
+    },
+    "nasake-wa-hito": {
+      "videoId": "Xw-XMgIU9eo",
+      "title": "「情けは人の為ならず」って、親切にしちゃダメってこと？｜みぢかなことば図鑑 情けは人の為ならず"
+    },
+    "abura-wo-uru": {
+      "videoId": "ULEtaNkp9dE",
+      "title": "「油を売る」って、どうしてサボることになったの？｜みぢかなことば図鑑 油を売る"
+    },
+    "todai-moto-kurashi": {
+      "videoId": "s6q5AKsbXg0",
+      "title": "「灯台下暗し」の灯台って、海の灯台じゃないの？｜みぢかなことば図鑑 灯台下暗し"
+    },
+    "toranu-tanuki": {
+      "videoId": "ytgb9otZ7KI",
+      "title": "「取らぬ狸の皮算用」って、どうしてまだ数えちゃダメなの？｜みぢかなことば図鑑 取らぬ狸の皮算用"
+    },
+    "inu-mo-arukeba": {
+      "videoId": "V4i5giM48tw",
+      "title": "「犬も歩けば棒に当たる」って、いいこと？わるいこと？｜みぢかなことば図鑑 犬も歩けば棒に当たる"
+    },
+    "hayaoki-wa-sanmon": {
+      "videoId": "riIqrfk8fNM",
+      "title": "「早起きは三文の徳」の「三文」って、いまのいくらくらい？｜みぢかなことば図鑑 早起きは三文の徳"
+    },
+    "warau-kado-ni-wa": {
+      "videoId": "26etfwmOO7M",
+      "title": "「笑う門には福来る」って、ニコニコするとどうしていいことがあるの？｜みぢかなことば図鑑 笑う門には福来る"
+    },
+    "rui-wa-tomo-wo-yobu": {
+      "videoId": "nas24QiXcBk",
+      "title": "「類は友を呼ぶ」って、どうしてにたものどうしが集まるの？｜みぢかなことば図鑑"
+    },
+    "shikii-ga-takai": {
+      "videoId": "we1EqgSlHzE",
+      "title": "「敷居が高い」って、段差が高いことじゃないの？｜みぢかなことば図鑑"
+    },
+    "yakubusoku": {
+      "videoId": "VYJbRxhbe5Q",
+      "title": "「役不足」は「力が足りない」の逆？｜みぢかなことば図鑑"
+    },
+    "fukusui-bon-ni-kaerazu": {
+      "videoId": "dJJ6vC9E3_4",
+      "title": "「覆水盆に返らず」って、こぼれた水はどうして戻らないの？｜みぢかなことば図鑑"
+    },
+    "ishi-no-ue-ni-mo-sannen": {
+      "videoId": "Vb3-JbIQ7Bs",
+      "title": "「石の上にも三年」って、ほんとうに3ねんも石にすわるの？｜みぢかなことば図鑑"
+    },
+    "bento-no-yurai": {
+      "videoId": "f0gGvNj_qsc",
+      "title": "どうして「おべんとう」っていうの？｜みぢかなことば図鑑 おべんとうのひみつ"
+    },
+    "sayounara-yurai": {
+      "videoId": "IKt_6ZZPHZw",
+      "title": "「さようなら」って、ほんとは「それならば」だったの？｜みぢかなことば図鑑 さようならのひみつ"
+    },
+    "aisatsu-yurai": {
+      "videoId": "JTnV50A3c5E",
+      "title": "「おはよう・こんにちは・こんばんは」って、ほんとは長い文だったの？｜みぢかなことば図鑑 あいさつのひみつ"
+    },
+    "tadaima-okaeri": {
+      "videoId": "pu75AB1-mwc",
+      "title": "「ただいま」「おかえり」って、もともとなにが「いま」なの？｜みぢかなことば図鑑 ただいま・おかえり"
+    },
+    "itadakimasu": {
+      "videoId": "yFMiEaduHd8",
+      "title": "「いただきます」「ごちそうさま」って、もともとなにをする言葉？｜みぢかなことば図鑑 いただきます・ごちそうさま"
     }
   }
 }
