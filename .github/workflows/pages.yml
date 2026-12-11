@@ -1,0 +1,47 @@
+name: Web dictionary
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - 'web/**'
+      - 'docs/youtube-map.json'
+      - '.github/workflows/pages.yml'
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+concurrency:
+  group: dictionary-pages
+  cancel-in-progress: false
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            web
+            docs
+      - uses: actions/configure-pages@v5
+        with:
+          enablement: true
+      - name: Refresh public video inventory
+        run: |
+          python - <<'PY'
+          import json,re,pathlib
+          p=pathlib.Path('web/index.html')
+          m=json.loads(pathlib.Path('docs/youtube-map.json').read_text())
+          data=[dict(slug=k,**v) for k,v in m['videos'].items()]
+          s,n=re.subn(r'const videos=.*?;const idioms=',lambda _: 'const videos='+json.dumps(data,ensure_ascii=False).replace('<',r'\u003c')+';const idioms=',p.read_text(),count=1)
+          assert n==1
+          p.write_text(s)
+          PY
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: web
+      - uses: actions/deploy-pages@v4
+        id: deployment
