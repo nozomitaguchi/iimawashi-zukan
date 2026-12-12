@@ -138,7 +138,7 @@
 | tana-kara-botamochi | 「棚からぼたもち」って、どうして棚の上から落ちてくるの？（思いがけないラッキーと牡丹・萩の豆知識）（[ことわざ・食べ物・台本パック](ideas/gemini_packs/tana-kara-botamochi/)） | 公開 |
 | konpeito-yurai | キラキラの「こんぺいとう」って、どうしてトゲトゲで不思議な名前なの？（ポルトガル語コンフェイトの由来）（[食べ物・台本パック](ideas/gemini_packs/konpeito-yurai/)） | 公開 |
 | ramune-yurai | 夏の「ラムネ」って、どうしてビー玉が入ってるの？（英語レモネードの由来と炭酸ガスの栓）（[食べ物・台本パック](ideas/gemini_packs/ramune-yurai/)） | 仕上げ待ち |
-| okonomiyaki-yurai | 「お好み焼き」昔は子どもの駄菓子だった！？（麩の焼き→一銭洋食→戦後キャベツ進化×関西混ぜ焼きvs広島重ね焼き断面図解） | 仕上げ中（ChatGPT 2026-12-12 19:25） |
+| okonomiyaki-yurai | 「お好み焼き」昔は子どもの駄菓子だった！？（麩の焼き→一銭洋食→戦後キャベツ進化×関西混ぜ焼きvs広島重ね焼き断面図解） | 完成 |
 | dorayaki-yurai | あまい「どらやき」って、どうして「どら」っていうの？（打楽器の銅鑼に似た形のひみつ）（[食べ物・台本パック](ideas/gemini_packs/dorayaki-yurai/)） | 公開 |
 | takuan-yurai | 「たくあん」干さないとポリポリにならない！？（水分95%大根の寒風干し×米ぬか乳酸発酵×徳川家光＆ビタミンB1のヒミツ図解） | 仕上げ待ち |
 | chawanmushi-yurai | ぷるぷるの「ちゃわんむし」って、どうしてお茶碗なの？（フタつき茶碗で蒸す料理と長崎の歴史）（[食べ物・台本パック](ideas/gemini_packs/chawanmushi-yurai/)） | 公開 |
