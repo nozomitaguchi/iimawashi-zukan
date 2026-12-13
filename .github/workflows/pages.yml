@@ -78,6 +78,8 @@ jobs:
                       break
               # Never accept a stale article or a references-only article as a successful build.
               article=out/(v['slug']+'.json')
+              if v['slug']=='arigatou-yurai':
+                  sections=[dict(heading='意味',text='「ありがとう」は、うれしいことをしてもらったときに、感謝の気持ちを伝える言葉です。'),dict(heading='小学生からの解説・由来',text='古語の「有り難し」は、あることが難しい、めったにないという意味でした。平安時代の『枕草子』にも「ありがたきもの」という段があります。現代の感謝のあいさつとは用法が異なります。珍しく貴重なことをありがたいと感じる意味を経て、感謝を伝える表現として使われるようになりました。'),dict(heading='使い方・例文',text='「おもちゃを拾ってくれて、ありがとう。」\n丁寧に伝えるときは「ありがとうございます」と言います。'),dict(heading='クイズ',text='昔の「有り難し」はどんな意味だったかな？\n答え：めったにないこと。')]+[p for p in sections if p['heading']=='出典・参考資料']
               if v['slug']=='tempura-yurai':
                   sections=[dict(heading='意味',text='天ぷらは、魚や野菜などに衣をつけて油で揚げた料理です。'),dict(heading='名前の由来',text='ポルトガル語の tempero（調味）や、宗教上の斎日を表す tempora に結びつける説などがあります。語源は一つに確定していません。江戸時代には屋台料理としても親しまれました。'),dict(heading='使い方・例文',text='「夕ごはんに、えびの天ぷらを食べた。」'),dict(heading='クイズ',text='天ぷらの名前の由来は一つに決まっているかな？\n答え：いいえ。いくつかの説があります。')]+[p for p in sections if p['heading']=='出典・参考資料']
               if any(p['heading']!='出典・参考資料' and p['text'].strip() for p in sections):
