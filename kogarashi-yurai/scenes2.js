@@ -89,16 +89,17 @@ SCENES.push({
   draw(t) {
     let out = paperBg();
     out += g(badge('こがらしの ふしぎ', { fill: C.accent, size: 32, pad: 24 }), { x: 960, y: 126, o: prog(t, 0.1, 0.3) });
-    out += pop(card(1340, 470, { fill: '#eef7fc', stroke: C.blueUi }), t, 0.25, 960, 445);
-    out += pop(kogarashiTreeSvg(0, 15, t, 1.48), t, 0.45, 700, 455);
+    out += pop(card(1340, 470, { fill: '#eef7fc', stroke: C.blueUi }), t, 0.25, 960, 420);
+    out += pop(kogarashiTreeSvg(0, 15, t, 1.48), t, 0.45, 700, 430);
     out += pop(
       card(480, 290, { fill: '#fff', stroke: C.redUi }) +
       text(0, -76, 'ただ寒い風だけじゃ', { size: 34, w: 900, fill: C.ink }) +
       text(0, -4, '「木枯らし1号」に', { size: 42, w: 900, fill: C.redUi }) +
       text(0, 72, 'ならない！？', { size: 46, w: 900, fill: C.blueUi }),
-      t, 0.8, 1260, 445);
-    out += kidShow('S', t, 1735, 845, { s: 0.48, start: cue(2) - 0.35, side: 'left', size: 26 });
-    
+      t, 0.8, 1260, 420);
+    out += kidShow('S', t, 1735, 965, { s: 0.48, start: cue(2) - 0.35, bubble: false });
+    out += talkBubble('S', 1300, 790, 1690, 800, 26);
+
     return out;
   }
 });
@@ -126,16 +127,16 @@ SCENES.push({
       g(badge('名前の由来', { fill: C.ochre, size: 24, pad: 18 }), { x: 0, y: -172 }) +
       kogarashiTreeSvg(0, 18, t, 1.05) +
       text(0, 165, '葉を吹き飛ばし「木を枯らす風」', { size: 25, w: 900, fill: C.ink }),
-      t, 0.3, 620, 445);
-    out += g(arrowH(110, C.accent), { x: 910, y: 445, o: prog(t, 0.9, 0.35) });
+      t, 0.3, 620, 425);
+    out += g(arrowH(110, C.accent), { x: 910, y: 425, o: prog(t, 0.9, 0.35) });
     out += pop(
       card(560, 450, { fill: '#eef8f3', stroke: C.accent }) +
       g(badge('じつは かしこい戦略！', { fill: C.accent, size: 24, pad: 18 }), { x: 0, y: -172 }) +
       text(0, -52, '冬は日光＆水が不足', { size: 34, w: 900, fill: C.ink }) +
       text(0, 22, 'あえて葉を落として', { size: 36, w: 900, fill: C.accent }) +
       text(0, 96, '「省エネ冬ごもり」！', { size: 44, w: 900, fill: C.redUi }),
-      t, 1.0, 1300, 445);
-    out += kidShow('K', t, 200, 845, { s: 0.46, start: cue(3) - 0.3, side: 'right', size: 26 });
+      t, 1.0, 1300, 425);
+    out += kidShow('K', t, 200, 965, { s: 0.46, start: cue(3) - 0.3, side: 'right', size: 26 });
     return out;
   }
 });
@@ -146,9 +147,9 @@ SCENES.push({
   draw(t) {
     let out = paperBg();
     out += g(badge('ヒミツ②：気象庁「木枯らし1号」の4条件', { fill: C.blueUi, size: 30, pad: 24 }), { x: 960, y: 126, o: prog(t, 0.1, 0.3) });
-    out += pop(winterPressureSvg(0, 0, t, 1.22), t, 0.3, 960, 445);
-    out += kidShow('B', t, 1735, 845, { s: 0.48, start: cue(2) - 0.35, side: 'left', size: 26 });
-    
+    out += pop(winterPressureSvg(0, 0, t, 1.22), t, 0.3, 960, 425);
+    out += kidShow('B', t, 1735, 965, { s: 0.48, start: cue(2) - 0.35, side: 'left', size: 26 });
+
     return out;
   }
 });
