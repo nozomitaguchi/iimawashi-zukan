@@ -86,17 +86,18 @@ SCENES.push({
   draw(t) {
     let out = paperBg();
     out += g(badge('こまの ふしぎ', { fill: C.accent, size: 32, pad: 24 }), { x: 960, y: 126, o: prog(t, 0.1, 0.3) });
-    out += pop(card(1340, 470, { fill: '#fffaf0', stroke: C.accent }), t, 0.25, 960, 445);
+    out += pop(card(1340, 470, { fill: '#fffaf0', stroke: C.accent }), t, 0.25, 960, 420);
     out += pop(
       spinTopSvg(-165, 25, t, 1.05, false) +
       text(-165, 165, '止まるとコロン', { size: 28, w: 900, fill: C.ochre }),
-      t, 0.4, 720, 445);
-    out += g(arrowH(95, C.redUi), { x: 790, y: 445, o: prog(t, 0.7, 0.3) });
+      t, 0.4, 720, 420);
+    out += g(arrowH(95, C.redUi), { x: 790, y: 420, o: prog(t, 0.7, 0.3) });
     out += pop(
       spinTopSvg(0, 15, t, 1.32, true) +
       text(0, 165, '回すとピタッと立つ！', { size: 32, w: 900, fill: C.redUi }),
-      t, 0.85, 1185, 445);
-    out += kidShow('S', t, 1735, 845, { s: 0.48, start: cue(2) - 0.35, side: 'left', size: 26 });
+      t, 0.85, 1185, 420);
+    out += kidShow('S', t, 1735, 965, { s: 0.48, start: cue(2) - 0.35, bubble: false });
+    out += talkBubble('S', 1300, 770, 1690, 780, 26);
     
     return out;
   }
@@ -126,14 +127,14 @@ SCENES.push({
       text(0, -56, '高麗（こま）から伝来！', { size: 42, w: 900, fill: C.ochre }) +
       text(0, 22, '貝がら遊び「こまつぶり」', { size: 30, w: 900, fill: C.ink }) +
       text(0, 96, '江戸時代に木のコマが大流行！', { size: 28, w: 700, fill: C.accent }),
-      t, 0.3, 620, 445);
+      t, 0.3, 620, 420);
     out += pop(
       card(580, 450, { fill: '#fffaf0', stroke: C.redUi }) +
       g(badge('漢字のヒミツ', { fill: C.redUi, size: 24, pad: 18 }), { x: 0, y: -172 }) +
       text(0, -40, '独 ＋ 楽 ＝ 独楽', { size: 54, w: 900, fill: C.redUi }) +
       text(0, 56, 'ひとりでも 夢中に 楽しめる！', { size: 30, w: 900, fill: C.ink }),
-      t, 0.9, 1300, 445);
-    out += kidShow('K', t, 200, 845, { s: 0.46, start: cue(3) - 0.3, side: 'right', size: 26 });
+      t, 0.9, 1300, 420);
+    out += kidShow('K', t, 200, 965, { s: 0.46, start: cue(3) - 0.3, side: 'right', size: 26 });
     return out;
   }
 });
@@ -144,8 +145,8 @@ SCENES.push({
   draw(t) {
     let out = paperBg();
     out += g(badge('ヒミツ②：宇宙でも活躍する「ジャイロ効果」', { fill: C.blueUi, size: 30, pad: 24 }), { x: 960, y: 126, o: prog(t, 0.1, 0.3) });
-    out += pop(gyroDiagramSvg(0, 0, t, 1.24), t, 0.3, 960, 445);
-    out += kidShow('B', t, 1735, 845, { s: 0.48, start: cue(2) - 0.35, side: 'left', size: 26 });
+    out += pop(gyroDiagramSvg(0, 0, t, 1.20), t, 0.3, 960, 420);
+    out += kidShow('B', t, 1735, 965, { s: 0.48, start: cue(2) - 0.35, side: 'left', size: 26 });
     
     return out;
   }
