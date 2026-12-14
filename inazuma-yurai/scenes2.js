@@ -68,12 +68,12 @@ SCENES.push({
       g(badge('きょうの しぜん・ことば', { fill: C.ochre, color: '#fff', size: 28, pad: 24 }), { x: 0, y: -96 }) +
       text(0, 6, 'いなずま（稲妻）の ひみつ', { size: 54, w: 900, fill: C.accent, ls: 0.04 }) +
       text(0, 72, '雷が鳴るとお米が育つって、科学的にホント！？', { size: 32, w: 800, fill: C.redUi }),
-      { x: 960, y: 205, s: Math.max(kCard, 0.001) }
+      { x: 960, y: 192, s: Math.max(kCard, 0.001) }
     );
 
     const kStage = eo(prog(t, 0.5, 0.6));
     o += g(
-      card(1420, 410, { fill: '#23334d', stroke: '#53729e', sw: 5, rx: 32 }) +
+      card(1420, 390, { fill: '#23334d', stroke: '#53729e', sw: 5, rx: 32 }) +
       `<polygon points="-370,-120 -420,-20 -376,-20 -408,76 -324,-38 -368,-38 -332,-120" fill="#ffd94a"/>` +
       ctext(-360, 128, '秋の空にピカッと雷！', { size: 26, w: 900, fill: '#ffd97a' }) +
       arrow(-195, -10, 195, -10, { color: '#7fd4ae', width: 11, head: 26, progress: eo(prog(t, 1.0, 1.0)) }) +
@@ -81,12 +81,13 @@ SCENES.push({
       riceEarSvg(340, -14, 1.65) +
       riceEarSvg(430, -4, 1.4) +
       ctext(380, 128, '田んぼのお米がぐんぐん豊作に！', { size: 25, w: 900, fill: '#9ff0ca' }),
-      { x: 960, y: 555, o: kStage }
+      { x: 960, y: 525, o: kStage }
     );
 
     const kQ = back(clamp((t - cue(1)) / 0.5));
-    if (kQ > 0.01) o += g(bubble(132, 102, '？', { size: 62, fill: C.goldSoft, color: C.accent }), { x: 1640, y: 200, s: kQ });
-    o += kidShow('S', t, 1735, 845, { s: 0.48, start: cue(2) - 0.35, side: 'left', size: 27 });
+    if (kQ > 0.01) o += g(bubble(132, 102, '？', { size: 62, fill: C.goldSoft, color: C.accent }), { x: 1640, y: 192, s: kQ });
+    o += kidShow('S', t, 1735, 965, { s: 0.48, start: cue(2) - 0.35, bubble: false });
+    o += talkBubble('S', 1300, 795, 1690, 805, 25);
     return o;
   }
 });
@@ -129,7 +130,7 @@ SCENES.push({
     o += g(badge('ヒミツ①：雷のすごい電気で空気の窒素が「天然の肥料」に変身！', { fill: C.blueUi, color: '#fff', size: 32, pad: 24 }), { x: 960, y: 126, s: back(clamp((t - 0.15) / 0.45)) });
 
     const kOrb = back(clamp((t - cue(0)) / 0.5));
-    o += g(lightningCycleSvg(0, 0, t, 1.18), { x: 600, y: 480, s: Math.max(kOrb, 0.001) });
+    o += g(lightningCycleSvg(0, 0, t, 1.18), { x: 600, y: 440, s: Math.max(kOrb, 0.001) });
 
     const kR = back(clamp((t - cue(1)) / 0.5));
     if (kR > 0.01) {
@@ -140,10 +141,10 @@ SCENES.push({
         ctext(0, 16, '② 雷の電気で「硝酸イオン（肥料）」に変身！', { size: 28, w: 900, fill: C.redUi }) +
         ctext(0, 88, '③ 雨にとけて田んぼへ降りそそぐ！', { size: 29, w: 900, fill: C.accent }) +
         ctext(0, 154, 'だから雷の多い年は本当にお米がよく育つんだ！', { size: 23, w: 700, fill: C.muted }),
-        { x: 1410, y: 480, s: kR }
+        { x: 1410, y: 440, s: kR }
       );
     }
-    o += kidShow('K', t, 200, 845, { s: 0.46, start: cue(3) - 0.3, side: 'right', size: 26 });
+    o += kidShow('K', t, 200, 965, { s: 0.46, start: cue(3) - 0.3, side: 'right', size: 26 });
     return o;
   }
 });
@@ -157,29 +158,30 @@ SCENES.push({
 
     const kL = back(clamp((t - cue(0)) / 0.5));
     o += g(
-      card(730, 500, { fill: '#fff8ec', stroke: C.ochre, sw: 4.5, rx: 30 }) +
-      g(badge('① 古語「つま」＝大切なパートナー', { fill: C.ochre, color: '#fff', size: 28, pad: 22 }), { x: 0, y: -190 }) +
-      `<rect x="-250" y="-70" width="500" height="114" rx="22" fill="#fff" stroke="${C.ochre}" stroke-width="4"/>` +
-      ctext(0, -28, '稲（いね）＋ 夫・妻（つま＝パートナー）', { size: 27, w: 900, fill: C.ink }) +
-      ctext(0, 18, '→ 稲を実らせる「いなづま（稲妻）」！', { size: 30, w: 900, fill: C.redUi }) +
-      ctext(0, 128, '昔は夫も妻もまとめて「つま」と呼んだよ', { size: 28, w: 900, fill: C.ink }) +
-      ctext(0, 184, '雷と稲が結ばれてお米が実ると考えたんだね', { size: 23, w: 700, fill: C.muted }),
-      { x: 520, y: 480, s: Math.max(kL, 0.001) }
+      card(730, 480, { fill: '#fff8ec', stroke: C.ochre, sw: 4.5, rx: 30 }) +
+      g(badge('① 古語「つま」＝大切なパートナー', { fill: C.ochre, color: '#fff', size: 28, pad: 22 }), { x: 0, y: -182 }) +
+      `<rect x="-325" y="-72" width="650" height="114" rx="22" fill="#fff" stroke="${C.ochre}" stroke-width="4"/>` +
+      ctext(0, -30, '稲（いね）＋ 夫・妻（つま＝パートナー）', { size: 26, w: 900, fill: C.ink }) +
+      ctext(0, 16, '→ 稲を実らせる「いなづま（稲妻）」！', { size: 28, w: 900, fill: C.redUi }) +
+      ctext(0, 122, '昔は夫も妻もまとめて「つま」と呼んだよ', { size: 28, w: 900, fill: C.ink }) +
+      ctext(0, 176, '雷と稲が結ばれてお米が実ると考えたんだね', { size: 23, w: 700, fill: C.muted }),
+      { x: 520, y: 435, s: Math.max(kL, 0.001) }
     );
 
     const kR = back(clamp((t - cue(1) + 0.2) / 0.5));
     if (kR > 0.01) {
       o += g(
-        card(730, 500, { fill: '#eef7f1', stroke: C.accent, sw: 4.5, rx: 30 }) +
-        g(badge('② 観察だけで科学の大正解へ！', { fill: C.accent, color: '#fff', size: 28, pad: 22 }), { x: 0, y: -190 }) +
+        card(730, 480, { fill: '#eef7f1', stroke: C.accent, sw: 4.5, rx: 30 }) +
+        g(badge('② 観察だけで科学の大正解へ！', { fill: C.accent, color: '#fff', size: 28, pad: 22 }), { x: 0, y: -182 }) +
         riceEarSvg(-95, -24, 1.3) +
         `<polygon points="78,-78 46,-18 76,-18 54,40 112,-34 80,-34 104,-78" fill="#f5ca45" stroke="#b58318" stroke-width="3"/>` +
-        ctext(0, 128, '何百年もの田んぼ観察が生んだすごい言葉！', { size: 29, w: 900, fill: C.accent }) +
-        ctext(0, 184, '身近な漢字には昔の人の発見が詰まっているよ', { size: 23, w: 700, fill: C.muted }),
-        { x: 1400, y: 480, s: kR }
+        ctext(0, 122, '何百年もの田んぼ観察が生んだすごい言葉！', { size: 29, w: 900, fill: C.accent }) +
+        ctext(0, 176, '身近な漢字には昔の人の発見が詰まっているよ', { size: 23, w: 700, fill: C.muted }),
+        { x: 1400, y: 435, s: kR }
       );
     }
-    o += kidShow('B', t, 1735, 845, { s: 0.46, start: cue(2) - 0.3, side: 'left', size: 27 });
+    o += kidShow('B', t, 1735, 965, { s: 0.46, start: cue(2) - 0.3, bubble: false });
+    o += talkBubble('B', 1310, 775, 1695, 795, 25);
     return o;
   }
 });
