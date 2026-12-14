@@ -61,14 +61,14 @@ SCENES.push({
 
     const kStage = eo(prog(t, 0.5, 0.6));
     o += g(
-      card(1420, 410, { fill: '#fdf6ea', stroke: '#ebd9be', sw: 4, rx: 32 }) +
-      cupVsSeaSvg(0, -10, t, 1.55),
-      { x: 960, y: 555, o: kStage }
+      card(1420, 390, { fill: '#fdf6ea', stroke: '#ebd9be', sw: 4, rx: 32 }) +
+      cupVsSeaSvg(0, -12, t, 1.50),
+      { x: 960, y: 515, o: kStage }
     );
 
     const kQ = back(clamp((t - cue(1)) / 0.5));
     if (kQ > 0.01) o += g(bubble(132, 102, '？', { size: 62, fill: C.goldSoft, color: C.accent }), { x: 1640, y: 200, s: kQ });
-    o += kidShow('B', t, 1735, 845, { s: 0.48, start: cue(2) - 0.35, side: 'left', size: 26 });
+    o += kidShow('B', t, 1735, 975, { s: 0.48, start: cue(2) - 0.35, side: 'left', size: 26 });
     return o;
   }
 });
@@ -112,12 +112,13 @@ SCENES.push({
 
     const kL = back(clamp((t - cue(0)) / 0.5));
     o += g(
-      card(1420, 490, { fill: '#fff', stroke: C.accent, sw: 4.5, rx: 30 }) +
-      cupVsSeaSvg(0, -30, t, 1.65) +
-      ctext(0, 175, '余裕のある大きな器なら、ちょっとした失敗もやさしく許せるんだね！', { size: 30, w: 900, fill: C.accent }),
-      { x: 960, y: 480, s: Math.max(kL, 0.001) }
+      card(1420, 460, { fill: '#fff', stroke: C.accent, sw: 4.5, rx: 30 }) +
+      cupVsSeaSvg(0, -30, t, 1.58) +
+      ctext(0, 165, '余裕のある大きな器なら、ちょっとした失敗もやさしく許せるんだね！', { size: 30, w: 900, fill: C.accent }),
+      { x: 960, y: 440, s: Math.max(kL, 0.001) }
     );
-    o += kidShow('S', t, 200, 845, { s: 0.46, start: cue(3) - 0.3, side: 'right', size: 26 });
+    o += kidShow('S', t, 200, 975, { s: 0.46, start: cue(3) - 0.3, bubble: false });
+    o += talkBubble('S', 630, 790, 245, 800, 26);
     return o;
   }
 });
@@ -136,7 +137,7 @@ SCENES.push({
       qBellyIcon(0, -28, 1.5) +
       ctext(0, 118, '「太っ腹」「腹が立つ」「腹を割る」！', { size: 30, w: 900, fill: C.ochre }) +
       ctext(0, 176, '昔の武士はおなかの大きさで度量をあらわしたよ', { size: 23, w: 700, fill: C.muted }),
-      { x: 520, y: 480, s: Math.max(kL, 0.001) }
+      { x: 520, y: 440, s: Math.max(kL, 0.001) }
     );
 
     const kR = back(clamp((t - cue(1) + 0.2) / 0.5));
@@ -147,10 +148,10 @@ SCENES.push({
         heartBigSvg(0, -24, 1.55) +
         ctext(0, 118, '「Big-hearted（大きな心臓）」＝心が広い！', { size: 29, w: 900, fill: C.redUi }) +
         ctext(0, 176, '国が違っても「大きな器で包む」発想は同じだね', { size: 23, w: 700, fill: C.muted }),
-        { x: 1400, y: 480, s: kR }
+        { x: 1400, y: 440, s: kR }
       );
     }
-    o += kidShow('B', t, 1735, 845, { s: 0.46, start: cue(2) - 0.3, side: 'left', size: 27 });
+    o += kidShow('B', t, 1735, 975, { s: 0.46, start: cue(2) - 0.3, side: 'left', size: 27 });
     return o;
   }
 });
@@ -205,8 +206,8 @@ SCENES.push({
         `<circle cx="-540" cy="0" r="64" fill="${C.redUi}"/>` +
         ctext(-540, 2, '2', { size: 68, w: 900, fill: '#fff' }) +
         qHeartIcon(-345, 0, 1.0) +
-        text(-170, -18, '大きな心臓「ビッグ・ハート（Big-hearted）」', { size: 39, w: 900, fill: C.ink, anchor: 'start' }) +
-        text(-170, 44, '日本は「太っ腹」、世界は「大きなハート」！', { size: 28, w: 700, fill: C.accent, anchor: 'start' }),
+        text(-200, -18, '大きな心臓「ビッグ・ハート（Big-hearted）」', { size: 34, w: 900, fill: C.ink, anchor: 'start' }) +
+        text(-200, 44, '日本は「太っ腹」、世界は「大きなハート」！', { size: 28, w: 700, fill: C.accent, anchor: 'start' }),
         { x: 960, y: 380, s: Math.max(k1, 0.001), o: aO }
       );
       o += g(chipsRow([
@@ -224,7 +225,7 @@ SCENES.push({
           card(720, 455, { fill: '#fff', stroke: C.accent, sw: 4.5, rx: 28 }) +
           g(badge('① イラッとしたら「6秒深呼吸」！', { fill: C.accent, color: '#fff', size: 27, pad: 20 }), { x: 0, y: -172 }) +
           `<circle cx="0" cy="-14" r="76" fill="#eef7f1" stroke="${C.accent}" stroke-width="6"/>` +
-          ctext(0, -10, '1..2..3..6!', { size: 34, w: 900, fill: C.accent }) +
+          ctext(0, -10, '6秒', { size: 52, w: 900, fill: C.accent }) +
           ctext(0, 152, 'ゆっくり息を吐くだけで気持ちがスッと落ち着くよ', { size: 25, w: 800, fill: C.ink }),
           { x: 525, y: 475, s: Math.max(kL, 0.001) }
         ) +
