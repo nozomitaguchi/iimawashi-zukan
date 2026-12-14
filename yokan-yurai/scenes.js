@@ -505,15 +505,15 @@ SCENES.push({
   draw(t) {
     let out = paperBg();
     out += g(badge('ようかんの ふしぎ', { fill: C.accent, size: 32, pad: 24 }), { x: 960, y: 126, o: prog(t, 0.1, 0.3) });
-    out += pop(card(1340, 470, { fill: '#fffaf0', stroke: C.ochre }), t, 0.25, 960, 445);
-    out += pop(yokanSvg(0, 8, t, 1.32), t, 0.45, 700, 445);
+    out += pop(card(1340, 470, { fill: '#fffaf0', stroke: C.ochre }), t, 0.25, 960, 420);
+    out += pop(yokanSvg(0, 8, t, 1.32), t, 0.45, 700, 420);
     out += pop(
       card(480, 290, { fill: '#fff', stroke: C.redUi }) +
       text(0, -76, 'あま〜い 和菓子なのに', { size: 32, w: 900, fill: C.ink }) +
       text(0, -4, '漢字は「羊羹」＝', { size: 38, w: 900, fill: C.ochre }) +
       text(0, 72, '「羊のスープ」！？', { size: 46, w: 900, fill: C.redUi }),
-      t, 0.8, 1260, 445);
-    out += kidShow('B', t, 1735, 845, { s: 0.48, start: cue(2) - 0.35, side: 'left', size: 26 });
+      t, 0.8, 1260, 420);
+    out += kidShow('B', t, 1735, 945, { s: 0.48, start: cue(2) - 0.35, side: 'left', size: 26 });
     return out;
   }
 });
@@ -542,16 +542,16 @@ SCENES.push({
       text(0, -42, '羊 ＋ 羹（スープ）', { size: 46, w: 900, fill: C.ochre }) +
       text(0, 38, '羊のお肉を煮こんだ汁もの！', { size: 30, w: 900, fill: C.ink }) +
       text(0, 108, '冷めるとゼラチンでプルンと固まる', { size: 25, w: 700, fill: C.muted }),
-      t, 0.3, 620, 445);
-    out += g(arrowH(110, C.accent), { x: 960, y: 445, o: prog(t, 0.9, 0.35) });
+      t, 0.3, 620, 420);
+    out += g(arrowH(110, C.accent), { x: 960, y: 420, o: prog(t, 0.9, 0.35) });
     out += pop(
       card(540, 450, { fill: '#eef8f3', stroke: C.accent }) +
       g(badge('鎌倉〜室町時代', { fill: C.accent, size: 24, pad: 18 }), { x: 0, y: -172 }) +
       text(0, -42, 'お坊さんは お肉NG！', { size: 42, w: 900, fill: C.accent }) +
       text(0, 38, '小豆で そっくりに再現しよう！', { size: 30, w: 900, fill: C.ink }) +
       text(0, 108, 'ここから日本の甘い羊羹が誕生！', { size: 26, w: 700, fill: C.redUi }),
-      t, 1.0, 1300, 445);
-    out += kidShow('S', t, 200, 845, { s: 0.46, start: cue(3) - 0.3, side: 'right', size: 26 });
+      t, 1.0, 1300, 420);
+    out += kidShow('S', t, 200, 945, { s: 0.46, start: cue(3) - 0.3, side: 'right', size: 26 });
     return out;
   }
 });
@@ -562,8 +562,8 @@ SCENES.push({
   draw(t) {
     let out = paperBg();
     out += g(badge('ヒミツ②：羊スープ → 蒸し羊羹 → 寒天「練り羊羹」へ！', { fill: C.redUi, size: 30, pad: 24 }), { x: 960, y: 126, o: prog(t, 0.1, 0.3) });
-    out += pop(yokanEvolutionSvg(0, 0, t, 1.18), t, 0.3, 960, 445);
-    out += kidShow('B', t, 1735, 845, { s: 0.48, start: cue(2) - 0.35, side: 'left', size: 26 });
+    out += pop(yokanEvolutionSvg(0, 0, t, 1.18), t, 0.3, 960, 420);
+    out += kidShow('B', t, 1735, 945, { s: 0.48, start: cue(2) - 0.35, side: 'left', size: 26 });
     return out;
   }
 });
