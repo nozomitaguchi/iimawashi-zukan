@@ -52,24 +52,25 @@ SCENES.push({
       g(badge('きょうの あそび・れきし', { fill: C.ochre, color: '#fff', size: 28, pad: 24 }), { x: 0, y: -96 }) +
       text(0, 6, 'けんだま の ひみつ', { size: 58, w: 900, fill: C.accent, ls: 0.05 }) +
       text(0, 72, 'じつは400年前・フランスの王さまの遊びだった！？', { size: 32, w: 800, fill: C.redUi }),
-      { x: 960, y: 205, s: Math.max(kCard, 0.001) }
+      { x: 960, y: 192, s: Math.max(kCard, 0.001) }
     );
 
     const kStage = eo(prog(t, 0.5, 0.6));
     o += g(
-      card(1420, 410, { fill: '#fdf6ea', stroke: '#ebd9be', sw: 4, rx: 32 }) +
+      card(1420, 390, { fill: '#fdf6ea', stroke: '#ebd9be', sw: 4, rx: 32 }) +
       bilboquetSvg(-370, -4, 1.45) +
       ctext(-355, 134, '16世紀フランス「ビルボケ」（皿なし！）', { size: 24, w: 900, fill: C.blueUi }) +
       arrow(-165, -8, 155, -8, { color: C.redUi, width: 11, head: 26, progress: eo(prog(t, 1.0, 1.0)) }) +
       g(badge('日本で皿を大発明！', { fill: C.redUi, color: '#fff', size: 24, pad: 18 }), { x: -5, y: -72 }) +
       kendamaBigSvg(340, -4, 1.45, t) +
       ctext(360, 134, '日本の「けん玉」→ 世界へ大ブーム！', { size: 24, w: 900, fill: C.accent }),
-      { x: 960, y: 555, o: kStage }
+      { x: 960, y: 525, o: kStage }
     );
 
     const kQ = back(clamp((t - cue(1)) / 0.5));
-    if (kQ > 0.01) o += g(bubble(132, 102, '？', { size: 62, fill: C.goldSoft, color: C.accent }), { x: 1640, y: 200, s: kQ });
-    o += kidShow('B', t, 1735, 845, { s: 0.48, start: cue(2) - 0.35, side: 'left', size: 26 });
+    if (kQ > 0.01) o += g(bubble(132, 102, '？', { size: 62, fill: C.goldSoft, color: C.accent }), { x: 1640, y: 192, s: kQ });
+    o += kidShow('B', t, 1735, 965, { s: 0.48, start: cue(2) - 0.35, bubble: false });
+    o += talkBubble('B', 1300, 795, 1690, 805, 25);
     return o;
   }
 });
@@ -125,14 +126,14 @@ SCENES.push({
         g(st.draw, { x: 0, y: -16, s: 1.1 }) +
         ctext(0, 118, st.title, { size: 30, w: 900, fill: C.ink }) +
         ctext(0, 172, st.sub, { size: 23, w: 700, fill: C.muted }),
-        { x: st.x, y: 480, s: k }
+        { x: st.x, y: 435, s: k }
       );
       if (i < 2) {
         const ka = prog(t, steps[i + 1].start - 0.1, 0.45);
-        if (ka > 0.02) o += arrow(st.x + 265, 480, steps[i + 1].x - 265, 480, { color: st.tagCol, width: 10, head: 24, progress: ka });
+        if (ka > 0.02) o += arrow(st.x + 265, 435, steps[i + 1].x - 265, 435, { color: st.tagCol, width: 10, head: 24, progress: ka });
       }
     });
-    o += kidShow('K', t, 200, 845, { s: 0.46, start: cue(3) - 0.3, side: 'right', size: 26 });
+    o += kidShow('K', t, 200, 965, { s: 0.46, start: cue(3) - 0.3, side: 'right', size: 25 });
     return o;
   }
 });
@@ -146,30 +147,31 @@ SCENES.push({
 
     const kL = back(clamp((t - cue(0)) / 0.5));
     o += g(
-      card(730, 500, { fill: '#fff3f0', stroke: C.redUi, sw: 4.5, rx: 30 }) +
-      g(badge('× 腕だけでヒョイッと上げる', { fill: C.redUi, color: '#fff', size: 28, pad: 22 }), { x: 0, y: -190 }) +
+      card(730, 480, { fill: '#fff3f0', stroke: C.redUi, sw: 4.5, rx: 30 }) +
+      g(badge('× 腕だけでヒョイッと上げる', { fill: C.redUi, color: '#fff', size: 28, pad: 22 }), { x: 0, y: -182 }) +
       `<path d="M -90 22 Q 0 -92 90 12" fill="none" stroke="${C.redUi}" stroke-width="6" stroke-dasharray="10 8"/>
        <circle cx="0" cy="-34" r="32" fill="${C.redUi}" stroke="#7a2c17" stroke-width="4"/>
        <path d="M -38 -64 A 46 46 0 0 1 38 -64" fill="none" stroke="${C.ochre}" stroke-width="5" stroke-linecap="round"/>` +
-      ctext(0, 128, '玉がグルグル回って穴がズレ＆はね返る！', { size: 28, w: 900, fill: C.redUi }) +
-      ctext(0, 184, 'お皿に当たってもポーンと飛び出しやすいんだ', { size: 23, w: 700, fill: C.muted }),
-      { x: 520, y: 480, s: Math.max(kL, 0.001) }
+      ctext(0, 122, '玉がグルグル回って穴がズレ＆はね返る！', { size: 28, w: 900, fill: C.redUi }) +
+      ctext(0, 176, 'お皿に当たってもポーンと飛び出しやすいんだ', { size: 23, w: 700, fill: C.muted }),
+      { x: 520, y: 435, s: Math.max(kL, 0.001) }
     );
 
     const kR = back(clamp((t - cue(1) + 0.2) / 0.5));
     if (kR > 0.01) {
       o += g(
-        card(730, 500, { fill: '#eef7f1', stroke: C.accent, sw: 4.5, rx: 30 }) +
-        g(badge('◎ ひざを使ってまっすぐ＆衝撃吸収！', { fill: C.accent, color: '#fff', size: 27, pad: 20 }), { x: 0, y: -190 }) +
+        card(730, 480, { fill: '#eef7f1', stroke: C.accent, sw: 4.5, rx: 30 }) +
+        g(badge('◎ ひざを使ってまっすぐ＆衝撃吸収！', { fill: C.accent, color: '#fff', size: 27, pad: 20 }), { x: 0, y: -182 }) +
         arrow(-80, 32, -80, -76, { color: C.accent, width: 10, head: 22 }) +
         arrow(80, -76, 80, 32, { color: C.blueUi, width: 10, head: 22 }) +
         `<circle cx="0" cy="-24" r="34" fill="${C.accent}" stroke="#226b54" stroke-width="4"/>` +
-        ctext(0, 128, '真上に上げて、ひざを沈めてピタッと吸収！', { size: 28, w: 900, fill: C.accent }) +
-        ctext(0, 184, '衝撃を逃がすから玉が吸い付くように止まるよ', { size: 23, w: 700, fill: C.muted }),
-        { x: 1400, y: 480, s: kR }
+        ctext(0, 122, '真上に上げて、ひざを沈めてピタッと吸収！', { size: 28, w: 900, fill: C.accent }) +
+        ctext(0, 176, '衝撃を逃がすから玉が吸い付くように止まるよ', { size: 23, w: 700, fill: C.muted }),
+        { x: 1400, y: 435, s: kR }
       );
     }
-    o += kidShow('S', t, 1735, 845, { s: 0.46, start: cue(2) - 0.3, side: 'left', size: 26 });
+    o += kidShow('S', t, 1735, 965, { s: 0.46, start: cue(2) - 0.3, bubble: false });
+    o += talkBubble('S', 1300, 775, 1690, 795, 25);
     return o;
   }
 });
