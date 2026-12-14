@@ -63,21 +63,22 @@ SCENES.push({
 
     const kStage = eo(prog(t, 0.5, 0.6));
     o += g(
-      card(1420, 410, { fill: '#f3fafe', stroke: '#b8ddf0', sw: 4, rx: 32 }) +
-      wagasaSvg(-410, -4, 1.35) +
-      ctext(-410, 134, '江戸の和傘（和紙なのに防水！）', { size: 24, w: 900, fill: C.redUi }) +
-      arrow(-240, -10, -130, -10, { color: C.ochre, width: 9, head: 22, progress: eo(prog(t, 0.9, 0.7)) }) +
-      komoriGasaSvg(0, -4, 1.35, false) +
-      ctext(0, 134, '幕末の「こうもり傘」', { size: 24, w: 900, fill: C.ink }) +
-      arrow(135, -10, 245, -10, { color: C.blueUi, width: 9, head: 22, progress: eo(prog(t, 1.5, 0.7)) }) +
-      komoriGasaSvg(410, -4, 1.35, true) +
-      ctext(410, 134, '1958年・日本発ビニール傘！', { size: 24, w: 900, fill: C.blueUi }),
-      { x: 960, y: 555, o: kStage }
+      card(1420, 390, { fill: '#f3fafe', stroke: '#b8ddf0', sw: 4, rx: 32 }) +
+      wagasaSvg(-410, -8, 1.32) +
+      ctext(-410, 128, '江戸の和傘（和紙なのに防水！）', { size: 24, w: 900, fill: C.redUi }) +
+      arrow(-240, -14, -130, -14, { color: C.ochre, width: 9, head: 22, progress: eo(prog(t, 0.9, 0.7)) }) +
+      komoriGasaSvg(0, -8, 1.32, false) +
+      ctext(0, 128, '幕末の「こうもり傘」', { size: 24, w: 900, fill: C.ink }) +
+      arrow(135, -14, 245, -14, { color: C.blueUi, width: 9, head: 22, progress: eo(prog(t, 1.5, 0.7)) }) +
+      komoriGasaSvg(410, -8, 1.32, true) +
+      ctext(410, 128, '1958年・日本発ビニール傘！', { size: 24, w: 900, fill: C.blueUi }),
+      { x: 960, y: 515, o: kStage }
     );
 
     const kQ = back(clamp((t - cue(1)) / 0.5));
     if (kQ > 0.01) o += g(bubble(132, 102, '？', { size: 62, fill: C.goldSoft, color: C.accent }), { x: 1640, y: 200, s: kQ });
-    o += kidShow('S', t, 1735, 845, { s: 0.48, start: cue(2) - 0.35, side: 'left', size: 26 });
+    o += kidShow('S', t, 1735, 985, { s: 0.48, start: cue(2) - 0.35, bubble: false });
+    o += talkBubble('S', 1300, 790, 1690, 800, 26);
     return o;
   }
 });
@@ -127,7 +128,7 @@ SCENES.push({
       qOilIcon(110, -24, 1.15) +
       ctext(0, 128, '和紙に植物の油をしみこませて水をはじく！', { size: 28, w: 900, fill: C.ink }) +
       ctext(0, 184, '大昔の日よけから、江戸で雨の道具へ大進化！', { size: 23, w: 700, fill: C.muted }),
-      { x: 520, y: 480, s: Math.max(kL, 0.001) }
+      { x: 520, y: 440, s: Math.max(kL, 0.001) }
     );
 
     const kR = back(clamp((t - cue(2) + 0.25) / 0.5));
@@ -138,10 +139,10 @@ SCENES.push({
         wagasaSvg(0, -18, 1.35) +
         ctext(0, 128, 'しなる竹の骨を細く割って折り紙みたいに収納', { size: 28, w: 900, fill: C.accent }) +
         ctext(0, 184, '雨粒が和紙をたたく音も美しい伝統工芸だよ', { size: 23, w: 700, fill: C.muted }),
-        { x: 1400, y: 480, s: kR }
+        { x: 1400, y: 440, s: kR }
       );
     }
-    o += kidShow('K', t, 200, 845, { s: 0.46, start: cue(3) - 0.3, side: 'right', size: 26 });
+    o += kidShow('K', t, 200, 975, { s: 0.46, start: cue(3) - 0.3, side: 'right', size: 26 });
     return o;
   }
 });
@@ -160,7 +161,7 @@ SCENES.push({
       wagasaSvg(0, -18, 1.4) +
       ctext(0, 128, '竹の骨が約40本！ 和紙＋えごま油', { size: 30, w: 900, fill: C.redUi }) +
       ctext(0, 184, '骨が多いから風を受けても美しい丸みになるよ', { size: 23, w: 700, fill: C.muted }),
-      { x: 520, y: 480, s: Math.max(kL, 0.001) }
+      { x: 520, y: 440, s: Math.max(kL, 0.001) }
     );
 
     const kR = back(clamp((t - cue(1) + 0.2) / 0.5));
@@ -171,10 +172,10 @@ SCENES.push({
         komoriGasaSvg(0, -18, 1.4, false) +
         ctext(0, 128, '黒い布＋8本の鉄骨＝コウモリの羽そっくり！', { size: 28, w: 900, fill: C.blueUi }) +
         ctext(0, 184, '軽くて丈夫で、あっという間に全国へ広まったよ', { size: 23, w: 700, fill: C.muted }),
-        { x: 1400, y: 480, s: kR }
+        { x: 1400, y: 440, s: kR }
       );
     }
-    o += kidShow('B', t, 1735, 845, { s: 0.46, start: cue(2) - 0.3, side: 'left', size: 27 });
+    o += kidShow('B', t, 1735, 975, { s: 0.46, start: cue(2) - 0.3, side: 'left', size: 27 });
     return o;
   }
 });

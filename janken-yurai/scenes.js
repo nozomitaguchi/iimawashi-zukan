@@ -501,17 +501,17 @@ SCENES.push({
 
     const kStage = eo(prog(t, 0.5, 0.6));
     o += g(
-      card(1420, 410, { fill: '#fdf6ea', stroke: '#ebd9be', sw: 4, rx: 32 }) +
-      sansukumiSvg(-350, 8, 'mushi', 0.98, t) +
+      card(1420, 390, { fill: '#fdf6ea', stroke: '#ebd9be', sw: 4, rx: 32 }) +
+      sansukumiSvg(-350, 4, 'mushi', 0.94, t) +
       arrow(-115, 0, 115, 0, { color: C.redUi, width: 11, head: 26, progress: eo(prog(t, 1.0, 1.0)) }) +
       g(badge('明治に合体！', { fill: C.redUi, color: '#fff', size: 24, pad: 18 }), { x: 0, y: -64 }) +
-      sansukumiSvg(350, 8, 'janken', 0.98, t),
-      { x: 960, y: 555, o: kStage }
+      sansukumiSvg(350, 4, 'janken', 0.94, t),
+      { x: 960, y: 515, o: kStage }
     );
 
     const kQ = back(clamp((t - cue(1)) / 0.5));
     if (kQ > 0.01) o += g(bubble(132, 102, '？', { size: 62, fill: C.goldSoft, color: C.accent }), { x: 1640, y: 200, s: kQ });
-    o += kidShow('B', t, 1735, 845, { s: 0.48, start: cue(2) - 0.35, side: 'left', size: 27 });
+    o += kidShow('B', t, 1735, 975, { s: 0.48, start: cue(2) - 0.35, side: 'left', size: 27 });
     return o;
   }
 });
@@ -555,24 +555,24 @@ SCENES.push({
 
     const kL = back(clamp((t - cue(0)) / 0.5));
     o += g(
-      card(730, 510, { fill: '#eaf6e6', stroke: C.accent, sw: 4.5, rx: 30 }) +
+      card(730, 500, { fill: '#eaf6e6', stroke: C.accent, sw: 4.5, rx: 30 }) +
       g(badge('江戸時代：虫拳（むしけん）', { fill: C.accent, color: '#fff', size: 28, pad: 22 }), { x: 0, y: -195 }) +
       sansukumiSvg(0, 12, 'mushi', 1.05, t) +
       ctext(0, 206, '親指カエル・人差し指ヘビ・小指ナメクジ！', { size: 25, w: 800, fill: C.ink }),
-      { x: 520, y: 475, s: Math.max(kL, 0.001) }
+      { x: 520, y: 440, s: Math.max(kL, 0.001) }
     );
 
     const kR = back(clamp((t - cue(2) + 0.25) / 0.5));
     if (kR > 0.01) {
       o += g(
-        card(730, 510, { fill: '#fdeef3', stroke: C.redUi, sw: 4.5, rx: 30 }) +
+        card(730, 500, { fill: '#fdeef3', stroke: C.redUi, sw: 4.5, rx: 30 }) +
         g(badge('明治ごろ：今の「じゃんけん」完成！', { fill: C.redUi, color: '#fff', size: 28, pad: 22 }), { x: 0, y: -195 }) +
         sansukumiSvg(0, 12, 'janken', 1.05, t) +
         ctext(0, 206, '石・紙・はさみの形になって全国へ広がったよ', { size: 25, w: 800, fill: C.redUi }),
-        { x: 1400, y: 475, s: kR }
+        { x: 1400, y: 440, s: kR }
       );
     }
-    o += kidShow('K', t, 200, 845, { s: 0.46, start: cue(3) - 0.3, side: 'right', size: 26 });
+    o += kidShow('K', t, 200, 975, { s: 0.46, start: cue(3) - 0.3, side: 'right', size: 26 });
     return o;
   }
 });
@@ -586,27 +586,27 @@ SCENES.push({
 
     const kL = back(clamp((t - cue(0)) / 0.5));
     o += g(
-      card(730, 510, { fill: '#fff8ec', stroke: C.ochre, sw: 4.5, rx: 30 }) +
+      card(730, 500, { fill: '#fff8ec', stroke: C.ochre, sw: 4.5, rx: 30 }) +
       g(badge('最強が1つも存在しないループ！', { fill: C.ochre, color: '#fff', size: 28, pad: 22 }), { x: 0, y: -195 }) +
       loopArrow(0, -18, 175, 86, { progress: eo(prog(t, cue(0), 1.0)), color: C.redUi, width: 11, segments: 3, gapDeg: 26 }) +
       ctext(0, -18, 'グー ⇄ チョキ ⇄ パー', { size: 28, w: 900, fill: C.ink }) +
       ctext(0, 130, 'どの手にも「勝つ相手」と「負ける相手」が1つずつ', { size: 26, w: 900, fill: C.ochre }) +
       ctext(0, 186, 'だから絶対勝てるズルい手が存在しないんだね！', { size: 23, w: 700, fill: C.muted }),
-      { x: 520, y: 475, s: Math.max(kL, 0.001) }
+      { x: 520, y: 440, s: Math.max(kL, 0.001) }
     );
 
     const kR = back(clamp((t - cue(1) + 0.2) / 0.5));
     if (kR > 0.01) {
       o += g(
-        card(730, 510, { fill: '#eef7f1', stroke: C.accent, sw: 4.5, rx: 30 }) +
+        card(730, 500, { fill: '#eef7f1', stroke: C.accent, sw: 4.5, rx: 30 }) +
         g(badge('子どもも大人もぴったり同じ確率！', { fill: C.accent, color: '#fff', size: 28, pad: 22 }), { x: 0, y: -195 }) +
         g(scaleBalance(0, 0, 0, { width: 420, leftLabel: '子ども', rightLabel: '大人', leftColor: C.accent, rightColor: C.blueUi }), { x: 0, y: -74, s: 0.68 }) +
         ctext(0, 130, '力の強さも年齢も関係ないフェアな決め方！', { size: 29, w: 900, fill: C.accent }) +
         ctext(0, 186, '世界中の人が一瞬で納得できる大発明だよ', { size: 23, w: 700, fill: C.muted }),
-        { x: 1400, y: 475, s: kR }
+        { x: 1400, y: 440, s: kR }
       );
     }
-    o += kidShow('S', t, 1735, 845, { s: 0.46, start: cue(2) - 0.3, side: 'left', size: 26 });
+    o += kidShow('S', t, 1735, 975, { s: 0.46, start: cue(2) - 0.3, side: 'left', size: 26 });
     return o;
   }
 });
