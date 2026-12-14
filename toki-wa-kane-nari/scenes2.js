@@ -54,12 +54,12 @@ SCENES.push({
       g(badge('きょうの ことわざ・れきし', { fill: C.ochre, color: '#fff', size: 28, pad: 24 }), { x: 0, y: -96 }) +
       text(0, 6, '時は金なり（Time is Money）', { size: 52, w: 900, fill: C.accent, ls: 0.03 }) +
       text(0, 72, '広めたのは100ドル札の天才発明家だった！？', { size: 32, w: 800, fill: C.redUi }),
-      { x: 960, y: 205, s: Math.max(kCard, 0.001) }
+      { x: 960, y: 192, s: Math.max(kCard, 0.001) }
     );
 
     const kStage = eo(prog(t, 0.5, 0.6));
     o += g(
-      card(1420, 410, { fill: '#fdf6ea', stroke: '#ebd9be', sw: 4, rx: 32 }) +
+      card(1420, 390, { fill: '#fdf6ea', stroke: '#ebd9be', sw: 4, rx: 32 }) +
       clockCoinSvg(-340, -10, t, 1.45) +
       ctext(-340, 128, '「Time is money」＝時は金なり！', { size: 26, w: 900, fill: C.ink }) +
       g(card(580, 280, { fill: '#eef7f1', stroke: C.accent, sw: 4, rx: 24 }) +
@@ -67,12 +67,13 @@ SCENES.push({
         ctext(0, -16, 'ベンジャミン・フランクリン', { size: 34, w: 900, fill: C.accent }) +
         ctext(0, 46, '100ドル札の顔 × すごい科学者！', { size: 26, w: 800, fill: C.redUi }),
         { x: 310, y: 0 }),
-      { x: 960, y: 555, o: kStage }
+      { x: 960, y: 525, o: kStage }
     );
 
     const kQ = back(clamp((t - cue(1)) / 0.5));
-    if (kQ > 0.01) o += g(bubble(132, 102, '？', { size: 62, fill: C.goldSoft, color: C.accent }), { x: 1640, y: 200, s: kQ });
-    o += kidShow('S', t, 1735, 845, { s: 0.48, start: cue(2) - 0.35, side: 'left', size: 26 });
+    if (kQ > 0.01) o += g(bubble(132, 102, '？', { size: 62, fill: C.goldSoft, color: C.accent }), { x: 1640, y: 192, s: kQ });
+    o += kidShow('S', t, 1735, 965, { s: 0.48, start: cue(2) - 0.35, bubble: false });
+    o += talkBubble('S', 1300, 795, 1690, 805, 25);
     return o;
   }
 });
@@ -116,28 +117,28 @@ SCENES.push({
 
     const kL = back(clamp((t - cue(0)) / 0.5));
     o += g(
-      card(730, 500, { fill: '#fff8ec', stroke: C.ochre, sw: 4.5, rx: 30 }) +
-      g(badge('① 1748年の手紙のアドバイス', { fill: C.ochre, color: '#fff', size: 28, pad: 22 }), { x: 0, y: -190 }) +
+      card(730, 480, { fill: '#fff8ec', stroke: C.ochre, sw: 4.5, rx: 30 }) +
+      g(badge('① 1748年の手紙のアドバイス', { fill: C.ochre, color: '#fff', size: 28, pad: 22 }), { x: 0, y: -182 }) +
       `<rect x="-250" y="-76" width="500" height="122" rx="20" fill="#fff" stroke="${C.ochre}" stroke-width="4"/>` +
       ctext(0, -32, '「Remember that time is money.」', { size: 26, w: 900, fill: C.redUi }) +
       ctext(0, 18, '（時間は お金と同じだと 覚えておこう）', { size: 25, w: 800, fill: C.ink }) +
-      ctext(0, 128, '1日ムダにすると、稼げたはずの成果も消える！', { size: 28, w: 900, fill: C.ink }) +
-      ctext(0, 184, '毎日の小さな時間を大切にする教えだったんだ', { size: 23, w: 700, fill: C.muted }),
-      { x: 520, y: 480, s: Math.max(kL, 0.001) }
+      ctext(0, 122, '1日ムダにすると、稼げたはずの成果も消える！', { size: 28, w: 900, fill: C.ink }) +
+      ctext(0, 176, '毎日の小さな時間を大切にする教えだったんだ', { size: 23, w: 700, fill: C.muted }),
+      { x: 520, y: 435, s: Math.max(kL, 0.001) }
     );
 
     const kR = back(clamp((t - cue(2) + 0.25) / 0.5));
     if (kR > 0.01) {
       o += g(
-        card(730, 500, { fill: '#eef7f1', stroke: C.accent, sw: 4.5, rx: 30 }) +
-        g(badge('② 時間を大切にするとチャンスが広がる！', { fill: C.accent, color: '#fff', size: 27, pad: 20 }), { x: 0, y: -190 }) +
+        card(730, 480, { fill: '#eef7f1', stroke: C.accent, sw: 4.5, rx: 30 }) +
+        g(badge('② 時間を大切にするとチャンスが広がる！', { fill: C.accent, color: '#fff', size: 27, pad: 20 }), { x: 0, y: -182 }) +
         clockCoinSvg(0, -24, t, 1.35) +
-        ctext(0, 128, '遊ぶ時間も学ぶ時間も、ぜんぶ自分だけの宝！', { size: 28, w: 900, fill: C.accent }) +
-        ctext(0, 184, '「いま何に使う？」と選ぶ力が一生の財産になる', { size: 23, w: 700, fill: C.muted }),
-        { x: 1400, y: 480, s: kR }
+        ctext(0, 122, '遊ぶ時間も学ぶ時間も、ぜんぶ自分だけの宝！', { size: 28, w: 900, fill: C.accent }) +
+        ctext(0, 176, '「いま何に使う？」と選ぶ力が一生の財産になる', { size: 23, w: 700, fill: C.muted }),
+        { x: 1400, y: 435, s: kR }
       );
     }
-    o += kidShow('K', t, 200, 845, { s: 0.46, start: cue(3) - 0.3, side: 'right', size: 26 });
+    o += kidShow('K', t, 200, 965, { s: 0.46, start: cue(3) - 0.3, side: 'right', size: 25 });
     return o;
   }
 });
@@ -151,32 +152,33 @@ SCENES.push({
 
     const kL = back(clamp((t - cue(0)) / 0.5));
     o += g(
-      card(730, 500, { fill: '#fff8ec', stroke: C.ochre, sw: 4.5, rx: 30 }) +
-      g(badge('お金（あとから取りもどせる！）', { fill: C.ochre, color: '#fff', size: 27, pad: 20 }), { x: 0, y: -190 }) +
+      card(730, 480, { fill: '#fff8ec', stroke: C.ochre, sw: 4.5, rx: 30 }) +
+      g(badge('お金（あとから取りもどせる！）', { fill: C.ochre, color: '#fff', size: 27, pad: 20 }), { x: 0, y: -182 }) +
       `<circle cx="0" cy="-24" r="64" fill="#f5ca45" stroke="#b38219" stroke-width="6"/>
        <text x="0" y="-20" font-size="54" font-weight="900" fill="#fff" text-anchor="middle" dominant-baseline="middle">¥</text>` +
       loopArrow(0, -24, 108, 92, { progress: eo(prog(t, cue(0), 1.0)), color: C.accent, width: 8, segments: 2, gapDeg: 36 }) +
-      ctext(0, 128, '使っても、働いてまた増やすことができる！', { size: 29, w: 900, fill: C.ink }) +
-      ctext(0, 184, '貯金して取っておくこともできるよね', { size: 23, w: 700, fill: C.muted }),
-      { x: 520, y: 480, s: Math.max(kL, 0.001) }
+      ctext(0, 122, '使っても、働いてまた増やすことができる！', { size: 29, w: 900, fill: C.ink }) +
+      ctext(0, 176, '貯金して取っておくこともできるよね', { size: 23, w: 700, fill: C.muted }),
+      { x: 520, y: 435, s: Math.max(kL, 0.001) }
     );
 
     const kR = back(clamp((t - cue(1) + 0.2) / 0.5));
     if (kR > 0.01) {
       o += g(
-        card(730, 500, { fill: '#fdeef3', stroke: C.redUi, sw: 4.5, rx: 30 }) +
-        g(badge('時間（1秒も買いもどせない！）', { fill: C.redUi, color: '#fff', size: 27, pad: 20 }), { x: 0, y: -190 }) +
+        card(730, 480, { fill: '#fdeef3', stroke: C.redUi, sw: 4.5, rx: 30 }) +
+        g(badge('時間（1秒も買いもどせない！）', { fill: C.redUi, color: '#fff', size: 27, pad: 20 }), { x: 0, y: -182 }) +
         `<circle cx="0" cy="-24" r="64" fill="#fff" stroke="${C.redUi}" stroke-width="6"/>
          <line x1="0" y1="-24" x2="0" y2="-62" stroke="${C.ink}" stroke-width="6" stroke-linecap="round"/>
          <line x1="0" y1="-24" x2="32" y2="-8" stroke="${C.redUi}" stroke-width="5" stroke-linecap="round"/>` +
         arrow(-165, -24, -85, -24, { color: C.redUi, width: 9, head: 20 }) +
         arrow(85, -24, 165, -24, { color: C.redUi, width: 9, head: 20 }) +
-        ctext(0, 128, 'だれにも平等に毎日8万6400秒！戻らない！', { size: 28, w: 900, fill: C.redUi }) +
-        ctext(0, 184, 'だからこそ「お金以上に大切」なんだね', { size: 23, w: 700, fill: C.muted }),
-        { x: 1400, y: 480, s: kR }
+        ctext(0, 122, 'だれにも平等に毎日8万6400秒！戻らない！', { size: 28, w: 900, fill: C.redUi }) +
+        ctext(0, 176, 'だからこそ「お金以上に大切」なんだね', { size: 23, w: 700, fill: C.muted }),
+        { x: 1400, y: 435, s: kR }
       );
     }
-    o += kidShow('B', t, 1735, 845, { s: 0.46, start: cue(2) - 0.3, side: 'left', size: 27 });
+    o += kidShow('B', t, 1735, 965, { s: 0.46, start: cue(2) - 0.3, bubble: false });
+    o += talkBubble('B', 1310, 775, 1695, 795, 25);
     return o;
   }
 });
