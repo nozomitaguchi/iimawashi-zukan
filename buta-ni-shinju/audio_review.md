@@ -1,3 +1,3 @@
-# buta-ni-shinju ナレーションの耳レビュー
+# buta-ni-shinju ナレーションの耳レビュー（gemini-3.8-flash）
 
-未レビュー（RuntimeError）。
+19行のうち、問題 0行。 OK
