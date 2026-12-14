@@ -505,19 +505,19 @@ SCENES.push({
 
     const kStage = eo(prog(t, 0.5, 0.6));
     o += g(
-      card(1420, 410, { fill: '#eef7f1', stroke: '#b7dec7', sw: 4, rx: 32 }) +
-      facePassSvg(-350, -8, 1.55) +
-      ctext(-350, 134, '昔の「顔」＝安心のパスポート！', { size: 25, w: 900, fill: C.blueUi }) +
-      arrow(-165, -8, 145, -8, { color: C.redUi, width: 11, head: 26, progress: eo(prog(t, 1.0, 1.0)) }) +
-      g(badge('信用の輪が広がる！', { fill: C.redUi, color: '#fff', size: 24, pad: 18 }), { x: -10, y: -72 }) +
-      faceNetworkSvg(365, -8, t, 1.1) +
-      ctext(365, 134, '知り合いが街じゅうに＝「顔が広い」！', { size: 25, w: 900, fill: C.accent }),
-      { x: 960, y: 555, o: kStage }
+      card(1420, 390, { fill: '#eef7f1', stroke: '#b7dec7', sw: 4, rx: 32 }) +
+      facePassSvg(-350, -12, 1.50) +
+      ctext(-350, 128, '昔の「顔」＝安心のパスポート！', { size: 25, w: 900, fill: C.blueUi }) +
+      arrow(-165, -12, 145, -12, { color: C.redUi, width: 11, head: 26, progress: eo(prog(t, 1.0, 1.0)) }) +
+      g(badge('信用の輪が広がる！', { fill: C.redUi, color: '#fff', size: 24, pad: 18 }), { x: -10, y: -76 }) +
+      faceNetworkSvg(365, -12, t, 1.06) +
+      ctext(365, 128, '知り合いが街じゅうに＝「顔が広い」！', { size: 25, w: 900, fill: C.accent }),
+      { x: 960, y: 515, o: kStage }
     );
 
     const kQ = back(clamp((t - cue(1)) / 0.5));
     if (kQ > 0.01) o += g(bubble(132, 102, '？', { size: 62, fill: C.goldSoft, color: C.accent }), { x: 1640, y: 200, s: kQ });
-    o += kidShow('B', t, 1735, 845, { s: 0.48, start: cue(2) - 0.35, side: 'left', size: 27 });
+    o += kidShow('B', t, 1735, 975, { s: 0.48, start: cue(2) - 0.35, side: 'left', size: 27 });
     return o;
   }
 });
@@ -566,7 +566,7 @@ SCENES.push({
       facePassSvg(0, -24, 1.55) +
       ctext(0, 128, '「あ、あの人なら安心だ！」と顔が通る！', { size: 29, w: 900, fill: C.ink }) +
       ctext(0, 184, '顔を覚えてもらうことが最大の信用だったんだ', { size: 23, w: 700, fill: C.muted }),
-      { x: 520, y: 480, s: Math.max(kL, 0.001) }
+      { x: 520, y: 440, s: Math.max(kL, 0.001) }
     );
 
     const kR = back(clamp((t - cue(2) + 0.25) / 0.5));
@@ -577,10 +577,10 @@ SCENES.push({
         faceNetworkSvg(0, -20, t, 1.05) +
         ctext(0, 128, 'いろんな分野に知り合いがいる＝顔が広い！', { size: 28, w: 900, fill: C.accent }) +
         ctext(0, 184, '頼りになる人のネットワークの広さを表す言葉だよ', { size: 23, w: 700, fill: C.muted }),
-        { x: 1400, y: 480, s: kR }
+        { x: 1400, y: 440, s: kR }
       );
     }
-    o += kidShow('K', t, 200, 845, { s: 0.46, start: cue(3) - 0.3, side: 'right', size: 26 });
+    o += kidShow('K', t, 200, 975, { s: 0.46, start: cue(3) - 0.3, side: 'right', size: 26 });
     return o;
   }
 });
@@ -596,12 +596,12 @@ SCENES.push({
     o += g(
       card(730, 500, { fill: '#fff8ec', stroke: C.ochre, sw: 4.5, rx: 30 }) +
       g(badge('① 脳には「顔」専門のスーパーエリア！', { fill: C.ochre, color: '#fff', size: 27, pad: 20 }), { x: 0, y: -190 }) +
-      `<circle cx="0" cy="-24" r="68" fill="#faecd0" stroke="${C.ochre}" stroke-width="5"/>` +
-      ctext(0, -34, '何千人もの', { size: 28, w: 900, fill: C.ochre }) +
-      ctext(0, 8, '顔を記憶！', { size: 32, w: 900, fill: C.redUi }) +
+      `<circle cx="0" cy="-22" r="92" fill="#faecd0" stroke="${C.ochre}" stroke-width="5"/>` +
+      ctext(0, -36, '何千人もの', { size: 25, w: 900, fill: C.ochre }) +
+      ctext(0, 8, '顔を記憶！', { size: 29, w: 900, fill: C.redUi }) +
       ctext(0, 128, '人間の脳は一瞬で「誰の顔か」見分けられる！', { size: 28, w: 900, fill: C.ink }) +
       ctext(0, 184, '仲間と協力して生きるために進化したチカラだよ', { size: 23, w: 700, fill: C.muted }),
-      { x: 520, y: 480, s: Math.max(kL, 0.001) }
+      { x: 520, y: 440, s: Math.max(kL, 0.001) }
     );
 
     const kR = back(clamp((t - cue(1) + 0.2) / 0.5));
@@ -619,10 +619,11 @@ SCENES.push({
         dots +
         ctext(0, 118, '友達の友達を6人たどると世界中の誰とでも！', { size: 28, w: 900, fill: C.redUi }) +
         ctext(0, 174, '人のつながりって思っている以上にすごいんだね', { size: 23, w: 700, fill: C.muted }),
-        { x: 1400, y: 480, s: kR }
+        { x: 1400, y: 440, s: kR }
       );
     }
-    o += kidShow('S', t, 1735, 845, { s: 0.46, start: cue(2) - 0.3, side: 'left', size: 27 });
+    o += kidShow('S', t, 1735, 975, { s: 0.46, start: cue(2) - 0.3, bubble: false });
+    o += talkBubble('S', 1300, 785, 1690, 795, 26);
     return o;
   }
 });
