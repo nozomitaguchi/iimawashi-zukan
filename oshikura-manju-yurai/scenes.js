@@ -483,10 +483,10 @@ function warmthScienceSvg(x, y, t, s = 1) {
     <g transform="translate(-260 5)">
       <rect x="-185" y="-175" width="370" height="350" rx="22" fill="#eef6ff" stroke="${C.blueUi}" stroke-width="4.5"/>
       <text x="0" y="-132" text-anchor="middle" font-size="28" font-weight="900" fill="${C.blueUi}">1人だと熱が逃げる</text>
-      <circle cx="0" cy="-8" r="56" fill="#d4ebff" stroke="${C.blueUi}" stroke-width="4"/>
-      <text x="0" y="2" text-anchor="middle" font-size="30" font-weight="900" fill="${C.blueUi}">ブルブル</text>
+      <circle cx="0" cy="-8" r="64" fill="#d4ebff" stroke="${C.blueUi}" stroke-width="4"/>
+      <text x="0" y="1" text-anchor="middle" font-size="26" font-weight="900" fill="${C.blueUi}">ブルブル</text>
       ${[0, 60, 120, 180, 240, 300].map(a => {
-        const r1 = 68, r2 = 104;
+        const r1 = 74, r2 = 108;
         const rad = a * Math.PI / 180;
         return `<line x1="${(Math.cos(rad)*r1).toFixed(1)}" y1="${(-8+Math.sin(rad)*r1).toFixed(1)}" x2="${(Math.cos(rad)*r2).toFixed(1)}" y2="${(-8+Math.sin(rad)*r2).toFixed(1)}" stroke="${C.blueUi}" stroke-width="5" stroke-linecap="round"/>`;
       }).join('')}
@@ -501,7 +501,8 @@ function warmthScienceSvg(x, y, t, s = 1) {
       ${[[-48, -10], [48, -10], [0, -48], [0, 30]].map(([px, py]) =>
         `<circle cx="${px}" cy="${py}" r="36" fill="#fffaf0" stroke="${C.redUi}" stroke-width="4"/>`
       ).join('')}
-      <text x="0" y="-2" text-anchor="middle" font-size="32" font-weight="900" fill="${C.redUi}">ポカポカ！</text>
+      <rect x="-86" y="-28" width="172" height="42" rx="21" fill="#fffaf0" opacity="0.92"/>
+      <text x="0" y="2" text-anchor="middle" font-size="30" font-weight="900" fill="${C.redUi}">ポカポカ！</text>
       <text x="0" y="114" text-anchor="middle" font-size="23" font-weight="900" fill="${C.redUi}">① 筋肉が熱をつくる（熱産生）</text>
       <text x="0" y="148" text-anchor="middle" font-size="23" font-weight="900" fill="${C.ink}">② 密着して 体温を逃がさない！</text>
     </g>
@@ -534,16 +535,17 @@ SCENES.push({
   draw(t) {
     let out = paperBg();
     out += g(badge('おしくらまんじゅうの ふしぎ', { fill: C.accent, size: 32, pad: 24 }), { x: 960, y: 126, o: prog(t, 0.1, 0.3) });
-    out += pop(card(1340, 470, { fill: '#fffaf0', stroke: C.accent }), t, 0.25, 960, 445);
-    out += pop(seiroManjuSvg(0, 20, t, 1.18), t, 0.45, 700, 455);
+    out += pop(card(1340, 470, { fill: '#fffaf0', stroke: C.accent }), t, 0.25, 960, 420);
+    out += pop(seiroManjuSvg(0, 20, t, 1.18), t, 0.45, 700, 430);
     out += pop(
       card(470, 290, { fill: '#fff', stroke: C.redUi }) +
       text(0, -76, '寒い冬の 押し合い遊び', { size: 32, w: 900, fill: C.ink }) +
       text(0, -4, 'なぜ お菓子の', { size: 34, w: 900, fill: C.blueUi }) +
       text(0, 72, '「まんじゅう」！？', { size: 46, w: 900, fill: C.redUi }),
-      t, 0.8, 1265, 445);
-    out += kidShow('S', t, 1735, 845, { s: 0.48, start: cue(2) - 0.35, side: 'left', size: 26 });
-    
+      t, 0.8, 1265, 420);
+    out += kidShow('S', t, 1735, 965, { s: 0.48, start: cue(2) - 0.35, bubble: false });
+    out += talkBubble('S', 1300, 790, 1690, 800, 25);
+
     return out;
   }
 });
@@ -572,15 +574,15 @@ SCENES.push({
       text(0, -48, '押し合い くらべ', { size: 42, w: 900, fill: C.ochre }) +
       text(0, 26, '↓ 短くなって', { size: 28, w: 900, fill: C.ink }) +
       text(0, 102, '「おしくら」！', { size: 52, w: 900, fill: C.redUi }),
-      t, 0.3, 620, 445);
-    out += g(text(0, 0, '＋', { size: 78, w: 900, fill: C.redUi }), { x: 960, y: 445, o: prog(t, 0.85, 0.3) });
+      t, 0.3, 620, 420);
+    out += g(text(0, 0, '＋', { size: 78, w: 900, fill: C.redUi }), { x: 960, y: 420, o: prog(t, 0.85, 0.3) });
     out += pop(
       card(540, 450, { fill: '#fffaf0', stroke: C.redUi }) +
       g(badge('せいろの饅頭みたい！', { fill: C.redUi, size: 24, pad: 18 }), { x: 0, y: -172 }) +
       seiroManjuSvg(0, 32, t, 0.96) +
       text(0, 174, 'ぎゅうぎゅう＆ホカホカの姿！', { size: 25, w: 900, fill: C.redUi }),
-      t, 1.0, 1300, 445);
-    out += kidShow('K', t, 200, 845, { s: 0.46, start: cue(3) - 0.3, side: 'right', size: 26 });
+      t, 1.0, 1300, 420);
+    out += kidShow('K', t, 200, 965, { s: 0.46, start: cue(3) - 0.3, side: 'right', size: 25 });
     return out;
   }
 });
@@ -591,9 +593,10 @@ SCENES.push({
   draw(t) {
     let out = paperBg();
     out += g(badge('ヒミツ②：筋肉の発熱＆密着保温の科学', { fill: C.redUi, size: 30, pad: 24 }), { x: 960, y: 126, o: prog(t, 0.1, 0.3) });
-    out += pop(warmthScienceSvg(0, 0, t, 1.24), t, 0.3, 960, 445);
-    out += kidShow('B', t, 1735, 845, { s: 0.48, start: cue(2) - 0.35, side: 'left', size: 26 });
-    
+    out += pop(warmthScienceSvg(0, 0, t, 1.24), t, 0.3, 960, 425);
+    out += kidShow('B', t, 1735, 965, { s: 0.48, start: cue(2) - 0.35, bubble: false });
+    out += talkBubble('B', 1300, 790, 1690, 800, 25);
+
     return out;
   }
 });
