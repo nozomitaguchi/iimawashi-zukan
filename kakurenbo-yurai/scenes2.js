@@ -53,7 +53,7 @@ SCENES.push({
       g(badge('きょうの あそび・ことば', { fill: C.ochre, color: '#fff', size: 28, pad: 24 }), { x: 0, y: -96 }) +
       text(0, 6, 'かくれんぼ の ひみつ', { size: 58, w: 900, fill: C.accent, ls: 0.05 }) +
       text(0, 72, '1000年前の貴族の遊び＆「ぼ」はお坊さんの坊！？', { size: 32, w: 800, fill: C.redUi }),
-      { x: 960, y: 205, s: Math.max(kCard, 0.001) }
+      { x: 960, y: 192, s: Math.max(kCard, 0.001) }
     );
 
     const kStage = eo(prog(t, 0.5, 0.6));
@@ -65,12 +65,13 @@ SCENES.push({
         ctext(0, -14, '平安時代から1000年！', { size: 34, w: 900, fill: C.ink }) +
         ctext(0, 46, 'さいごの「ぼ」って何の意味？', { size: 26, w: 800, fill: C.redUi }),
         { x: 370, y: 0 }),
-      { x: 960, y: 555, o: kStage }
+      { x: 960, y: 520, o: kStage }
     );
 
     const kQ = back(clamp((t - cue(1)) / 0.5));
-    if (kQ > 0.01) o += g(bubble(132, 102, '？', { size: 62, fill: C.goldSoft, color: C.accent }), { x: 1640, y: 200, s: kQ });
-    o += kidShow('S', t, 1735, 845, { s: 0.48, start: cue(2) - 0.35, side: 'left', size: 26 });
+    if (kQ > 0.01) o += g(bubble(132, 102, '？', { size: 62, fill: C.goldSoft, color: C.accent }), { x: 1640, y: 190, s: kQ });
+    o += kidShow('S', t, 1745, 965, { s: 0.45, start: cue(2) - 0.35, bubble: false });
+    o += talkBubble('S', 1320, 815, 1695, 825, 25);
     return o;
   }
 });
@@ -110,7 +111,7 @@ SCENES.push({
   id: 'origin',
   draw(t) {
     let o = paperBg();
-    o += g(badge('ヒミツ①：平安時代の「かくれ遊び」→ 江戸の「かくれん坊」！', { fill: C.blueUi, color: '#fff', size: 32, pad: 24 }), { x: 960, y: 126, s: back(clamp((t - 0.15) / 0.45)) });
+    o += g(badge('ヒミツ①：平安時代の「かくれ遊び」→ 江戸の「かくれん坊」！', { fill: C.blueUi, color: '#fff', size: 32, pad: 24 }), { x: 960, y: 120, s: back(clamp((t - 0.15) / 0.45)) });
 
     const steps = [
       { x: 345, start: cue(0), fill: '#fdeef3', stroke: C.redUi, tag: '① 1000年前・平安時代', tagCol: C.redUi, title: '貴族の「かくれ遊び」', sub: 'お屋敷で大人が楽しんでいた！', draw: `<rect x="-64" y="-42" width="128" height="84" rx="14" fill="#fff" stroke="${C.redUi}" stroke-width="4"/><text x="0" y="2" font-size="28" font-weight="900" fill="${C.redUi}" text-anchor="middle" dominant-baseline="middle">平安貴族</text>` },
@@ -126,14 +127,15 @@ SCENES.push({
         g(st.draw, { x: 0, y: -16, s: 1.15 }) +
         ctext(0, 118, st.title, { size: 30, w: 900, fill: C.ink }) +
         ctext(0, 172, st.sub, { size: 23, w: 700, fill: C.muted }),
-        { x: st.x, y: 480, s: k }
+        { x: st.x, y: 430, s: k }
       );
       if (i < 2) {
         const ka = prog(t, steps[i + 1].start - 0.1, 0.45);
-        if (ka > 0.02) o += arrow(st.x + 265, 480, steps[i + 1].x - 265, 480, { color: st.tagCol, width: 10, head: 24, progress: ka });
+        if (ka > 0.02) o += arrow(st.x + 265, 430, steps[i + 1].x - 265, 430, { color: st.tagCol, width: 10, head: 24, progress: ka });
       }
     });
-    o += kidShow('B', t, 200, 845, { s: 0.46, start: cue(3) - 0.3, side: 'right', size: 27 });
+    o += kidShow('B', t, 175, 965, { s: 0.44, start: cue(3) - 0.3, bubble: false });
+    o += talkBubble('B', 620, 795, 240, 805, 26);
     return o;
   }
 });
@@ -143,7 +145,7 @@ SCENES.push({
   id: 'brain',
   draw(t) {
     let o = paperBg();
-    o += g(badge('ヒミツ②：なぜ子どもは大好き？鬼の視点を想像する脳トレ！', { fill: C.accent, color: '#fff', size: 32, pad: 24 }), { x: 960, y: 126, s: back(clamp((t - 0.15) / 0.45)) });
+    o += g(badge('ヒミツ②：なぜ子どもは大好き？鬼の視点を想像する脳トレ！', { fill: C.accent, color: '#fff', size: 32, pad: 24 }), { x: 960, y: 120, s: back(clamp((t - 0.15) / 0.45)) });
 
     const kL = back(clamp((t - cue(0)) / 0.5));
     o += g(
@@ -152,7 +154,7 @@ SCENES.push({
       hidePeekSvg(0, -16, t, 1.35) +
       ctext(0, 134, '相手の視点を考える「心の理論」がぐんぐん育つ', { size: 27, w: 900, fill: C.accent }) +
       ctext(0, 188, 'じつは高度な空間認識＋想像力トレーニング！', { size: 23, w: 700, fill: C.muted }),
-      { x: 520, y: 480, s: Math.max(kL, 0.001) }
+      { x: 520, y: 430, s: Math.max(kL, 0.001) }
     );
 
     const kR = back(clamp((t - cue(1) + 0.2) / 0.5));
@@ -164,10 +166,11 @@ SCENES.push({
         g(bubble(270, 82, 'まあだだよ！', { size: 30, tail: 'right', fill: '#fff', color: C.accent }), { x: 120, y: 24 }) +
         ctext(0, 134, '声だけで合図を交わし、じっと待つ力も育つ！', { size: 28, w: 900, fill: C.ink }) +
         ctext(0, 188, 'ドキドキのスリルと見つかった安心感が楽しいね', { size: 23, w: 700, fill: C.muted }),
-        { x: 1400, y: 480, s: kR }
+        { x: 1400, y: 430, s: kR }
       );
     }
-    o += kidShow('K', t, 1735, 845, { s: 0.46, start: cue(2) - 0.3, side: 'left', size: 26 });
+    o += kidShow('K', t, 1750, 965, { s: 0.44, start: cue(2) - 0.3, bubble: false });
+    o += talkBubble('K', 1300, 795, 1690, 805, 25);
     return o;
   }
 });
