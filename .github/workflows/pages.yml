@@ -116,6 +116,12 @@ jobs:
                   sections=[{"heading":"意味","text":"食事と食事の間に食べるものです。"},{"heading":"小学生からの解説・由来","text":"昔の時刻の呼び方「八つ時」が由来です。昼の八つ時は午後2〜4時ごろに当たりますが、不定時法では季節によって時刻が変わりました。現在のおやつは午後3時に限りません。"},{"heading":"使い方・例文","text":"「今日のおやつはりんごにしよう。」"},{"heading":"クイズ","text":"やつは昔の何を表す？\n答え：時刻。"}]+[p for p in sections if p['heading']=='出典・参考資料']
               if v['slug']=='konpeito-yurai':
                   sections=[{"heading":"意味","text":"角のような突起がある小さな砂糖菓子です。"},{"heading":"小学生からの解説・由来","text":"ポルトガル語の confeito（砂糖菓子）に由来します。粒を回転させながら砂糖蜜を少しずつ加えて凹凸を育てます。製造日数は製法や大きさによって異なります。"},{"heading":"使い方・例文","text":"「星みたいな金平糖を見つけたよ。」"},{"heading":"クイズ","text":"名前は何語に由来する？\n答え：ポルトガル語。"}]+[p for p in sections if p['heading']=='出典・参考資料']
+              if v['slug']=='yamabiko-yurai':
+                  sections=[{"heading":"意味","text":"山や崖に向かって出した声が、少し遅れて返ってくる現象です。"},{"heading":"小学生からの解説・由来","text":"山彦は山の神や精霊を指す言葉でもあります。昔は声の反響を山の存在の返事と考えることがありました。実際には音波が離れた山や崖などで反射して耳に戻ります。反射音が十分遅れて届くと、元の音と区別できます。"},{"heading":"使い方・例文","text":"「山で声を出したら、やまびこが返ってきた。」似た言葉に「こだま」があります。"},{"heading":"クイズ","text":"声が返る科学的な理由は？\n答え：音の反射。"}]+[p for p in sections if p['heading']=='出典・参考資料']
+              if v['slug']=='chawanmushi-yurai':
+                  sections=[{"heading":"意味","text":"だしと卵を混ぜ、具を入れて器で蒸した料理です。"},{"heading":"小学生からの解説・由来","text":"茶碗に入れて蒸すことが名前の由来です。長崎の卓袱料理との関係を指摘する説がありますが、発祥を一つに断定することはできません。加熱すると卵のたんぱく質が変化して固まり、だしを含んだ柔らかな食感になります。"},{"heading":"使い方・例文","text":"「夕ごはんに茶碗蒸しを食べた。」熱い器には気をつけましょう。"},{"heading":"クイズ","text":"名前の「蒸し」は何を表す？\n答え：蒸気で加熱する調理方法。"}]+[p for p in sections if p['heading']=='出典・参考資料']
+              if v['slug']=='komorebi-yurai':
+                  sections=[{"heading":"意味","text":"木の葉や枝の間から差し込む日の光です。"},{"heading":"小学生からの解説・由来","text":"木漏れ日は木の間から漏れる日光を表す言葉です。英語でも sunlight filtering through leaves などと表現できます。葉の隙間が十分小さく、地面まで適度な距離があると、太陽の像が丸く映ることがあります。すべての光の斑点が丸くなるわけではありません。"},{"heading":"使い方・例文","text":"「木漏れ日の中を散歩した。」日食のときは地面の光の形が欠けて見えることもあります。太陽を直接見ないようにしましょう。"},{"heading":"クイズ","text":"葉の小さな隙間から映る丸い光は何の形？\n答え：太陽の形。"}]+[p for p in sections if p['heading']=='出典・参考資料']
               if any(p['heading']!='出典・参考資料' and p['text'].strip() for p in sections):
                   article.write_text(json.dumps(dict(sections=sections),ensure_ascii=False))
               else:
