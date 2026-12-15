@@ -479,8 +479,8 @@ function reflexBrainSvg(x, y, t, s = 1) {
     <g transform="translate(30 5)">
       <rect x="-118" y="-155" width="236" height="310" rx="22" fill="#fffaf0" stroke="${C.ochre}" stroke-width="4.5"/>
       <text x="0" y="-110" text-anchor="middle" font-size="24" font-weight="900" fill="${C.ochre}">② 脳が記憶を再生</text>
-      <circle cx="0" cy="-10" r="56" fill="#fde3a7" stroke="${C.ochre}" stroke-width="4"/>
-      <text x="0" y="0" text-anchor="middle" font-size="28" font-weight="900" fill="${C.redUi}">すっぱい!</text>
+      <circle cx="0" cy="-10" r="68" fill="#fde3a7" stroke="${C.ochre}" stroke-width="4"/>
+      <text x="0" y="-1" text-anchor="middle" font-size="24" font-weight="900" fill="${C.redUi}">すっぱい!</text>
       <text x="0" y="96" text-anchor="middle" font-size="22" font-weight="900" fill="${C.ink}">強い酸から</text>
       <text x="0" y="128" text-anchor="middle" font-size="22" font-weight="900" fill="${C.redUi}">口を守れ！指令</text>
     </g>
@@ -503,15 +503,16 @@ SCENES.push({
   draw(t) {
     let out = paperBg();
     out += g(badge('うめぼしの ふしぎ', { fill: C.accent, size: 32, pad: 24 }), { x: 960, y: 126, o: prog(t, 0.1, 0.3) });
-    out += pop(card(1340, 470, { fill: '#fff5f2', stroke: C.redUi }), t, 0.25, 960, 445);
-    out += pop(umeboshiSvg(0, 0, t, 1.42), t, 0.45, 700, 445);
+    out += pop(card(1340, 470, { fill: '#fff5f2', stroke: C.redUi }), t, 0.25, 960, 420);
+    out += pop(umeboshiSvg(0, 0, t, 1.42), t, 0.45, 700, 420);
     out += pop(
       card(490, 290, { fill: '#fff', stroke: C.redUi }) +
       text(0, -76, '見るだけでツバが出る', { size: 34, w: 900, fill: C.blueUi }) +
       text(0, -4, '＆ 100年腐らない', { size: 36, w: 900, fill: C.ink }) +
       text(0, 72, '最強パワーの秘密！', { size: 42, w: 900, fill: C.redUi }),
-      t, 0.8, 1260, 445);
-    out += kidShow('S', t, 1735, 845, { s: 0.48, start: cue(2) - 0.35, side: 'left', size: 26 });
+      t, 0.8, 1260, 420);
+    out += kidShow('S', t, 1735, 965, { s: 0.48, start: cue(2) - 0.35, bubble: false });
+    out += talkBubble('S', 1300, 790, 1690, 800, 25);
     return out;
   }
 });
@@ -540,15 +541,15 @@ SCENES.push({
       text(0, -42, 'もとは中国の「薬」！', { size: 42, w: 900, fill: C.ochre }) +
       text(0, 34, 'クエン酸＋たっぷりの塩で', { size: 30, w: 900, fill: C.ink }) +
       text(0, 106, '戦国武将の疲れ＆食中毒を防ぐ！', { size: 27, w: 900, fill: C.redUi }),
-      t, 0.3, 620, 445);
+      t, 0.3, 620, 420);
     out += pop(
       card(560, 450, { fill: '#eef8f3', stroke: C.accent }) +
       g(badge('日の丸弁当の知恵', { fill: C.accent, size: 24, pad: 18 }), { x: 0, y: -172 }) +
       `<rect x="-110" y="-65" width="220" height="128" rx="16" fill="#fff" stroke="${C.line}" stroke-width="4"/>` +
       `<circle cx="0" cy="-1" r="34" fill="${C.redUi}"/>` +
       text(0, 114, 'ごはんが傷むのを防ぐ 抗菌の知恵！', { size: 27, w: 900, fill: C.accent }),
-      t, 0.9, 1300, 445);
-    out += kidShow('K', t, 200, 845, { s: 0.46, start: cue(3) - 0.3, side: 'right', size: 26 });
+      t, 0.9, 1300, 420);
+    out += kidShow('K', t, 200, 965, { s: 0.46, start: cue(3) - 0.3, side: 'right', size: 25 });
     return out;
   }
 });
@@ -559,8 +560,9 @@ SCENES.push({
   draw(t) {
     let out = paperBg();
     out += g(badge('ヒミツ②：想像だけでツバが出る脳の「条件反射」！', { fill: C.blueUi, size: 30, pad: 24 }), { x: 960, y: 126, o: prog(t, 0.1, 0.3) });
-    out += pop(reflexBrainSvg(0, 0, t, 1.18), t, 0.3, 960, 445);
-    out += kidShow('B', t, 1735, 845, { s: 0.48, start: cue(2) - 0.35, side: 'left', size: 26 });
+    out += pop(reflexBrainSvg(0, 0, t, 1.18), t, 0.3, 960, 425);
+    out += kidShow('B', t, 1735, 965, { s: 0.48, start: cue(2) - 0.35, bubble: false });
+    out += talkBubble('B', 1300, 790, 1690, 800, 25);
     return out;
   }
 });
