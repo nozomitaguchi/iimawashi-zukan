@@ -68,16 +68,17 @@ SCENES.push({
   id: 'hook',
   draw(t) {
     let out = paperBg();
-    out += g(badge('みその ふしぎ', { fill: C.accent, size: 32, pad: 24 }), { x: 960, y: 126, o: prog(t, 0.1, 0.3) });
-    out += pop(card(1340, 470, { fill: '#fffaf0', stroke: C.ochre }), t, 0.25, 960, 445);
-    out += pop(misoGradientSvg(0, -10, t, 1.38), t, 0.45, 700, 445);
+    out += g(badge('みその ふしぎ', { fill: C.accent, size: 32, pad: 24 }), { x: 960, y: 120, o: prog(t, 0.1, 0.3) });
+    out += pop(card(1340, 470, { fill: '#fffaf0', stroke: C.ochre }), t, 0.25, 960, 420);
+    out += pop(misoGradientSvg(0, -10, t, 1.38), t, 0.45, 700, 420);
     out += pop(
       card(480, 290, { fill: '#fff', stroke: C.redUi }) +
       text(0, -76, '同じ大豆から作るのに', { size: 32, w: 900, fill: C.ink }) +
       text(0, -4, '白みそ・赤みそ', { size: 42, w: 900, fill: C.redUi }) +
       text(0, 72, 'なぜ色がちがうの！？', { size: 38, w: 900, fill: C.ochre }),
-      t, 0.8, 1260, 445);
-    out += kidShow('B', t, 1735, 845, { s: 0.48, start: cue(2) - 0.35, side: 'left', size: 26 });
+      t, 0.8, 1260, 420);
+    out += kidShow('B', t, 1745, 965, { s: 0.45, start: cue(2) - 0.35, bubble: false });
+    out += talkBubble('B', 1320, 795, 1695, 805, 25);
     return out;
   }
 });
@@ -99,23 +100,24 @@ SCENES.push({
   id: 'origin',
   draw(t) {
     let out = paperBg();
-    out += g(badge('ヒミツ①：1300年まえの「未醤（みしょう）」語源！', { fill: C.ochre, size: 30, pad: 24 }), { x: 960, y: 126, o: prog(t, 0.1, 0.3) });
+    out += g(badge('ヒミツ①：1300年まえの「未醤（みしょう）」語源！', { fill: C.ochre, size: 30, pad: 24 }), { x: 960, y: 120, o: prog(t, 0.1, 0.3) });
     out += pop(
       card(540, 450, { fill: '#fffaf0', stroke: C.ochre }) +
       g(badge('名前の由来', { fill: C.ochre, size: 24, pad: 18 }), { x: 0, y: -172 }) +
       text(0, -44, '未醤（みしょう）', { size: 48, w: 900, fill: C.ochre }) +
       text(0, 34, '中国の調味料「醤（ひしお）」の途中', { size: 26, w: 900, fill: C.ink }) +
       text(0, 106, 'なまって「みそ」になった！', { size: 34, w: 900, fill: C.redUi }),
-      t, 0.3, 620, 445);
-    out += g(arrowH(110, C.redUi), { x: 960, y: 445, o: prog(t, 0.9, 0.35) });
+      t, 0.3, 620, 420);
+    out += g(arrowH(110, C.redUi), { x: 960, y: 420, o: prog(t, 0.9, 0.35) });
     out += pop(
       card(540, 450, { fill: '#eef8f3', stroke: C.accent }) +
       g(badge('戦国武将のパワー食！', { fill: C.accent, size: 24, pad: 18 }), { x: 0, y: -172 }) +
       text(0, -44, '栄養満点＆腐りにくい！', { size: 38, w: 900, fill: C.accent }) +
       text(0, 34, '武田信玄や徳川家康も愛用', { size: 30, w: 900, fill: C.ink }) +
       text(0, 106, '日本各地に個性派みそが誕生！', { size: 28, w: 900, fill: C.ochre }),
-      t, 1.0, 1300, 445);
-    out += kidShow('S', t, 200, 845, { s: 0.46, start: cue(3) - 0.3, side: 'right', size: 26 });
+      t, 1.0, 1300, 420);
+    out += kidShow('S', t, 175, 965, { s: 0.44, start: cue(3) - 0.3, bubble: false });
+    out += talkBubble('S', 620, 795, 240, 805, 25);
     return out;
   }
 });
@@ -125,9 +127,10 @@ SCENES.push({
   id: 'ferment',
   draw(t) {
     let out = paperBg();
-    out += g(badge('ヒミツ②：色とコクが変わる「メイラード反応」の科学', { fill: C.redUi, size: 30, pad: 24 }), { x: 960, y: 126, o: prog(t, 0.1, 0.3) });
-    out += pop(maillardSvg(0, 0, t, 1.32), t, 0.3, 960, 445);
-    out += kidShow('K', t, 1735, 845, { s: 0.48, start: cue(2) - 0.35, side: 'left', size: 26 });
+    out += g(badge('ヒミツ②：色とコクが変わる「メイラード反応」の科学', { fill: C.redUi, size: 30, pad: 24 }), { x: 960, y: 120, o: prog(t, 0.1, 0.3) });
+    out += pop(maillardSvg(0, 0, t, 1.32), t, 0.3, 960, 420);
+    out += kidShow('K', t, 1750, 965, { s: 0.44, start: cue(2) - 0.35, bubble: false });
+    out += talkBubble('K', 1300, 795, 1690, 805, 25);
     return out;
   }
 });
