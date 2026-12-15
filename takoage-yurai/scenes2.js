@@ -55,12 +55,12 @@ function liftPhysicsSvg(x, y, t, s = 1) {
     <!-- 斜めに傾いた凧の断面 -->
     <g transform="translate(20 -5) rotate(-32)">
       <rect x="-110" y="-10" width="220" height="20" rx="8" fill="${C.ochre}" stroke="#7c5228" stroke-width="4"/>
-      <text x="0" y="-26" text-anchor="middle" font-size="26" font-weight="900" fill="#7c5228">ななめの 角度！</text>
+      <text x="-85" y="-26" text-anchor="middle" font-size="24" font-weight="900" fill="#7c5228">ななめの 角度！</text>
     </g>
     <!-- 風が下へはじかれる矢印 -->
     <line x1="65" y1="25" x2="195" y2="115" stroke="${C.blueUi}" stroke-width="6" stroke-dasharray="10 7"/>
     <polygon points="205,122 182,118 196,100" fill="${C.blueUi}"/>
-    <text x="220" y="92" text-anchor="middle" font-size="23" font-weight="900" fill="${C.blueUi}">風が下へ！</text>
+    <text x="242" y="74" text-anchor="middle" font-size="23" font-weight="900" fill="${C.blueUi}">風が下へ！</text>
     <!-- 上向きの揚力矢印 -->
     <line x1="20" y1="-25" x2="20" y2="-155" stroke="${C.redUi}" stroke-width="9" stroke-linecap="round"/>
     <polygon points="20,-172 2,-142 38,-142" fill="${C.redUi}"/>
@@ -79,17 +79,17 @@ SCENES.push({
   id: 'hook',
   draw(t) {
     let out = paperBg();
-    out += g(badge('たこあげの ふしぎ', { fill: C.accent, size: 32, pad: 24 }), { x: 960, y: 126, o: prog(t, 0.1, 0.3) });
-    out += pop(card(1340, 470, { fill: '#eef7fc', stroke: C.blueUi }), t, 0.25, 960, 445);
-    out += pop(edoKiteSvg(0, 0, t, 1.15, 'いか？'), t, 0.45, 700, 415);
+    out += g(badge('たこあげの ふしぎ', { fill: C.accent, size: 32, pad: 24 }), { x: 960, y: 120, o: prog(t, 0.1, 0.3) });
+    out += pop(card(1340, 470, { fill: '#eef7fc', stroke: C.blueUi }), t, 0.25, 960, 420);
+    out += pop(edoKiteSvg(0, 0, t, 1.15, 'いか？'), t, 0.45, 700, 390);
     out += pop(
       card(480, 290, { fill: '#fff', stroke: C.redUi }) +
       text(0, -78, '空を飛ぶのになぜ', { size: 34, w: 900, fill: C.ink }) +
       text(0, -6, '海の「タコ」？', { size: 46, w: 900, fill: C.redUi }) +
       text(0, 74, '昔は「イカ」だった！', { size: 36, w: 900, fill: C.blueUi }),
-      t, 0.8, 1255, 445);
-    out += kidShow('B', t, 1735, 845, { s: 0.48, start: cue(2) - 0.35, side: 'left', size: 26 });
-    
+      t, 0.8, 1255, 420);
+    out += kidShow('B', t, 1745, 965, { s: 0.45, start: cue(2) - 0.35, bubble: false });
+    out += talkBubble('B', 1320, 795, 1695, 805, 25);
     return out;
   }
 });
@@ -111,23 +111,24 @@ SCENES.push({
   id: 'origin',
   draw(t) {
     let out = paperBg();
-    out += g(badge('ヒミツ①：禁止令をかわした江戸っ子のとんち！', { fill: C.ochre, size: 30, pad: 24 }), { x: 960, y: 126, o: prog(t, 0.1, 0.3) });
+    out += g(badge('ヒミツ①：禁止令をかわした江戸っ子のとんち！', { fill: C.ochre, size: 30, pad: 24 }), { x: 960, y: 120, o: prog(t, 0.1, 0.3) });
     out += pop(
       card(540, 455, { fill: '#fffaf0', stroke: C.blueUi }) +
       g(badge('江戸のおふれ', { fill: C.blueUi, size: 24, pad: 18 }), { x: 0, y: -178 }) +
       edoKiteSvg(0, -10, t, 0.82, 'いか') +
       text(0, 152, '「いかのぼり 禁止！」', { size: 32, w: 900, fill: C.redUi }) +
       text(0, 192, '人がぶつかって危ない！', { size: 22, w: 700, fill: C.ink }),
-      t, 0.3, 620, 445);
-    out += g(arrowH(120, C.redUi), { x: 905, y: 445, o: prog(t, 0.9, 0.35) });
+      t, 0.3, 620, 420);
+    out += g(arrowH(120, C.redUi), { x: 905, y: 420, o: prog(t, 0.9, 0.35) });
     out += pop(
       card(540, 455, { fill: '#fffaf0', stroke: C.redUi }) +
       g(badge('江戸っ子の言い返し！', { fill: C.redUi, size: 24, pad: 18 }), { x: 0, y: -178 }) +
       edoKiteSvg(0, -10, t, 0.82, 'たこ') +
       text(0, 152, '「イカじゃない、タコだ！」', { size: 30, w: 900, fill: C.redUi }) +
       text(0, 192, '名前をかえて 遊びつづけた！', { size: 22, w: 700, fill: C.ink }),
-      t, 1.0, 1300, 445);
-    out += kidShow('S', t, 200, 845, { s: 0.46, start: cue(3) - 0.3, side: 'right', size: 26 });
+      t, 1.0, 1300, 420);
+    out += kidShow('S', t, 175, 965, { s: 0.44, start: cue(3) - 0.3, bubble: false });
+    out += talkBubble('S', 620, 795, 240, 805, 25);
     return out;
   }
 });
@@ -137,11 +138,11 @@ SCENES.push({
   id: 'lift',
   draw(t) {
     let out = paperBg();
-    out += g(badge('ヒミツ②：飛行機と同じ「揚力」で飛ぶ科学', { fill: C.blueUi, size: 30, pad: 24 }), { x: 960, y: 126, o: prog(t, 0.1, 0.3) });
-    out += pop(card(1380, 470, { fill: '#f4faff', stroke: C.blueUi }), t, 0.25, 960, 445);
-    out += pop(liftPhysicsSvg(0, 22, t, 1.32), t, 0.45, 960, 450);
-    out += kidShow('K', t, 1735, 845, { s: 0.48, start: cue(2) - 0.35, side: 'left', size: 26 });
-    
+    out += g(badge('ヒミツ②：飛行機と同じ「揚力」で飛ぶ科学', { fill: C.blueUi, size: 30, pad: 24 }), { x: 960, y: 120, o: prog(t, 0.1, 0.3) });
+    out += pop(card(1380, 470, { fill: '#f4faff', stroke: C.blueUi }), t, 0.25, 960, 420);
+    out += pop(liftPhysicsSvg(0, 12, t, 1.22), t, 0.45, 960, 420);
+    out += kidShow('K', t, 1750, 965, { s: 0.44, start: cue(2) - 0.35, bubble: false });
+    out += talkBubble('K', 1290, 795, 1690, 805, 25);
     return out;
   }
 });

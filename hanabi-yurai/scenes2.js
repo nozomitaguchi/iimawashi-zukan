@@ -66,7 +66,7 @@ SCENES.push({
       g(badge('きょうの かがく・なつ', { fill: C.ochre, color: '#fff', size: 28, pad: 24 }), { x: 0, y: -96 }) +
       text(0, 6, 'はなび の ひみつ', { size: 58, w: 900, fill: C.accent, ls: 0.05 }) +
       text(0, 72, '赤や青の光は「金属」を燃やしてるってホント！？', { size: 32, w: 800, fill: C.redUi }),
-      { x: 960, y: 205, s: Math.max(kCard, 0.001) }
+      { x: 960, y: 192, s: Math.max(kCard, 0.001) }
     );
 
     const kStage = eo(prog(t, 0.5, 0.6));
@@ -78,12 +78,13 @@ SCENES.push({
       ctext(-390, 130, '赤（ストロンチウム）', { size: 24, w: 900, fill: '#ff9b9b' }) +
       ctext(0, 130, '青（銅の仲間！）', { size: 25, w: 900, fill: '#8fd3ff' }) +
       ctext(390, 130, '緑（バリウム）', { size: 24, w: 900, fill: '#98f0aa' }),
-      { x: 960, y: 555, o: kStage }
+      { x: 960, y: 520, o: kStage }
     );
 
     const kQ = back(clamp((t - cue(1)) / 0.5));
-    if (kQ > 0.01) o += g(bubble(132, 102, '？', { size: 62, fill: C.goldSoft, color: C.accent }), { x: 1640, y: 200, s: kQ });
-    o += kidShow('B', t, 1735, 845, { s: 0.48, start: cue(2) - 0.35, side: 'left', size: 26 });
+    if (kQ > 0.01) o += g(bubble(132, 102, '？', { size: 62, fill: C.goldSoft, color: C.accent }), { x: 1640, y: 190, s: kQ });
+    o += kidShow('B', t, 1745, 965, { s: 0.45, start: cue(2) - 0.35, bubble: false });
+    o += talkBubble('B', 1320, 815, 1695, 825, 25);
     return o;
   }
 });
@@ -123,7 +124,7 @@ SCENES.push({
   id: 'origin',
   draw(t) {
     let o = paperBg();
-    o += g(badge('ヒミツ①：丸く開く「割玉」の断面図 × 金属の炎色反応！', { fill: C.blueUi, color: '#fff', size: 33, pad: 26 }), { x: 960, y: 126, s: back(clamp((t - 0.15) / 0.45)) });
+    o += g(badge('ヒミツ①：丸く開く「割玉」の断面図 × 金属の炎色反応！', { fill: C.blueUi, color: '#fff', size: 33, pad: 26 }), { x: 960, y: 120, s: back(clamp((t - 0.15) / 0.45)) });
 
     const kL = back(clamp((t - cue(0)) / 0.5));
     o += g(
@@ -135,7 +136,7 @@ SCENES.push({
       fireworkBurstSvg(155, -20, 68, '#ff6b6b', '#57b8ff', t) +
       ctext(0, 128, '外周に「星」を均等に並べるから360°まんまる！', { size: 27, w: 900, fill: C.ink }) +
       ctext(0, 184, 'ハートやニコちゃんも星の並べ方でデザインするよ', { size: 23, w: 700, fill: C.muted }),
-      { x: 520, y: 480, s: Math.max(kL, 0.001) }
+      { x: 520, y: 430, s: Math.max(kL, 0.001) }
     );
 
     const kR = back(clamp((t - cue(2) + 0.25) / 0.5));
@@ -149,10 +150,11 @@ SCENES.push({
         `<circle cx="210" cy="-32" r="36" fill="#57b8ff"/><text x="210" y="-30" font-size="26" font-weight="900" fill="#fff" text-anchor="middle" dominant-baseline="middle">青</text><text x="210" y="32" font-size="18" font-weight="800" fill="#b8e2ff" text-anchor="middle">銅（どう）</text>` +
         ctext(0, 128, '金属を燃やすと決まった色に光る科学！', { size: 29, w: 900, fill: '#ffd97a' }) +
         ctext(0, 184, '特に銅の「青色」は一番むずかしい職人の技だよ', { size: 23, w: 700, fill: '#d9eefc' }),
-        { x: 1400, y: 480, s: kR }
+        { x: 1400, y: 430, s: kR }
       );
     }
-    o += kidShow('K', t, 200, 845, { s: 0.46, start: cue(3) - 0.3, side: 'right', size: 26 });
+    o += kidShow('K', t, 175, 965, { s: 0.44, start: cue(3) - 0.3, bubble: false });
+    o += talkBubble('K', 660, 795, 240, 805, 25);
     return o;
   }
 });
@@ -162,7 +164,7 @@ SCENES.push({
   id: 'edo',
   draw(t) {
     let o = paperBg();
-    o += g(badge('ヒミツ②：江戸の隅田川「たまや〜！かぎや〜！」のライバル物語', { fill: C.accent, color: '#fff', size: 32, pad: 24 }), { x: 960, y: 126, s: back(clamp((t - 0.15) / 0.45)) });
+    o += g(badge('ヒミツ②：江戸の隅田川「たまや〜！かぎや〜！」のライバル物語', { fill: C.accent, color: '#fff', size: 32, pad: 24 }), { x: 960, y: 120, s: back(clamp((t - 0.15) / 0.45)) });
 
     const kL = back(clamp((t - cue(0)) / 0.5));
     o += g(
@@ -173,7 +175,7 @@ SCENES.push({
       `<rect x="-280" y="18" width="560" height="58" rx="14" fill="#2c4f78"/>` +
       ctext(0, 128, '災いを払い、みんなを元気にする祈りの花火！', { size: 28, w: 900, fill: '#ffd97a' }) +
       ctext(0, 184, 'これが今の日本の花火大会のルーツなんだよ', { size: 23, w: 700, fill: '#d9eefc' }),
-      { x: 520, y: 480, s: Math.max(kL, 0.001) }
+      { x: 520, y: 430, s: Math.max(kL, 0.001) }
     );
 
     const kR = back(clamp((t - cue(1) + 0.2) / 0.5));
@@ -190,10 +192,11 @@ SCENES.push({
         ctext(142, 22, 'たまや（のれん分け）', { size: 20, w: 800, fill: C.ink }) +
         ctext(0, 128, '応援のかけ声が今も残る「たまや〜！かぎや〜！」', { size: 27, w: 900, fill: C.redUi }) +
         ctext(0, 184, '切磋琢磨したから日本の花火は世界一になったんだ', { size: 23, w: 700, fill: C.muted }),
-        { x: 1400, y: 480, s: kR }
+        { x: 1400, y: 430, s: kR }
       );
     }
-    o += kidShow('S', t, 1735, 845, { s: 0.46, start: cue(2) - 0.3, side: 'left', size: 27 });
+    o += kidShow('S', t, 1750, 965, { s: 0.44, start: cue(2) - 0.3, bubble: false });
+    o += talkBubble('S', 1300, 795, 1690, 805, 25);
     return o;
   }
 });
