@@ -493,16 +493,17 @@ SCENES.push({
   id: 'hook',
   draw(t) {
     let out = paperBg();
-    out += g(badge('しちごさんの ふしぎ', { fill: C.accent, size: 32, pad: 24 }), { x: 960, y: 126, o: prog(t, 0.1, 0.3) });
-    out += pop(card(1340, 470, { fill: '#fffaf0', stroke: C.redUi }), t, 0.25, 960, 445);
-    out += pop(chitoseAmeSvg(0, 12, t, 1.32), t, 0.45, 700, 445);
+    out += g(badge('しちごさんの ふしぎ', { fill: C.accent, size: 32, pad: 24 }), { x: 960, y: 120, o: prog(t, 0.1, 0.3) });
+    out += pop(card(1340, 470, { fill: '#fffaf0', stroke: C.redUi }), t, 0.25, 960, 420);
+    out += pop(chitoseAmeSvg(0, 12, t, 1.32), t, 0.45, 700, 420);
     out += pop(
       card(490, 290, { fill: '#fff', stroke: C.redUi }) +
       text(0, -76, 'なぜ 2・4・6さい', { size: 34, w: 900, fill: C.ink }) +
       text(0, -4, 'じゃなく', { size: 34, w: 900, fill: C.blueUi }) +
       text(0, 72, '「3・5・7さい」！？', { size: 46, w: 900, fill: C.redUi }),
-      t, 0.8, 1260, 445);
-    out += kidShow('S', t, 1735, 845, { s: 0.48, start: cue(2) - 0.35, side: 'left', size: 26 });
+      t, 0.8, 1260, 420);
+    out += kidShow('S', t, 1745, 965, { s: 0.45, start: cue(2) - 0.35, bubble: false });
+    out += talkBubble('S', 1320, 795, 1695, 805, 25);
     return out;
   }
 });
@@ -524,7 +525,7 @@ SCENES.push({
   id: 'origin',
   draw(t) {
     let out = paperBg();
-    out += g(badge('ヒミツ①：江戸時代の3つの成長儀式が合体！', { fill: C.ochre, size: 30, pad: 24 }), { x: 960, y: 126, o: prog(t, 0.1, 0.3) });
+    out += g(badge('ヒミツ①：江戸時代の3つの成長儀式が合体！', { fill: C.ochre, size: 30, pad: 24 }), { x: 960, y: 120, o: prog(t, 0.1, 0.3) });
     const rituals = [
       [-430, '3さい', '髪置き（かみおき）', '髪を伸ばし始める', C.redUi],
       [0,    '5さい', '袴着（はかまぎ）', 'はじめて袴をはく', C.ochre],
@@ -537,9 +538,10 @@ SCENES.push({
         ctext(0, -104, age, { size: 34, w: 900, fill: '#fff' }) +
         ctext(0, 22, name, { size: 32, w: 900, fill: col }) +
         ctext(0, 108, sub, { size: 26, w: 700, fill: C.ink }),
-        t, 0.35 + idx * 0.4, 960 + dx, 455);
+        t, 0.35 + idx * 0.4, 960 + dx, 425);
     });
-    out += kidShow('K', t, 200, 845, { s: 0.46, start: cue(3) - 0.3, side: 'right', size: 26 });
+    out += kidShow('K', t, 175, 965, { s: 0.44, start: cue(3) - 0.3, bubble: false });
+    out += talkBubble('K', 620, 795, 240, 805, 25);
     return out;
   }
 });
@@ -549,9 +551,10 @@ SCENES.push({
   id: 'odd',
   draw(t) {
     let out = paperBg();
-    out += g(badge('ヒミツ②：奇数のおめでたさ＆「3＋5＋7＝15」！', { fill: C.redUi, size: 30, pad: 24 }), { x: 960, y: 126, o: prog(t, 0.1, 0.3) });
-    out += pop(oddNumberSvg(0, 0, t, 1.32), t, 0.3, 960, 445);
-    out += kidShow('B', t, 1735, 845, { s: 0.48, start: cue(2) - 0.35, side: 'left', size: 26 });
+    out += g(badge('ヒミツ②：奇数のおめでたさ＆「3＋5＋7＝15」！', { fill: C.redUi, size: 30, pad: 24 }), { x: 960, y: 120, o: prog(t, 0.1, 0.3) });
+    out += pop(oddNumberSvg(0, 0, t, 1.32), t, 0.3, 960, 420);
+    out += kidShow('B', t, 1745, 965, { s: 0.45, start: cue(2) - 0.35, bubble: false });
+    out += talkBubble('B', 1300, 795, 1690, 805, 25);
     return out;
   }
 });

@@ -476,16 +476,17 @@ SCENES.push({
   id: 'hook',
   draw(t) {
     let out = paperBg();
-    out += g(badge('でるくいはうたれる', { fill: C.accent, size: 32, pad: 24 }), { x: 960, y: 126, o: prog(t, 0.1, 0.3) });
-    out += pop(card(1340, 470, { fill: '#fffaf0', stroke: C.ochre }), t, 0.25, 960, 445);
-    out += pop(stakesSvg(0, 26, t, 1.18, false), t, 0.45, 700, 445);
+    out += g(badge('でるくいはうたれる', { fill: C.accent, size: 32, pad: 24 }), { x: 960, y: 120, o: prog(t, 0.1, 0.3) });
+    out += pop(card(1340, 470, { fill: '#fffaf0', stroke: C.ochre }), t, 0.25, 960, 420);
+    out += pop(stakesSvg(0, 26, t, 1.18, false), t, 0.45, 700, 420);
     out += pop(
       card(480, 290, { fill: '#fff', stroke: C.redUi }) +
       text(0, -76, '「出る杭は打たれる」', { size: 34, w: 900, fill: C.redUi }) +
       text(0, -4, 'でも じつは…', { size: 34, w: 900, fill: C.ink }) +
       text(0, 72, '出すぎた杭は打たれない！', { size: 34, w: 900, fill: C.accent }),
-      t, 0.8, 1260, 445);
-    out += kidShow('B', t, 1735, 845, { s: 0.48, start: cue(2) - 0.35, side: 'left', size: 26 });
+      t, 0.8, 1260, 420);
+    out += kidShow('B', t, 1745, 965, { s: 0.45, start: cue(2) - 0.35, bubble: false });
+    out += talkBubble('B', 1320, 795, 1695, 805, 25);
     return out;
   }
 });
@@ -507,22 +508,23 @@ SCENES.push({
   id: 'origin',
   draw(t) {
     let out = paperBg();
-    out += g(badge('ヒミツ①：地面の「杭」の高さをそろえる語源！', { fill: C.ochre, size: 30, pad: 24 }), { x: 960, y: 126, o: prog(t, 0.1, 0.3) });
+    out += g(badge('ヒミツ①：地面の「杭」の高さをそろえる語源！', { fill: C.ochre, size: 30, pad: 24 }), { x: 960, y: 120, o: prog(t, 0.1, 0.3) });
     out += pop(
       card(560, 450, { fill: '#fffaf0', stroke: C.ochre }) +
       g(badge('工事の現場', { fill: C.ochre, size: 24, pad: 18 }), { x: 0, y: -172 }) +
       stakesSvg(0, 26, t, 0.92, false) +
       text(0, 152, '1本だけ飛び出ると 危ない！', { size: 28, w: 900, fill: C.ink }),
-      t, 0.3, 620, 445);
-    out += g(arrowH(110, C.redUi), { x: 960, y: 445, o: prog(t, 0.9, 0.35) });
+      t, 0.3, 620, 420);
+    out += g(arrowH(110, C.redUi), { x: 960, y: 420, o: prog(t, 0.9, 0.35) });
     out += pop(
       card(560, 450, { fill: '#fff5f2', stroke: C.redUi }) +
       g(badge('人の心理のたとえ', { fill: C.redUi, size: 24, pad: 18 }), { x: 0, y: -172 }) +
       text(0, -42, '少し目立つと', { size: 38, w: 900, fill: C.ink }) +
       text(0, 32, 'まわりから注意されやすい', { size: 34, w: 900, fill: C.redUi }) +
       text(0, 108, '昔からの人間観察のことわざ！', { size: 28, w: 700, fill: C.ochre }),
-      t, 1.0, 1300, 445);
-    out += kidShow('K', t, 200, 845, { s: 0.46, start: cue(3) - 0.3, side: 'right', size: 26 });
+      t, 1.0, 1300, 420);
+    out += kidShow('K', t, 175, 965, { s: 0.44, start: cue(3) - 0.3, bubble: false });
+    out += talkBubble('K', 620, 795, 240, 805, 25);
     return out;
   }
 });
@@ -532,21 +534,22 @@ SCENES.push({
   id: 'shift',
   draw(t) {
     let out = paperBg();
-    out += g(badge('ヒミツ②：突き抜ければ最強「出すぎた杭は打たれない！」', { fill: C.accent, size: 30, pad: 24 }), { x: 960, y: 126, o: prog(t, 0.1, 0.3) });
+    out += g(badge('ヒミツ②：突き抜ければ最強「出すぎた杭は打たれない！」', { fill: C.accent, size: 30, pad: 24 }), { x: 960, y: 120, o: prog(t, 0.1, 0.3) });
     out += pop(
       card(560, 450, { fill: '#fff5f2', stroke: C.redUi }) +
       g(badge('少しだけ出る', { fill: C.redUi, size: 24, pad: 18 }), { x: 0, y: -172 }) +
       stakesSvg(0, 26, t, 0.92, false) +
       text(0, 152, 'まわりと比べられて 打たれやすい', { size: 26, w: 900, fill: C.redUi }),
-      t, 0.3, 620, 445);
-    out += g(arrowH(110, C.accent), { x: 960, y: 445, o: prog(t, 0.9, 0.35) });
+      t, 0.3, 620, 420);
+    out += g(arrowH(110, C.accent), { x: 960, y: 420, o: prog(t, 0.9, 0.35) });
     out += pop(
       card(560, 450, { fill: '#eef8f3', stroke: C.accent }) +
       g(badge('突き抜けて個性を伸ばす！', { fill: C.accent, size: 24, pad: 18 }), { x: 0, y: -172 }) +
       stakesSvg(0, 42, t, 0.88, true) +
       text(0, 158, '大発明やアートは「出る杭」から！', { size: 26, w: 900, fill: C.accent }),
-      t, 1.0, 1300, 445);
-    out += kidShow('S', t, 1735, 845, { s: 0.48, start: cue(2) - 0.35, side: 'left', size: 26 });
+      t, 1.0, 1300, 420);
+    out += kidShow('S', t, 1750, 965, { s: 0.44, start: cue(2) - 0.35, bubble: false });
+    out += talkBubble('S', 1300, 795, 1690, 805, 25);
     return out;
   }
 });
