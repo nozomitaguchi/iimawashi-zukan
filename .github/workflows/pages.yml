@@ -104,6 +104,12 @@ jobs:
                   sections=[{"heading":"意味","text":"夜、寝る前などに交わすあいさつです。"},{"heading":"小学生からの解説・由来","text":"「休む」に由来する「お休み」に「なさい」が付いた表現です。相手がゆっくり休めるようにという気持ちを伝えます。"},{"heading":"使い方・例文","text":"「また明日ね。おやすみなさい。」\n家族や親しい友だちには「おやすみ」とも言います。"},{"heading":"クイズ","text":"いつ使うあいさつかな？\n答え：寝る前など。"}]+[p for p in sections if p['heading']=='出典・参考資料']
               if v['slug']=='irasshaimase-yurai':
                   sections=[{"heading":"意味","text":"お店などで、お客さんを迎えるあいさつです。"},{"heading":"小学生からの解説・由来","text":"「いらっしゃる」は来る・行く・いるの尊敬語です。「いらっしゃいませ」は丁寧に相手を迎える表現として使われます。"},{"heading":"使い方・例文","text":"店員さんが「いらっしゃいませ」と声をかけた。\nお客さんが同じ言葉を返す必要はありません。"},{"heading":"クイズ","text":"お店でだれを迎える言葉かな？\n答え：お客さん。"}]+[p for p in sections if p['heading']=='出典・参考資料']
+              if v['slug']=='sayounara-yurai':
+                  sections=[{"heading":"意味","text":"別れるときに使うあいさつです。"},{"heading":"小学生からの解説・由来","text":"「さようなら」は「左様なら（ば）」、つまり「そうであるなら」という接続表現から生まれました。別れの言葉へ変化した過程で、後に続く文が常に一つに決まっていたとはいえません。"},{"heading":"使い方・例文","text":"「先生、さようなら。また明日。」"},{"heading":"クイズ","text":"もとの言葉はどんな意味？\n答え：そうであるなら。"}]+[p for p in sections if p['heading']=='出典・参考資料']
+              if v['slug']=='tadaima-okaeri':
+                  sections=[{"heading":"意味","text":"帰ってきた人は「ただいま」、迎える人は「おかえり」と言います。"},{"heading":"小学生からの解説・由来","text":"「ただ今」はちょうど今という意味で、帰宅を知らせる表現にも使われます。「お帰り」は帰るという動詞に丁寧な「お」が付いた形です。"},{"heading":"使い方・例文","text":"「ただいま！」「おかえり。学校はどうだった？」"},{"heading":"クイズ","text":"帰ってきた人が言うのはどちら？\n答え：ただいま。"}]+[p for p in sections if p['heading']=='出典・参考資料']
+              if v['slug']=='itadakimasu':
+                  sections=[{"heading":"意味","text":"食事の前には「いただきます」、食事の後には「ごちそうさま」と言います。"},{"heading":"小学生からの解説・由来","text":"「いただく」は頭上に載せる意味を持ち、受け取る・食べるの謙譲語にもなりました。「馳走」は走り回ることから、客をもてなすことや料理を指すようになりました。"},{"heading":"使い方・例文","text":"「いただきます！」と食べ始め、「ごちそうさま。おいしかったよ」と伝える。"},{"heading":"クイズ","text":"「馳走」はもともとどんな動き？\n答え：走り回ること。"}]+[p for p in sections if p['heading']=='出典・参考資料']
               if any(p['heading']!='出典・参考資料' and p['text'].strip() for p in sections):
                   article.write_text(json.dumps(dict(sections=sections),ensure_ascii=False))
               else:
