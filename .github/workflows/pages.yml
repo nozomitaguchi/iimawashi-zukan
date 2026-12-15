@@ -110,6 +110,12 @@ jobs:
                   sections=[{"heading":"意味","text":"帰ってきた人は「ただいま」、迎える人は「おかえり」と言います。"},{"heading":"小学生からの解説・由来","text":"「ただ今」はちょうど今という意味で、帰宅を知らせる表現にも使われます。「お帰り」は帰るという動詞に丁寧な「お」が付いた形です。"},{"heading":"使い方・例文","text":"「ただいま！」「おかえり。学校はどうだった？」"},{"heading":"クイズ","text":"帰ってきた人が言うのはどちら？\n答え：ただいま。"}]+[p for p in sections if p['heading']=='出典・参考資料']
               if v['slug']=='itadakimasu':
                   sections=[{"heading":"意味","text":"食事の前には「いただきます」、食事の後には「ごちそうさま」と言います。"},{"heading":"小学生からの解説・由来","text":"「いただく」は頭上に載せる意味を持ち、受け取る・食べるの謙譲語にもなりました。「馳走」は走り回ることから、客をもてなすことや料理を指すようになりました。"},{"heading":"使い方・例文","text":"「いただきます！」と食べ始め、「ごちそうさま。おいしかったよ」と伝える。"},{"heading":"クイズ","text":"「馳走」はもともとどんな動き？\n答え：走り回ること。"}]+[p for p in sections if p['heading']=='出典・参考資料']
+              if v['slug']=='aisatsu-yurai':
+                  sections=[{"heading":"意味","text":"朝は「おはよう」、昼は「こんにちは」、夜は「こんばんは」とあいさつします。"},{"heading":"小学生からの解説・由来","text":"「おはよう」は「早い」に由来します。「こんにちは」「こんばんは」は「今日は」「今晩は」で始まるあいさつが短くなったものです。後に続く文は一つに決まっていたとは限りません。最後の「は」は助詞なのでワと読みます。"},{"heading":"使い方・例文","text":"「おはようございます、先生。」"},{"heading":"クイズ","text":"こんにちはの最後は「わ」と「は」のどちら？\n答え：は。"}]+[p for p in sections if p['heading']=='出典・参考資料']
+              if v['slug']=='oyatsu-no-yurai':
+                  sections=[{"heading":"意味","text":"食事と食事の間に食べるものです。"},{"heading":"小学生からの解説・由来","text":"昔の時刻の呼び方「八つ時」が由来です。昼の八つ時は午後2〜4時ごろに当たりますが、不定時法では季節によって時刻が変わりました。現在のおやつは午後3時に限りません。"},{"heading":"使い方・例文","text":"「今日のおやつはりんごにしよう。」"},{"heading":"クイズ","text":"やつは昔の何を表す？\n答え：時刻。"}]+[p for p in sections if p['heading']=='出典・参考資料']
+              if v['slug']=='konpeito-yurai':
+                  sections=[{"heading":"意味","text":"角のような突起がある小さな砂糖菓子です。"},{"heading":"小学生からの解説・由来","text":"ポルトガル語の confeito（砂糖菓子）に由来します。粒を回転させながら砂糖蜜を少しずつ加えて凹凸を育てます。製造日数は製法や大きさによって異なります。"},{"heading":"使い方・例文","text":"「星みたいな金平糖を見つけたよ。」"},{"heading":"クイズ","text":"名前は何語に由来する？\n答え：ポルトガル語。"}]+[p for p in sections if p['heading']=='出典・参考資料']
               if any(p['heading']!='出典・参考資料' and p['text'].strip() for p in sections):
                   article.write_text(json.dumps(dict(sections=sections),ensure_ascii=False))
               else:
