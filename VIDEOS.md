@@ -137,7 +137,7 @@
 | oden-no-yurai | 冬の「おでん」って、どうして「でん」っていうの？（田楽から生まれた名前のひみつ）（[食べ物・台本パック](ideas/gemini_packs/oden-no-yurai/)） | 公開 |
 | tana-kara-botamochi | 「棚からぼたもち」って、どうして棚の上から落ちてくるの？（思いがけないラッキーと牡丹・萩の豆知識）（[ことわざ・食べ物・台本パック](ideas/gemini_packs/tana-kara-botamochi/)） | 公開 |
 | konpeito-yurai | キラキラの「こんぺいとう」って、どうしてトゲトゲで不思議な名前なの？（ポルトガル語コンフェイトの由来）（[食べ物・台本パック](ideas/gemini_packs/konpeito-yurai/)） | 公開 |
-| ramune-yurai | 夏の「ラムネ」って、どうしてビー玉が入ってるの？（英語レモネードの由来と炭酸ガスの栓）（[食べ物・台本パック](ideas/gemini_packs/ramune-yurai/)） | ナレーション待ち |
+| ramune-yurai | 夏の「ラムネ」って、どうしてビー玉が入ってるの？（英語レモネードの由来と炭酸ガスの栓）（[食べ物・台本パック](ideas/gemini_packs/ramune-yurai/)） | ナレーション中（2026-12-17 02:02） |
 | okonomiyaki-yurai | 「お好み焼き」昔は子どもの駄菓子だった！？（麩の焼き→一銭洋食→戦後キャベツ進化×関西混ぜ焼きvs広島重ね焼き断面図解） | 完成 |
 | dorayaki-yurai | あまい「どらやき」って、どうして「どら」っていうの？（打楽器の銅鑼に似た形のひみつ）（[食べ物・台本パック](ideas/gemini_packs/dorayaki-yurai/)） | 公開 |
 | takuan-yurai | 「たくあん」干さないとポリポリにならない！？（水分95%大根の寒風干し×米ぬか乳酸発酵×徳川家光＆ビタミンB1のヒミツ図解） | 完成 |
@@ -146,7 +146,7 @@
 | donburi-yurai | 「どんぶり」昔は食器じゃなく財布だった！？（江戸職人の腹掛けポケット×芝居の幕間うな丼革命×「どんぶり勘定」の伏線回収図解） | 完成 |
 | e-ni-kaita-mochi | 「絵に描いた餅」って、どうしておなかがいっぱいにならないの？（計画だけでなく実行する大切さ）（[ことわざ・台本パック](ideas/gemini_packs/e-ni-kaita-mochi/)） | 公開 |
 | ato-no-matsuri | 「あとの祭り」って、お祭りが終わったあとに何かあるの？（タイミングを逃して間に合わないたとえ）（[ことわざ・台本パック](ideas/gemini_packs/ato-no-matsuri/)） | 公開 |
-| uma-no-mimi-ni-nenbutsu | 「馬の耳に念仏」じつは馬の耳は超レーダー耳だった！？（左右独立180度回転の聴力×耳の感情サイン×本当に伝えるコツ図解） | ナレーション待ち |
+| uma-no-mimi-ni-nenbutsu | 「馬の耳に念仏」じつは馬の耳は超レーダー耳だった！？（左右独立180度回転の聴力×耳の感情サイン×本当に伝えるコツ図解） | ナレーション中（2026-12-17 02:02） |
 | ryoyaku-wa-kuchi-ni-nigashi | 「良薬は口に苦し」って、どうして苦いお薬のほうが効くの？（ためになる注意は耳が痛いけれど大切）（[ことわざ・台本パック](ideas/gemini_packs/ryoyaku-wa-kuchi-ni-nigashi/)） | 公開 |
 | shippai-wa-seikou-no-moto | 「失敗は成功のもと」って、どうして失敗するといいことがあるの？（失敗から学んで次に活かすしくみ）（[ことわざ・台本パック](ideas/gemini_packs/shippai-wa-seikou-no-moto/)） | 公開 |
 | noren-ni-udeoshi | 「のれんに腕押し」って、どうして手ごたえがないの？（ふわふわの暖簾を押しても反応がないたとえ）（[ことわざ・台本パック](ideas/gemini_packs/noren-ni-udeoshi/)） | 公開 |
