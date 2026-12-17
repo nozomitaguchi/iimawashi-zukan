@@ -473,8 +473,8 @@ function yoroshikuHubSvg(x, y, t, s = 1) {
       <rect x="-96" y="-32" width="192" height="64" rx="16" fill="#fffaf0" stroke="${C.ochre}" stroke-width="3.5"/>
       <text x="0" y="8" text-anchor="middle" font-size="22" font-weight="900" fill="${C.ochre}">つたえてね！</text>
     </g>
-    <circle cx="0" cy="0" r="${(62 * pulse).toFixed(1)}" fill="${C.accent}" stroke="#fff" stroke-width="5"/>
-    <text x="0" y="8" text-anchor="middle" font-size="28" font-weight="900" fill="#fff">よろしく</text>
+    <circle cx="0" cy="0" r="${(72 * pulse).toFixed(1)}" fill="${C.accent}" stroke="#fff" stroke-width="5"/>
+    <text x="0" y="9" text-anchor="middle" font-size="26" font-weight="900" fill="#fff">よろしく</text>
   </g>`;
 }
 
@@ -483,16 +483,17 @@ SCENES.push({
   id: 'hook',
   draw(t) {
     let out = paperBg();
-    out += g(badge('よろしくの ふしぎ', { fill: C.accent, size: 32, pad: 24 }), { x: 960, y: 126, o: prog(t, 0.1, 0.3) });
-    out += pop(card(1340, 470, { fill: '#fffaf0', stroke: C.accent }), t, 0.25, 960, 445);
-    out += pop(yoroshikuHubSvg(0, 0, t, 1.18), t, 0.45, 700, 445);
+    out += g(badge('よろしくの ふしぎ', { fill: C.accent, size: 32, pad: 24 }), { x: 960, y: 118, o: prog(t, 0.1, 0.3) });
+    out += pop(card(1340, 470, { fill: '#fffaf0', stroke: C.accent }), t, 0.25, 960, 420);
+    out += pop(yoroshikuHubSvg(0, 0, t, 1.18), t, 0.45, 700, 420);
     out += pop(
       card(480, 290, { fill: '#fff', stroke: C.redUi }) +
       text(0, -76, '毎日つかう', { size: 34, w: 900, fill: C.ink }) +
       text(0, -4, '「よろしく」は', { size: 44, w: 900, fill: C.accent }) +
       text(0, 72, '英語に訳せない！？', { size: 42, w: 900, fill: C.redUi }),
-      t, 0.8, 1260, 445);
-    out += kidShow('B', t, 1735, 845, { s: 0.48, start: cue(2) - 0.35, side: 'left', size: 26 });
+      t, 0.8, 1260, 420);
+    out += kidShow('B', t, 1735, 965, { s: 0.48, start: cue(2) - 0.35, bubble: false });
+    out += talkBubble('B', 1120, 790, 1650, 860, 28);
     return out;
   }
 });
@@ -514,23 +515,24 @@ SCENES.push({
   id: 'origin',
   draw(t) {
     let out = paperBg();
-    out += g(badge('ヒミツ①：平安の古語「よろし（ちょうどよい）」！', { fill: C.ochre, size: 30, pad: 24 }), { x: 960, y: 126, o: prog(t, 0.1, 0.3) });
+    out += g(badge('ヒミツ①：平安の古語「よろし（ちょうどよい）」！', { fill: C.ochre, size: 30, pad: 24 }), { x: 960, y: 118, o: prog(t, 0.1, 0.3) });
     out += pop(
       card(540, 450, { fill: '#fffaf0', stroke: C.ochre }) +
       g(badge('平安時代の古語', { fill: C.ochre, size: 24, pad: 18 }), { x: 0, y: -172 }) +
       text(0, -44, '宜し（よろし）', { size: 52, w: 900, fill: C.ochre }) +
       text(0, 34, '＝ ちょうどよい・ほどよい', { size: 30, w: 900, fill: C.ink }) +
       text(0, 106, 'よいぐあいに どうぞ！', { size: 30, w: 900, fill: C.accent }),
-      t, 0.3, 620, 445);
-    out += g(arrowH(110, C.redUi), { x: 960, y: 445, o: prog(t, 0.9, 0.35) });
+      t, 0.3, 620, 420);
+    out += g(arrowH(110, C.redUi), { x: 960, y: 420, o: prog(t, 0.9, 0.35) });
     out += pop(
       card(540, 450, { fill: '#eef8f3', stroke: C.accent }) +
       g(badge('相手を信じる思いやり', { fill: C.accent, size: 24, pad: 18 }), { x: 0, y: -172 }) +
       text(0, -44, 'よろしく お願いします', { size: 42, w: 900, fill: C.accent }) +
       text(0, 34, '相手を信じて まかせる', { size: 32, w: 900, fill: C.ink }) +
       text(0, 106, '日本ならではの やさしい表現！', { size: 28, w: 700, fill: C.redUi }),
-      t, 1.0, 1300, 445);
-    out += kidShow('S', t, 200, 845, { s: 0.46, start: cue(3) - 0.3, side: 'right', size: 26 });
+      t, 1.0, 1300, 420);
+    out += kidShow('S', t, 200, 965, { s: 0.46, start: cue(3) - 0.3, bubble: false });
+    out += talkBubble('S', 760, 790, 290, 855, 28);
     return out;
   }
 });
@@ -540,7 +542,7 @@ SCENES.push({
   id: 'meaning',
   draw(t) {
     let out = paperBg();
-    out += g(badge('ヒミツ②：英語では場面ごとに何通りにも変わる！', { fill: C.blueUi, size: 30, pad: 24 }), { x: 960, y: 126, o: prog(t, 0.1, 0.3) });
+    out += g(badge('ヒミツ②：英語では場面ごとに何通りにも変わる！', { fill: C.blueUi, size: 30, pad: 24 }), { x: 960, y: 118, o: prog(t, 0.1, 0.3) });
     const rows = [
       [-430, 'はじめまして', 'Nice to meet you!', '会えてうれしいよ', C.blueUi],
       [0,    'おねがいごと', 'Please / Thank you!', 'どうぞよろしくね', C.redUi],
@@ -552,9 +554,10 @@ SCENES.push({
         g(badge(sc, { fill: col, size: 24, pad: 18 }), { x: 0, y: -145 }) +
         ctext(0, -10, en, { size: 34, w: 900, fill: col }) +
         ctext(0, 88, jp, { size: 28, w: 900, fill: C.ink }),
-        t, 0.35 + idx * 0.4, 960 + dx, 455);
+        t, 0.35 + idx * 0.4, 960 + dx, 425);
     });
-    out += kidShow('B', t, 1735, 845, { s: 0.48, start: cue(2) - 0.35, side: 'left', size: 26 });
+    out += kidShow('B', t, 1735, 965, { s: 0.48, start: cue(2) - 0.35, bubble: false });
+    out += talkBubble('B', 1150, 790, 1650, 860, 28);
     return out;
   }
 });

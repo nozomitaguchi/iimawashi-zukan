@@ -110,7 +110,8 @@ SCENES.push({
         text(0, 140, 'さいしょ の 一歩 を だいじ に する と どんどん じょうず に！', { size: 19, w: 700, fill: C.muted });
       o += g(body, { x: 1380, y: 425, s: k2 });
     }
-    o += kidShow('S', t, 220, 1005, { s: 0.48, start: cue(3) - 0.35, side: 'right', size: 28 });
+    o += kidShow('S', t, 220, 1005, { s: 0.48, start: cue(3) - 0.35, bubble: false });
+    o += talkBubble('S', 860, 775, 310, 865, 26);
     return o;
   }
 });
