@@ -73,9 +73,9 @@ SCENES.push({
   id: 'hook',
   draw(t) {
     let o = paperBg();
-    o += g(badge(DEEP_TOPIC, { fill: C.accent, color: '#fff', size: 32, pad: 24 }), { x: 960, y: 126, s: back(clamp(t / 0.5)) });
-    o += g(card(1160, 445, { fill: '#fffcf4', stroke: C.line, sw: 4, rx: 34 }), { x: 960, y: 465, s: back(clamp((t - 0.2) / 0.5)) });
-    o += eyeCompareSvg(710, 465, t, 1.0);
+    o += g(badge(DEEP_TOPIC, { fill: C.accent, color: '#fff', size: 32, pad: 24 }), { x: 960, y: 120, s: back(clamp(t / 0.5)) });
+    o += g(card(1160, 445, { fill: '#fffcf4', stroke: C.line, sw: 4, rx: 34 }), { x: 960, y: 430, s: back(clamp((t - 0.2) / 0.5)) });
+    o += eyeCompareSvg(710, 430, t, 1.0);
     if (t >= cue(1) - 0.1) {
       const k = back(clamp((t - cue(1) + 0.1) / 0.5));
       o += g(
@@ -84,10 +84,11 @@ SCENES.push({
         ctext(0, -10, '気持ちが伝わる？', { size: 34, w: 900, fill: C.redUi }) +
         ctext(0, 56, '人間だけ白目が大きい', { size: 24, w: 800, fill: C.accent }) +
         ctext(0, 96, '進化と脳科学のヒミツ！', { size: 22, w: 700, fill: C.muted }),
-        { x: 1230, y: 465, s: k }
+        { x: 1230, y: 430, s: k }
       );
     }
-    o += kidShow('S', t, 1680, 1020, { s: 0.58, start: cue(2) - 0.3, n: 0 });
+    o += kidShow('S', t, 1745, 965, { s: 0.45, start: cue(2) - 0.3, n: 0, bubble: false });
+    o += talkBubble('S', 1320, 795, 1695, 805, 25);
     return o;
   }
 });
@@ -109,16 +110,16 @@ SCENES.push({
   id: 'origin',
   draw(t) {
     let o = paperBg();
-    o += g(badge('ヒミツ1：人間だけ「白目」が大きい協力進化！', { fill: C.ochre, color: '#fff', size: 30, pad: 24 }), { x: 960, y: 126, s: back(clamp(t / 0.5)) });
+    o += g(badge('ヒミツ1：人間だけ「白目」が大きい協力進化！', { fill: C.ochre, color: '#fff', size: 30, pad: 24 }), { x: 960, y: 120, s: back(clamp(t / 0.5)) });
     o += g(
       card(540, 445, { fill: '#fffdf7', stroke: C.ochre, sw: 4, rx: 28 }) +
       g(badge('協力的な目の仮説', { fill: C.ochre, color: '#fff', size: 24, pad: 18 }), { x: 0, y: -175 }) +
       eyeCompareSvg(0, 18, t, 0.88),
-      { x: 645, y: 475, s: back(clamp((t - 0.15) / 0.5)) }
+      { x: 645, y: 430, s: back(clamp((t - 0.15) / 0.5)) }
     );
     if (t >= cue(1) - 0.1) {
       const k = back(clamp((t - cue(1) + 0.1) / 0.5));
-      o += g(arrowH(86, C.accent), { x: 960, y: 475, s: k });
+      o += g(arrowH(86, C.accent), { x: 960, y: 430, s: k });
       o += g(
         card(540, 445, { fill: '#f3fbf7', stroke: C.accent, sw: 4, rx: 28 }) +
         g(badge('視線でチームワーク！', { fill: C.accent, color: '#fff', size: 24, pad: 18 }), { x: 0, y: -175 }) +
@@ -126,10 +127,11 @@ SCENES.push({
         ctext(0, 0, '白目と黒目のコントラストで', { size: 24, w: 800, fill: C.accent }) +
         ctext(0, 44, '見ている方向がすぐわかる！', { size: 24, w: 800, fill: C.accent }) +
         ctext(0, 128, '助け合うために進化した人間の目', { size: 22, w: 700, fill: C.muted }),
-        { x: 1275, y: 475, s: k }
+        { x: 1275, y: 430, s: k }
       );
     }
-    o += kidShow('B', t, 220, 1020, { s: 0.56, start: cue(3) - 0.3, n: 0 });
+    o += kidShow('B', t, 175, 965, { s: 0.44, start: cue(3) - 0.3, n: 0, bubble: false });
+    o += talkBubble('B', 600, 795, 240, 805, 25);
     return o;
   }
 });
@@ -139,14 +141,15 @@ SCENES.push({
   id: 'science',
   draw(t) {
     let o = paperBg();
-    o += g(badge('ヒミツ2：瞳孔＆本当の笑顔の脳科学！', { fill: C.redUi, color: '#fff', size: 30, pad: 24 }), { x: 960, y: 126, s: back(clamp(t / 0.5)) });
+    o += g(badge('ヒミツ2：瞳孔＆本当の笑顔の脳科学！', { fill: C.redUi, color: '#fff', size: 30, pad: 24 }), { x: 960, y: 120, s: back(clamp(t / 0.5)) });
     o += g(
       card(1160, 445, { fill: '#fff', stroke: C.redUi, sw: 4, rx: 32 }) +
       ctext(0, -162, '目はうそをつけない！ 脳の2つのサイン', { size: 30, w: 900, fill: C.redUi }) +
       smileEyeSvg(0, 26, t, 1.52),
-      { x: 960, y: 475, s: back(clamp((t - 0.15) / 0.5)) }
+      { x: 960, y: 430, s: back(clamp((t - 0.15) / 0.5)) }
     );
-    o += kidShow('K', t, 1680, 1020, { s: 0.56, start: cue(2) - 0.3, n: 0 });
+    o += kidShow('K', t, 1750, 965, { s: 0.44, start: cue(2) - 0.3, n: 0, bubble: false });
+    o += talkBubble('K', 1300, 795, 1690, 805, 25);
     return o;
   }
 });

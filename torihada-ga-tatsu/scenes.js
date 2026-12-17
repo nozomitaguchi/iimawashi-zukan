@@ -461,13 +461,13 @@ function goosebumpSkinSvg(x, y, t, sc = 1) {
   return `<g transform="translate(${x} ${y}) scale(${sc})">
     <rect x="-155" y="-110" width="310" height="220" rx="22" fill="#fffaf4" stroke="${C.ochre}" stroke-width="4"/>
     <path d="M-155 15 Q-65 15 -40 ${(15 - bump).toFixed(1)} Q0 ${(-5 - bump).toFixed(1)} 40 ${(15 - bump).toFixed(1)} Q65 15 155 15 L155 110 L-155 110 Z" fill="#ffd9bc" stroke="#d9976c" stroke-width="4"/>
-    <g transform="translate(0 ${(45 - bump * 0.4).toFixed(1)}) rotate(${ang.toFixed(1)})">
-      <line x1="0" y1="22" x2="0" y2="-115" stroke="${C.ink}" stroke-width="7" stroke-linecap="round"/>
+    <g transform="translate(0 ${(42 - bump * 0.4).toFixed(1)}) rotate(${ang.toFixed(1)})">
+      <line x1="0" y1="22" x2="0" y2="-96" stroke="${C.ink}" stroke-width="7" stroke-linecap="round"/>
       <ellipse cx="0" cy="24" rx="10" ry="14" fill="${C.ink}"/>
     </g>
     <path d="M12 52 Q52 40 76 16" fill="none" stroke="${C.redUi}" stroke-width="${(7 + 3 * k).toFixed(1)}" stroke-linecap="round"/>
-    <text x="64" y="76" text-anchor="middle" font-size="21" font-weight="900" fill="${C.redUi}">立毛筋がキュッ！</text>
-    <text x="0" y="-76" text-anchor="middle" font-size="22" font-weight="900" fill="${C.accent}">毛がピンッと立つ！</text>
+    <text x="38" y="96" text-anchor="middle" font-size="21" font-weight="900" fill="${C.redUi}">立毛筋がキュッ！</text>
+    <text x="0" y="-82" text-anchor="middle" font-size="22" font-weight="900" fill="${C.accent}">毛がピンッと立つ！</text>
   </g>`;
 }
 
@@ -476,9 +476,9 @@ SCENES.push({
   id: 'hook',
   draw(t) {
     let o = paperBg();
-    o += g(badge(DEEP_TOPIC, { fill: C.accent, color: '#fff', size: 32, pad: 24 }), { x: 960, y: 126, s: back(clamp(t / 0.5)) });
-    o += g(card(1160, 445, { fill: '#fffcf4', stroke: C.line, sw: 4, rx: 34 }), { x: 960, y: 465, s: back(clamp((t - 0.2) / 0.5)) });
-    o += goosebumpSkinSvg(710, 465, t, 1.25);
+    o += g(badge(DEEP_TOPIC, { fill: C.accent, color: '#fff', size: 32, pad: 24 }), { x: 960, y: 120, s: back(clamp(t / 0.5)) });
+    o += g(card(1160, 445, { fill: '#fffcf4', stroke: C.line, sw: 4, rx: 34 }), { x: 960, y: 430, s: back(clamp((t - 0.2) / 0.5)) });
+    o += goosebumpSkinSvg(710, 430, t, 1.25);
     if (t >= cue(1) - 0.1) {
       const k = back(clamp((t - cue(1) + 0.1) / 0.5));
       o += g(
@@ -487,10 +487,11 @@ SCENES.push({
         ctext(0, -10, 'なぜブツブツに？', { size: 34, w: 900, fill: C.redUi }) +
         ctext(0, 56, '毛穴の下の小さな筋肉と', { size: 23, w: 800, fill: C.accent }) +
         ctext(0, 96, '大昔の進化のヒミツ！', { size: 22, w: 700, fill: C.muted }),
-        { x: 1235, y: 465, s: k }
+        { x: 1235, y: 430, s: k }
       );
     }
-    o += kidShow('S', t, 1680, 1020, { s: 0.58, start: cue(2) - 0.3, n: 0 });
+    o += kidShow('S', t, 1745, 965, { s: 0.45, start: cue(2) - 0.3, n: 0, bubble: false });
+    o += talkBubble('S', 1320, 795, 1695, 805, 25);
     return o;
   }
 });
@@ -512,16 +513,16 @@ SCENES.push({
   id: 'origin',
   draw(t) {
     let o = paperBg();
-    o += g(badge('ヒミツ1：毛穴の根元のミクロ筋肉「立毛筋」！', { fill: C.ochre, color: '#fff', size: 30, pad: 24 }), { x: 960, y: 126, s: back(clamp(t / 0.5)) });
+    o += g(badge('ヒミツ1：毛穴の根元のミクロ筋肉「立毛筋」！', { fill: C.ochre, color: '#fff', size: 30, pad: 24 }), { x: 960, y: 120, s: back(clamp(t / 0.5)) });
     o += g(
       card(540, 445, { fill: '#fffdf7', stroke: C.ochre, sw: 4, rx: 28 }) +
       g(badge('鳥の肌そっくり！', { fill: C.ochre, color: '#fff', size: 24, pad: 18 }), { x: 0, y: -175 }) +
       goosebumpSkinSvg(0, 18, t, 1.15),
-      { x: 645, y: 475, s: back(clamp((t - 0.15) / 0.5)) }
+      { x: 645, y: 430, s: back(clamp((t - 0.15) / 0.5)) }
     );
     if (t >= cue(1) - 0.1) {
       const k = back(clamp((t - cue(1) + 0.1) / 0.5));
-      o += g(arrowH(86, C.redUi), { x: 960, y: 475, s: k });
+      o += g(arrowH(86, C.redUi), { x: 960, y: 430, s: k });
       o += g(
         card(540, 445, { fill: '#fff6f2', stroke: C.redUi, sw: 4, rx: 28 }) +
         g(badge('立毛筋のスイッチ！', { fill: C.redUi, color: '#fff', size: 24, pad: 18 }), { x: 0, y: -175 }) +
@@ -529,10 +530,11 @@ SCENES.push({
         ctext(0, 2, '脳からの合図で立毛筋が縮む', { size: 25, w: 800, fill: C.ink }) +
         ctext(0, 50, '毛穴が盛り上がりブツブツに！', { size: 25, w: 800, fill: C.ink }) +
         ctext(0, 128, '自分の意思では止められない反射', { size: 22, w: 700, fill: C.muted }),
-        { x: 1275, y: 475, s: k }
+        { x: 1275, y: 430, s: k }
       );
     }
-    o += kidShow('B', t, 220, 1020, { s: 0.56, start: cue(3) - 0.3, n: 0 });
+    o += kidShow('B', t, 175, 965, { s: 0.44, start: cue(3) - 0.3, n: 0, bubble: false });
+    o += talkBubble('B', 600, 795, 240, 805, 25);
     return o;
   }
 });
@@ -542,7 +544,7 @@ SCENES.push({
   id: 'evolution',
   draw(t) {
     let o = paperBg();
-    o += g(badge('ヒミツ2：大昔の「防寒＆大きく見せる」進化の名残！', { fill: C.accent, color: '#fff', size: 30, pad: 24 }), { x: 960, y: 126, s: back(clamp(t / 0.5)) });
+    o += g(badge('ヒミツ2：大昔の「防寒＆大きく見せる」進化の名残！', { fill: C.accent, color: '#fff', size: 30, pad: 24 }), { x: 960, y: 120, s: back(clamp(t / 0.5)) });
     o += g(
       card(540, 445, { fill: '#f2f9ff', stroke: C.blueUi, sw: 4, rx: 28 }) +
       g(badge('① 寒いときの防寒ワザ', { fill: C.blueUi, color: '#fff', size: 24, pad: 18 }), { x: 0, y: -175 }) +
@@ -550,7 +552,7 @@ SCENES.push({
       ctext(0, 14, '毛と毛のあいだに', { size: 25, w: 800, fill: C.ink }) +
       ctext(0, 56, '暖かい「空気のふとん」を作る！', { size: 25, w: 800, fill: C.ink }) +
       ctext(0, 132, 'ダウンジャケットと同じ断熱科学', { size: 22, w: 700, fill: C.muted }),
-      { x: 645, y: 475, s: back(clamp((t - 0.15) / 0.5)) }
+      { x: 645, y: 430, s: back(clamp((t - 0.15) / 0.5)) }
     );
     if (t >= cue(1) - 0.1) {
       o += g(
@@ -560,10 +562,11 @@ SCENES.push({
         ctext(0, 14, '体を大きく見せて', { size: 25, w: 800, fill: C.ink }) +
         ctext(0, 56, '「強いぞ！」と身を守るスイッチ', { size: 25, w: 800, fill: C.ink }) +
         ctext(0, 132, '毛が薄くなった今も反応だけ残る', { size: 22, w: 700, fill: C.muted }),
-        { x: 1275, y: 475, s: back(clamp((t - cue(1) + 0.1) / 0.5)) }
+        { x: 1275, y: 430, s: back(clamp((t - cue(1) + 0.1) / 0.5)) }
       );
     }
-    o += kidShow('K', t, 1680, 1020, { s: 0.56, start: cue(2) - 0.3, n: 0 });
+    o += kidShow('K', t, 1750, 965, { s: 0.44, start: cue(2) - 0.3, n: 0, bubble: false });
+    o += talkBubble('K', 1300, 795, 1690, 805, 25);
     return o;
   }
 });
