@@ -41,7 +41,8 @@ SCENES.push({
       o += g(hawkWingIcon(0, 2, 1.15), { x: 1480, y: 315, s: kMotif });
       o += g(bubble(130, 100, '？', { size: 60, fill: C.goldSoft, color: C.accent }), { x: 1620, y: 205, s: kMotif });
     }
-    o += kidShow('B', t, 1720, 845, { s: 0.48, start: cue(2) - 0.35, side: 'left', size: 28 });
+    o += kidShow('B', t, 1720, 920, { s: 0.48, start: cue(2) - 0.35, bubble: false });
+    o += talkBubble('B', 1120, 645, 1640, 795, 28);
     return o;
   }
 });
@@ -104,7 +105,8 @@ SCENES.push({
         text(0, 140, 'するどい め と つばさ で おとのさま も あこがれたんだ', { size: 19, w: 700, fill: C.muted });
       o += g(body, { x: 1380, y: 425, s: k2 });
     }
-    o += kidShow('S', t, 220, 1005, { s: 0.48, start: cue(3) - 0.35, side: 'right', size: 28 });
+    o += kidShow('S', t, 220, 1005, { s: 0.48, start: cue(3) - 0.35, bubble: false });
+    o += talkBubble('S', 860, 775, 310, 865, 26);
     return o;
   }
 });
@@ -133,7 +135,8 @@ SCENES.push({
         text(0, 140, 'だれ の なか に も すごい ちから が ねむってるんだね', { size: 19, w: 700, fill: C.muted });
       o += g(body, { x: 1380, y: 425, s: k2 });
     }
-    o += kidShow('B', t, 1735, 995, { s: 0.48, start: cue(2) - 0.35, side: 'left', size: 28 });
+    o += kidShow('B', t, 1735, 995, { s: 0.48, start: cue(2) - 0.35, bubble: false });
+    o += talkBubble('B', 1080, 775, 1645, 865, 26);
     return o;
   }
 });

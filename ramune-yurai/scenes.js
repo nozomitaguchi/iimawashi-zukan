@@ -515,7 +515,8 @@ SCENES.push({
       o += g(ramuneBottleIcon(0, 2, 1.12, t), { x: 1480, y: 315, s: kMotif });
       o += g(bubble(130, 100, '？', { size: 60, fill: C.goldSoft, color: C.accent }), { x: 1620, y: 205, s: kMotif });
     }
-    o += kidShow('S', t, 1740, 795, { s: 0.48, start: cue(2) - 0.35, side: 'left' });
+    o += kidShow('S', t, 1740, 895, { s: 0.48, start: cue(2) - 0.35, bubble: false });
+    o += talkBubble('S', 1120, 625, 1650, 745, 32);
     return o;
   }
 });
@@ -581,7 +582,8 @@ SCENES.push({
       o += g(body, { x: 1380, y: 425, s: k2 });
     }
 
-    o += kidShow('B', t, 1710, 995, { s: 0.48, start: cue(3) - 0.35, side: 'left', size: 38 });
+    o += kidShow('B', t, 1710, 995, { s: 0.48, start: cue(3) - 0.35, bubble: false });
+    o += talkBubble('B', 1100, 775, 1630, 860, 32);
     return o;
   }
 });
@@ -613,7 +615,8 @@ SCENES.push({
       o += g(body, { x: 1380, y: 425, s: k2 });
     }
 
-    o += kidShow('K', t, 220, 1005, { s: 0.48, start: cue(2) - 0.35, side: 'right', size: 36 });
+    o += kidShow('K', t, 220, 1005, { s: 0.48, start: cue(2) - 0.35, bubble: false });
+    o += talkBubble('K', 860, 775, 315, 860, 30);
     return o;
   }
 });
