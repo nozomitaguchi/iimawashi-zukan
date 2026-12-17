@@ -484,9 +484,9 @@ function nattoBacteriaSvg(x, y, t, s = 1) {
     <g transform="translate(-255 5)">
       <rect x="-185" y="-175" width="370" height="350" rx="22" fill="#fff5f2" stroke="${C.redUi}" stroke-width="4.5"/>
       <text x="0" y="-132" text-anchor="middle" font-size="27" font-weight="900" fill="${C.redUi}">① 最強の殻「芽胞」！</text>
-      <ellipse cx="0" cy="-12" rx="92" ry="54" fill="#ffd46b" stroke="${C.redUi}" stroke-width="6"/>
-      <ellipse cx="0" cy="-12" rx="64" ry="34" fill="#fffaf0" stroke="${C.ochre}" stroke-width="4"/>
-      <text x="0" y="-2" text-anchor="middle" font-size="26" font-weight="900" fill="${C.redUi}">100℃もOK!</text>
+      <ellipse cx="0" cy="-12" rx="112" ry="54" fill="#ffd46b" stroke="${C.redUi}" stroke-width="6"/>
+      <ellipse cx="0" cy="-12" rx="86" ry="34" fill="#fffaf0" stroke="${C.ochre}" stroke-width="4"/>
+      <text x="0" y="-2" text-anchor="middle" font-size="25" font-weight="900" fill="${C.redUi}">100℃もOK!</text>
       <text x="0" y="98" text-anchor="middle" font-size="24" font-weight="900" fill="${C.ink}">熱湯・乾燥でも生き残る</text>
       <text x="0" y="134" text-anchor="middle" font-size="24" font-weight="900" fill="${C.redUi}">宇宙級のタフな菌！</text>
     </g>
@@ -505,16 +505,17 @@ SCENES.push({
   id: 'hook',
   draw(t) {
     let out = paperBg();
-    out += g(badge('なっとうの ふしぎ', { fill: C.accent, size: 32, pad: 24 }), { x: 960, y: 126, o: prog(t, 0.1, 0.3) });
-    out += pop(card(1340, 470, { fill: '#fffaf0', stroke: C.ochre }), t, 0.25, 960, 445);
-    out += pop(nattoBowlSvg(0, 22, t, 1.32), t, 0.45, 700, 445);
+    out += g(badge('なっとうの ふしぎ', { fill: C.accent, size: 32, pad: 24 }), { x: 960, y: 120, o: prog(t, 0.1, 0.3) });
+    out += pop(card(1340, 470, { fill: '#fffaf0', stroke: C.ochre }), t, 0.25, 960, 420);
+    out += pop(nattoBowlSvg(0, 22, t, 1.32), t, 0.45, 700, 420);
     out += pop(
       card(480, 290, { fill: '#fff', stroke: C.redUi }) +
       text(0, -76, 'なぜ「納める豆」？', { size: 36, w: 900, fill: C.ochre }) +
       text(0, -4, 'しかも納豆菌は', { size: 34, w: 900, fill: C.ink }) +
       text(0, 72, '100℃でも生きる！？', { size: 42, w: 900, fill: C.redUi }),
-      t, 0.8, 1260, 445);
-    out += kidShow('S', t, 1735, 845, { s: 0.48, start: cue(2) - 0.35, side: 'left', size: 26 });
+      t, 0.8, 1260, 420);
+    out += kidShow('S', t, 1745, 965, { s: 0.45, start: cue(2) - 0.35, bubble: false });
+    out += talkBubble('S', 1320, 795, 1695, 805, 25);
     return out;
   }
 });
@@ -536,22 +537,23 @@ SCENES.push({
   id: 'origin',
   draw(t) {
     let out = paperBg();
-    out += g(badge('ヒミツ①：お寺の台所「納所（なっしょ）」＆稲わらの知恵', { fill: C.ochre, size: 30, pad: 24 }), { x: 960, y: 126, o: prog(t, 0.1, 0.3) });
+    out += g(badge('ヒミツ①：お寺の台所「納所（なっしょ）」＆稲わらの知恵', { fill: C.ochre, size: 30, pad: 24 }), { x: 960, y: 120, o: prog(t, 0.1, 0.3) });
     out += pop(
       card(560, 450, { fill: '#fffaf0', stroke: C.ochre }) +
       g(badge('名前の由来', { fill: C.ochre, size: 24, pad: 18 }), { x: 0, y: -172 }) +
       text(0, -42, '納所（なっしょ）の豆', { size: 42, w: 900, fill: C.ochre }) +
       text(0, 34, 'お寺の台所で作った発酵豆！', { size: 30, w: 900, fill: C.ink }) +
       text(0, 106, 'だから「納豆」と書くんだよ', { size: 28, w: 900, fill: C.accent }),
-      t, 0.3, 620, 445);
+      t, 0.3, 620, 420);
     out += pop(
       card(560, 450, { fill: '#eef8f3', stroke: C.accent }) +
       g(badge('稲わらの納豆伝説', { fill: C.accent, size: 24, pad: 18 }), { x: 0, y: -172 }) +
       text(0, -42, '煮た大豆 ＋ 稲わら', { size: 42, w: 900, fill: C.accent }) +
       text(0, 34, 'わらの温かさ＋納豆菌で発酵！', { size: 30, w: 900, fill: C.ink }) +
       text(0, 106, '日本の発酵スーパーフード誕生！', { size: 28, w: 900, fill: C.redUi }),
-      t, 0.9, 1300, 445);
-    out += kidShow('K', t, 200, 845, { s: 0.46, start: cue(3) - 0.3, side: 'right', size: 26 });
+      t, 0.9, 1300, 420);
+    out += kidShow('K', t, 175, 965, { s: 0.44, start: cue(3) - 0.3, bubble: false });
+    out += talkBubble('K', 640, 795, 240, 805, 25);
     return out;
   }
 });
@@ -561,9 +563,10 @@ SCENES.push({
   id: 'bacteria',
   draw(t) {
     let out = paperBg();
-    out += g(badge('ヒミツ②：100℃耐熱「芽胞」＆ネバネバうま味科学！', { fill: C.redUi, size: 30, pad: 24 }), { x: 960, y: 126, o: prog(t, 0.1, 0.3) });
-    out += pop(nattoBacteriaSvg(0, 0, t, 1.24), t, 0.3, 960, 445);
-    out += kidShow('B', t, 1735, 845, { s: 0.48, start: cue(2) - 0.35, side: 'left', size: 26 });
+    out += g(badge('ヒミツ②：100℃耐熱「芽胞」＆ネバネバうま味科学！', { fill: C.redUi, size: 30, pad: 24 }), { x: 960, y: 120, o: prog(t, 0.1, 0.3) });
+    out += pop(nattoBacteriaSvg(0, 0, t, 1.24), t, 0.3, 960, 420);
+    out += kidShow('B', t, 1745, 965, { s: 0.45, start: cue(2) - 0.35, bubble: false });
+    out += talkBubble('B', 1300, 795, 1690, 805, 25);
     return out;
   }
 });

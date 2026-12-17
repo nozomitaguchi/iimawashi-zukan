@@ -503,16 +503,17 @@ SCENES.push({
   id: 'hook',
   draw(t) {
     let out = paperBg();
-    out += g(badge('そば・うどんの ふしぎ', { fill: C.accent, size: 32, pad: 24 }), { x: 960, y: 126, o: prog(t, 0.1, 0.3) });
-    out += pop(card(1340, 470, { fill: '#fffaf0', stroke: C.ochre }), t, 0.25, 960, 445);
-    out += pop(sobaUdonSvg(0, 0, t, 1.32), t, 0.45, 700, 445);
+    out += g(badge('そば・うどんの ふしぎ', { fill: C.accent, size: 32, pad: 24 }), { x: 960, y: 120, o: prog(t, 0.1, 0.3) });
+    out += pop(card(1340, 470, { fill: '#fffaf0', stroke: C.ochre }), t, 0.25, 960, 420);
+    out += pop(sobaUdonSvg(0, 0, t, 1.32), t, 0.45, 700, 420);
     out += pop(
       card(480, 290, { fill: '#fff', stroke: C.redUi }) +
       text(0, -76, 'そば も うどん も', { size: 36, w: 900, fill: C.blueUi }) +
       text(0, -4, 'むかしは なんと', { size: 34, w: 900, fill: C.ink }) +
       text(0, 72, '麺じゃなかった！？', { size: 42, w: 900, fill: C.redUi }),
-      t, 0.8, 1260, 445);
-    out += kidShow('S', t, 1735, 845, { s: 0.48, start: cue(2) - 0.35, side: 'left', size: 26 });
+      t, 0.8, 1260, 420);
+    out += kidShow('S', t, 1745, 965, { s: 0.45, start: cue(2) - 0.35, bubble: false });
+    out += talkBubble('S', 1320, 795, 1695, 805, 25);
     return out;
   }
 });
@@ -534,22 +535,23 @@ SCENES.push({
   id: 'origin',
   draw(t) {
     let out = paperBg();
-    out += g(badge('ヒミツ①：どちらも「お団子」から細長い麺へ進化！', { fill: C.ochre, size: 30, pad: 24 }), { x: 960, y: 126, o: prog(t, 0.1, 0.3) });
+    out += g(badge('ヒミツ①：どちらも「お団子」から細長い麺へ進化！', { fill: C.ochre, size: 30, pad: 24 }), { x: 960, y: 120, o: prog(t, 0.1, 0.3) });
     out += pop(
       card(560, 450, { fill: '#fffaf0', stroke: C.ochre }) +
       g(badge('そばの進化', { fill: C.ochre, size: 24, pad: 18 }), { x: 0, y: -172 }) +
       text(0, -42, 'そばがき（お団子）', { size: 42, w: 900, fill: C.ochre }) +
       text(0, 34, '↓ 江戸時代に細く切る！', { size: 28, w: 900, fill: C.ink }) +
       text(0, 106, '「そば切り」＝今のそば！', { size: 34, w: 900, fill: C.redUi }),
-      t, 0.3, 620, 445);
+      t, 0.3, 620, 420);
     out += pop(
       card(560, 450, { fill: '#eef6ff', stroke: C.blueUi }) +
       g(badge('うどんの進化', { fill: C.blueUi, size: 24, pad: 18 }), { x: 0, y: -172 }) +
       text(0, -42, '中国の「渾沌（こんとん）」', { size: 38, w: 900, fill: C.blueUi }) +
       text(0, 34, '↓ 温かく食べる「うんとん」', { size: 28, w: 900, fill: C.ink }) +
       text(0, 106, 'なまって「うどん」へ！', { size: 36, w: 900, fill: C.accent }),
-      t, 0.9, 1300, 445);
-    out += kidShow('K', t, 200, 845, { s: 0.46, start: cue(3) - 0.3, side: 'right', size: 26 });
+      t, 0.9, 1300, 420);
+    out += kidShow('K', t, 175, 965, { s: 0.44, start: cue(3) - 0.3, bubble: false });
+    out += talkBubble('K', 620, 795, 240, 805, 25);
     return out;
   }
 });
@@ -559,9 +561,10 @@ SCENES.push({
   id: 'science',
   draw(t) {
     let out = paperBg();
-    out += g(badge('ヒミツ②：もちもち「グルテン」vs香り「ルチン」の科学', { fill: C.blueUi, size: 30, pad: 24 }), { x: 960, y: 126, o: prog(t, 0.1, 0.3) });
-    out += pop(glutenScienceSvg(0, 0, t, 1.24), t, 0.3, 960, 445);
-    out += kidShow('B', t, 1735, 845, { s: 0.48, start: cue(2) - 0.35, side: 'left', size: 26 });
+    out += g(badge('ヒミツ②：もちもち「グルテン」vs香り「ルチン」の科学', { fill: C.blueUi, size: 30, pad: 24 }), { x: 960, y: 120, o: prog(t, 0.1, 0.3) });
+    out += pop(glutenScienceSvg(0, 0, t, 1.24), t, 0.3, 960, 420);
+    out += kidShow('B', t, 1745, 965, { s: 0.45, start: cue(2) - 0.35, bubble: false });
+    out += talkBubble('B', 1300, 795, 1690, 805, 25);
     return out;
   }
 });
