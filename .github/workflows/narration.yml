@@ -76,11 +76,20 @@ jobs:
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
           # 待ちがなくなるまで、1回の実行で最大4組（8本）。APIの上限に当たったら、その組は待ちに戻って終わる。
+          # 1組に十数分かかることがあるので、28分を過ぎたら次の組は確保しない（45分の時間切れで確保したまま止まらないように）。
           for i in 1 2 3 4; do
+            if [ "$i" -gt 1 ] && [ "$SECONDS" -gt 1680 ]; then
+              echo "時間が足りないので、次の組は次の実行にまわします。"
+              break
+            fi
             python narrate_gemini.py | tee "$RUNNER_TEMP/narrate.log"
             grep -q 'ナレーション待ちの動画はありません' "$RUNNER_TEMP/narrate.log" && break
             NARRATE_FIRST=
           done
+      - name: Return claimed videos if the run stopped
+        if: failure() || cancelled()
+        shell: bash -eo pipefail {0}
+        run: python narrate_gemini.py --release
       - name: Preserve generated audio if post-processing fails
         if: failure() || cancelled()
         uses: actions/upload-artifact@v4
