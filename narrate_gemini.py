@@ -24,6 +24,9 @@ WAITING = "ナレーション待ち"
 READY = "仕上げ待ち"
 ROWS = re.compile(r"^(\| ([a-z0-9][a-z0-9-]*) \|[^\n]*?\| )([^|\n]+?)( \|\s*)$", re.M)
 LAST_VOICE = re.compile(r"^最後に使った声: (.+)$", re.M)
+# 確保した動画を覚えておくファイル。実行が時間切れ・取り消しで止まったとき、
+# ワークフローのあとかたづけ（--release）がこれを読んで「ナレーション待ち」にもどす。
+CLAIM = Path(os.environ.get("RUNNER_TEMP", "."), "narration_claim.json")
 
 
 def git(*args):
@@ -188,6 +191,7 @@ def main():
     names = ", ".join(slugs)
     change_status(slugs, WAITING, claimed)
     push(f"{names}: ナレーション中", [str(VIDEOS)])
+    CLAIM.write_text(json.dumps({"slugs": slugs, "claimed": claimed}, ensure_ascii=False))
     claim_commit = git("rev-parse", "HEAD")
     wav = Path(os.environ["RUNNER_TEMP"], "__".join(slugs) + ".wav")
 
@@ -223,6 +227,7 @@ def main():
             paths.append(str(incoming))
         note = "、切り分けは仕上げで" if incoming else ""
         push(f"{names}: ナレーション（{voice}{note}）", paths)
+        CLAIM.unlink(missing_ok=True)
     except Exception:
         # This script runs in the workflow's disposable checkout.
         git("reset", "--hard", claim_commit)
@@ -234,10 +239,30 @@ def main():
                 change_status([slug], claimed, WAITING)
         if VIDEOS.read_text() != source:
             push(f"{names}: ナレーション待ちに戻す", [str(VIDEOS)])
+        CLAIM.unlink(missing_ok=True)
         raise
+
+
+def release():
+    """実行が時間切れ・取り消しで止まったとき、この実行が確保したままの動画を「ナレーション待ち」にもどす。"""
+    if not CLAIM.exists():
+        print("この実行が確保したままの動画はありません。")
+        return
+    claim = json.loads(CLAIM.read_text())
+    slugs, claimed = claim["slugs"], claim["claimed"]
+    git("fetch", "origin", "main")
+    git("reset", "--hard", "origin/main")
+    source = VIDEOS.read_text()
+    for slug in slugs:
+        if statuses(source).get(slug) == claimed:
+            change_status([slug], claimed, WAITING)
+    if VIDEOS.read_text() != source:
+        push(f"{', '.join(slugs)}: 止まった実行の確保をナレーション待ちに戻す", [str(VIDEOS)])
+        print(f"{', '.join(slugs)} をナレーション待ちに戻しました。")
+    CLAIM.unlink(missing_ok=True)
 
 
 if __name__ == "__main__":
     if os.getenv("GITHUB_ACTIONS") != "true" or os.getenv("GITHUB_REF") != "refs/heads/main":
         sys.exit("GitHub Actionsのmainブランチで実行してください")
-    main()
+    release() if sys.argv[1:] == ["--release"] else main()
