@@ -36,8 +36,8 @@ function decCalendarSvg(x, y, t, s = 1) {
     <text x="0" y="-76" text-anchor="middle" font-size="30" font-weight="900" fill="#fff">12がつ</text>
     <text x="0" y="18" text-anchor="middle" font-size="78" font-weight="900" fill="${C.ink}">師走</text>
     <g transform="translate(0 ${(76 + bob * 0.4).toFixed(1)})">
-      <rect x="-98" y="-22" width="196" height="44" rx="22" fill="${C.accentSoft}" stroke="${C.accent}" stroke-width="3"/>
-      <text x="0" y="7" text-anchor="middle" font-size="24" font-weight="900" fill="${C.accent}">じつは あて字！？</text>
+      <rect x="-112" y="-22" width="224" height="44" rx="22" fill="${C.accentSoft}" stroke="${C.accent}" stroke-width="3"/>
+      <text x="0" y="7" text-anchor="middle" font-size="22" font-weight="900" fill="${C.accent}">じつは あて字！？</text>
     </g>
   </g>`;
 }
@@ -78,16 +78,16 @@ SCENES.push({
   draw(t) {
     let out = paperBg();
     out += g(badge('しわすの ふしぎ', { fill: C.accent, size: 32, pad: 24 }), { x: 960, y: 126, o: prog(t, 0.1, 0.3) });
-    out += pop(card(1340, 470, { fill: '#fffaf0', stroke: C.accent }), t, 0.25, 960, 445);
-    out += pop(decCalendarSvg(0, 0, t, 1.32), t, 0.45, 700, 445);
+    out += pop(card(1340, 470, { fill: '#fffaf0', stroke: C.accent }), t, 0.25, 960, 425);
+    out += pop(decCalendarSvg(0, 0, t, 1.32), t, 0.45, 700, 425);
     out += pop(
       card(480, 290, { fill: '#fff', stroke: C.redUi }) +
       text(0, -76, '「お坊さんが走る」', { size: 36, w: 900, fill: C.blueUi }) +
       text(0, -4, 'という漢字は', { size: 34, w: 900, fill: C.ink }) +
       text(0, 72, 'じつは「あて字」！？', { size: 42, w: 900, fill: C.redUi }),
-      t, 0.8, 1260, 445);
-    out += kidShow('S', t, 1735, 845, { s: 0.48, start: cue(2) - 0.35, side: 'left', size: 26 });
-    
+      t, 0.8, 1260, 425);
+    out += kidShow('S', t, 1735, 965, { s: 0.46, start: cue(2) - 0.35, bubble: false });
+    out += talkBubble('S', 1120, 795, 1650, 865, 28);
     return out;
   }
 });
@@ -116,16 +116,17 @@ SCENES.push({
       text(0, -56, '為果つ（しはつ）', { size: 46, w: 900, fill: C.ochre }) +
       text(0, 12, '＝ 1年の仕事をやり終える', { size: 28, w: 900, fill: C.ink }) +
       text(0, 86, '年果つ（としはつ）説も有名！', { size: 26, w: 700, fill: C.accent }),
-      t, 0.3, 620, 445);
-    out += g(arrowH(120, C.redUi), { x: 905, y: 445, o: prog(t, 0.9, 0.35) });
+      t, 0.3, 620, 425);
+    out += g(arrowH(110, C.redUi), { x: 960, y: 425, o: prog(t, 0.9, 0.35) });
     out += pop(
       card(540, 450, { fill: '#fffaf0', stroke: C.redUi }) +
       g(badge('あて字で定着！', { fill: C.redUi, size: 24, pad: 18 }), { x: 0, y: -172 }) +
       text(0, -42, 'しはつ → しわす', { size: 42, w: 900, fill: C.ink }) +
       text(0, 38, '「師走」の漢字！', { size: 52, w: 900, fill: C.redUi }) +
       text(0, 114, '12月の忙しさに ピッタリ！', { size: 26, w: 700, fill: C.ink }),
-      t, 1.0, 1300, 445);
-    out += kidShow('B', t, 200, 845, { s: 0.46, start: cue(3) - 0.3, side: 'right', size: 26 });
+      t, 1.0, 1300, 425);
+    out += kidShow('B', t, 200, 965, { s: 0.46, start: cue(3) - 0.3, bubble: false });
+    out += talkBubble('B', 760, 795, 285, 865, 28);
     return out;
   }
 });
@@ -136,9 +137,9 @@ SCENES.push({
   draw(t) {
     let out = paperBg();
     out += g(badge('ヒミツ②：江戸の大掃除「煤払い（すすはらい）」', { fill: C.accent, size: 30, pad: 24 }), { x: 960, y: 126, o: prog(t, 0.1, 0.3) });
-    out += pop(susuharaiSvg(0, 0, t, 1.24), t, 0.3, 960, 445);
-    out += kidShow('S', t, 1735, 845, { s: 0.48, start: cue(2) - 0.35, side: 'left', size: 26 });
-    
+    out += pop(susuharaiSvg(0, 0, t, 1.24), t, 0.3, 960, 425);
+    out += kidShow('S', t, 1735, 965, { s: 0.46, start: cue(2) - 0.35, bubble: false });
+    out += talkBubble('S', 1100, 795, 1650, 865, 28);
     return out;
   }
 });

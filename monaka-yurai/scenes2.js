@@ -53,9 +53,9 @@ function crispMoistureSvg(x, y, t, s = 1) {
       <rect x="-200" y="-175" width="400" height="350" rx="22" fill="#eef8f3" stroke="${C.accent}" stroke-width="4.5"/>
       <text x="0" y="-132" text-anchor="middle" font-size="27" font-weight="900" fill="${C.accent}">食べる直前にパカッ！</text>
       <rect x="-120" y="-76" width="240" height="30" rx="10" fill="#f0c888" stroke="#9e6d32" stroke-width="3.5"/>
-      <rect x="-105" y="-14" width="210" height="44" rx="12" fill="#5e3226"/>
+      <rect x="-142" y="-14" width="284" height="44" rx="12" fill="#5e3226"/>
       <rect x="-120" y="56" width="240" height="30" rx="10" fill="#f0c888" stroke="#9e6d32" stroke-width="3.5"/>
-      <text x="0" y="14" text-anchor="middle" font-size="24" font-weight="900" fill="#fff">水分移動をストップ！</text>
+      <text x="0" y="14" text-anchor="middle" font-size="22" font-weight="900" fill="#fff">水分移動をストップ！</text>
       <text x="0" y="132" text-anchor="middle" font-size="26" font-weight="900" fill="${C.redUi}">焼きたて級 サクサク食感！</text>
     </g>
   </g>`;
@@ -67,15 +67,16 @@ SCENES.push({
   draw(t) {
     let out = paperBg();
     out += g(badge('もなかの ふしぎ', { fill: C.accent, size: 32, pad: 24 }), { x: 960, y: 126, o: prog(t, 0.1, 0.3) });
-    out += pop(card(1340, 470, { fill: '#fffaf0', stroke: C.ochre }), t, 0.25, 960, 445);
-    out += pop(monakaSvg(0, 0, t, 1.32), t, 0.45, 700, 445);
+    out += pop(card(1340, 470, { fill: '#fffaf0', stroke: C.ochre }), t, 0.25, 960, 425);
+    out += pop(monakaSvg(0, 0, t, 1.32), t, 0.45, 700, 425);
     out += pop(
       card(480, 290, { fill: '#fff', stroke: C.redUi }) +
       text(0, -76, '「もなか」と', { size: 36, w: 900, fill: C.ochre }) +
       text(0, -4, '「さいちゅう」は', { size: 38, w: 900, fill: C.ink }) +
       text(0, 72, '同じ「最中」！？', { size: 46, w: 900, fill: C.redUi }),
-      t, 0.8, 1260, 445);
-    out += kidShow('S', t, 1735, 845, { s: 0.48, start: cue(2) - 0.35, side: 'left', size: 26 });
+      t, 0.8, 1260, 425);
+    out += kidShow('S', t, 1735, 965, { s: 0.46, start: cue(2) - 0.35, bubble: false });
+    out += talkBubble('S', 1120, 795, 1650, 865, 28);
     return out;
   }
 });
@@ -104,15 +105,16 @@ SCENES.push({
       `<circle cx="0" cy="-24" r="68" fill="#ffd46b"/>` +
       text(0, 88, '秋のまんなか＝「最中の月」', { size: 30, w: 900, fill: '#ffd46b' }) +
       text(0, 142, '丸くて美しい満月のこと！', { size: 25, w: 700, fill: '#fff' }),
-      t, 0.3, 620, 445);
-    out += g(arrowH(110, C.redUi), { x: 960, y: 445, o: prog(t, 0.9, 0.35) });
+      t, 0.3, 620, 425);
+    out += g(arrowH(110, C.redUi), { x: 960, y: 425, o: prog(t, 0.9, 0.35) });
     out += pop(
       card(540, 450, { fill: '#fffaf0', stroke: C.redUi }) +
       g(badge('江戸であんこを挟む！', { fill: C.redUi, size: 24, pad: 18 }), { x: 0, y: -172 }) +
       monakaSvg(0, -10, t, 0.95) +
       text(0, 142, '2枚の皮であんこを挟み大進化！', { size: 27, w: 900, fill: C.redUi }),
-      t, 1.0, 1300, 445);
-    out += kidShow('B', t, 200, 845, { s: 0.46, start: cue(3) - 0.3, side: 'right', size: 26 });
+      t, 1.0, 1300, 425);
+    out += kidShow('B', t, 200, 965, { s: 0.46, start: cue(3) - 0.3, bubble: false });
+    out += talkBubble('B', 760, 795, 285, 865, 28);
     return out;
   }
 });
@@ -123,8 +125,9 @@ SCENES.push({
   draw(t) {
     let out = paperBg();
     out += g(badge('ヒミツ②：サクサク食感の「水分移動」科学', { fill: C.accent, size: 30, pad: 24 }), { x: 960, y: 126, o: prog(t, 0.1, 0.3) });
-    out += pop(crispMoistureSvg(0, 0, t, 1.24), t, 0.3, 960, 445);
-    out += kidShow('S', t, 1735, 845, { s: 0.48, start: cue(2) - 0.35, side: 'left', size: 26 });
+    out += pop(crispMoistureSvg(0, 0, t, 1.24), t, 0.3, 960, 425);
+    out += kidShow('S', t, 1735, 965, { s: 0.46, start: cue(2) - 0.35, bubble: false });
+    out += talkBubble('S', 1100, 795, 1650, 865, 28);
     return out;
   }
 });
