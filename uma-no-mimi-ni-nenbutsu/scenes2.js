@@ -64,19 +64,20 @@ SCENES.push({
     const lr = -25 + Math.sin(t * 2.4) * 28;
     const rr = 30 - Math.cos(t * 2.0) * 28;
     o += g(
-      card(1420, 410, { fill: '#fdf6ea', stroke: '#ebd9be', sw: 4, rx: 32 }) +
-      horseRadarSvg(-280, 12, { s: 1.45, lRot: lr, rRot: rr, waves: true }) +
-      g(card(620, 270, { fill: '#fff', stroke: C.blueUi, sw: 4, rx: 24 }) +
-        g(badge('本物の馬の耳はすごい！', { fill: C.blueUi, color: '#fff', size: 26, pad: 20 }), { x: 0, y: -95 }) +
+      card(1420, 380, { fill: '#fdf6ea', stroke: '#ebd9be', sw: 4, rx: 32 }) +
+      horseRadarSvg(-280, 12, { s: 1.4, lRot: lr, rRot: rr, waves: true }) +
+      g(card(620, 260, { fill: '#fff', stroke: C.blueUi, sw: 4, rx: 24 }) +
+        g(badge('本物の馬の耳はすごい！', { fill: C.blueUi, color: '#fff', size: 26, pad: 20 }), { x: 0, y: -92 }) +
         ctext(0, -10, '左右べつべつに 180° 回転！', { size: 34, w: 900, fill: C.redUi }) +
         ctext(0, 56, 'なのに「聞いてくれない」たとえなのはなぜ？', { size: 25, w: 800, fill: C.ink }),
         { x: 280, y: 0 }),
-      { x: 960, y: 555, o: kStage }
+      { x: 960, y: 530, o: kStage }
     );
 
     const kQ = back(clamp((t - cue(1)) / 0.5));
     if (kQ > 0.01) o += g(bubble(132, 102, '？', { size: 62, fill: C.goldSoft, color: C.accent }), { x: 1640, y: 200, s: kQ });
-    o += kidShow('B', t, 1735, 845, { s: 0.48, start: cue(2) - 0.35, side: 'left', size: 26 });
+    o += kidShow('B', t, 1735, 975, { s: 0.46, start: cue(2) - 0.35, bubble: false });
+    o += talkBubble('B', 1120, 815, 1650, 880, 26);
     return o;
   }
 });
@@ -86,7 +87,7 @@ SCENES.push({
   id: 'guess',
   draw(t) {
     let o = paperBg();
-    o += g(badge('3たくクイズ：本物の馬の耳がもつすごい特技はどれ？', { fill: C.accent, color: '#fff', size: 35, pad: 28 }), { x: 960, y: 120, s: back(clamp((t - 0.2) / 0.5)) });
+    o += g(badge('3たくクイズ：本物の馬の耳がもつすごい特技はどれ？', { fill: C.accent, color: '#fff', size: 35, pad: 28 }), { x: 960, y: 132, s: back(clamp((t - 0.2) / 0.5)) });
     const choices = [
       { n: '1', icon: qWaterEarIcon, title: '水のなかで耳の穴を閉じる', sub: '水が入らない防水耳？', col: C.blueUi },
       { n: '2', icon: qRadarEarIcon, title: '左右べつべつに動き前後を聞く', sub: '10個以上の筋肉でレーダー回転！？', col: C.redUi },
@@ -116,34 +117,35 @@ SCENES.push({
   id: 'origin',
   draw(t) {
     let o = paperBg();
-    o += g(badge('ヒミツ①：馬の耳は10個以上の筋肉で動くスーパーレーダー！', { fill: C.blueUi, color: '#fff', size: 33, pad: 26 }), { x: 960, y: 126, s: back(clamp((t - 0.15) / 0.45)) });
+    o += g(badge('ヒミツ①：馬の耳は10個以上の筋肉で動くスーパーレーダー！', { fill: C.blueUi, color: '#fff', size: 33, pad: 26 }), { x: 960, y: 132, s: back(clamp((t - 0.15) / 0.45)) });
 
     const lr = -22 + Math.sin(t * 3) * 32;
     const rr = 28 - Math.cos(t * 2.5) * 32;
     const kL = back(clamp((t - cue(0)) / 0.5));
     o += g(
-      card(730, 500, { fill: C.blueSoft, stroke: C.blueUi, sw: 4.5, rx: 30 }) +
-      g(badge('① 左右独立 180° レーダー回転！', { fill: C.blueUi, color: '#fff', size: 27, pad: 20 }), { x: 0, y: -190 }) +
-      horseRadarSvg(0, -10, { s: 1.32, lRot: lr, rRot: rr, waves: true }) +
-      ctext(0, 134, '前と後ろの音を同時にキャッチできる！', { size: 29, w: 900, fill: C.ink }) +
-      ctext(0, 188, '草原で敵の足音にすぐ気づくためのすごい進化', { size: 23, w: 700, fill: C.muted }),
-      { x: 520, y: 480, s: Math.max(kL, 0.001) }
+      card(730, 460, { fill: C.blueSoft, stroke: C.blueUi, sw: 4.5, rx: 30 }) +
+      g(badge('① 左右独立 180° レーダー回転！', { fill: C.blueUi, color: '#fff', size: 27, pad: 20 }), { x: 0, y: -175 }) +
+      horseRadarSvg(0, -10, { s: 1.25, lRot: lr, rRot: rr, waves: true }) +
+      ctext(0, 126, '前と後ろの音を同時にキャッチできる！', { size: 29, w: 900, fill: C.ink }) +
+      ctext(0, 176, '草原で敵の足音にすぐ気づくためのすごい進化', { size: 23, w: 700, fill: C.muted }),
+      { x: 520, y: 455, s: Math.max(kL, 0.001) }
     );
 
     const kR = back(clamp((t - cue(2) + 0.25) / 0.5));
     if (kR > 0.01) {
       o += g(
-        card(730, 500, { fill: '#fff8ec', stroke: C.ochre, sw: 4.5, rx: 30 }) +
-        g(badge('② 耳の向きで「気持ち」がわかる！', { fill: C.ochre, color: '#fff', size: 27, pad: 20 }), { x: 0, y: -190 }) +
-        horseRadarSvg(-150, -18, { s: 0.95, lRot: -8, rRot: 8, waves: false }) +
-        ctext(-150, 74, 'ピンッと前＝興味しんしん', { size: 22, w: 900, fill: C.accent }) +
-        horseRadarSvg(150, -18, { s: 0.95, lRot: -74, rRot: 74, waves: false }) +
-        ctext(150, 74, 'うしろにペタン＝警戒・怒り', { size: 22, w: 900, fill: C.redUi }) +
-        ctext(0, 154, '馬にとって耳は「声のかわり」の大切なサイン！', { size: 27, w: 900, fill: C.ink }),
-        { x: 1400, y: 480, s: kR }
+        card(730, 460, { fill: '#fff8ec', stroke: C.ochre, sw: 4.5, rx: 30 }) +
+        g(badge('② 耳の向きで「気持ち」がわかる！', { fill: C.ochre, color: '#fff', size: 27, pad: 20 }), { x: 0, y: -175 }) +
+        horseRadarSvg(-150, -18, { s: 0.92, lRot: -8, rRot: 8, waves: false }) +
+        ctext(-150, 70, 'ピンッと前＝興味しんしん', { size: 22, w: 900, fill: C.accent }) +
+        horseRadarSvg(150, -18, { s: 0.92, lRot: -74, rRot: 74, waves: false }) +
+        ctext(150, 70, 'うしろにペタン＝警戒・怒り', { size: 22, w: 900, fill: C.redUi }) +
+        ctext(0, 148, '馬にとって耳は「声のかわり」の大切なサイン！', { size: 27, w: 900, fill: C.ink }),
+        { x: 1400, y: 455, s: kR }
       );
     }
-    o += kidShow('K', t, 200, 845, { s: 0.46, start: cue(3) - 0.3, side: 'right', size: 26 });
+    o += kidShow('K', t, 185, 975, { s: 0.44, start: cue(3) - 0.3, bubble: false });
+    o += talkBubble('K', 860, 795, 285, 865, 26);
     return o;
   }
 });
@@ -153,33 +155,34 @@ SCENES.push({
   id: 'meaning',
   draw(t) {
     let o = paperBg();
-    o += g(badge('ヒミツ②：聞こえていても「意味がわからない」のが本当の理由！', { fill: C.accent, color: '#fff', size: 32, pad: 24 }), { x: 960, y: 126, s: back(clamp((t - 0.15) / 0.45)) });
+    o += g(badge('ヒミツ②：聞こえていても「意味がわからない」のが本当の理由！', { fill: C.accent, color: '#fff', size: 32, pad: 24 }), { x: 960, y: 132, s: back(clamp((t - 0.15) / 0.45)) });
 
     const kL = back(clamp((t - cue(0)) / 0.5));
     o += g(
-      card(730, 500, { fill: '#fdeef3', stroke: C.redUi, sw: 4.5, rx: 30 }) +
-      g(badge('「念仏（お経）」をとなえても…', { fill: C.redUi, color: '#fff', size: 28, pad: 22 }), { x: 0, y: -190 }) +
-      horseRadarSvg(0, -18, { s: 1.15, lRot: -15, rRot: 15, waves: false }) +
-      g(bubble(190, 76, '？？？', { size: 34, fill: '#fff', color: C.redUi }), { x: 165, y: -78 }) +
-      ctext(0, 128, '音はバッチリ聞こえても意味がチンプンカンプン', { size: 27, w: 900, fill: C.redUi }) +
-      ctext(0, 184, 'いくら良い話でも関心がない相手には効かない！', { size: 23, w: 700, fill: C.muted }),
-      { x: 520, y: 480, s: Math.max(kL, 0.001) }
+      card(730, 460, { fill: '#fdeef3', stroke: C.redUi, sw: 4.5, rx: 30 }) +
+      g(badge('「念仏（お経）」をとなえても…', { fill: C.redUi, color: '#fff', size: 28, pad: 22 }), { x: 0, y: -175 }) +
+      horseRadarSvg(0, -18, { s: 1.1, lRot: -15, rRot: 15, waves: false }) +
+      g(bubble(190, 76, '？？？', { size: 34, fill: '#fff', color: C.redUi }), { x: 165, y: -74 }) +
+      ctext(0, 120, '音はバッチリ聞こえても意味がチンプンカンプン', { size: 27, w: 900, fill: C.redUi }) +
+      ctext(0, 174, 'いくら良い話でも関心がない相手には効かない！', { size: 23, w: 700, fill: C.muted }),
+      { x: 520, y: 445, s: Math.max(kL, 0.001) }
     );
 
     const kR = back(clamp((t - cue(1) + 0.2) / 0.5));
     if (kR > 0.01) {
       o += g(
-        card(730, 500, { fill: '#eef7f1', stroke: C.accent, sw: 4.5, rx: 30 }) +
-        g(badge('伝える側も大事！「相手に合わせる」', { fill: C.accent, color: '#fff', size: 27, pad: 20 }), { x: 0, y: -190 }) +
+        card(730, 460, { fill: '#eef7f1', stroke: C.accent, sw: 4.5, rx: 30 }) +
+        g(badge('伝える側も大事！「相手に合わせる」', { fill: C.accent, color: '#fff', size: 27, pad: 20 }), { x: 0, y: -175 }) +
         `<rect x="-250" y="-76" width="500" height="120" rx="22" fill="#fff" stroke="${C.accent}" stroke-width="4"/>` +
         ctext(0, -32, '× むずかしい話を一方的にする', { size: 26, w: 800, fill: C.muted }) +
         ctext(0, 18, '◎ 相手がわかる言葉・たとえで話す！', { size: 28, w: 900, fill: C.accent }) +
-        ctext(0, 128, '「どう話せば伝わるかな？」のヒントになるね', { size: 28, w: 900, fill: C.ink }) +
-        ctext(0, 184, '聞く力と伝える力、両方育てていこう！', { size: 23, w: 700, fill: C.muted }),
-        { x: 1400, y: 480, s: kR }
+        ctext(0, 120, '「どう話せば伝わるかな？」のヒントになるね', { size: 28, w: 900, fill: C.ink }) +
+        ctext(0, 174, '聞く力と伝える力、両方育てていこう！', { size: 23, w: 700, fill: C.muted }),
+        { x: 1400, y: 445, s: kR }
       );
     }
-    o += kidShow('S', t, 1735, 845, { s: 0.46, start: cue(2) - 0.3, side: 'left', size: 27 });
+    o += kidShow('S', t, 1735, 975, { s: 0.44, start: cue(2) - 0.3, bubble: false });
+    o += talkBubble('S', 1100, 795, 1650, 865, 26);
     return o;
   }
 });

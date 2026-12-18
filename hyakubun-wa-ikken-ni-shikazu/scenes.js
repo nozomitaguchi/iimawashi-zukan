@@ -487,19 +487,20 @@ SCENES.push({
 
     const kStage = eo(prog(t, 0.5, 0.6));
     o += g(
-      card(1420, 410, { fill: '#fdf6ea', stroke: '#ebd9be', sw: 4, rx: 32 }) +
+      card(1420, 380, { fill: '#fdf6ea', stroke: '#ebd9be', sw: 4, rx: 32 }) +
       eyeVsEarSvg(-240, -10, 1.15) +
-      g(card(520, 270, { fill: '#eef7f1', stroke: C.accent, sw: 4, rx: 24 }) +
-        g(badge('紀元前61年・中国（前漢）', { fill: C.accent, color: '#fff', size: 25, pad: 18 }), { x: 0, y: -96 }) +
+      g(card(520, 260, { fill: '#eef7f1', stroke: C.accent, sw: 4, rx: 24 }) +
+        g(badge('紀元前61年・中国（前漢）', { fill: C.accent, color: '#fff', size: 25, pad: 18 }), { x: 0, y: -92 }) +
         ctext(0, -14, '76歳の将軍・趙充国', { size: 34, w: 900, fill: C.ink }) +
         ctext(0, 46, 'うわさじゃなく現場を見て解決！', { size: 25, w: 800, fill: C.redUi }),
         { x: 365, y: 0 }),
-      { x: 960, y: 555, o: kStage }
+      { x: 960, y: 530, o: kStage }
     );
 
     const kQ = back(clamp((t - cue(1)) / 0.5));
     if (kQ > 0.01) o += g(bubble(132, 102, '？', { size: 62, fill: C.goldSoft, color: C.accent }), { x: 1640, y: 200, s: kQ });
-    o += kidShow('S', t, 1735, 845, { s: 0.48, start: cue(2) - 0.35, side: 'left', size: 26 });
+    o += kidShow('S', t, 1735, 975, { s: 0.44, start: cue(2) - 0.35, bubble: false });
+    o += talkBubble('S', 1060, 815, 1650, 875, 26);
     return o;
   }
 });
@@ -509,7 +510,7 @@ SCENES.push({
   id: 'guess',
   draw(t) {
     let o = paperBg();
-    o += g(badge('3たくクイズ：76歳の将軍がわざわざ遠い現地へ見に行った理由は？', { fill: C.accent, color: '#fff', size: 33, pad: 26 }), { x: 960, y: 120, s: back(clamp((t - 0.2) / 0.5)) });
+    o += g(badge('3たくクイズ：76歳の将軍がわざわざ遠い現地へ見に行った理由は？', { fill: C.accent, color: '#fff', size: 33, pad: 26 }), { x: 960, y: 132, s: back(clamp((t - 0.2) / 0.5)) });
     const choices = [
       { n: '1', icon: qScoutIcon, title: 'うわさじゃなく自分の目で確かめる', sub: '地形や相手のようすを現場観察！？', col: C.redUi },
       { n: '2', icon: qFoodIcon, title: '遠い地方のごちそうを食べたい', sub: '都の料理に飽きて旅した？', col: C.ochre },
@@ -539,30 +540,31 @@ SCENES.push({
   id: 'origin',
   draw(t) {
     let o = paperBg();
-    o += g(badge('ヒミツ①：2000年前・現場を見て平和を守った将軍の実話！', { fill: C.blueUi, color: '#fff', size: 33, pad: 26 }), { x: 960, y: 126, s: back(clamp((t - 0.15) / 0.45)) });
+    o += g(badge('ヒミツ①：2000年前・現場を見て平和を守った将軍の実話！', { fill: C.blueUi, color: '#fff', size: 33, pad: 26 }), { x: 960, y: 132, s: back(clamp((t - 0.15) / 0.45)) });
 
     const steps = [
       { x: 345, start: cue(0), fill: '#fff8ec', stroke: C.ochre, tag: '① 都で皇帝が質問', tagCol: C.ochre, title: '「どうやって戦う？」', sub: '遠い西の地方で争いが発生！', draw: `<circle cx="0" cy="-12" r="34" fill="#f6d6bd" stroke="#6b4b32" stroke-width="4"/><rect x="-24" y="-50" width="48" height="14" rx="4" fill="${C.ochre}"/><text x="0" y="48" font-size="22" font-weight="900" fill="${C.ochre}" text-anchor="middle">都（うわさだけ）</text>` },
       { x: 960, start: cue(1), fill: C.blueSoft, stroke: C.blueUi, tag: '② 76歳将軍の名言！', tagCol: C.blueUi, title: '「まず自分で現地を見る」', sub: '百聞は一見に如かず！と出発', draw: `<ellipse cx="0" cy="-12" rx="54" ry="34" fill="#fff" stroke="${C.blueUi}" stroke-width="5"/><circle cx="0" cy="-12" r="18" fill="${C.blueUi}"/><circle cx="0" cy="-12" r="8" fill="#1e1d19"/><text x="0" y="48" font-size="22" font-weight="900" fill="${C.blueUi}" text-anchor="middle">自分の目で確認！</text>` },
-      { x: 1575, start: cue(2), fill: '#eaf6e6', stroke: C.accent, tag: '③ 戦わず平和解決！', tagCol: C.accent, title: 'むだな戦いをストップ', sub: '正確な観察で国を守りぬいた！', draw: `<circle cx="0" cy="-10" r="44" fill="#eaf6e6" stroke="${C.accent}" stroke-width="5"/>${checkMark(0, -10, 1.35, C.accent)}<text x="0" y="54" font-size="22" font-weight="900" fill="${C.accent}" text-anchor="middle">見事に解決！</text>` },
+      { x: 1575, start: cue(2), fill: '#eaf6e6', stroke: C.accent, tag: '③ 戦わず平和解決！', tagCol: C.accent, title: 'むだな戦いをストップ', sub: '正確な観察で国を守りぬいた！', draw: `<circle cx="0" cy="-12" r="42" fill="#eaf6e6" stroke="${C.accent}" stroke-width="5"/>${checkMark(0, -12, 0.50, C.accent)}<text x="0" y="54" font-size="22" font-weight="900" fill="${C.accent}" text-anchor="middle">見事に解決！</text>` },
     ];
     steps.forEach((st, i) => {
       const k = back(clamp((t - st.start) / 0.5));
       if (k <= 0.01) return;
       o += g(
-        card(510, 480, { fill: st.fill, stroke: st.stroke, sw: 4.5, rx: 28 }) +
-        g(badge(st.tag, { fill: st.tagCol, color: '#fff', size: 26, pad: 20 }), { x: 0, y: -175 }) +
-        g(st.draw, { x: 0, y: -16, s: 1.15 }) +
-        ctext(0, 118, st.title, { size: 30, w: 900, fill: C.ink }) +
-        ctext(0, 172, st.sub, { size: 23, w: 700, fill: C.muted }),
-        { x: st.x, y: 480, s: k }
+        card(510, 455, { fill: st.fill, stroke: st.stroke, sw: 4.5, rx: 28 }) +
+        g(badge(st.tag, { fill: st.tagCol, color: '#fff', size: 26, pad: 20 }), { x: 0, y: -168 }) +
+        g(st.draw, { x: 0, y: -16, s: 1.12 }) +
+        ctext(0, 112, st.title, { size: 30, w: 900, fill: C.ink }) +
+        ctext(0, 164, st.sub, { size: 23, w: 700, fill: C.muted }),
+        { x: st.x, y: 455, s: k }
       );
       if (i < 2) {
         const ka = prog(t, steps[i + 1].start - 0.1, 0.45);
-        if (ka > 0.02) o += arrow(st.x + 265, 480, steps[i + 1].x - 265, 480, { color: st.tagCol, width: 10, head: 24, progress: ka });
+        if (ka > 0.02) o += arrow(st.x + 265, 455, steps[i + 1].x - 265, 455, { color: st.tagCol, width: 10, head: 24, progress: ka });
       }
     });
-    o += kidShow('B', t, 200, 845, { s: 0.46, start: cue(3) - 0.3, side: 'right', size: 27 });
+    o += kidShow('B', t, 195, 975, { s: 0.46, start: cue(3) - 0.3, bubble: false });
+    o += talkBubble('B', 780, 795, 285, 865, 26);
     return o;
   }
 });
@@ -572,33 +574,34 @@ SCENES.push({
   id: 'brain',
   draw(t) {
     let o = paperBg();
-    o += g(badge('ヒミツ②：脳科学でも大正解！人間の情報の約8割は「目」から！', { fill: C.accent, color: '#fff', size: 32, pad: 24 }), { x: 960, y: 126, s: back(clamp((t - 0.15) / 0.45)) });
+    o += g(badge('ヒミツ②：脳科学でも大正解！人間の情報の約8割は「目」から！', { fill: C.accent, color: '#fff', size: 32, pad: 24 }), { x: 960, y: 132, s: back(clamp((t - 0.15) / 0.45)) });
 
     const kL = back(clamp((t - cue(0)) / 0.5));
     o += g(
-      card(730, 500, { fill: C.blueSoft, stroke: C.blueUi, sw: 4.5, rx: 30 }) +
-      g(badge('脳が受けとる情報の割合', { fill: C.blueUi, color: '#fff', size: 28, pad: 22 }), { x: 0, y: -190 }) +
-      gaugeCompare(-270, -68, 540, [
-        { label: '目（視覚）', val: 0.83, color: C.redUi, text: '約80%！' },
-        { label: '耳（聴覚）', val: 0.14, color: C.blueUi, text: '約11%' },
-        { label: 'その他（鼻・皮膚・舌）', val: 0.09, color: C.ochre, text: '約9%' },
-      ], eo(prog(t, cue(0), 1.0)), { rowH: 82, barH: 24 }) +
-      ctext(0, 178, '※五感のなかで「視覚」がダントツのトップ！', { size: 23, w: 700, fill: C.muted }),
-      { x: 520, y: 480, s: Math.max(kL, 0.001) }
+      card(730, 460, { fill: C.blueSoft, stroke: C.blueUi, sw: 4.5, rx: 30 }) +
+      g(badge('脳が受けとる情報の割合', { fill: C.blueUi, color: '#fff', size: 28, pad: 22 }), { x: 0, y: -175 }) +
+      gaugeCompare(-270, -76, 540, [
+        { label: '目（視覚）', value: 0.83, color: C.redUi, note: '約80%！' },
+        { label: '耳（聴覚）', value: 0.14, color: C.blueUi, note: '約11%' },
+        { label: 'その他（鼻・皮膚・舌）', value: 0.09, color: C.ochre, note: '約9%' },
+      ], eo(prog(t, cue(0), 1.0)), { rowH: 80, barH: 24 }) +
+      ctext(0, 172, '※五感のなかで「視覚」がダントツのトップ！', { size: 23, w: 700, fill: C.muted }),
+      { x: 520, y: 445, s: Math.max(kL, 0.001) }
     );
 
     const kR = back(clamp((t - cue(1) + 0.2) / 0.5));
     if (kR > 0.01) {
       o += g(
-        card(730, 500, { fill: '#eef7f1', stroke: C.accent, sw: 4.5, rx: 30 }) +
-        g(badge('1回「見る」と一瞬でわかる！', { fill: C.accent, color: '#fff', size: 28, pad: 22 }), { x: 0, y: -190 }) +
-        eyeVsEarSvg(0, -24, 1.05) +
-        ctext(0, 128, '図鑑や本物を1回見るほうが脳にしっかり残る！', { size: 28, w: 900, fill: C.accent }) +
-        ctext(0, 184, 'この図鑑動画が絵と図解を大事にする理由だよ', { size: 23, w: 700, fill: C.muted }),
-        { x: 1400, y: 480, s: kR }
+        card(730, 460, { fill: '#eef7f1', stroke: C.accent, sw: 4.5, rx: 30 }) +
+        g(badge('1回「見る」と一瞬でわかる！', { fill: C.accent, color: '#fff', size: 28, pad: 22 }), { x: 0, y: -175 }) +
+        eyeVsEarSvg(0, -24, 1.02) +
+        ctext(0, 120, '図鑑や本物を1回見るほうが脳にしっかり残る！', { size: 28, w: 900, fill: C.accent }) +
+        ctext(0, 174, 'この図鑑動画が絵と図解を大事にする理由だよ', { size: 23, w: 700, fill: C.muted }),
+        { x: 1400, y: 445, s: kR }
       );
     }
-    o += kidShow('S', t, 1735, 845, { s: 0.46, start: cue(2) - 0.3, side: 'left', size: 27 });
+    o += kidShow('S', t, 1735, 975, { s: 0.44, start: cue(2) - 0.3, bubble: false });
+    o += talkBubble('S', 1100, 795, 1650, 865, 26);
     return o;
   }
 });
@@ -667,7 +670,7 @@ SCENES.push({
         g(
           card(720, 455, { fill: '#fff', stroke: C.accent, sw: 4.5, rx: 28 }) +
           g(badge('① 言葉だけで説明→お絵かきゲーム！', { fill: C.accent, color: '#fff', size: 27, pad: 20 }), { x: 0, y: -172 }) +
-          `<rect x="-110" y="-68" width="220" height="146" rx="14" fill="#fffdf6" stroke="${C.accent}" stroke-width="4"/>` +
+          `<rect x="-150" y="-68" width="300" height="146" rx="14" fill="#fffdf6" stroke="${C.accent}" stroke-width="4"/>` +
           ctext(0, 4, '「丸くて耳が長くて…」', { size: 22, w: 900, fill: C.accent }) +
           ctext(0, 152, '動物名を言わずに特徴だけ説明して描いてもらおう', { size: 24, w: 800, fill: C.ink }),
           { x: 525, y: 475, s: Math.max(kL, 0.001) }
