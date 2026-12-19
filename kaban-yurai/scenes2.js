@@ -1,20 +1,30 @@
+// ------------------------------------------------------------
+// かばんの語源（「かばん（鞄）」は明治時代ごろ広まった言葉！オランダ語 kabas（カバス）説や中国語「夾板（キャバン）」説など諸説あり！）
+// ------------------------------------------------------------
 const paperBg = () => `<rect width="1920" height="1080" fill="${C.paper}"/>` + topBadge();
 function arrowH(len, col) { return arrow(-len / 2, 0, len / 2, 0, { color: col, width: 10, head: 24, progress: 1 }); }
 function quizScene(t, qText, items) {
   let o = paperBg();
   const title1 = qText.replace(/\n/g, ' ');
-  o += g(badge('3たくクイズ：' + title1, { fill: C.accent, color: '#fff', size: 30, pad: 24 }), { x: 960, y: 126, s: back(clamp((t - 0.2) / 0.5)) });
+  o += g(badge('3たくクイズ：' + title1, { fill: C.accent, color: '#fff', size: 28, pad: 22 }), { x: 960, y: 126, s: back(clamp((t - 0.2) / 0.5)) });
   const cols = [C.redUi, C.ochre, C.blueUi];
   items.forEach(([num, head, sub], idx) => {
     const k = back(clamp((t - cue(idx + 1)) / 0.5));
     if (k <= 0.01) return;
     const col = cols[idx % 3];
+    const hMax = Math.max(...head.split('\n').map(x => x.length));
+    const sMax = Math.max(...sub.split('\n').map(x => x.length));
+    const hSz = Math.min(28, Math.max(19, Math.floor(470 / Math.max(hMax, 1))));
+    const sSz = Math.min(22, Math.max(16, Math.floor(470 / Math.max(sMax, 1))));
     o += g(
-      card(530, 480, { fill: '#fff', stroke: col, sw: 4.5, rx: 30 }) +
-      `<circle cx="0" cy="-130" r="56" fill="${col}"/>` +
-      ctext(0, -126, num, { size: 58, w: 900, fill: '#fff' }) +
-      ctext(0, 20, head, { size: 32, w: 900, fill: C.ink }) +
-      ctext(0, 110, sub, { size: 24, w: 700, fill: C.muted }),
+      `<rect x="-257" y="-230" width="530" height="480" rx="30" fill="#dfd5c3" opacity="0.55"/>` +
+      card(530, 480, { fill: '#fff', stroke: col, sw: 5, rx: 30 }) +
+      `<rect x="-265" y="-240" width="530" height="22" rx="11" fill="${col}" opacity="0.22"/>` +
+      `<circle cx="0" cy="-138" r="54" fill="${col}"/>` +
+      ctext(0, -134, num, { size: 54, w: 900, fill: '#fff' }) +
+      ctext(0, 4, head, { size: hSz, w: 900, fill: C.ink }) +
+      `<line x1="-195" y1="76" x2="195" y2="76" stroke="#ede5d4" stroke-width="3"/>` +
+      ctext(0, 136, sub, { size: sSz, w: 700, fill: C.muted }),
       { x: 360 + idx * 600, y: 470, s: k }
     );
   });
@@ -23,159 +33,151 @@ function quizScene(t, qText, items) {
   return o;
 }
 
-const DEEP_TOPIC = 'かばんのゆらい';
-
-function bagGravitySvg(x, y, t, sc = 1) {
-  const pulse = 1 + 0.04 * Math.sin(t * 2.5);
-  return `<g transform="translate(${x} ${y}) scale(${sc})">
-    <rect x="-110" y="-92" width="120" height="175" rx="22" fill="${C.redUi}" stroke="${C.ink}" stroke-width="5"/>
-    <rect x="-98" y="-76" width="44" height="142" rx="10" fill="${C.blueUi}" stroke="#fff" stroke-width="3"/>
-    <text x="-76" y="-4" text-anchor="middle" font-size="18" font-weight="900" fill="#fff">重い</text>
-    <text x="-76" y="20" text-anchor="middle" font-size="18" font-weight="900" fill="#fff">本</text>
-    <rect x="-46" y="-76" width="42" height="142" rx="10" fill="#ffe6df" stroke="#fff" stroke-width="3"/>
-    <text x="-25" y="-4" text-anchor="middle" font-size="17" font-weight="900" fill="${C.redUi}">軽い</text>
-    <text x="-25" y="20" text-anchor="middle" font-size="17" font-weight="900" fill="${C.redUi}">物</text>
-    <path d="M-110 -56 L-134 -56 L-134 54 L-110 54" fill="none" stroke="${C.ink}" stroke-width="7" stroke-linecap="round"/>
-    <g transform="translate(82 0) scale(${pulse.toFixed(3)})">
-      <text x="0" y="-36" text-anchor="middle" font-size="22" font-weight="900" fill="${C.blueUi}">←背中側が</text>
-      <text x="0" y="0" text-anchor="middle" font-size="24" font-weight="900" fill="${C.accent}">重心に近い！</text>
-      <text x="0" y="38" text-anchor="middle" font-size="20" font-weight="800" fill="${C.muted}">軽く感じるコツ</text>
+function heroSvg(x, y, t, s = 1) {
+  const bob = Math.sin(t * 2.4) * 4;
+  return `<g transform="translate(${x} ${y + bob}) scale(${s})">
+    <circle cx="0" cy="0" r="64" fill="#38bdf8" stroke="${C.blueUi}" stroke-width="5"/>
+    <ellipse cx="0" cy="0" rx="28" ry="64" fill="none" stroke="#fff" stroke-width="3.5"/>
+    <line x1="-64" y1="0" x2="64" y2="0" stroke="#fff" stroke-width="3.5"/>
+    <line x1="-54" y1="-30" x2="54" y2="-30" stroke="#fff" stroke-width="3"/>
+    <line x1="-54" y1="30" x2="54" y2="30" stroke="#fff" stroke-width="3"/>
+    <path d="M 38 -56 L 84 -42 L 38 -28 Z" fill="${C.redUi}" stroke="${C.ink}" stroke-width="3"/>
+    <line x1="38" y1="-58" x2="38" y2="-6" stroke="${C.ink}" stroke-width="4.5" stroke-linecap="round"/>
+    </g>`;
+}
+function scienceSvg(x, y, t, s = 1) {
+  return `<g transform="translate(${x} ${y}) scale(${s})">
+    <rect x="-440" y="-175" width="880" height="350" rx="24" fill="#fff8ea" stroke="${C.ochre}" stroke-width="4.5"/>
+    <text x="0" y="-128" text-anchor="middle" font-size="26" font-weight="900" fill="${C.ochre}">明治に誕生！「かばん」の 語源諸説＆世界のバッグ語！</text>
+    <g transform="translate(-210 18)">
+      <rect x="-185" y="-114" width="370" height="228" rx="18" fill="#fff" stroke="${C.ochre}" stroke-width="3.5"/>
+      <text x="0" y="-74" text-anchor="middle" font-size="22" font-weight="900" fill="${C.ochre}">「かばん」の有名諸説</text>
+      <text x="0" y="-10" text-anchor="middle" font-size="25" font-weight="900" fill="${C.ochre}">👜 明治時代に普及！</text>
+      <text x="0" y="42" text-anchor="middle" font-size="19" font-weight="800" fill="${C.ink}">オランダ語 kabas 説・中国語夾板説</text>
+      <text x="0" y="76" text-anchor="middle" font-size="19" font-weight="900" fill="${C.ochre}">「鞄」は革職人の漢字を当てた</text>
+    </g>
+    <g transform="translate(210 18)">
+      <rect x="-185" y="-114" width="370" height="228" rx="18" fill="#eef4fc" stroke="${C.blueUi}" stroke-width="3.5"/>
+      <text x="0" y="-74" text-anchor="middle" font-size="22" font-weight="900" fill="${C.blueUi}">世界のバッグ語源</text>
+      <text x="0" y="-10" text-anchor="middle" font-size="25" font-weight="900" fill="${C.blueUi}">🎒 ランドセル＆リュック</text>
+      <text x="0" y="42" text-anchor="middle" font-size="19" font-weight="800" fill="${C.ink}">ランドセル＝オランダ語 ransel</text>
+      <text x="0" y="76" text-anchor="middle" font-size="19" font-weight="900" fill="${C.blueUi}">リュックサック＝ドイツ語 Rucksack</text>
     </g>
   </g>`;
 }
 
-// 1. フック
+
+// ---------- 2. フック（hook） ----------
 SCENES.push({
   id: 'hook',
   draw(t) {
     let o = paperBg();
-    o += g(badge(DEEP_TOPIC, { fill: C.accent, color: '#fff', size: 32, pad: 24 }), { x: 960, y: 126, s: back(clamp(t / 0.5)) });
-    o += g(card(1160, 445, { fill: '#fffcf4', stroke: C.line, sw: 4, rx: 34 }), { x: 960, y: 465, s: back(clamp((t - 0.2) / 0.5)) });
-    o += bagGravitySvg(710, 465, t, 1.12);
-    if (t >= cue(1) - 0.1) {
-      const k = back(clamp((t - cue(1) + 0.1) / 0.5));
-      o += g(
-        card(455, 275, { fill: '#fff', stroke: C.blueUi, sw: 4, rx: 24 }) +
-        ctext(0, -68, '重い本は背中側で', { size: 28, w: 900, fill: C.ink }) +
-        ctext(0, -10, 'ぐっと軽くなる！？', { size: 32, w: 900, fill: C.blueUi }) +
-        ctext(0, 56, '「夾板」からの語源＆', { size: 23, w: 800, fill: C.accent }) +
-        ctext(0, 96, '重心の人間工学パワー！', { size: 22, w: 700, fill: C.muted }),
-        { x: 1230, y: 465, s: k }
-      );
-    }
-    o += kidShow('S', t, 1680, 1020, { s: 0.58, start: cue(2) - 0.3, n: 0 });
+    o += g(badge("かばん（鞄）", { fill: C.accent, size: 32, pad: 24 }), { x: 960, y: 126, o: prog(t, 0.1, 0.3) });
+    o += pop(card(1420, 460, { fill: "#fff8ea", stroke: C.ochre }), t, 0.25, 960, 445);
+    o += pop(heroSvg(0, 0, t, 1.15), t, 0.45, 560, 445);
+    o += pop(
+      card(760, 310, { fill: '#fff', stroke: C.redUi }) +
+      text(0, -78, "毎日 持ち歩く「かばん（鞄）」！", { size: 32, w: 900, fill: C.blueUi }) +
+      text(0, -2, "昔から ある 純日本語だと 思いきや…", { size: 37, w: 900, fill: C.redUi }) +
+      text(0, 76, "じつは 明治時代ごろに 外国語から 生まれたという 説が 有力なんだ！", { size: 20, w: 900, fill: C.accent }),
+      t, 0.8, 1210, 445);
+    o += kidShow("B", t, 1680, 1020, { s: 0.56, start: cue(2) - 0.3, n: 0 });
     return o;
   }
 });
 
-// 2. 3たくクイズ
+// ---------- 3. クイズ（guess） ----------
 SCENES.push({
   id: 'guess',
   draw(t) {
-    return quizScene(t, '「かばん」の語源の1つ「夾板」は、もともと何をする道具だった？', [
-      ['1', '川を渡る木のいかだ', '荷物を浮かべて運んだ？'],
-      ['2', '書類を2枚の板ではさむ道具', 'パタンとはさんで運ぶ板！'],
-      ['3', 'お弁当をつつむ大きな布袋', 'きゅっと結んで持ち歩いた？'],
+    return quizScene(t, "「かばん」の 語源として、辞書で よく 紹介される 有名な 説は どれかな？", [
+      ["1", "オランダ語の kabas（カバス＝手提げ袋）や、\n中国語の「夾板（キャバン）」が なまった説", "西洋の バッグが 入ってきた 明治時代ごろ、\n外国語の 音から 広まった 説が 有力だよ！"],
+      ["2", "カバの 口みたいに\n大きく 開くから", "動物の カバの 話？"],
+      ["3", "「紙を ばんばん 入れる」の 略", "紙の 話？"]
     ]);
   }
 });
 
-// 3. ヒミツ1（origin）
+// ---------- 4. 由来（origin） ----------
 SCENES.push({
   id: 'origin',
   draw(t) {
     let o = paperBg();
-    o += g(badge('ヒミツ1：書類をはさむ「夾板」＆オランダ語「カバス」！', { fill: C.ochre, color: '#fff', size: 29, pad: 22 }), { x: 960, y: 126, s: back(clamp(t / 0.5)) });
-    o += g(
-      card(540, 445, { fill: '#fffdf7', stroke: C.ochre, sw: 4, rx: 28 }) +
-      g(badge('有力な2つの語源説', { fill: C.ochre, color: '#fff', size: 24, pad: 18 }), { x: 0, y: -175 }) +
-      ctext(0, -54, '① 夾板（きゃばん）', { size: 29, w: 900, fill: C.ochre }) +
-      ctext(0, -8, '書類を2枚の木の板ではさむ道具', { size: 22, w: 800, fill: C.ink }) +
-      ctext(0, 56, '② オランダ語「カバス」', { size: 29, w: 900, fill: C.blueUi }) +
-      ctext(0, 102, '手提げ袋を意味する外国語！', { size: 22, w: 800, fill: C.ink }),
-      { x: 645, y: 475, s: back(clamp((t - 0.15) / 0.5)) }
-    );
-    if (t >= cue(1) - 0.1) {
-      const k = back(clamp((t - cue(1) + 0.1) / 0.5));
-      o += g(arrowH(86, C.redUi), { x: 960, y: 475, s: k });
-      o += g(
-        card(540, 445, { fill: '#fff6f2', stroke: C.redUi, sw: 4, rx: 28 }) +
-        g(badge('明治に「鞄（かばん）」大流行！', { fill: C.redUi, color: '#fff', size: 22, pad: 16 }), { x: 0, y: -175 }) +
-        ctext(0, -52, '洋服文化といっしょに定着！', { size: 28, w: 900, fill: C.redUi }) +
-        ctext(0, 18, '革へん＋包む ＝「鞄」！', { size: 27, w: 900, fill: C.ink }) +
-        ctext(0, 66, '風呂敷からカバンへ大変身！', { size: 24, w: 800, fill: C.ink }) +
-        ctext(0, 130, '幕末〜明治の国際交流の証だよ', { size: 21, w: 700, fill: C.muted }),
-        { x: 1275, y: 475, s: k }
-      );
-    }
-    o += kidShow('B', t, 220, 1020, { s: 0.56, start: cue(3) - 0.3, n: 0 });
+    o += g(badge("ヒミツ①：オランダ語「kabas（カバス）」説＆中国語「夾板（キャバン）」説！", { fill: C.ochre, size: 30, pad: 24 }), { x: 960, y: 126, o: prog(t, 0.1, 0.3) });
+    o += pop(
+      `<rect x="-302" y="-210" width="620" height="440" rx="28" fill="#dfd5c3" opacity="0.55"/>` +
+      card(620, 440, { fill: '#fffdf7', stroke: C.ochre, sw: 5 }) +
+      g(badge("江戸時代まで 日本人は 荷物を「風呂敷（ふろしき）」や", { fill: C.ochre, size: 19, pad: 16 }), { x: 0, y: -164 }) +
+      `<line x1="-240" y1="-114" x2="240" y2="-114" stroke="#f0e4cc" stroke-width="2.5"/>` +
+      text(0, -40, "「信玄袋（しんげんぶくろ）」に 包んで 持ち歩いていたよ！", { size: 18, w: 900, fill: C.redUi }) +
+      text(0, 36, "明治時代に 西洋風の 革の バッグが 入ってきたとき、", { size: 21, w: 900, fill: C.ink }) +
+      text(0, 110, "「かばん」という 言葉が 一気に 広まったんだ！", { size: 23, w: 700, fill: C.muted }),
+      t, 0.3, 600, 445);
+    o += g(arrowH(80, C.accent), { x: 960, y: 445, o: prog(t, 0.85, 0.35) });
+    o += pop(
+      `<rect x="-302" y="-210" width="620" height="440" rx="28" fill="#cde3d9" opacity="0.60"/>` +
+      card(620, 440, { fill: '#f2fbf6', stroke: C.accent, sw: 5 }) +
+      g(badge("語源は 諸説あって、① オランダ語の「kabas（手提げかご・袋）」が", { fill: C.accent, size: 16, pad: 16 }), { x: 0, y: -164 }) +
+      `<line x1="-240" y1="-114" x2="240" y2="-114" stroke="#cce7da" stroke-width="2.5"/>` +
+      text(0, -40, "なまった説、② 中国語の「夾板（キャバン＝荷物をはさむ板・箱）」説、", { size: 18, w: 900, fill: C.accent }) +
+      text(0, 36, "③ 英語の「cabin bag（船室用バッグ）」説 などが 有名だよ！", { size: 17, w: 900, fill: C.ink }) +
+      text(0, 110, "漢字の「鞄」は もともと「革を なめす 職人」の 字を 当てたんだって！", { size: 16, w: 700, fill: C.blueUi }),
+      t, 0.95, 1320, 445);
+    o += kidShow("S", t, 220, 1020, { s: 0.56, start: cue(3) - 0.3, n: 0 });
     return o;
   }
 });
 
-// 4. ヒミツ2（design）
+// ---------- 5. 図解（science） ----------
 SCENES.push({
-  id: 'design',
+  id: 'science',
   draw(t) {
     let o = paperBg();
-    o += g(badge('ヒミツ2：重い物は背中側！「重心とてこ」の物理！', { fill: C.blueUi, color: '#fff', size: 30, pad: 24 }), { x: 960, y: 126, s: back(clamp(t / 0.5)) });
-    o += g(
-      card(1160, 445, { fill: '#f4f9ff', stroke: C.blueUi, sw: 4, rx: 32 }) +
-      ctext(0, -162, '同じ重さなのに、入れ方だけで体感の重さが変わる物理！', { size: 28, w: 900, fill: C.blueUi }) +
-      bagGravitySvg(-260, 22, t, 0.98) +
-      g(card(480, 260, { fill: '#fff', stroke: C.accent, sw: 3.5, rx: 22 }) +
-        ctext(0, -76, 'なぜ背中側だと軽いの？', { size: 26, w: 900, fill: C.accent }) +
-        ctext(0, -16, '× 外側：てこの腕が長くなり', { size: 22, w: 800, fill: C.redUi }) +
-        ctext(0, 22, '　後ろへグイッと引っ張られる！', { size: 21, w: 700, fill: C.ink }) +
-        ctext(0, 68, '◎ 背中側：体の重心にピタッと近く', { size: 22, w: 900, fill: C.blueUi }) +
-        ctext(0, 104, '　姿勢もラクで軽く感じる！', { size: 21, w: 800, fill: C.accent }), { x: 285, y: 20 }),
-      { x: 960, y: 475, s: back(clamp((t - 0.15) / 0.5)) }
-    );
-    o += kidShow('S', t, 1680, 1020, { s: 0.56, start: cue(2) - 0.3, n: 0 });
+    o += g(badge("ヒミツ②：小学生の「ランドセル」も オランダ語 ransel（背負い袋）が 語源だよ！", { fill: C.blueUi, size: 30, pad: 24 }), { x: 960, y: 126, o: prog(t, 0.1, 0.3) });
+    o += pop(scienceSvg(0, 0, t, 1.24), t, 0.3, 960, 445);
+    o += kidShow("K", t, 1680, 1020, { s: 0.56, start: cue(2) - 0.3, n: 0 });
     return o;
   }
 });
 
-// 5. まめちしき（trivia）
+// ---------- 6. まめちしき（trivia） ----------
 SCENES.push({
   id: 'trivia',
   draw(t) {
     let o = paperBg();
-    o += g(badge('はかせの まめちしき：「ランドセル」もオランダ語だった！', { fill: C.accent, color: '#fff', size: 29, pad: 22 }), { x: 960, y: 126, s: back(clamp(t / 0.5)) });
-    o += g(
-      card(1100, 430, { fill: '#f3fbf7', stroke: C.accent, sw: 4, rx: 30 }) +
-      ctext(0, -135, 'オランダ語「ランセル（ransel＝背のう）」→ ランドセル！', { size: 32, w: 900, fill: C.accent }) +
-      ctext(0, -52, '明治時代に学習院で「両手が空いて安全な通学かばん」として採用！', { size: 26, w: 800, fill: C.ink }) +
-      ctext(0, 22, '両肩に重さを均等に分け、6年間こわれない世界トップクラスの丈夫さ！', { size: 26, w: 900, fill: C.redUi }) +
-      ctext(0, 106, '毎日のカバンにも、歴史の出会いと体を守る知恵がいっぱいだね！', { size: 24, w: 700, fill: C.muted }),
-      { x: 960, y: 475, s: back(clamp((t - 0.15) / 0.5)) }
-    );
-    o += pop(owl(t, { holdBook: true }), t, 0.3, 1715, 1020, { s: 0.72 });
+    o += g(badge("はかせの まめちしき：バッグに まつわる 外来語の 語源 3選！", { fill: C.accent, size: 30, pad: 24 }), { x: 960, y: 126, o: prog(t, 0.1, 0.3) });
+    o += pop(
+      card(1360, 460, { fill: '#eef7fc', stroke: C.blueUi }) +
+      text(0, -126, "「かばん（鞄）」＝ 明治に 広まった 言葉！（オランダ語 kabas 説・中国語 夾板説など 諸説あり！）", { size: 24, w: 900, fill: C.blueUi }) +
+      text(0, -36, "「ランドセル」＝ オランダ語 ransel（ランセル＝背負い袋）が 語源！", { size: 32, w: 900, fill: C.redUi }) +
+      text(0, 48, "「リュックサック」＝ ドイツ語 Rucksack（背中 Rücken ＋ 袋 Sack）が 語源！", { size: 29, w: 900, fill: C.ink }) +
+      text(0, 126, "「バックパック」＝ 英語 backpack（背中 back ＋ 荷物 pack）！いろんな 国の 言葉が 集まってるね！", { size: 24, w: 900, fill: C.accent }),
+      t, 0.3, 960, 445);
+    o += pop(owl(t, { holdBook: true }), t, 0.4, 1735, 860, { s: 0.50 });
     return o;
   }
 });
 
-// 6. せいかい＆チャレンジ（answer）
+// ---------- 7. こたえ＋チャレンジ（answer） ----------
 SCENES.push({
   id: 'answer',
   draw(t) {
     let o = paperBg();
-    o += g(badge('せいかいは 2ばん！', { fill: C.redUi, color: '#fff', size: 36, pad: 28 }), { x: 960, y: 126, s: back(clamp(t / 0.5)) });
-    o += g(
-      card(1160, 220, { fill: '#fff8ec', stroke: C.redUi, sw: 5, rx: 30 }) +
-      ctext(0, -34, '② 書類を2枚の木の板でパタンとはさんで運ぶ道具（夾板）！', { size: 33, w: 900, fill: C.redUi }) +
-      ctext(0, 38, '幕末〜明治の国際交流＋重心を近づけて軽くなる物理の知恵！', { size: 24, w: 800, fill: C.ink }),
-      { x: 960, y: 315, s: back(clamp((t - 0.15) / 0.5)) }
-    );
-    if (t >= cue(1) - 0.1) {
-      o += g(
-        card(1160, 235, { fill: '#f3fbf7', stroke: C.accent, sw: 4.5, rx: 30 }) +
-        g(badge('きょうの チャレンジ！', { fill: C.accent, color: '#fff', size: 26, pad: 20 }), { x: 0, y: -115 }) +
-        ctext(0, -14, '明日使うリュックは、重い本を背中側に入れて軽さを比べよう！', { size: 30, w: 900, fill: C.ink }) +
-        ctext(0, 52, '入れ方をちょっと工夫するだけで、毎日の登下校がぐっと軽やかになるよ！', { size: 23, w: 700, fill: C.accent }),
-        { x: 960, y: 605, s: back(clamp((t - cue(1) + 0.1) / 0.5)) }
-      );
-    }
+    o += g(badge('せいかいは 1ばん！', { fill: C.redUi, size: 36, pad: 30 }), { x: 960, y: 126, o: prog(t, 0.1, 0.3) });
+    o += pop(
+      `<rect x="-672" y="-98" width="1360" height="215" rx="28" fill="#e8d6c3" opacity="0.55"/>` +
+      card(1360, 215, { fill: '#fffdf7', stroke: C.redUi, sw: 5.5 }) +
+      `<text x="-620" y="-44" font-size="44" fill="#f59e0b">★</text><text x="580" y="-44" font-size="44" fill="#f59e0b">★</text>` +
+      text(0, -28, "① オランダ語の kabas 説や、中国語の「夾板（キャバン）」説！", { size: 38, w: 900, fill: C.redUi }) +
+      text(0, 46, "明治時代に 西洋の バッグが 広まった ときに 誕生した 言葉で、漢字「鞄」は あとから 当てられたよ！", { size: 24, w: 900, fill: C.ink }),
+      t, 0.3, 960, 295);
+    o += pop(
+      `<rect x="-672" y="-110" width="1360" height="240" rx="28" fill="#cde3d9" opacity="0.55"/>` +
+      card(1360, 240, { fill: '#f2fbf6', stroke: C.accent, sw: 5 }) +
+      g(badge('きょうの チャレンジ！', { fill: C.accent, size: 28, pad: 22 }), { x: 0, y: -76 }) +
+      text(0, 8, "「かばん・ランドセル・リュックサック」が それぞれ 何語か、おうちの 人に 発表してみよう！", { size: 26, w: 900, fill: C.ink }) +
+      text(0, 68, "「ランドセルは オランダ語、リュックは ドイツ語なんだって！」と 教えてあげてね！", { size: 25, w: 700, fill: C.accent }),
+      t, 1.4, 960, 560);
     o += kidShow('S', t, 200, 1025, { s: 0.55, start: 0.3, n: 0, bubble: false });
     o += kidShow('B', t, 1720, 1025, { s: 0.55, start: 0.5, n: 1, bubble: false });
     return o;
@@ -192,7 +194,7 @@ SCENES.push({
       text(393, -76, 'ず か ん', { size: 28, w: 900, fill: '#cce7dc', ls: 0.16 }) +
       text(0, 0, 'みぢかなことば図鑑', { size: 108, w: 900, fill: '#fff' }),
       t, 0.3, 960, 355);
-    out += g(badge('かばんのゆらい', { fill: '#fffaf0', color: C.accent, size: 34, pad: 30 }), { x: 960, y: 458, o: prog(t, 0.7, 0.4) });
+    out += g(badge("かばんの語源", { fill: '#fffaf0', color: C.accent, size: 34, pad: 30 }), { x: 960, y: 458, o: prog(t, 0.7, 0.4) });
     out += g(text(0, 0, 'ことばの ふしぎ、いっしょに のぞこう！', { size: 44, w: 700, fill: '#e8f5ef' }), { x: 960, y: 552, o: prog(t, 0.9, 0.5) });
     out += g(text(0, 0, 'さんこうしりょう・しゅってんは がいようらんに まとめています', { size: 30, w: 700, fill: '#cce7dc' }), { x: 960, y: 685, o: prog(t, 1.6, 0.5) });
     const [kL, kR] = END_SWAP ? ['B', 'S'] : ['S', 'B'];
