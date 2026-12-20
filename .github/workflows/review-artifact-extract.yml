@@ -1,0 +1,53 @@
+name: 仕上げartifactの確認用展開
+
+on:
+  workflow_dispatch:
+    inputs:
+      run_id:
+        description: finish-review run ID
+        required: true
+        type: string
+
+permissions:
+  actions: read
+  contents: write
+
+jobs:
+  extract:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - name: Download review artifacts
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RUN_ID: ${{ inputs.run_id }}
+        run: |
+          rm -rf /tmp/review
+          mkdir -p /tmp/review
+          gh run download "$RUN_ID" --repo "$GITHUB_REPOSITORY" --dir /tmp/review
+      - name: Keep lightweight review files
+        env:
+          RUN_ID: ${{ inputs.run_id }}
+        run: |
+          out="review-artifacts/$RUN_ID"
+          rm -rf "$out"
+          mkdir -p "$out"
+          cd /tmp/review
+          find . -type f \( -iname '*.png' -o -iname '*.jpg' -o -iname '*.jpeg' -o -iname '*.json' -o -iname '*.txt' \) -size -10M -print0 |
+            while IFS= read -r -d '' f; do
+              mkdir -p "$GITHUB_WORKSPACE/$out/$(dirname "$f")"
+              cp "$f" "$GITHUB_WORKSPACE/$out/$f"
+            done
+          cd "$GITHUB_WORKSPACE"
+          find "$out" -type f | sort
+          test -n "$(find "$out" -type f -print -quit)"
+      - name: Commit review files
+        env:
+          RUN_ID: ${{ inputs.run_id }}
+        run: |
+          git config user.name github-actions[bot]
+          git config user.email 41898282+github-actions[bot]@users.noreply.github.com
+          git add "review-artifacts/$RUN_ID"
+          git commit -m "仕上げ検品artifact $RUN_ID を展開"
+          git push
