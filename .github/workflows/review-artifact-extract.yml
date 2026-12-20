@@ -26,7 +26,7 @@ jobs:
           rm -rf /tmp/review
           mkdir -p /tmp/review
           gh run download "$RUN_ID" --repo "$GITHUB_REPOSITORY" --dir /tmp/review
-      - name: Keep lightweight review files
+      - name: Prepare lightweight review files
         env:
           RUN_ID: ${{ inputs.run_id }}
         run: |
@@ -34,7 +34,14 @@ jobs:
           rm -rf "$out"
           mkdir -p "$out"
           cd /tmp/review
-          find . -type f \( -iname '*.png' -o -iname '*.jpg' -o -iname '*.jpeg' -o -iname '*.json' -o -iname '*.txt' -o -iname '*.js' \) -size -50M -print0 |
+          find . -type f \( -iname '*.png' -o -iname '*.jpg' -o -iname '*.jpeg' -o -iname '*.webp' \) -print0 |
+            while IFS= read -r -d '' f; do
+              rel="${f#./}"
+              dest="$GITHUB_WORKSPACE/$out/${rel%.*}.jpg"
+              mkdir -p "$(dirname "$dest")"
+              ffmpeg -hide_banner -loglevel error -y -i "$f" -vf "scale='min(2000,iw)':-2" -q:v 4 "$dest"
+            done
+          find . -type f \( -iname '*.json' -o -iname '*.txt' -o -iname '*.js' \) -print0 |
             while IFS= read -r -d '' f; do
               mkdir -p "$GITHUB_WORKSPACE/$out/$(dirname "$f")"
               cp "$f" "$GITHUB_WORKSPACE/$out/$f"
@@ -49,5 +56,5 @@ jobs:
           git config user.name github-actions[bot]
           git config user.email 41898282+github-actions[bot]@users.noreply.github.com
           git add "review-artifacts/$RUN_ID"
-          git commit -m "仕上げ検品artifact $RUN_ID を展開"
+          git commit -m "仕上げ検品artifact $RUN_ID を軽量展開"
           git push
