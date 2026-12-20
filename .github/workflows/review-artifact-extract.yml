@@ -35,14 +35,25 @@ jobs:
           out="review-artifacts/$RUN_ID"
           rm -rf "$out"
           mkdir -p "$out"
+          python - <<'PY'
+          import os
+          from pathlib import Path
+          from PIL import Image
+          Image.MAX_IMAGE_PIXELS = None
+          src = Path("/tmp/review")
+          dst = Path(os.environ["GITHUB_WORKSPACE"]) / "review-artifacts" / os.environ["RUN_ID"]
+          for p in src.rglob("*"):
+              if p.is_file() and p.suffix.lower() in {".png", ".jpg", ".jpeg", ".webp"}:
+                  rel = p.relative_to(src).with_suffix(".jpg")
+                  out = dst / rel
+                  out.parent.mkdir(parents=True, exist_ok=True)
+                  with Image.open(p) as im:
+                      im = im.convert("RGB")
+                      if im.width > 2000:
+                          im.thumbnail((2000, 100000))
+                      im.save(out, "JPEG", quality=82, optimize=True)
+          PY
           cd /tmp/review
-          find . -type f \( -iname '*.png' -o -iname '*.jpg' -o -iname '*.jpeg' -o -iname '*.webp' \) -print0 |
-            while IFS= read -r -d '' f; do
-              rel="${f#./}"
-              dest="$GITHUB_WORKSPACE/$out/${rel%.*}.jpg"
-              mkdir -p "$(dirname "$dest")"
-              ffmpeg -hide_banner -loglevel error -y -i "$f" -vf "scale='min(2000,iw)':-2" -q:v 4 "$dest"
-            done
           find . -type f \( -iname '*.json' -o -iname '*.txt' -o -iname '*.js' \) -print0 |
             while IFS= read -r -d '' f; do
               mkdir -p "$GITHUB_WORKSPACE/$out/$(dirname "$f")"
