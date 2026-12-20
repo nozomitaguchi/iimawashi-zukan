@@ -26,6 +26,8 @@ jobs:
           rm -rf /tmp/review
           mkdir -p /tmp/review
           gh run download "$RUN_ID" --repo "$GITHUB_REPOSITORY" --dir /tmp/review
+      - name: Install image tools
+        run: python -m pip install Pillow
       - name: Prepare lightweight review files
         env:
           RUN_ID: ${{ inputs.run_id }}
