@@ -477,8 +477,8 @@ SCENES.push({
   draw(t) {
     let o = paperBg();
     o += g(badge(DEEP_TOPIC, { fill: C.accent, color: '#fff', size: 32, pad: 24 }), { x: 960, y: 126, s: back(clamp(t / 0.5)) });
-    o += g(card(1160, 445, { fill: '#fffcf4', stroke: C.line, sw: 4, rx: 34 }), { x: 960, y: 465, s: back(clamp((t - 0.2) / 0.5)) });
-    o += tanukiFreezeSvg(705, 475, t, 0.98);
+    o += g(card(1160, 445, { fill: '#fffcf4', stroke: C.line, sw: 4, rx: 34 }), { x: 960, y: 435, s: back(clamp((t - 0.2) / 0.5)) });
+    o += tanukiFreezeSvg(705, 445, t, 0.98);
     if (t >= cue(1) - 0.1) {
       const k = back(clamp((t - cue(1) + 0.1) / 0.5));
       o += g(
@@ -487,7 +487,7 @@ SCENES.push({
         ctext(0, -10, '本当に気絶してた！？', { size: 30, w: 900, fill: C.redUi }) +
         ctext(0, 56, '命を守る防衛本能「擬死」＆', { size: 22, w: 800, fill: C.accent }) +
         ctext(0, 96, '英語「オポッサムを演じる」！', { size: 21, w: 700, fill: C.muted }),
-        { x: 1230, y: 465, s: k }
+        { x: 1230, y: 435, s: k }
       );
     }
     o += kidShow('S', t, 1680, 1020, { s: 0.58, start: cue(2) - 0.3, n: 0 });
@@ -552,7 +552,7 @@ SCENES.push({
       ctext(0, 6, '① 動く獲物にしか反応しない敵が多い', { size: 24, w: 900, fill: C.ink }) +
       ctext(0, 58, '② 病気で死んだ動物は危険で避ける！', { size: 24, w: 900, fill: C.redUi }) +
       ctext(0, 114, 'ピタッと止まるだけで襲われにくくなるよ', { size: 23, w: 800, fill: C.accent }),
-      { x: 560, y: 475, s: back(clamp((t - 0.2) / 0.5)) }
+      { x: 560, y: 435, s: back(clamp((t - 0.2) / 0.5)) }
     );
     if (t >= cue(1) - 0.1) {
       o += g(
@@ -562,7 +562,7 @@ SCENES.push({
         ctext(0, -4, '・オポッサム（よだれまで出して気絶）', { size: 25, w: 900, fill: C.ink }) +
         ctext(0, 56, '・シシバナヘビ（お腹を見せて死んだふり）', { size: 24, w: 900, fill: C.blueUi }) +
         ctext(0, 118, '自然界で大成功した最強の護身術だね！', { size: 24, w: 900, fill: C.accent }),
-        { x: 1230, y: 475, s: back(clamp((t - cue(1) + 0.1) / 0.5)) }
+        { x: 1230, y: 435, s: back(clamp((t - cue(1) + 0.1) / 0.5)) }
       );
     }
     o += kidShow('B', t, 1715, 1020, { s: 0.56, start: cue(2) - 0.2, n: 0 });

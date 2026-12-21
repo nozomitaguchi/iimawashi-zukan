@@ -516,10 +516,10 @@ SCENES.push({
       ctext(0, 6, '・腹の虫がおさまらない（怒り）', { size: 24, w: 800, fill: C.ink }) +
       ctext(0, 52, '・虫の居所が悪い（機嫌）', { size: 24, w: 800, fill: C.ink }) +
       ctext(0, 106, '感情や体調を動かす存在を「虫」と呼んだよ', { size: 22, w: 900, fill: C.redUi }),
-      { x: 520, y: 470, s: back(clamp((t - 0.2) / 0.5)) }
+      { x: 520, y: 430, s: back(clamp((t - 0.2) / 0.5)) }
     );
     if (t >= cue(1) - 0.1) {
-      o += g(arrowH(110, C.blueUi), { x: 865, y: 470, s: back(clamp((t - cue(1) + 0.1) / 0.4)) });
+      o += g(arrowH(110, C.blueUi), { x: 865, y: 430, s: back(clamp((t - cue(1) + 0.1) / 0.4)) });
       o += g(
         card(540, 410, { fill: '#f2f7ff', stroke: C.blueUi, sw: 4.5, rx: 28 }) +
         g(badge('「虫の知らせ」の誕生！', { fill: C.blueUi, color: '#fff', size: 22, pad: 14 }), { x: 0, y: -175 }) +
@@ -527,7 +527,7 @@ SCENES.push({
         ctext(0, 12, '「なんだか悪い予感がするよ」と', { size: 25, w: 800, fill: C.ink }) +
         ctext(0, 58, 'そっと教えてくれる不思議な感覚！', { size: 25, w: 900, fill: C.accent }) +
         ctext(0, 118, '実は現代の脳科学で正体がわかったよ！', { size: 23, w: 900, fill: C.redUi }),
-        { x: 1220, y: 470, s: back(clamp((t - cue(1) + 0.1) / 0.5)) }
+        { x: 1220, y: 430, s: back(clamp((t - cue(1) + 0.1) / 0.5)) }
       );
     }
     o += kidShow('S', t, 1715, 1020, { s: 0.56, start: cue(3) - 0.2, n: 0 });
