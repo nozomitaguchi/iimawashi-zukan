@@ -511,15 +511,16 @@ SCENES.push({
   draw(t) {
     let out = paperBg();
     out += g(badge('せんべいの ふしぎ', { fill: C.accent, size: 32, pad: 24 }), { x: 960, y: 126, o: prog(t, 0.1, 0.3) });
-    out += pop(card(1340, 470, { fill: '#fffaf0', stroke: C.ochre }), t, 0.25, 960, 445);
-    out += pop(senbeiSvg(0, 0, t, 1.38), t, 0.45, 700, 445);
+    out += pop(card(1340, 470, { fill: '#fffaf0', stroke: C.ochre }), t, 0.25, 960, 425);
+    out += pop(senbeiSvg(0, 0, t, 1.38), t, 0.45, 700, 425);
     out += pop(
       card(480, 290, { fill: '#fff', stroke: C.redUi }) +
       text(0, -76, 'モチモチじゃなく', { size: 34, w: 900, fill: C.ink }) +
       text(0, -4, 'パリパリなのに', { size: 42, w: 900, fill: C.ochre }) +
       text(0, 72, 'なぜ「煎餅」！？', { size: 46, w: 900, fill: C.redUi }),
-      t, 0.8, 1260, 445);
-    out += kidShow('S', t, 1735, 845, { s: 0.48, start: cue(2) - 0.35, side: 'left', size: 26 });
+      t, 0.8, 1260, 425);
+    out += kidShow('S', t, 1735, 990, { s: 0.52, start: cue(2) - 0.35, bubble: false });
+    out += talkBubble('S', 1315, 770, 1715, 795, 28);
     return out;
   }
 });
@@ -548,16 +549,17 @@ SCENES.push({
       text(0, -42, '餅（へい）', { size: 54, w: 900, fill: C.ochre }) +
       text(0, 38, '穀物の粉をねって 平たく焼く！', { size: 28, w: 900, fill: C.ink }) +
       text(0, 108, '（月餅・焼餅なども同じ仲間！）', { size: 24, w: 700, fill: C.muted }),
-      t, 0.3, 620, 445);
-    out += g(text(0, 0, '＋', { size: 78, w: 900, fill: C.redUi }), { x: 960, y: 445, o: prog(t, 0.85, 0.3) });
+      t, 0.3, 620, 425);
+    out += g(text(0, 0, '＋', { size: 78, w: 900, fill: C.redUi }), { x: 960, y: 425, o: prog(t, 0.85, 0.3) });
     out += pop(
       card(540, 450, { fill: '#fff5f2', stroke: C.redUi }) +
       g(badge('香ばしく「煎る」！', { fill: C.redUi, size: 24, pad: 18 }), { x: 0, y: -172 }) +
       text(0, -42, '煎 ＋ 餅 ＝ 煎餅', { size: 50, w: 900, fill: C.redUi }) +
       text(0, 38, '鍋や鉄板で カリッと焼く！', { size: 30, w: 900, fill: C.ink }) +
       text(0, 108, 'だから パリパリでも「餅」なんだ', { size: 26, w: 700, fill: C.accent }),
-      t, 1.0, 1300, 445);
-    out += kidShow('B', t, 200, 845, { s: 0.46, start: cue(3) - 0.3, side: 'right', size: 26 });
+      t, 1.0, 1300, 425);
+    out += kidShow('B', t, 200, 990, { s: 0.52, start: cue(3) - 0.3, bubble: false });
+    out += talkBubble('B', 630, 770, 225, 815, 28);
     return out;
   }
 });
@@ -568,8 +570,9 @@ SCENES.push({
   draw(t) {
     let out = paperBg();
     out += g(badge('ヒミツ②：草加宿の団子大逆転＆パリパリ食感の科学', { fill: C.redUi, size: 30, pad: 24 }), { x: 960, y: 126, o: prog(t, 0.1, 0.3) });
-    out += pop(dangoToSenbeiSvg(0, 0, t, 1.18), t, 0.3, 960, 445);
-    out += kidShow('K', t, 1735, 845, { s: 0.48, start: cue(2) - 0.35, side: 'left', size: 26 });
+    out += pop(dangoToSenbeiSvg(0, 0, t, 1.18), t, 0.3, 960, 425);
+    out += kidShow('K', t, 1735, 990, { s: 0.52, start: cue(2) - 0.35, bubble: false });
+    out += talkBubble('K', 1300, 770, 1715, 840, 28);
     return out;
   }
 });
@@ -616,8 +619,8 @@ SCENES.push({
       text(0, 8, 'せんべいを食べるとき「パリッ！」と弾ける音を じっくり聞こう！', { size: 33, w: 900, fill: C.ink }) +
       text(0, 68, '水分が抜けた小さな空気の部屋が割れる おいしい音の科学だよ！', { size: 27, w: 700, fill: C.accent }),
       t, 1.4, 960, 560);
-    out += kidShow('S', t, 195, 855, { s: 0.46, start: 0.5, bubble: false });
-    out += kidShow('B', t, 1725, 855, { s: 0.46, start: 0.7, bubble: false });
+    out += kidShow('S', t, 195, 965, { s: 0.48, start: 0.5, bubble: false });
+    out += kidShow('B', t, 1725, 965, { s: 0.48, start: 0.7, bubble: false });
     return out;
   }
 });
