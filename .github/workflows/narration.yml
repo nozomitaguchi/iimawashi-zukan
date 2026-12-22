@@ -9,6 +9,14 @@ on:
         description: 先に作る動画ID（空なら上から順）
         required: false
         default: ''
+      skip_review:
+        description: 耳レビューを後回しにしてナレーション生成だけ進める（yes / no）
+        required: false
+        default: 'no'
+      max_batches:
+        description: 1回の実行で処理する最大組数（1組=2本、空なら4）
+        required: false
+        default: '4'
   push:
     branches: [main]
     paths:
@@ -70,21 +78,33 @@ jobs:
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_FREE_API_KEY || secrets.GEMINI_API_KEY }}
           NARRATE_FIRST: ${{ inputs.first }}
+          SKIP_REVIEW: ${{ inputs.skip_review == 'yes' && '1' || '' }}
+          MAX_BATCHES: ${{ inputs.max_batches || '4' }}
           GEMINI_LISTEN_KEY: ${{ secrets.GEMINI_LISTEN_KEY }}
         shell: bash -eo pipefail {0}
         run: |
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git fetch origin main
+          git reset --hard origin/main
           # 待ちがなくなるまで、1回の実行で最大4組（8本）。APIの上限に当たったら、その組は待ちに戻って終わる。
           # 1組に十数分かかることがあるので、28分を過ぎたら次の組は確保しない（45分の時間切れで確保したまま止まらないように）。
-          for i in 1 2 3 4; do
-            if [ "$i" -gt 1 ] && [ "$SECONDS" -gt 1680 ]; then
+          max_batches="${MAX_BATCHES:-4}"
+          limit_sec=1680
+          if [ "${SKIP_REVIEW:-}" = "1" ]; then
+            limit_sec=2100
+          fi
+          for i in $(seq 1 "$max_batches"); do
+            if [ "$i" -gt 1 ] && [ "$SECONDS" -gt "$limit_sec" ]; then
               echo "時間が足りないので、次の組は次の実行にまわします。"
               break
             fi
             python narrate_gemini.py | tee "$RUNNER_TEMP/narrate.log"
             grep -q 'ナレーション待ちの動画はありません' "$RUNNER_TEMP/narrate.log" && break
             NARRATE_FIRST=
+            if [ "${SKIP_REVIEW:-}" = "1" ]; then
+              sleep 5
+            fi
           done
       - name: Return claimed videos if the run stopped
         if: failure() || cancelled()

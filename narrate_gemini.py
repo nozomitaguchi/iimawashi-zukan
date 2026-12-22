@@ -200,7 +200,8 @@ def main():
         try:
             split(wav, slugs, len(lines))
             incoming = None
-            listen(key, slugs)
+            if os.environ.get("SKIP_REVIEW") != "1":
+                listen(key, slugs)
         except SplitMismatch as error:
             # 音声は捨てずに incoming/ に置き、仕上げ（Claude）で切れ目を確かめて切る。
             print(f"{error}。WAVを incoming/ に置いて仕上げに回します。")
