@@ -506,15 +506,16 @@ SCENES.push({
   draw(t) {
     let out = paperBg();
     out += g(badge('いしばしをたたいてわたる', { fill: C.accent, size: 32, pad: 24 }), { x: 960, y: 126, o: prog(t, 0.1, 0.3) });
-    out += pop(card(1340, 470, { fill: '#fffaf0', stroke: C.accent }), t, 0.25, 960, 445);
-    out += pop(stoneBridgeSvg(0, 16, t, 1.32), t, 0.45, 700, 445);
+    out += pop(card(1340, 470, { fill: '#fffaf0', stroke: C.accent }), t, 0.25, 960, 425);
+    out += pop(stoneBridgeSvg(0, 16, t, 1.32), t, 0.45, 700, 425);
     out += pop(
       card(480, 290, { fill: '#fff', stroke: C.redUi }) +
       text(0, -76, '石橋をコンコン叩く', { size: 34, w: 900, fill: C.ink }) +
       text(0, -4, 'じつは 新幹線も使う', { size: 36, w: 900, fill: C.blueUi }) +
       text(0, 72, 'すごい科学ワザ！？', { size: 42, w: 900, fill: C.redUi }),
-      t, 0.8, 1260, 445);
-    out += kidShow('B', t, 1735, 845, { s: 0.48, start: cue(2) - 0.35, side: 'left', size: 26 });
+      t, 0.8, 1260, 425);
+    out += kidShow('B', t, 1735, 990, { s: 0.52, start: cue(2) - 0.35, bubble: false });
+    out += talkBubble('B', 1315, 770, 1715, 815, 28);
     return out;
   }
 });
@@ -542,16 +543,17 @@ SCENES.push({
       g(badge('ことわざの場面', { fill: C.ochre, size: 24, pad: 18 }), { x: 0, y: -172 }) +
       stoneBridgeSvg(0, 14, t, 0.95) +
       text(0, 152, '丈夫そうな石橋も コンコン確認！', { size: 27, w: 900, fill: C.ink }),
-      t, 0.3, 620, 445);
-    out += g(arrowH(110, C.accent), { x: 960, y: 445, o: prog(t, 0.9, 0.35) });
+      t, 0.3, 620, 425);
+    out += g(arrowH(110, C.accent), { x: 960, y: 425, o: prog(t, 0.9, 0.35) });
     out += pop(
       card(560, 450, { fill: '#eef8f3', stroke: C.accent }) +
       g(badge('じつは科学でも大正解！', { fill: C.accent, size: 24, pad: 18 }), { x: 0, y: -172 }) +
       text(0, -44, '用心ぶかく確かめる心', { size: 38, w: 900, fill: C.accent }) +
       text(0, 34, '＝ 現代のプロの点検技術', { size: 30, w: 900, fill: C.ink }) +
       text(0, 106, '「打音検査」と同じ原理だよ！', { size: 30, w: 900, fill: C.redUi }),
-      t, 1.0, 1300, 445);
-    out += kidShow('S', t, 200, 845, { s: 0.46, start: cue(3) - 0.3, side: 'right', size: 26 });
+      t, 1.0, 1300, 425);
+    out += kidShow('S', t, 200, 990, { s: 0.52, start: cue(3) - 0.3, bubble: false });
+    out += talkBubble('S', 665, 770, 225, 795, 28);
     return out;
   }
 });
@@ -562,8 +564,9 @@ SCENES.push({
   draw(t) {
     let out = paperBg();
     out += g(badge('ヒミツ②：新幹線も守る「打音検査」の科学！', { fill: C.blueUi, size: 30, pad: 24 }), { x: 960, y: 126, o: prog(t, 0.1, 0.3) });
-    out += pop(tapSoundScienceSvg(0, 0, t, 1.24), t, 0.3, 960, 445);
-    out += kidShow('K', t, 1735, 845, { s: 0.48, start: cue(2) - 0.35, side: 'left', size: 26 });
+    out += pop(tapSoundScienceSvg(0, 0, t, 1.24), t, 0.3, 960, 425);
+    out += kidShow('K', t, 1735, 990, { s: 0.52, start: cue(2) - 0.35, bubble: false });
+    out += talkBubble('K', 1275, 770, 1715, 840, 28);
     return out;
   }
 });
@@ -610,8 +613,8 @@ SCENES.push({
       text(0, 8, '水が入ったボトルと 空のボトルを指で叩いて 音をくらべよう！', { size: 33, w: 900, fill: C.ink }) +
       text(0, 68, '中身のちがいで響きが変わる「打音検査」の科学を聴いてみてね！', { size: 27, w: 700, fill: C.accent }),
       t, 1.4, 960, 560);
-    out += kidShow('B', t, 195, 855, { s: 0.46, start: 0.5, bubble: false });
-    out += kidShow('S', t, 1725, 855, { s: 0.46, start: 0.7, bubble: false });
+    out += kidShow('B', t, 195, 965, { s: 0.48, start: 0.5, bubble: false });
+    out += kidShow('S', t, 1725, 965, { s: 0.48, start: 0.7, bubble: false });
     return out;
   }
 });
