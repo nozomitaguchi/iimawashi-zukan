@@ -510,15 +510,15 @@ function hygieneShieldSvg(x, y, t, s = 1) {
   return `<g transform="translate(${x} ${y}) scale(${s})">
     <!-- 外の地面 -->
     <rect x="-310" y="35" width="290" height="90" rx="8" fill="#d9ccb8" stroke="#8a7a64" stroke-width="3.5"/>
-    <text x="-165" y="92" text-anchor="middle" font-size="24" font-weight="900" fill="#6b5742">そと（土・花粉・ばい菌）</text>
+    <text x="-165" y="90" text-anchor="middle" font-size="21" font-weight="900" fill="#6b5742">そと（土・花粉・ばい菌）</text>
     <!-- 室内（段差アップ） -->
     <rect x="-20" y="-15" width="330" height="140" rx="8" fill="#e6f5ed" stroke="${C.accent}" stroke-width="4"/>
     <text x="145" y="70" text-anchor="middle" font-size="26" font-weight="900" fill="${C.accent}">へやの中（ピカピカ！）</text>
     <!-- バリアシールド -->
     <line x1="-20" y1="-115" x2="-20" y2="35" stroke="${C.accent}" stroke-width="7" stroke-dasharray="12 8"/>
     <g transform="translate(-20 -75)">
-      <path d="M 0 -40 L 34 -24 L 30 14 Q 0 38 0 38 Q 0 38 -30 14 L -34 -24 Z" fill="${C.accent}" stroke="#fff" stroke-width="4"/>
-      <text x="0" y="6" text-anchor="middle" font-size="17" font-weight="900" fill="#fff">ブロック</text>
+      <path d="M 0 -42 L 42 -26 L 38 14 Q 0 40 0 40 Q 0 40 -38 14 L -42 -26 Z" fill="${C.accent}" stroke="#fff" stroke-width="4"/>
+      <text x="0" y="6" text-anchor="middle" font-size="14" font-weight="900" fill="#fff">ブロック</text>
     </g>
     <!-- 靴＋泥・花粉の粒子が跳ね返る -->
     <g transform="translate(-185 -10)">
@@ -528,7 +528,7 @@ function hygieneShieldSvg(x, y, t, s = 1) {
     <circle cx="${(-95 + Math.sin(p * Math.PI) * 42).toFixed(1)}" cy="${(-20 - Math.sin(p * Math.PI) * 18).toFixed(1)}" r="10" fill="${C.ochre}"/>
     <circle cx="${(-75 + Math.sin(p * Math.PI) * 26).toFixed(1)}" cy="${(8 + Math.sin(p * Math.PI) * 14).toFixed(1)}" r="8" fill="${C.redUi}"/>
     <!-- キラキラ -->
-    <text x="30" y="-66" text-anchor="start" font-size="21" font-weight="900" fill="${C.accent}">玄関の段差でしっかりガード！</text>
+    <text x="36" y="-66" text-anchor="start" font-size="21" font-weight="900" fill="${C.accent}">玄関の段差でしっかりガード！</text>
   </g>`;
 }
 
@@ -537,16 +537,16 @@ SCENES.push({
   id: 'hook',
   draw(t) {
     let out = paperBg();
-    out += g(badge('げたばこの ふしぎ', { fill: C.accent, size: 32, pad: 24 }), { x: 960, y: 126, o: prog(t, 0.1, 0.3) });
-    out += pop(card(1340, 470, { fill: '#fffaf0', stroke: C.accent }), t, 0.25, 960, 445);
-    out += pop(getaShelfSvg(0, 0, t, 1.38), t, 0.45, 700, 445);
+    out += g(badge('げたばこの ふしぎ', { fill: C.accent, size: 32, pad: 24 }), { x: 960, y: 120, o: prog(t, 0.1, 0.3) });
+    out += pop(card(1340, 415, { fill: '#fffaf0', stroke: C.accent }), t, 0.25, 960, 395);
+    out += pop(getaShelfSvg(0, 0, t, 1.32), t, 0.45, 700, 395);
     out += pop(
-      card(460, 290, { fill: '#fff', stroke: C.redUi }) +
-      text(0, -80, '中はスニーカーばかり', { size: 32, w: 900, fill: C.blueUi }) +
-      text(0, -10, 'なのに なぜ', { size: 34, w: 900, fill: C.ink }) +
-      text(0, 68, '「げたばこ」！？', { size: 46, w: 900, fill: C.redUi }),
-      t, 0.8, 1270, 445);
-    out += kidShow('S', t, 1735, 845, { s: 0.48, start: cue(2) - 0.35, side: 'left', size: 26 });
+      card(460, 265, { fill: '#fff', stroke: C.redUi }) +
+      text(0, -74, '中はスニーカーばかり', { size: 32, w: 900, fill: C.blueUi }) +
+      text(0, -8, 'なのに なぜ', { size: 34, w: 900, fill: C.ink }) +
+      text(0, 64, '「げたばこ」！？', { size: 46, w: 900, fill: C.redUi }),
+      t, 0.8, 1270, 395);
+    out += kidShow('S', t, 1745, 1025, { s: 0.48, start: cue(2) - 0.35, side: 'left', size: 28 });
     
     return out;
   }
@@ -569,21 +569,21 @@ SCENES.push({
   id: 'origin',
   draw(t) {
     let out = paperBg();
-    out += g(badge('ヒミツ①：江戸の銭湯「下足札」の大発明！', { fill: C.ochre, size: 30, pad: 24 }), { x: 960, y: 126, o: prog(t, 0.1, 0.3) });
+    out += g(badge('ヒミツ①：江戸の銭湯「下足札」の大発明！', { fill: C.ochre, size: 30, pad: 24 }), { x: 960, y: 120, o: prog(t, 0.1, 0.3) });
     out += pop(
-      card(540, 450, { fill: '#fffaf0', stroke: C.ochre }) +
-      g(badge('江戸の銭湯・芝居小屋', { fill: C.ochre, size: 24, pad: 18 }), { x: 0, y: -175 }) +
-      getaShelfSvg(0, 12, t, 1.0) +
-      text(0, 168, 'そっくりな下駄の 取り違え防止！', { size: 24, w: 900, fill: C.ink }),
-      t, 0.3, 620, 445);
-    out += g(arrowH(120, C.redUi), { x: 905, y: 445, o: prog(t, 0.9, 0.35) });
+      card(540, 415, { fill: '#fffaf0', stroke: C.ochre }) +
+      g(badge('江戸の銭湯・芝居小屋', { fill: C.ochre, size: 24, pad: 18 }), { x: 0, y: -158 }) +
+      getaShelfSvg(0, 6, t, 0.94) +
+      text(0, 158, 'そっくりな下駄の 取り違え防止！', { size: 24, w: 900, fill: C.ink }),
+      t, 0.3, 620, 395);
+    out += g(arrowH(120, C.redUi), { x: 905, y: 395, o: prog(t, 0.9, 0.35) });
     out += pop(
-      card(540, 450, { fill: '#fffaf0', stroke: C.redUi }) +
-      g(badge('木札システム誕生！', { fill: C.redUi, size: 24, pad: 18 }), { x: 0, y: -175 }) +
-      gesokufudaSvg(0, 18, t, 0.96) +
-      text(0, 168, '靴の時代も「げたばこ」の名が残った', { size: 24, w: 900, fill: C.redUi }),
-      t, 1.0, 1300, 445);
-    out += kidShow('K', t, 200, 845, { s: 0.46, start: cue(3) - 0.3, side: 'right', size: 26 });
+      card(540, 415, { fill: '#fffaf0', stroke: C.redUi }) +
+      g(badge('木札システム誕生！', { fill: C.redUi, size: 24, pad: 18 }), { x: 0, y: -158 }) +
+      gesokufudaSvg(0, 12, t, 0.88) +
+      text(0, 158, '靴の時代も「げたばこ」の名が残った', { size: 24, w: 900, fill: C.redUi }),
+      t, 1.0, 1300, 395);
+    out += kidShow('K', t, 200, 1015, { s: 0.46, start: cue(3) - 0.3, side: 'right', size: 28 });
     return out;
   }
 });
@@ -593,10 +593,10 @@ SCENES.push({
   id: 'hygiene',
   draw(t) {
     let out = paperBg();
-    out += g(badge('ヒミツ②：靴を脱ぐ「衛生の科学」', { fill: C.accent, size: 30, pad: 24 }), { x: 960, y: 126, o: prog(t, 0.1, 0.3) });
-    out += pop(card(1380, 470, { fill: '#fff', stroke: C.accent }), t, 0.25, 960, 445);
-    out += pop(hygieneShieldSvg(0, 15, t, 1.72), t, 0.45, 960, 455);
-    out += kidShow('B', t, 1735, 845, { s: 0.48, start: cue(2) - 0.35, side: 'left', size: 26 });
+    out += g(badge('ヒミツ②：靴を脱ぐ「衛生の科学」', { fill: C.accent, size: 30, pad: 24 }), { x: 960, y: 120, o: prog(t, 0.1, 0.3) });
+    out += pop(card(1380, 415, { fill: '#fff', stroke: C.accent }), t, 0.25, 960, 395);
+    out += pop(hygieneShieldSvg(0, 6, t, 1.38), t, 0.45, 960, 395);
+    out += kidShow('B', t, 1745, 1020, { s: 0.48, start: cue(2) - 0.35, side: 'left', size: 28 });
     
     return out;
   }
