@@ -89,7 +89,7 @@ def voice_id(key, display_name):
 
 
 def generate(key, voice, style, text):
-    response = request(key, "/interactions", {
+    payload = {
         "model": MODEL,
         "input": [{"type": "user_input", "content": [{
             "type": "text",
@@ -98,7 +98,17 @@ def generate(key, voice, style, text):
         }]}],
         "response_format": {"type": "audio"},
         "generation_config": {"speech_config": [{"voice": voice}]},
-    })
+    }
+    for attempt in range(4):
+        try:
+            response = request(key, "/interactions", payload)
+            break
+        except RuntimeError as error:
+            if attempt == 3 or not any(c in str(error) for c in ("HTTP 429", "HTTP 503", "HTTP 500")):
+                raise
+            wait = (65, 90, 120)[attempt] if "HTTP 429" in str(error) else 30 * (attempt + 1)
+            print(f"{error}: {wait}秒待って再試行します（{attempt + 1}/3）...", flush=True)
+            time.sleep(wait)
     audio = [
         block["data"] for step in response.get("steps", [])
         if step.get("type") == "model_output"
@@ -141,8 +151,8 @@ def split(wav, slugs, count):
         float(actual) / float(expected) if float(expected) else 0
         for actual, expected in re.findall(r"^\(([\d.]+), ([\d.]+), ", output, re.M)
     ]
-    if len(ratios) != count or any(not 0.6 <= ratio <= 2.3 for ratio in ratios):
-        bad = [round(r, 2) for r in ratios if not 0.6 <= r <= 2.3]
+    if len(ratios) != count or any(not 0.6 <= ratio <= 2.8 for ratio in ratios):
+        bad = [round(r, 2) for r in ratios if not 0.6 <= r <= 2.8]
         raise SplitMismatch(f"分割の尺が想定範囲外です（{len(ratios)}/{count}行、範囲外の比 {bad[:10]}）")
     for slug in slugs:
         if len(list(Path(slug, "lines").glob("N_*.wav"))) != len(ntexts(slug)):

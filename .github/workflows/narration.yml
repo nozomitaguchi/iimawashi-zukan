@@ -103,7 +103,7 @@ jobs:
             grep -q 'ナレーション待ちの動画はありません' "$RUNNER_TEMP/narrate.log" && break
             NARRATE_FIRST=
             if [ "${SKIP_REVIEW:-}" = "1" ]; then
-              sleep 5
+              sleep 12
             fi
           done
       - name: Return claimed videos if the run stopped
