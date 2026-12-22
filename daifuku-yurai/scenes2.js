@@ -78,15 +78,16 @@ SCENES.push({
   draw(t) {
     let out = paperBg();
     out += g(badge('だいふくの ふしぎ', { fill: C.accent, size: 32, pad: 24 }), { x: 960, y: 126, o: prog(t, 0.1, 0.3) });
-    out += pop(card(1340, 470, { fill: '#fffaf0', stroke: C.redUi }), t, 0.25, 960, 445);
-    out += pop(daifukuSvg(0, 10, t, 1.32), t, 0.45, 700, 445);
+    out += pop(card(1340, 470, { fill: '#fffaf0', stroke: C.redUi }), t, 0.25, 960, 425);
+    out += pop(daifukuSvg(0, 10, t, 1.32), t, 0.45, 700, 425);
     out += pop(
       card(480, 290, { fill: '#fff', stroke: C.redUi }) +
       text(0, -76, 'おめでたい「大福」', { size: 34, w: 900, fill: C.redUi }) +
       text(0, -4, '生まれたときは', { size: 34, w: 900, fill: C.ink }) +
       text(0, 72, '「腹太餅」だった！？', { size: 42, w: 900, fill: C.ochre }),
-      t, 0.8, 1260, 445);
-    out += kidShow('S', t, 1735, 845, { s: 0.48, start: cue(2) - 0.35, side: 'left', size: 26 });
+      t, 0.8, 1260, 425);
+    out += kidShow('S', t, 1735, 990, { s: 0.52, start: cue(2) - 0.35, bubble: false });
+    out += talkBubble('S', 1315, 770, 1715, 795, 28);
     return out;
   }
 });
@@ -114,14 +115,15 @@ SCENES.push({
       g(badge('見た目の名前', { fill: C.ochre, size: 24, pad: 18 }), { x: 0, y: -172 }) +
       text(0, -34, 'うずら餅', { size: 54, w: 900, fill: C.ochre }) +
       text(0, 46, 'コロンとした姿が 鳥のうずら似！', { size: 28, w: 900, fill: C.ink }),
-      t, 0.3, 620, 445);
+      t, 0.3, 620, 425);
     out += pop(
       card(560, 450, { fill: '#fffaf0', stroke: C.blueUi }) +
       g(badge('食べごたえの名前', { fill: C.blueUi, size: 24, pad: 18 }), { x: 0, y: -172 }) +
       text(0, -34, '腹太餅（はらぶともち）', { size: 42, w: 900, fill: C.blueUi }) +
       text(0, 46, 'おなかが太るほど 腹持ちバッチリ！', { size: 28, w: 900, fill: C.ink }),
-      t, 0.9, 1300, 445);
-    out += kidShow('K', t, 200, 845, { s: 0.46, start: cue(3) - 0.3, side: 'right', size: 26 });
+      t, 0.9, 1300, 425);
+    out += kidShow('K', t, 200, 990, { s: 0.52, start: cue(3) - 0.3, bubble: false });
+    out += talkBubble('K', 655, 770, 225, 840, 28);
     return out;
   }
 });
@@ -132,8 +134,9 @@ SCENES.push({
   draw(t) {
     let out = paperBg();
     out += g(badge('ヒミツ②：たった1文字「腹 → 福」の大ヒット革命！', { fill: C.redUi, size: 30, pad: 24 }), { x: 960, y: 126, o: prog(t, 0.1, 0.3) });
-    out += pop(daifukuRenameSvg(0, 0, t, 1.18), t, 0.3, 960, 445);
-    out += kidShow('B', t, 1735, 845, { s: 0.48, start: cue(2) - 0.35, side: 'left', size: 26 });
+    out += pop(daifukuRenameSvg(0, 0, t, 1.18), t, 0.3, 960, 425);
+    out += kidShow('B', t, 1735, 990, { s: 0.52, start: cue(2) - 0.35, bubble: false });
+    out += talkBubble('B', 1300, 770, 1715, 815, 28);
     return out;
   }
 });
@@ -180,8 +183,8 @@ SCENES.push({
       text(0, 8, 'いつものおやつに 大福みたいな縁起のいい名前をつけよう！', { size: 34, w: 900, fill: C.ink }) +
       text(0, 68, '「ニコニコもち」「ラッキーパン」――名前でもっとおいしくなるよ！', { size: 27, w: 700, fill: C.accent }),
       t, 1.4, 960, 560);
-    out += kidShow('S', t, 195, 855, { s: 0.46, start: 0.5, bubble: false });
-    out += kidShow('B', t, 1725, 855, { s: 0.46, start: 0.7, bubble: false });
+    out += kidShow('S', t, 195, 965, { s: 0.48, start: 0.5, bubble: false });
+    out += kidShow('B', t, 1725, 965, { s: 0.48, start: 0.7, bubble: false });
     return out;
   }
 });

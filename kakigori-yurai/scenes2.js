@@ -68,15 +68,16 @@ SCENES.push({
   draw(t) {
     let out = paperBg();
     out += g(badge('かきごおりの ふしぎ', { fill: C.accent, size: 32, pad: 24 }), { x: 960, y: 126, o: prog(t, 0.1, 0.3) });
-    out += pop(card(1340, 470, { fill: '#eef7fc', stroke: C.blueUi }), t, 0.25, 960, 445);
-    out += pop(kakigoriSvg(0, 8, t, 1.38), t, 0.45, 700, 445);
+    out += pop(card(1340, 470, { fill: '#eef7fc', stroke: C.blueUi }), t, 0.25, 960, 425);
+    out += pop(kakigoriSvg(0, 8, t, 1.38), t, 0.45, 700, 425);
     out += pop(
       card(480, 290, { fill: '#fff', stroke: C.redUi }) +
       text(0, -76, '冷蔵庫がない', { size: 34, w: 900, fill: C.blueUi }) +
       text(0, -4, '1000年まえの平安から', { size: 36, w: 900, fill: C.ink }) +
       text(0, 72, '食べていた！？', { size: 46, w: 900, fill: C.redUi }),
-      t, 0.8, 1260, 445);
-    out += kidShow('B', t, 1735, 845, { s: 0.48, start: cue(2) - 0.35, side: 'left', size: 26 });
+      t, 0.8, 1260, 425);
+    out += kidShow('B', t, 1735, 990, { s: 0.52, start: cue(2) - 0.35, bubble: false });
+    out += talkBubble('B', 1315, 770, 1715, 815, 28);
     return out;
   }
 });
@@ -105,15 +106,16 @@ SCENES.push({
       text(0, -44, '「削り氷に あまづら」', { size: 40, w: 900, fill: C.ochre }) +
       text(0, 34, '清少納言も「上品でステキ！」', { size: 30, w: 900, fill: C.ink }) +
       text(0, 106, 'と大絶賛した 平安スイーツ！', { size: 28, w: 700, fill: C.redUi }),
-      t, 0.3, 620, 445);
+      t, 0.3, 620, 425);
     out += pop(
       card(560, 450, { fill: '#eef7fc', stroke: C.blueUi }) +
       g(badge('夏まで氷を守る「氷室」', { fill: C.blueUi, size: 24, pad: 18 }), { x: 0, y: -172 }) +
       text(0, -44, '冬の天然氷 → 山の地下室', { size: 36, w: 900, fill: C.blueUi }) +
       text(0, 34, 'おがくず等で包んで夏まで保存！', { size: 28, w: 900, fill: C.ink }) +
       text(0, 106, '「欠き氷」→「かき氷」に！', { size: 30, w: 900, fill: C.accent }),
-      t, 0.9, 1300, 445);
-    out += kidShow('S', t, 200, 845, { s: 0.46, start: cue(3) - 0.3, side: 'right', size: 26 });
+      t, 0.9, 1300, 425);
+    out += kidShow('S', t, 200, 990, { s: 0.52, start: cue(3) - 0.3, bubble: false });
+    out += talkBubble('S', 665, 770, 225, 795, 28);
     return out;
   }
 });
@@ -124,8 +126,9 @@ SCENES.push({
   draw(t) {
     let out = paperBg();
     out += g(badge('ヒミツ②：0℃近くで削る「フワフワ氷」の科学', { fill: C.blueUi, size: 30, pad: 24 }), { x: 960, y: 126, o: prog(t, 0.1, 0.3) });
-    out += pop(fluffyIceSvg(0, 0, t, 1.24), t, 0.3, 960, 445);
-    out += kidShow('B', t, 1735, 845, { s: 0.48, start: cue(2) - 0.35, side: 'left', size: 26 });
+    out += pop(fluffyIceSvg(0, 0, t, 1.24), t, 0.3, 960, 425);
+    out += kidShow('B', t, 1735, 990, { s: 0.52, start: cue(2) - 0.35, bubble: false });
+    out += talkBubble('B', 1320, 770, 1715, 815, 28);
     return out;
   }
 });
@@ -165,8 +168,8 @@ SCENES.push({
       text(0, 8, '冷たい氷やアイスを食べるとき、ゆっくり口で温めて食べよう！', { size: 34, w: 900, fill: C.ink }) +
       text(0, 68, 'キーンを防ぎながら フワッと溶けるおいしさを味わえるよ！', { size: 27, w: 700, fill: C.accent }),
       t, 1.4, 960, 560);
-    out += kidShow('B', t, 195, 855, { s: 0.46, start: 0.5, bubble: false });
-    out += kidShow('S', t, 1725, 855, { s: 0.46, start: 0.7, bubble: false });
+    out += kidShow('B', t, 195, 965, { s: 0.48, start: 0.5, bubble: false });
+    out += kidShow('S', t, 1725, 965, { s: 0.48, start: 0.7, bubble: false });
     return out;
   }
 });
