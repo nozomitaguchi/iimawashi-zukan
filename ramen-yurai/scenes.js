@@ -476,20 +476,20 @@ SCENES.push({
   draw(t) {
     let o = paperBg();
     o += g(badge(DEEP_TOPIC, { fill: C.accent, color: '#fff', size: 32, pad: 24 }), { x: 960, y: 126, s: back(clamp(t / 0.5)) });
-    o += g(card(1160, 445, { fill: '#fffcf4', stroke: C.line, sw: 4, rx: 34 }), { x: 960, y: 465, s: back(clamp((t - 0.2) / 0.5)) });
-    o += ramenBowlSvg(710, 480, t, 1.08);
+    o += g(card(1160, 415, { fill: '#fffcf4', stroke: C.line, sw: 4, rx: 34 }), { x: 960, y: 410, s: back(clamp((t - 0.2) / 0.5)) });
+    o += ramenBowlSvg(710, 422, t, 1.05);
     if (t >= cue(1) - 0.1) {
       const k = back(clamp((t - cue(1) + 0.1) / 0.5));
       o += g(
-        card(455, 275, { fill: '#fff', stroke: C.redUi, sw: 4, rx: 24 }) +
-        ctext(0, -68, 'うどんと同じ小麦粉なのに', { size: 25, w: 900, fill: C.ink }) +
-        ctext(0, -10, 'なぜ黄色＆モチモチ？', { size: 30, w: 900, fill: C.redUi }) +
-        ctext(0, 56, '魔法の水「かんすい」の化学＆', { size: 22, w: 800, fill: C.accent }) +
-        ctext(0, 96, '宇宙ラーメンまでの進化！', { size: 22, w: 700, fill: C.muted }),
-        { x: 1230, y: 465, s: k }
+        card(455, 260, { fill: '#fff', stroke: C.redUi, sw: 4, rx: 24 }) +
+        ctext(0, -64, 'うどんと同じ小麦粉なのに', { size: 25, w: 900, fill: C.ink }) +
+        ctext(0, -8, 'なぜ黄色＆モチモチ？', { size: 30, w: 900, fill: C.redUi }) +
+        ctext(0, 54, '魔法の水「かんすい」の化学＆', { size: 22, w: 800, fill: C.accent }) +
+        ctext(0, 92, '宇宙ラーメンまでの進化！', { size: 22, w: 700, fill: C.muted }),
+        { x: 1230, y: 410, s: k }
       );
     }
-    o += kidShow('S', t, 1680, 1020, { s: 0.58, start: cue(2) - 0.3, n: 0 });
+    o += kidShow('S', t, 1680, 1055, { s: 0.54, start: cue(2) - 0.3, n: 0, size: 36 });
     return o;
   }
 });
@@ -513,28 +513,28 @@ SCENES.push({
     let o = paperBg();
     o += g(badge('ヒミツ1：中国語「拉麺（引っ張る麺）」から国民食へ！', { fill: C.ochre, color: '#fff', size: 29, pad: 22 }), { x: 960, y: 126, s: back(clamp(t / 0.5)) });
     o += g(
-      card(540, 445, { fill: '#fffdf7', stroke: C.ochre, sw: 4, rx: 28 }) +
-      g(badge('語源：拉麺（ラーミェン）', { fill: C.ochre, color: '#fff', size: 24, pad: 18 }), { x: 0, y: -175 }) +
-      ctext(0, -52, '拉 ＝ 手で引っ張って伸ばす！', { size: 26, w: 900, fill: C.ochre }) +
+      card(540, 425, { fill: '#fffdf7', stroke: C.ochre, sw: 4, rx: 28 }) +
+      g(badge('語源：拉麺（ラーミェン）', { fill: C.ochre, color: '#fff', size: 24, pad: 18 }), { x: 0, y: -166 }) +
+      ctext(0, -48, '拉 ＝ 手で引っ張って伸ばす！', { size: 26, w: 900, fill: C.ochre }) +
       ctext(0, 18, '包丁を使わずビヨーンと伸ばす', { size: 24, w: 800, fill: C.ink }) +
       ctext(0, 62, '中国伝統の手延べ麺がルーツ！', { size: 24, w: 800, fill: C.ink }) +
-      ctext(0, 130, '明治の横浜・浅草から広まったよ', { size: 21, w: 700, fill: C.muted }),
-      { x: 645, y: 475, s: back(clamp((t - 0.15) / 0.5)) }
+      ctext(0, 126, '明治の横浜・浅草から広まったよ', { size: 21, w: 700, fill: C.muted }),
+      { x: 645, y: 420, s: back(clamp((t - 0.15) / 0.5)) }
     );
     if (t >= cue(1) - 0.1) {
       const k = back(clamp((t - cue(1) + 0.1) / 0.5));
-      o += g(arrowH(86, C.redUi), { x: 960, y: 475, s: k });
+      o += g(arrowH(86, C.redUi), { x: 960, y: 420, s: k });
       o += g(
-        card(540, 445, { fill: '#fff6f2', stroke: C.redUi, sw: 4, rx: 28 }) +
-        g(badge('日本独自のラーメン進化！', { fill: C.redUi, color: '#fff', size: 24, pad: 18 }), { x: 0, y: -175 }) +
-        ctext(0, -52, '醤油・味噌・塩・豚骨！', { size: 29, w: 900, fill: C.redUi }) +
+        card(540, 425, { fill: '#fff6f2', stroke: C.redUi, sw: 4, rx: 28 }) +
+        g(badge('日本独自のラーメン進化！', { fill: C.redUi, color: '#fff', size: 24, pad: 18 }), { x: 0, y: -166 }) +
+        ctext(0, -48, '醤油・味噌・塩・豚骨！', { size: 29, w: 900, fill: C.redUi }) +
         ctext(0, 18, '日本のだし文化と合体して', { size: 25, w: 800, fill: C.ink }) +
         ctext(0, 62, 'ご当地ラーメンが大誕生！', { size: 25, w: 800, fill: C.ink }) +
-        ctext(0, 130, '今や「RAMEN」は世界共通語！', { size: 21, w: 700, fill: C.muted }),
-        { x: 1275, y: 475, s: k }
+        ctext(0, 126, '今や「RAMEN」は世界共通語！', { size: 21, w: 700, fill: C.muted }),
+        { x: 1275, y: 420, s: k }
       );
     }
-    o += kidShow('B', t, 220, 1020, { s: 0.56, start: cue(3) - 0.3, n: 0 });
+    o += kidShow('B', t, 220, 1050, { s: 0.54, start: cue(3) - 0.3, n: 0, size: 36 });
     return o;
   }
 });
@@ -546,26 +546,26 @@ SCENES.push({
     let o = paperBg();
     o += g(badge('ヒミツ2：魔法の水「かんすい」が起こす2つの化学反応！', { fill: C.redUi, color: '#fff', size: 29, pad: 22 }), { x: 960, y: 126, s: back(clamp(t / 0.5)) });
     o += g(
-      card(540, 445, { fill: '#fffdf2', stroke: C.ochre, sw: 4, rx: 28 }) +
-      g(badge('① なぜ黄色くなるの？', { fill: C.ochre, color: '#fff', size: 24, pad: 18 }), { x: 0, y: -175 }) +
-      ctext(0, -48, 'フラボノイド × アルカリ！', { size: 27, w: 900, fill: C.ochre }) +
-      ctext(0, 22, '小麦粉に含まれる天然色素が', { size: 24, w: 800, fill: C.ink }) +
-      ctext(0, 66, 'アルカリと反応し鮮やかな黄色へ！', { size: 23, w: 800, fill: C.ink }) +
-      ctext(0, 130, '卵なしでも黄色になる化学だよ', { size: 21, w: 700, fill: C.muted }),
-      { x: 645, y: 475, s: back(clamp((t - 0.15) / 0.5)) }
+      card(540, 415, { fill: '#fffdf2', stroke: C.ochre, sw: 4, rx: 28 }) +
+      g(badge('① なぜ黄色くなるの？', { fill: C.ochre, color: '#fff', size: 24, pad: 18 }), { x: 0, y: -162 }) +
+      ctext(0, -46, 'フラボノイド × アルカリ！', { size: 27, w: 900, fill: C.ochre }) +
+      ctext(0, 20, '小麦粉に含まれる天然色素が', { size: 24, w: 800, fill: C.ink }) +
+      ctext(0, 64, 'アルカリと反応し鮮やかな黄色へ！', { size: 23, w: 800, fill: C.ink }) +
+      ctext(0, 122, '卵なしでも黄色になる化学だよ', { size: 21, w: 700, fill: C.muted }),
+      { x: 645, y: 410, s: back(clamp((t - 0.15) / 0.5)) }
     );
     if (t >= cue(1) - 0.1) {
       o += g(
-        card(540, 445, { fill: '#f3fbf7', stroke: C.accent, sw: 4, rx: 28 }) +
-        g(badge('② なぜモチモチ＆いい香り？', { fill: C.accent, color: '#fff', size: 23, pad: 16 }), { x: 0, y: -175 }) +
-        ctext(0, -48, 'グルテンがギュッと結合！', { size: 28, w: 900, fill: C.accent }) +
-        ctext(0, 22, '伸びにくく弾力たっぷりの麺になり', { size: 23, w: 800, fill: C.ink }) +
-        ctext(0, 66, '中華麺ならではの香りも誕生！', { size: 24, w: 800, fill: C.ink }) +
-        ctext(0, 130, 'モンゴルの塩湖の水がルーツだよ', { size: 21, w: 700, fill: C.muted }),
-        { x: 1275, y: 475, s: back(clamp((t - cue(1) + 0.1) / 0.5)) }
+        card(540, 415, { fill: '#f3fbf7', stroke: C.accent, sw: 4, rx: 28 }) +
+        g(badge('② なぜモチモチ＆いい香り？', { fill: C.accent, color: '#fff', size: 23, pad: 16 }), { x: 0, y: -162 }) +
+        ctext(0, -46, 'グルテンがギュッと結合！', { size: 28, w: 900, fill: C.accent }) +
+        ctext(0, 20, '伸びにくく弾力たっぷりの麺になり', { size: 23, w: 800, fill: C.ink }) +
+        ctext(0, 64, '中華麺ならではの香りも誕生！', { size: 24, w: 800, fill: C.ink }) +
+        ctext(0, 122, 'モンゴルの塩湖の水がルーツだよ', { size: 21, w: 700, fill: C.muted }),
+        { x: 1275, y: 410, s: back(clamp((t - cue(1) + 0.1) / 0.5)) }
       );
     }
-    o += kidShow('S', t, 1680, 1020, { s: 0.56, start: cue(2) - 0.3, n: 0 });
+    o += kidShow('S', t, 1680, 1055, { s: 0.54, start: cue(2) - 0.3, n: 0, size: 36 });
     return o;
   }
 });
@@ -582,9 +582,9 @@ SCENES.push({
       ctext(0, -52, 'お湯を注ぐだけで3分で食べられる「瞬間油熱乾燥法」で世界を驚かせたよ！', { size: 24, w: 800, fill: C.ink }) +
       ctext(0, 22, '2005年には無重力でも飛び散らない「スペース・ラム」が宇宙へ！', { size: 26, w: 900, fill: C.redUi }) +
       ctext(0, 106, '1杯のラーメンは、食品化学と日本の発明パワーの結晶なんだね！', { size: 24, w: 700, fill: C.muted }),
-      { x: 960, y: 475, s: back(clamp((t - 0.15) / 0.5)) }
+      { x: 960, y: 460, s: back(clamp((t - 0.15) / 0.5)) }
     );
-    o += pop(owl(t, { holdBook: true }), t, 0.3, 1715, 1020, { s: 0.72 });
+    o += pop(owl(t, { holdBook: true }), t, 0.3, 1785, 1025, { s: 0.62 });
     return o;
   }
 });

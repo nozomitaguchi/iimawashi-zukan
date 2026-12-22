@@ -471,20 +471,20 @@ SCENES.push({
   draw(t) {
     let o = paperBg();
     o += g(badge(DEEP_TOPIC, { fill: C.accent, color: '#fff', size: 32, pad: 24 }), { x: 960, y: 126, s: back(clamp(t / 0.5)) });
-    o += g(card(1160, 445, { fill: '#fffcf4', stroke: C.line, sw: 4, rx: 34 }), { x: 960, y: 465, s: back(clamp((t - 0.2) / 0.5)) });
-    o += omuriceSvg(710, 470, t, 1.12);
+    o += g(card(1160, 415, { fill: '#fffcf4', stroke: C.line, sw: 4, rx: 34 }), { x: 960, y: 410, s: back(clamp((t - 0.2) / 0.5)) });
+    o += omuriceSvg(710, 415, t, 1.08);
     if (t >= cue(1) - 0.1) {
       const k = back(clamp((t - cue(1) + 0.1) / 0.5));
       o += g(
-        card(455, 275, { fill: '#fff', stroke: C.redUi, sw: 4, rx: 24 }) +
-        ctext(0, -68, '外国料理っぽいのに', { size: 27, w: 900, fill: C.ink }) +
-        ctext(0, -10, '実は日本生まれ！？', { size: 32, w: 900, fill: C.redUi }) +
-        ctext(0, 56, '明治・大正の誕生秘話＆', { size: 23, w: 800, fill: C.accent }) +
-        ctext(0, 96, 'ふわとろ卵の調理科学！', { size: 22, w: 700, fill: C.muted }),
-        { x: 1230, y: 465, s: k }
+        card(455, 260, { fill: '#fff', stroke: C.redUi, sw: 4, rx: 24 }) +
+        ctext(0, -64, '外国料理っぽいのに', { size: 27, w: 900, fill: C.ink }) +
+        ctext(0, -8, '実は日本生まれ！？', { size: 32, w: 900, fill: C.redUi }) +
+        ctext(0, 54, '明治・大正の誕生秘話＆', { size: 23, w: 800, fill: C.accent }) +
+        ctext(0, 92, 'ふわとろ卵の調理科学！', { size: 22, w: 700, fill: C.muted }),
+        { x: 1230, y: 410, s: k }
       );
     }
-    o += kidShow('S', t, 1680, 1020, { s: 0.58, start: cue(2) - 0.3, n: 0 });
+    o += kidShow('S', t, 1680, 1055, { s: 0.54, start: cue(2) - 0.3, n: 0, size: 36 });
     return o;
   }
 });
@@ -508,28 +508,28 @@ SCENES.push({
     let o = paperBg();
     o += g(badge('ヒミツ1：仏語オムレツ＋英語ライス＝日本生まれの洋食！', { fill: C.ochre, color: '#fff', size: 28, pad: 22 }), { x: 960, y: 126, s: back(clamp(t / 0.5)) });
     o += g(
-      card(540, 445, { fill: '#fffdf7', stroke: C.ochre, sw: 4, rx: 28 }) +
-      g(badge('和製外来語の合体！', { fill: C.ochre, color: '#fff', size: 24, pad: 18 }), { x: 0, y: -175 }) +
-      ctext(0, -52, '仏：オムレツ ＋ 英：ライス', { size: 27, w: 900, fill: C.ochre }) +
+      card(540, 425, { fill: '#fffdf7', stroke: C.ochre, sw: 4, rx: 28 }) +
+      g(badge('和製外来語の合体！', { fill: C.ochre, color: '#fff', size: 24, pad: 18 }), { x: 0, y: -166 }) +
+      ctext(0, -48, '仏：オムレツ ＋ 英：ライス', { size: 27, w: 900, fill: C.ochre }) +
       ctext(0, 18, '2つの外国語を日本で合体！', { size: 25, w: 800, fill: C.ink }) +
       ctext(0, 62, 'フランスには無い日本オリジナル', { size: 24, w: 800, fill: C.ink }) +
-      ctext(0, 130, '明治〜大正の洋食文化で誕生！', { size: 21, w: 700, fill: C.muted }),
-      { x: 645, y: 475, s: back(clamp((t - 0.15) / 0.5)) }
+      ctext(0, 126, '明治〜大正の洋食文化で誕生！', { size: 21, w: 700, fill: C.muted }),
+      { x: 645, y: 420, s: back(clamp((t - 0.15) / 0.5)) }
     );
     if (t >= cue(1) - 0.1) {
       const k = back(clamp((t - cue(1) + 0.1) / 0.5));
-      o += g(arrowH(86, C.redUi), { x: 960, y: 475, s: k });
+      o += g(arrowH(86, C.redUi), { x: 960, y: 420, s: k });
       o += g(
-        card(540, 445, { fill: '#fff6f2', stroke: C.redUi, sw: 4, rx: 28 }) +
-        g(badge('優しさから生まれた一皿！', { fill: C.redUi, color: '#fff', size: 24, pad: 18 }), { x: 0, y: -175 }) +
-        ctext(0, -52, '胃が弱いお客さんのために…', { size: 27, w: 900, fill: C.redUi }) +
+        card(540, 425, { fill: '#fff6f2', stroke: C.redUi, sw: 4, rx: 28 }) +
+        g(badge('優しさから生まれた一皿！', { fill: C.redUi, color: '#fff', size: 24, pad: 18 }), { x: 0, y: -166 }) +
+        ctext(0, -48, '胃が弱いお客さんのために…', { size: 27, w: 900, fill: C.redUi }) +
         ctext(0, 18, '東京・銀座「煉瓦亭」や', { size: 24, w: 800, fill: C.ink }) +
         ctext(0, 62, '大阪「北極星」の工夫から大ヒット！', { size: 23, w: 800, fill: C.ink }) +
-        ctext(0, 130, '今は海外でも「OMURICE」大人気', { size: 21, w: 700, fill: C.muted }),
-        { x: 1275, y: 475, s: k }
+        ctext(0, 126, '今は海外でも「OMURICE」大人気', { size: 21, w: 700, fill: C.muted }),
+        { x: 1275, y: 420, s: k }
       );
     }
-    o += kidShow('B', t, 220, 1020, { s: 0.56, start: cue(3) - 0.3, n: 0 });
+    o += kidShow('B', t, 220, 1050, { s: 0.54, start: cue(3) - 0.3, n: 0, size: 36 });
     return o;
   }
 });
@@ -541,26 +541,26 @@ SCENES.push({
     let o = paperBg();
     o += g(badge('ヒミツ2：お店みたいな「ふわとろ卵」になる温度の科学！', { fill: C.redUi, color: '#fff', size: 28, pad: 22 }), { x: 960, y: 126, s: back(clamp(t / 0.5)) });
     o += g(
-      card(540, 445, { fill: '#fffaf0', stroke: C.ochre, sw: 4, rx: 28 }) +
-      g(badge('① 白身と黄身の固まる温度', { fill: C.ochre, color: '#fff', size: 23, pad: 16 }), { x: 0, y: -175 }) +
-      ctext(0, -48, '白身：約60〜80℃で固まる', { size: 26, w: 900, fill: C.ochre }) +
-      ctext(0, 22, '黄身：約65〜70℃で固まる', { size: 26, w: 900, fill: C.redUi }) +
-      ctext(0, 70, '焼きすぎると水分が抜けてパサパサ', { size: 23, w: 800, fill: C.ink }) +
-      ctext(0, 132, '半熟ゾーンで止めるのがプロ技！', { size: 21, w: 700, fill: C.muted }),
-      { x: 645, y: 475, s: back(clamp((t - 0.15) / 0.5)) }
+      card(540, 415, { fill: '#fffaf0', stroke: C.ochre, sw: 4, rx: 28 }) +
+      g(badge('① 白身と黄身の固まる温度', { fill: C.ochre, color: '#fff', size: 23, pad: 16 }), { x: 0, y: -162 }) +
+      ctext(0, -46, '白身：約60〜80℃で固まる', { size: 26, w: 900, fill: C.ochre }) +
+      ctext(0, 20, '黄身：約65〜70℃で固まる', { size: 26, w: 900, fill: C.redUi }) +
+      ctext(0, 66, '焼きすぎると水分が抜けてパサパサ', { size: 23, w: 800, fill: C.ink }) +
+      ctext(0, 122, '半熟ゾーンで止めるのがプロ技！', { size: 21, w: 700, fill: C.muted }),
+      { x: 645, y: 410, s: back(clamp((t - 0.15) / 0.5)) }
     );
     if (t >= cue(1) - 0.1) {
       o += g(
-        card(540, 445, { fill: '#f3fbf7', stroke: C.accent, sw: 4, rx: 28 }) +
-        g(badge('② 水蒸気と油のふわふわ科学', { fill: C.accent, color: '#fff', size: 23, pad: 16 }), { x: 0, y: -175 }) +
-        ctext(0, -48, '手早く混ぜて空気をイン！', { size: 28, w: 900, fill: C.accent }) +
-        ctext(0, 22, '熱いフライパンの油でサッと焼くと', { size: 23, w: 800, fill: C.ink }) +
-        ctext(0, 66, '水蒸気の小さな泡が膨らみふわとろ！', { size: 23, w: 800, fill: C.ink }) +
-        ctext(0, 132, '牛乳やバターを少し足すとなお滑らか', { size: 21, w: 700, fill: C.muted }),
-        { x: 1275, y: 475, s: back(clamp((t - cue(1) + 0.1) / 0.5)) }
+        card(540, 415, { fill: '#f3fbf7', stroke: C.accent, sw: 4, rx: 28 }) +
+        g(badge('② 水蒸気と油のふわふわ科学', { fill: C.accent, color: '#fff', size: 23, pad: 16 }), { x: 0, y: -162 }) +
+        ctext(0, -46, '手早く混ぜて空気をイン！', { size: 28, w: 900, fill: C.accent }) +
+        ctext(0, 20, '熱いフライパンの油でサッと焼くと', { size: 23, w: 800, fill: C.ink }) +
+        ctext(0, 64, '水蒸気の小さな泡が膨らみふわとろ！', { size: 23, w: 800, fill: C.ink }) +
+        ctext(0, 122, '牛乳やバターを少し足すとなお滑らか', { size: 21, w: 700, fill: C.muted }),
+        { x: 1275, y: 410, s: back(clamp((t - cue(1) + 0.1) / 0.5)) }
       );
     }
-    o += kidShow('S', t, 1680, 1020, { s: 0.56, start: cue(2) - 0.3, n: 0 });
+    o += kidShow('S', t, 1680, 1055, { s: 0.54, start: cue(2) - 0.3, n: 0, size: 36 });
     return o;
   }
 });
@@ -586,9 +586,9 @@ SCENES.push({
         ctext(0, -48, 'エビフライ', { size: 28, w: 900, fill: C.accent }) +
         ctext(0, 18, '天ぷらとフライを合体！', { size: 22, w: 800, fill: C.ink }) +
         ctext(0, 68, 'サクサク衣の日本洋食', { size: 20, w: 700, fill: C.muted }), { x: 370, y: 24 }),
-      { x: 960, y: 475, s: back(clamp((t - 0.15) / 0.5)) }
+      { x: 960, y: 460, s: back(clamp((t - 0.15) / 0.5)) }
     );
-    o += pop(owl(t, { holdBook: true }), t, 0.3, 1715, 1020, { s: 0.72 });
+    o += pop(owl(t, { holdBook: true }), t, 0.3, 1785, 1025, { s: 0.62 });
     return o;
   }
 });
