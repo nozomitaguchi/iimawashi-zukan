@@ -317,8 +317,8 @@
 | alphabet-yurai | 「アルファベット」はα＋βだった！（ギリシャ文字由来×日本語「いろは」比較図解） | 仕上げ待ち |
 | piano-yurai | 「ピアノ」は「弱く強く（pianoforte）」の略！（音楽記号p・fとのつながり図解） | 仕上げ待ち |
 | restaurant-yurai | 「レストラン」は元気回復スープが語源！（仏語restaurer×18世紀パリ由来図解） | 仕上げ待ち |
-| camera-yurai | 「カメラ」はラテン語で「暗い部屋」！（camera obscura由来×photo語源図解） | ナレーション中（2026-12-23 00:41） |
-| soccer-yurai | 「サッカー」はイギリス大学生の略語！（Association→soccer×Rugby→rugger図解） | ナレーション中（2026-12-23 00:41） |
+| camera-yurai | 「カメラ」はラテン語で「暗い部屋」！（camera obscura由来×photo語源図解） | 仕上げ待ち |
+| soccer-yurai | 「サッカー」はイギリス大学生の略語！（Association→soccer×Rugby→rugger図解） | 仕上げ待ち |
 | tennis-yurai | 「テニス」は「さあ受け取れ！」の掛け声！（仏語tenez由来×0点「ラブ」語源図解） | ナレーション待ち |
 | umbrella-yurai | 「アンブレラ」は小さな日陰（日傘）が語源！（ラテン語umbra×パラソル比較図解） | ナレーション待ち |
 | dictionary-yurai | 「ディクショナリー」の語源（dict＝言葉）×日本語「辞典・事典」の1文字比較図解 | ナレーション待ち |
