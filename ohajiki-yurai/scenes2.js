@@ -46,20 +46,20 @@ SCENES.push({
   draw(t) {
     let o = paperBg();
     o += g(badge(DEEP_TOPIC, { fill: C.accent, color: '#fff', size: 32, pad: 24 }), { x: 960, y: 126, s: back(clamp(t / 0.5)) });
-    o += g(card(1160, 445, { fill: '#fffcf4', stroke: C.line, sw: 4, rx: 34 }), { x: 960, y: 465, s: back(clamp((t - 0.2) / 0.5)) });
-    o += elasticCollisionSvg(710, 470, t, 1.15);
+    o += g(card(1160, 420, { fill: '#fffcf4', stroke: C.line, sw: 4, rx: 34 }), { x: 960, y: 410, s: back(clamp((t - 0.2) / 0.5)) });
+    o += elasticCollisionSvg(710, 415, t, 1.12);
     if (t >= cue(1) - 0.1) {
       const k = back(clamp((t - cue(1) + 0.1) / 0.5));
       o += g(
-        card(455, 275, { fill: '#fff', stroke: C.blueUi, sw: 4, rx: 24 }) +
+        card(455, 265, { fill: '#fff', stroke: C.blueUi, sw: 4, rx: 24 }) +
         ctext(0, -68, 'おはじきに隠れた', { size: 28, w: 900, fill: C.ink }) +
         ctext(0, -10, 'ピタッと止まる物理', { size: 32, w: 900, fill: C.blueUi }) +
         ctext(0, 56, '平安の石はじき語源＆', { size: 23, w: 800, fill: C.accent }) +
         ctext(0, 96, '4000年前のエジプト！', { size: 22, w: 700, fill: C.muted }),
-        { x: 1230, y: 465, s: k }
+        { x: 1230, y: 410, s: k }
       );
     }
-    o += kidShow('B', t, 1680, 1020, { s: 0.58, start: cue(2) - 0.3, n: 0 });
+    o += kidShow('B', t, 1680, 1040, { s: 0.56, start: cue(2) - 0.3, n: 0, size: 38 });
     return o;
   }
 });
@@ -83,28 +83,28 @@ SCENES.push({
     let o = paperBg();
     o += g(badge('ヒミツ1：平安の小石＆貝殻からキラキラのガラス玉へ！', { fill: C.ochre, color: '#fff', size: 29, pad: 22 }), { x: 960, y: 126, s: back(clamp(t / 0.5)) });
     o += g(
-      card(540, 445, { fill: '#fffdf7', stroke: C.ochre, sw: 4, rx: 28 }) +
-      g(badge('平安時代：石弾き（いしはじき）', { fill: C.ochre, color: '#fff', size: 22, pad: 16 }), { x: 0, y: -175 }) +
-      ctext(0, -52, 'きれいな小石・貝殻・木の実！', { size: 27, w: 900, fill: C.ochre }) +
+      card(540, 430, { fill: '#fffdf7', stroke: C.ochre, sw: 4, rx: 28 }) +
+      g(badge('平安時代：石弾き（いしはじき）', { fill: C.ochre, color: '#fff', size: 22, pad: 16 }), { x: 0, y: -168 }) +
+      ctext(0, -50, 'きれいな小石・貝殻・木の実！', { size: 27, w: 900, fill: C.ochre }) +
       ctext(0, 18, '指で「弾き」に「お」がついて', { size: 24, w: 800, fill: C.ink }) +
       ctext(0, 62, '「おはじき」の名前に！', { size: 26, w: 900, fill: C.redUi }) +
-      ctext(0, 130, '1000年以上前から親しまれた遊び', { size: 21, w: 700, fill: C.muted }),
-      { x: 645, y: 475, s: back(clamp((t - 0.15) / 0.5)) }
+      ctext(0, 128, '1000年以上前から親しまれた遊び', { size: 21, w: 700, fill: C.muted }),
+      { x: 645, y: 425, s: back(clamp((t - 0.15) / 0.5)) }
     );
     if (t >= cue(1) - 0.1) {
       const k = back(clamp((t - cue(1) + 0.1) / 0.5));
-      o += g(arrowH(86, C.blueUi), { x: 960, y: 475, s: k });
+      o += g(arrowH(86, C.blueUi), { x: 960, y: 425, s: k });
       o += g(
-        card(540, 445, { fill: '#f4f9ff', stroke: C.blueUi, sw: 4, rx: 28 }) +
-        g(badge('明治時代：ガラスのおはじき誕生', { fill: C.blueUi, color: '#fff', size: 22, pad: 16 }), { x: 0, y: -175 }) +
-        ctext(0, -52, 'キラキラ透明＆重さも均一！', { size: 28, w: 900, fill: C.blueUi }) +
+        card(540, 430, { fill: '#f4f9ff', stroke: C.blueUi, sw: 4, rx: 28 }) +
+        g(badge('明治時代：ガラスのおはじき誕生', { fill: C.blueUi, color: '#fff', size: 22, pad: 16 }), { x: 0, y: -168 }) +
+        ctext(0, -50, 'キラキラ透明＆重さも均一！', { size: 28, w: 900, fill: C.blueUi }) +
         ctext(0, 18, 'ガラス工場で作られるようになり', { size: 24, w: 800, fill: C.ink }) +
         ctext(0, 62, '美しくてよく滑る大人気おもちゃへ', { size: 24, w: 800, fill: C.ink }) +
-        ctext(0, 130, '数え棒や算数のお勉強にも活躍！', { size: 21, w: 700, fill: C.muted }),
-        { x: 1275, y: 475, s: k }
+        ctext(0, 128, '数え棒や算数のお勉強にも活躍！', { size: 21, w: 700, fill: C.muted }),
+        { x: 1275, y: 425, s: k }
       );
     }
-    o += kidShow('K', t, 220, 1020, { s: 0.56, start: cue(3) - 0.3, n: 0 });
+    o += kidShow('K', t, 220, 1040, { s: 0.56, start: cue(3) - 0.3, n: 0, size: 38 });
     return o;
   }
 });
@@ -116,17 +116,17 @@ SCENES.push({
     let o = paperBg();
     o += g(badge('ヒミツ2：ビリヤードと同じ「運動量保存の法則」！', { fill: C.blueUi, color: '#fff', size: 30, pad: 24 }), { x: 960, y: 126, s: back(clamp(t / 0.5)) });
     o += g(
-      card(1160, 445, { fill: '#f4f9ff', stroke: C.blueUi, sw: 4, rx: 32 }) +
-      ctext(0, -162, '同じ重さの玉を正面から当てると…完全弾性衝突！', { size: 28, w: 900, fill: C.blueUi }) +
-      elasticCollisionSvg(-255, 22, t, 1.05) +
-      g(card(480, 260, { fill: '#fff', stroke: C.accent, sw: 3.5, rx: 22 }) +
-        ctext(0, -76, 'パワーが100%バトンタッチ！', { size: 25, w: 900, fill: C.accent }) +
-        ctext(0, -16, '① 青い玉のスピード＆勢いが', { size: 22, w: 800, fill: C.ink }) +
+      card(1160, 415, { fill: '#f4f9ff', stroke: C.blueUi, sw: 4, rx: 32 }) +
+      ctext(0, -154, '同じ重さの玉を正面から当てると…完全弾性衝突！', { size: 28, w: 900, fill: C.blueUi }) +
+      elasticCollisionSvg(-255, 18, t, 1.02) +
+      g(card(480, 248, { fill: '#fff', stroke: C.accent, sw: 3.5, rx: 22 }) +
+        ctext(0, -72, 'パワーが100%バトンタッチ！', { size: 25, w: 900, fill: C.accent }) +
+        ctext(0, -14, '① 青い玉のスピード＆勢いが', { size: 22, w: 800, fill: C.ink }) +
         ctext(0, 28, '② 正面衝突で赤い玉へまるごと移動', { size: 22, w: 800, fill: C.ink }) +
-        ctext(0, 72, '③ 青い玉は0になりピタッと停止！', { size: 22, w: 900, fill: C.redUi }), { x: 280, y: 20 }),
-      { x: 960, y: 475, s: back(clamp((t - 0.15) / 0.5)) }
+        ctext(0, 70, '③ 青い玉は0になりピタッと停止！', { size: 22, w: 900, fill: C.redUi }), { x: 280, y: 18 }),
+      { x: 960, y: 410, s: back(clamp((t - 0.15) / 0.5)) }
     );
-    o += kidShow('S', t, 1680, 1020, { s: 0.56, start: cue(2) - 0.3, n: 0 });
+    o += kidShow('S', t, 1680, 1055, { s: 0.54, start: cue(2) - 0.3, n: 0, size: 36 });
     return o;
   }
 });
