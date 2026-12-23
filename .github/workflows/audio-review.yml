@@ -51,6 +51,9 @@ jobs:
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
           git add -- '*/audio_review.md' '*/lines/*.wav'
           git diff --cached --quiet || git commit -m "ナレーションの耳レビュー: ${{ inputs.slugs }}"
-          git pull --rebase && git push
+          for i in 1 2 3; do
+            git pull --rebase origin main && git push origin main && break
+            sleep 3
+          done
       - if: steps.listen.outcome == 'failure'
         run: exit 1

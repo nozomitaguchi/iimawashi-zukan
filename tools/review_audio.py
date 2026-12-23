@@ -7,9 +7,49 @@ import base64, json, os, pathlib, sys, time
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent.parent))
 from narrate_gemini import request  # noqa: E402
 
-MODELS = os.environ.get("REVIEW_MODELS", "gemini-3.8-flash gemini-3.8-flash-lite gemini-3.6-flash").split()
+MODELS = os.environ.get("REVIEW_MODELS", "gemini-3.8-flash gemini-3.6-flash gemini-2.5-flash gemini-2.5-flash-lite gemini-2.5-pro").split()
 MODEL = MODELS[0]
 _dead = set()   # 今日の上限に当たった・使えないモデル
+_discovered = False
+
+
+def _discover_models(key):
+    """利用可能な Gemini 音声対応モデルを /models から補完する。"""
+    global _discovered
+    if _discovered or os.environ.get("REVIEW_MODELS"):
+        return
+    _discovered = True
+    try:
+        data = request(key, "/models?pageSize=100")
+    except Exception as error:
+        print(f"モデル一覧の取得をスキップ: {str(error)[:80]}")
+        return
+    skip = ("tts", "image", "embedding", "live", "native-audio", "robotics", "computer", "deep-research", "customtools", "lite-001", "tuning", "aqa", "vision")
+    found = []
+    for item in data.get("models", []):
+        methods = item.get("supportedGenerationMethods", [])
+        if "generateContent" not in methods:
+            continue
+        name = item.get("name", "").removeprefix("models/")
+        if not name.startswith("gemini-"):
+            continue
+        if any(s in name for s in skip):
+            continue
+        if not any(tag in name for tag in ("flash", "pro")):
+            continue
+        if name.startswith(("gemini-1.", "gemini-pro")):
+            continue
+        if name not in MODELS:
+            found.append(name)
+    # 新しいバージョン（3.x → 2.5 → 2.0 → その他）を優先
+    def rank(n):
+        ver = 0 if n.startswith("gemini-3") else 1 if n.startswith("gemini-2.5") else 2 if n.startswith("gemini-2.0") else 3
+        kind = 0 if "flash" in n and "lite" not in n else 1 if "pro" in n else 2
+        return (ver, kind, n)
+    found.sort(key=rank)
+    if found:
+        print(f"追加候補モデルを検出: {', '.join(found[:12])}")
+        MODELS.extend(found[:10])
 
 
 def generate(key, payload):
@@ -17,9 +57,12 @@ def generate(key, payload):
     global MODEL
     key = os.environ.get("GEMINI_LISTEN_KEY") or key   # 聞くほうは、有料枠のキーがあればそちらを使う（読み上げは無料枠のまま）
     last = None
-    for round_idx in range(3):
+    for round_idx in range(2):
         hit_429 = False
-        for model in MODELS:
+        idx = 0
+        while idx < len(MODELS):
+            model = MODELS[idx]
+            idx += 1
             if model in _dead: continue
             for attempt in range(3):
                 try:
@@ -31,10 +74,13 @@ def generate(key, payload):
                     if "HTTP 404" in str(error) or "HTTP 400" in str(error):
                         print(f"{model}: 使えません（{str(error)[16:24]}）。次のモデルへ。"); _dead.add(model); break
                     if "HTTP 429" in str(error):
-                        print(f"{model}: 一時上限（429）。次のモデルへ。"); hit_429 = True; break
+                        print(f"{model}: 一時上限（429）。次のモデルへ。"); hit_429 = True
+                        if not _discovered and idx >= 2:
+                            _discover_models(key)
+                        break
                     if attempt == 2 or not any(c in str(error) for c in ("HTTP 503", "HTTP 500")): raise
                     time.sleep(30 * (attempt + 1))
-        if not hit_429 or round_idx == 2:
+        if not hit_429 or round_idx == 1:
             break
         print("429 回復待ち（65秒）...", flush=True)
         time.sleep(65)
