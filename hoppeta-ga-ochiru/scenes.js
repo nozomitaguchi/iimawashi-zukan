@@ -625,7 +625,7 @@ SCENES.push({
     const k1 = back(clamp((t - 0.5) / 0.55));
     if (k1 > 0.01) {
       const body = card(690, 400, { fill: '#fff', stroke: C.accent, sw: 5 }) +
-        g(badge('「舌鼓（したづつみ）を打つ」', { fill: C.accent, size: 26, pad: 22 }), { x: 0, y: -145 }) +
+        g(badge('「舌鼓（したつづみ）を打つ」', { fill: C.accent, size: 26, pad: 22 }), { x: 0, y: -145 }) +
         tsuzumiIcon(0, -18, 1.32) +
         text(0, 92, 'したを ポンと ならす ようす から！', { size: 29, w: 900, fill: C.ink }) +
         text(0, 142, 'つづみ の 音みたいに ならす ほど おいしい 意味だよ', { size: 22, w: 700, fill: C.muted });

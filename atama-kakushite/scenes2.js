@@ -186,7 +186,7 @@ SCENES.push({
       const body = card(690, 400, { fill: '#fff', stroke: C.accent, sw: 5 }) +
         g(badge('世界にはダチョウの似たお話も！', { fill: C.accent, size: 24, pad: 20 }), { x: 0, y: -145 }) +
         ostrichIcon(0, -16, 1.48) +
-        text(0, 92, '砂に頭をうめるユーモアなたとえ！', { size: 26, w: 900, fill: C.ink }) +
+        text(0, 92, '砂に頭をうめるユーモアのあるたとえ！', { size: 26, w: 900, fill: C.ink }) +
         text(0, 142, 'せかいじゅう で おなじ ような おもしろい たとえ が あるんだね', { size: 18, w: 700, fill: C.muted });
       o += g(body, { x: 520, y: 470, s: k1 });
     }

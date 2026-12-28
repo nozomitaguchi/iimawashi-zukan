@@ -636,7 +636,7 @@ SCENES.push({
       </g>` +
       tadpoleSvg(115, -16, 1.25, 0, t) +
       ctext(0, 132, '汁をすくう「お玉（お玉杓子）」にそっくり！', { size: 29, w: 900, fill: C.ink }) +
-      ctext(0, 188, '丸い頭と長い柄の形からついたユーモアな名前', { size: 23, w: 700, fill: C.muted }),
+      ctext(0, 188, '丸い頭と長い柄の形からついたユーモアのある名前', { size: 23, w: 700, fill: C.muted }),
       { x: 520, y: 475, s: Math.max(k1, 0.001) }
     );
 

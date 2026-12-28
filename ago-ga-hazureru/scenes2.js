@@ -119,7 +119,7 @@ SCENES.push({
       g(badge("② あごが 外れるほど おいしい！", { fill: C.accent, size: 24, pad: 16 }), { x: 0, y: -164 }) +
       `<line x1="-240" y1="-114" x2="240" y2="-114" stroke="#cce7da" stroke-width="2.5"/>` +
       text(0, -40, "ほっぺたが 落ちるくらい とびきり おいしい 表現！", { size: 22, w: 900, fill: C.accent }) +
-      text(0, 36, "「舌鼓（したづつみ）を 打つ」や", { size: 26, w: 900, fill: C.ink }) +
+      text(0, 36, "「舌鼓（したつづみ）を 打つ」や", { size: 26, w: 900, fill: C.ink }) +
       text(0, 110, "「ほっぺたが 落ちる」と 同じ グループだよ！", { size: 24, w: 700, fill: C.blueUi }),
       t, 0.95, 1320, 445);
     o += kidShow("S", t, 220, 1020, { s: 0.56, start: cue(3) - 0.3, n: 0 });
