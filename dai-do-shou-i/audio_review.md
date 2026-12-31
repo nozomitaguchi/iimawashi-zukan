@@ -1,0 +1,3 @@
+# dai-do-shou-i ナレーションの耳レビュー
+
+未レビュー（RuntimeError）。
