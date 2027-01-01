@@ -29,3 +29,9 @@ review_video/
 review_video_*.jpg
 bgm_samples.m4a
 _ear/
+# サイトの公開のときに作るもの（.github/workflows/pages.yml）
+web/articles/
+web/share/
+web/*.html
+!web/index.html
+!web/404.html

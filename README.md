@@ -26,3 +26,10 @@ YouTube「みぢかなことば図鑑」（ことわざ・慣用句・故事成�
 - `render.py`（`SCALE=2` で4K）→ 場面ごとのmp4 → `ffmpeg` の concat で結合して音をのせる
 
 mp4・wavなどの生成物は git に入れない（スクリプトから作り直せる）。ただし `lines/*.wav`（分割済みナレーション）は作り直しに手間がかかるので入れる。
+
+## ことば図鑑のサイト
+
+[みぢかなことば図鑑](https://nozomitaguchi.github.io/iimawashi-zukan/) のサイトは `web/` にあります。`main` に push すると、`.github/workflows/pages.yml` が組み立てて公開します。
+
+- 公開ずみの動画（`docs/youtube-map.json`）1本ごとに、`tools/build_word_pages.py` がページと共有カードを作ります。`…/iimawashi-zukan/<動画ID>` のリンクを LINE や X などに貼ると、その動画の題とサムネイル（`<動画ID>/brand/thumb.jpg`）が出ます。説明は `youtube-description.txt` の【概要欄】のはじめの段落です。新しい動画の分も、公開のたびに自動で増えます。
+- トップの共有カード（`web/share.jpg`）とアイコンは `tools/make_web_pictures.py` で描いた絵です。変えたいときだけ動かして、できた絵を commit します。

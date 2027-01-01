@@ -1,0 +1,14 @@
+<!doctype html>
+<!-- ページのない URL を開いたときに、GitHub Pages が出すページ。どの深さの URL からも出るので、行き先は /iimawashi-zukan/ から書く -->
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>ページが みつかりません｜みぢかなことば図鑑</title>
+<meta name="robots" content="noindex">
+<link rel="icon" href="/iimawashi-zukan/favicon.ico" sizes="32x32">
+<link rel="icon" type="image/png" sizes="96x96" href="/iimawashi-zukan/favicon-96.png">
+<style>
+body{margin:0;min-height:100vh;display:grid;place-content:center;justify-items:center;gap:12px;padding:24px;box-sizing:border-box;text-align:center;background:#fffaf0;color:#302c25;font-family:"Hiragino Maru Gothic ProN","Yu Gothic",sans-serif;line-height:1.7}p{margin:0}.owl{font-size:88px;line-height:1.2}h1{font-size:clamp(20px,5vw,28px);margin:0 0 12px}a{background:#246b55;color:white;text-decoration:none;padding:12px 24px;border-radius:12px}a:focus-visible{outline:3px solid #e5a42a;outline-offset:3px}
+</style></head><body><p class="owl" aria-hidden="true">🦉</p><h1>この ページは みつからなかったよ</h1><a href="/iimawashi-zukan/">ことばの いちらんを みる</a><script>
+// 最後の「/」や大文字のちがいだけなら、本当のページへ案内する
+const name=location.pathname.replace(/\/+$/,"").split("/").pop().replace(/\.html?$/i,"").toLowerCase();
+const page="/iimawashi-zukan/"+name;
+if(name&&page!==location.pathname)fetch(page,{method:"HEAD"}).then(res=>{if(res.ok)location.replace(page)}).catch(()=>{});
+</script></body></html>
